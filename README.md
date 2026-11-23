@@ -32,7 +32,7 @@ claims.
 
 ## Local Development
 
-Use the Node.js version in `.node-version` (currently 24.22.1) and its bundled
+Use the Node.js version in `.node-version` (currently 24.22.3) and its bundled
 npm. Astro requires Node.js 22.23.4 or newer and npm 9.6.5 or newer.
 
 ```bash
