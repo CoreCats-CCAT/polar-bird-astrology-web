@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs
 import { existsSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { splitLeadingReportPeriod } from "../src/lib/sampleReportBody.mjs";
 
 const root = process.cwd();
 
@@ -240,33 +241,18 @@ function updateFrontmatterValue(lines, key, value) {
   }
 }
 
-function normalizeJapanesePeriod(markdown) {
-  const periodLine = markdown.match(/^対象期間[:：]\s*(.+)$/m);
-  if (!periodLine) {
-    return undefined;
-  }
-
-  const match = periodLine[1].match(
-    /(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日(?:\s+\d{1,2}:\d{2})?\s*[-–]\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/
-  );
-  if (!match) {
-    return undefined;
-  }
-
-  const left = `${match[1]}.${match[2].padStart(2, "0")}.${match[3].padStart(2, "0")}`;
-  const right = `${match[4]}.${match[5].padStart(2, "0")}.${match[6].padStart(2, "0")}`;
-  const start = `${match[1]}年${Number(match[2])}月${Number(match[3])}日`;
-  const end = match[1] === match[4]
-    ? `${Number(match[5])}月${Number(match[6])}日`
-    : `${match[4]}年${Number(match[5])}月${Number(match[6])}日`;
-  return { frontmatter: `${left} - ${right}`, summaryRange: `${start}から${end}まで`, titleDate: left };
-}
-
-function stripLeadingJapanesePeriodLine(markdown) {
-  return markdown.replace(
-    /^(#[^\r\n]*\r?\n)(?:[ \t]*\r?\n)?対象期間[:：][^\r\n]*(?:\r?\n){1,2}/,
-    "$1\n"
-  );
+function formatJapanesePeriod(period) {
+  const [startYear, startMonth, startDay] = period.start.split("-");
+  const [endYear, endMonth, endDay] = period.end.split("-");
+  const titleDate = period.start.replaceAll("-", ".");
+  const endDate = period.end.replaceAll("-", ".");
+  const start = `${startYear}年${Number(startMonth)}月${Number(startDay)}日`;
+  const end = `${startYear === endYear ? "" : `${endYear}年`}${Number(endMonth)}月${Number(endDay)}日`;
+  return {
+    frontmatter: `${titleDate} - ${endDate}${period.utc ? " (UTC)" : ""}`,
+    summaryRange: `${start}から${end}まで`,
+    titleDate
+  };
 }
 
 function buildPublicMarkdown(existing, sourceBody, config, publicPdf, publicChartUrl, publicChartDarkUrl) {
@@ -275,24 +261,22 @@ function buildPublicMarkdown(existing, sourceBody, config, publicPdf, publicChar
   updateFrontmatterValue(lines, "chartImage", publicChartUrl);
   updateFrontmatterValue(lines, "chartImageDark", publicChartDarkUrl);
 
-  let publicBody = sourceBody;
-  if (config === reports["new-moon"]) {
-    const period = normalizeJapanesePeriod(sourceBody);
-    publicBody = stripLeadingJapanesePeriodLine(sourceBody);
-    if (period) {
-      updateFrontmatterValue(lines, "period", period.frontmatter);
-      const title = data.get("title") || "";
-      if (/^Core(?: Blockchain)? 新月サイクル分析/.test(title)) {
-        updateFrontmatterValue(lines, "title", `Core Blockchain 新月サイクル分析 ${period.titleDate}`);
-      }
-      const summary = data.get("summary") || "";
-      if (summary) {
-        updateFrontmatterValue(
-          lines,
-          "summary",
-          summary.replace(/\d{4}年\d{1,2}月\d{1,2}日から\d{1,2}月\d{1,2}日まで/, period.summaryRange)
-        );
-      }
+  const { body: publicBody, period } = splitLeadingReportPeriod(sourceBody);
+  if (config === reports["new-moon"] && period) {
+    const displayPeriod = formatJapanesePeriod(period);
+    updateFrontmatterValue(lines, "period", displayPeriod.frontmatter);
+    const title = data.get("title") || "";
+    const titleKind = title.match(/^Core(?: Blockchain)? (新月サイクル分析|新月サイクルレポート(?=$| \d{4}\.\d{2}\.\d{2}$))/)?.[1];
+    if (titleKind) {
+      updateFrontmatterValue(lines, "title", `Core Blockchain ${titleKind} ${displayPeriod.titleDate}`);
+    }
+    const summary = data.get("summary") || "";
+    if (summary) {
+      updateFrontmatterValue(
+        lines,
+        "summary",
+        summary.replace(/\d{4}年\d{1,2}月\d{1,2}日から(?:\d{4}年)?\d{1,2}月\d{1,2}日まで/, displayPeriod.summaryRange)
+      );
     }
   }
 
@@ -374,6 +358,13 @@ async function main() {
   const sourceDir = path.resolve(options.sourceDir);
   if (!existsSync(sourceDir)) {
     throw new Error(`Source directory does not exist: ${sourceDir}`);
+  }
+
+  for (const key of options.reports) {
+    const readerFile = path.join(path.dirname(reports[key].contentFile), "ja.reader.json");
+    if (existsSync(path.join(root, readerFile))) {
+      throw new Error(`Reader data exists at ${readerFile}. Use the delivery workflow to update the matching Markdown, reader JSON, PDF, and charts together.`);
+    }
   }
 
   const imported = [];

@@ -1,0 +1,211 @@
+---
+import type { Lang } from "../lib/i18n";
+import type { ReaderChart } from "../lib/reportPresentation";
+import { uiCopy } from "../data/site";
+import "../styles/report-atlas.css";
+
+type Props = {
+  lang: Lang;
+  charts: ReaderChart[];
+};
+
+const { lang, charts } = Astro.props;
+const hasChartChoices = charts.length > 1;
+const copy = {
+  ja: {
+    title: "ホロスコープ",
+    tabs: { comparison: "比較図", period: "当期図", natal: "出生図" },
+    fullSize: "原寸の図を開く",
+    newTab: "（新しいタブ）",
+    scrollTable: "表は横にスクロールできます。"
+  },
+  en: {
+    title: hasChartChoices ? "Charts" : "Chart",
+    tabs: { comparison: "Comparison", period: "Period chart", natal: "Natal chart" },
+    fullSize: "Open full-size chart",
+    newTab: " (new tab)",
+    scrollTable: "Scroll sideways to see the full table."
+  },
+  de: {
+    title: hasChartChoices ? "Horoskope" : "Horoskop",
+    tabs: { comparison: "Vergleich", period: "Aktuelles Horoskop", natal: "Geburts\u00adhoroskop" },
+    fullSize: "Horoskop in voller Größe öffnen",
+    newTab: " (neuer Tab)",
+    scrollTable: "Seitlich scrollen, um die ganze Tabelle zu sehen."
+  }
+}[lang];
+---
+
+<section class="report-atlas" id="report-chart-atlas" aria-labelledby="report-chart-atlas-title">
+  <h2 id="report-chart-atlas-title">{copy.title}</h2>
+  {hasChartChoices && (
+    <nav class="atlas-tabs" aria-labelledby="report-chart-atlas-title" data-chart-tabs>
+      {charts.map((chart) => (
+        <a id={`report-chart-tab-${chart.key}`} href={`#report-chart-${chart.key}`}>
+          {copy.tabs[chart.key]}
+        </a>
+      ))}
+    </nav>
+  )}
+
+  {charts.map((chart) => (
+    <div class="atlas-panel" id={`report-chart-${chart.key}`} data-chart-panel>
+      <div class="atlas-chart-tools">
+        <h3 class="atlas-panel-title" id={`report-chart-title-${chart.key}`}>{chart.label}</h3>
+        {(chart.imageDark ? [chart.image, chart.imageDark] : [chart.image]).map((src, index) => (
+          <a
+            href={src}
+            class="atlas-full-size"
+            data-chart-variant={chart.imageDark ? (index === 1 ? "dark" : "light") : undefined}
+            target="_blank"
+            rel="noopener"
+          >
+            {copy.fullSize} <span aria-hidden="true">↗</span><span class="sr-only">{copy.newTab}</span>
+          </a>
+        ))}
+      </div>
+      <figure class="atlas-chart" aria-labelledby={`report-chart-title-${chart.key}`}>
+        <img
+          src={chart.image}
+          data-theme-image
+          data-light-src={chart.image}
+          data-dark-src={chart.imageDark}
+          alt={chart.alt}
+          width={chart.dimensions?.width}
+          height={chart.dimensions?.height}
+          loading="lazy"
+          decoding="async"
+        />
+        {chart.note && <figcaption>{chart.note}</figcaption>}
+      </figure>
+
+      {chart.tables?.map((table, index) => {
+        const tableTitleId = `report-chart-table-${chart.key}-${index + 1}`;
+        const scrollTipId = `${tableTitleId}-scroll`;
+        const isWide = table.columns.length > 3;
+        const hasRepeatedColumns = new Set(table.columns).size !== table.columns.length;
+        return (
+          <details class="atlas-disclosure">
+            <summary id={tableTitleId}>{table.label}</summary>
+            <div class:list={[
+              "atlas-table-frame",
+              { "atlas-table-wide": isWide, "atlas-table-repeated": hasRepeatedColumns }
+            ]}>
+              {isWide && <p class="atlas-scroll-tip" id={scrollTipId}>{copy.scrollTable}</p>}
+              <div
+                class="atlas-table-scroll"
+                role={isWide ? "region" : undefined}
+                aria-labelledby={isWide ? tableTitleId : undefined}
+                aria-describedby={isWide ? scrollTipId : undefined}
+                tabindex={isWide ? 0 : undefined}
+              >
+                <table aria-labelledby={tableTitleId}>
+                  <thead>
+                    <tr>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr>
+                        {row.map((value, column) => column === 0 && !hasRepeatedColumns
+                          ? <th scope="row">{value}</th>
+                          : <td>{value}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {table.note && <p class="atlas-table-note">{table.note}</p>}
+            </div>
+          </details>
+        );
+      })}
+
+      {chart.legend && chart.legend.length > 0 && (
+        <details class="atlas-disclosure">
+          <summary>{uiCopy[lang].chartLegendTitle}</summary>
+          <div class="atlas-legend">
+            {chart.legend.map((group) => (
+              <div class="atlas-legend-group">
+                {group.label && <h4>{group.label}</h4>}
+                <ul role="list">
+                  {group.items.map((item) => (
+                    <li>
+                      {(item.mark || item.style) && (
+                        <span class="atlas-legend-mark" data-line={item.style} aria-hidden="true">
+                          {item.style ? "" : item.mark}
+                        </span>
+                      )}
+                      <span>{item.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  ))}
+</section>
+
+<script>
+  const atlas = document.querySelector<HTMLElement>(".report-atlas");
+  const tabList = atlas?.querySelector<HTMLElement>("[data-chart-tabs]");
+
+  if (atlas && tabList) {
+    const tabs = Array.from(tabList.querySelectorAll<HTMLAnchorElement>("a"));
+    const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+
+    function selectTab(index: number) {
+      tabs.forEach((tab, tabIndex) => {
+        const isSelected = index === tabIndex;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        const panel = panels[tabIndex];
+        if (panel) panel.hidden = !isSelected;
+      });
+    }
+
+    function selectTabFromHash() {
+      const index = tabs.findIndex((tab) => tab.hash === window.location.hash);
+      if (index !== -1) selectTab(index);
+    }
+
+    tabList.setAttribute("role", "tablist");
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      if (!panel) return;
+
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+
+      tab.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectTab(index);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        switch (event.key) {
+          case "ArrowRight": nextIndex = (index + 1) % tabs.length; break;
+          case "ArrowLeft": nextIndex = (index + tabs.length - 1) % tabs.length; break;
+          case "Home": nextIndex = 0; break;
+          case "End": nextIndex = tabs.length - 1; break;
+          case " ": nextIndex = index; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectTab(nextIndex);
+        tabs[nextIndex].focus();
+      });
+    });
+
+    selectTab(0);
+    selectTabFromHash();
+    window.addEventListener("hashchange", selectTabFromHash);
+  }
+</script>

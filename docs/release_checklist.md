@@ -22,8 +22,9 @@ Use this before a public launch or meaningful public content update.
 
 ## Core Report Updates
 
-- [ ] The source report set contains the latest selected Markdown, matching PDF, and matching light/dark chart wheel PNGs for each report being updated.
-- [ ] Prefer the private workflow wrapper that stages matching light/dark chart assets from the same ChartData before import. If importing a prepared set directly, run `node scripts/import-core-report-set.mjs --source-dir <source-report-dir>` for a full Core set update, or add `--reports new-moon` for a monthly new-moon-only update.
+- [ ] For each language, use the Markdown, PDF and light/dark charts from the same approved edition. If the edition includes a web reading guide, replace its `<lang>.reader.json` alongside the matching Markdown and chart assets. Include the headings, links, figures, legends and table values intended for readers.
+- [ ] Open the home feature and the report. Check the cover dates, follow an overview link to the matching passage, and open each chart and its tables. On a new-moon report the body starts with the reading; the precise UTC range belongs in the closing report details.
+- [ ] For older Japanese editions distributed as Markdown, PDF and chart wheel PNGs, use `node scripts/import-core-report-set.mjs --source-dir <source-report-dir>` for the full Core set, or add `--reports new-moon` for a monthly new-moon-only update.
 - [ ] Confirm the import summary points to the intended Markdown, PDF, and chart assets.
 - [ ] Confirm old same-type Core PDF/chart assets were removed unless `--keep-old-assets` was intentionally used.
 

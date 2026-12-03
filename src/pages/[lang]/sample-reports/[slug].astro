@@ -1,13 +1,17 @@
 ---
 import BoundaryBox from "../../../components/BoundaryBox.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ReportReaderOverview from "../../../components/ReportReaderOverview.astro";
+import ReportChartAtlas from "../../../components/ReportChartAtlas.astro";
+import { getReaderPresentation } from "../../../lib/reportPresentation";
+import "../../../styles/report-reader.css";
 import { chartLegendGroups, sampleSubjects, uiCopy } from "../../../data/site";
 import {
   getLatestSampleReportBySubjectAndReportType,
   getSampleReport,
   getSampleReportStaticPaths
 } from "../../../lib/sampleReports";
-import type { SampleReport } from "../../../lib/sampleReports";
+import type { SampleReport, SampleReportTocItem } from "../../../lib/sampleReports";
 import { isLang, languages, localizedPath } from "../../../lib/i18n";
 
 export function getStaticPaths() {
@@ -26,6 +30,12 @@ if (!sampleReport) {
   throw new Error(`Unknown sample report: ${slug}`);
 }
 const ui = uiCopy[lang];
+const reader = getReaderPresentation(sampleReport);
+const readerLabels = {
+  ja: { read: "本文を読む", charts: "ホロスコープ・表" },
+  en: { read: "Read the report", charts: "Charts and tables" },
+  de: { read: "Analyse lesen", charts: "Horoskope und Tabellen" }
+}[lang];
 const publicationBoundaryParagraphs = ui.publicationBoundaryParagraphs ?? [ui.publicationBoundaryText];
 const downloadLabel = lang === "ja" ? "PDFをダウンロード" : lang === "de" ? "PDF herunterladen" : "Download PDF";
 const chartHeading = lang === "ja" ? "ホロスコープ" : lang === "de" ? "Horoskop" : "Chart";
@@ -45,51 +55,68 @@ const languagePaths = Object.fromEntries(
   ])
 ) as Partial<Record<typeof lang, string>>;
 
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+const chapters: { heading?: SampleReportTocItem; sections: SampleReportTocItem[] }[] = [];
+for (const item of sampleReport.tableOfContents) {
+  if (item.level === 2) {
+    chapters.push({ heading: item, sections: [] });
+  } else {
+    if (!chapters.length) chapters.push({ sections: [] });
+    chapters[chapters.length - 1].sections.push(item);
+  }
 }
-
-const titleHtml = escapeHtml(sampleReport.title).replace(/([^\s])レポート/g, "$1<wbr />レポート");
+const coverImage = sampleReport.coverImage === "/images/watercolor/pdf-cover-background.png"
+  ? undefined : sampleReport.coverImage;
+const hasAtlas = Boolean(reader?.charts?.length);
+const coverPeriod = reader?.cover?.period ?? sampleReport.period;
+const periodZone = reader?.cover?.period && reader.zoneLabel && !coverPeriod?.includes(reader.zoneLabel)
+  ? reader.zoneLabel : undefined;
 ---
 
 <BaseLayout lang={lang} title={sampleReport.title} description={sampleReport.summary} languagePaths={languagePaths}>
-  <article class="sample-report report-page">
-    <header class="report-cover" style={sampleReport.coverImage ? `--report-cover-image: url(${sampleReport.coverImage})` : undefined}>
-      <div class="report-cover-panel">
-        <span class="cover-mark" aria-hidden="true">
-          <img src="/images/brand/polar-bird-symbol-dark.webp" width="768" height="768" alt="" />
-        </span>
-        <p class="eyebrow">Polar Bird Astrology</p>
-        <p class="report-kind">{sampleReport.eyebrow}</p>
-        <h1 set:html={titleHtml} />
-        <p>{sampleReport.summary}</p>
-        <div class="report-actions">
-          {sampleReport.period && (
-            <div class="report-period-row">
-              <span class="status-pill muted">{sampleReport.period}</span>
-            </div>
-          )}
-          <div class="report-action-row">
-            {sampleReport.pdfUrl && <a class="button primary" href={sampleReport.pdfUrl} download>{downloadLabel}</a>}
-            {otherReports.length > 0 && (
-              <nav class="report-inline-links" aria-label={ui.otherSamplesShortLabel}>
-                <span>{ui.otherSamplesShortLabel}</span>
-                {otherReports.map((item) => (
-                  <a href={localizedPath(lang, `sample-reports/${item.slug}`)}>{item.eyebrow}</a>
-                ))}
-              </nav>
-            )}
-          </div>
+  <article class="sample-report report-page report-reader">
+    <header class="reader-cover" style={coverImage ? `--reader-cover-image: url(${coverImage})` : undefined}>
+      <div class="reader-cover-panel">
+        <p class="reader-imprint" lang="en">Polar Bird Astrology</p>
+        <h1>{reader?.cover?.title ?? sampleReport.eyebrow}</h1>
+        {reader?.cover?.subtitle && <p class="reader-subtitle">{reader.cover.subtitle}</p>}
+        <p class="reader-subject">{reader?.cover?.subject ?? activeSubject.label}</p>
+        {coverPeriod && <p class="reader-period">{coverPeriod}{periodZone && ` (${periodZone})`}</p>}
+        <div class="reader-cover-links">
+          {reader ? <a href="#report-overview">{reader.overview.title}<span aria-hidden="true"> →</span></a>
+            : <a href="#report-body">{readerLabels.read}<span aria-hidden="true"> →</span></a>}
+          {chapters.length > 0 && <a href="#report-toc">{ui.tableOfContentsTitle}</a>}
+          {sampleReport.pdfUrl && <a href={sampleReport.pdfUrl} download>{downloadLabel}<span aria-hidden="true"> ↓</span></a>}
         </div>
       </div>
     </header>
 
-    {sampleReport.chartImage && (
-      <figure class="chart-panel">
+    {reader ? <ReportReaderOverview overview={reader.overview} zoneLabel={reader.zoneLabel} headings={sampleReport.tableOfContents} />
+      : <p class="reader-abstract">{sampleReport.summary}</p>}
+
+    {chapters.length > 0 && (
+      <nav id="report-toc" class="reader-sheet reader-toc" aria-labelledby="report-toc-title">
+        <h2 id="report-toc-title">{ui.tableOfContentsTitle}</h2>
+        {reader && <div class="reader-links reader-toc-overviews">
+          {reader.overview.pages.map((page, index) => <a href={`#overview-title-${index}`}>{page.eyebrow}</a>)}
+        </div>}
+        <ol class="reader-chapters" role="list">
+          {chapters.map(({heading, sections}) => (
+            <li>
+              {heading && <a class="reader-chapter-link" href={`#${heading.id}`}>{heading.title}</a>}
+              {sections.length > 0 && <ul>{sections.map(item => <li><a href={`#${item.id}`}>{item.title}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ol>
+        <div class="reader-links reader-toc-links">
+          <a href="#report-body">{readerLabels.read}<span aria-hidden="true"> →</span></a>
+          {(hasAtlas || sampleReport.chartImage) && <a href="#report-chart-atlas">{hasAtlas ? readerLabels.charts : chartHeading}</a>}
+          {reader?.method && <a href="#report-method">{reader.method.title}</a>}
+        </div>
+      </nav>
+    )}
+
+    {hasAtlas && reader?.charts ? <ReportChartAtlas lang={lang} charts={reader.charts} /> : sampleReport.chartImage && (
+      <figure id="report-chart-atlas" class="chart-panel">
         <figcaption class="sr-only">{chartHeading}</figcaption>
         <div class="chart-image-frame">
           <img
@@ -119,24 +146,16 @@ const titleHtml = escapeHtml(sampleReport.title).replace(/([^\s])レポート/g,
       </figure>
     )}
 
-    {sampleReport.tableOfContents.length > 0 && (
-      <nav id="report-toc" class="report-toc" aria-labelledby="report-toc-title">
-        <h2 id="report-toc-title">{ui.tableOfContentsTitle}</h2>
-        <ol>
-          {sampleReport.tableOfContents.map((item) => (
-            <li data-level={item.level}>
-              <a href={`#${item.id}`}>{item.title}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    )}
+    <section id="report-body" class="report-body" set:html={sampleReport.bodyHtml} />
+
+    {reader?.method && <details id="report-method" class="reader-method">
+      <summary>{reader.method.title}</summary>
+      <dl>{reader.method.rows.map(row => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+    </details>}
 
     <BoundaryBox title={ui.publicationBoundaryTitle}>
       {publicationBoundaryParagraphs.map((paragraph) => <p>{paragraph}</p>)}
     </BoundaryBox>
-
-    <section class="report-body" set:html={sampleReport.bodyHtml} />
 
     <nav class="report-end-nav" aria-label={ui.otherSamplesLabel}>
       <div class="report-end-actions">

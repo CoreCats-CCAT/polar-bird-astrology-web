@@ -1,0 +1,306 @@
+.report-atlas {
+  background: var(--surface-reading);
+  border: var(--line-paper);
+  box-shadow: var(--shadow-paper);
+  display: grid;
+  gap: 1.1rem;
+  justify-self: center;
+  min-width: 0;
+  padding: clamp(0.8rem, 3vw, 1.8rem);
+  scroll-margin-top: 7rem;
+  width: min(100%, 940px);
+}
+
+.report-atlas h2,
+.report-atlas h3,
+.report-atlas h4,
+.report-atlas p,
+.report-atlas figure {
+  margin: 0;
+}
+
+.report-atlas h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.atlas-tabs {
+  display: grid;
+  gap: 0.35rem;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.atlas-tabs a {
+  align-content: center;
+  background: var(--surface-card);
+  border: 1px solid var(--pb-line);
+  border-block-end-width: 3px;
+  color: var(--text-secondary);
+  display: grid;
+  font-size: 0.9rem;
+  hyphens: auto;
+  line-height: 1.35;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.atlas-tabs a:hover,
+.atlas-tabs a[aria-selected="true"] {
+  border-block-end-color: var(--action-primary);
+  color: var(--link-color);
+}
+
+.atlas-tabs a[aria-selected="true"] {
+  background: var(--surface-reading);
+  font-weight: 700;
+}
+
+.atlas-panel:not([hidden]) {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  scroll-margin-top: 7rem;
+}
+
+.atlas-panel-title {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.atlas-chart {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.atlas-chart img {
+  display: block;
+  height: auto;
+  justify-self: center;
+  width: min(100%, 46rem);
+}
+
+.atlas-chart-tools {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+}
+
+.atlas-chart figcaption {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+
+.atlas-full-size {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.9rem;
+  gap: 0.3em;
+  line-height: 1.35;
+  margin-inline-start: auto;
+  min-height: 2.75rem;
+  text-underline-offset: 0.2em;
+}
+
+.atlas-full-size[data-chart-variant="dark"],
+:root[data-theme="dark"] .atlas-full-size[data-chart-variant="light"] {
+  display: none;
+}
+
+:root[data-theme="dark"] .atlas-full-size[data-chart-variant="dark"] {
+  display: inline-flex;
+}
+
+.atlas-disclosure {
+  border-block-start: 1px solid var(--pb-line);
+  min-width: 0;
+}
+
+.atlas-disclosure:last-child {
+  border-block-end: 1px solid var(--pb-line);
+}
+
+.atlas-disclosure > summary {
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.97rem;
+  font-weight: 650;
+  line-height: 1.45;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  padding: 0.65rem 0.25rem;
+}
+
+.atlas-disclosure > summary::marker {
+  color: var(--action-primary);
+}
+
+.atlas-table-frame {
+  container-type: inline-size;
+  min-width: 0;
+  padding-block-end: 0.8rem;
+}
+
+.atlas-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.atlas-table-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  width: 100%;
+}
+
+.atlas-table-wide table {
+  min-width: 27rem;
+}
+
+.atlas-table-repeated table {
+  min-width: 46rem;
+}
+
+.atlas-table-scroll :is(th, td) {
+  background: var(--surface-reading);
+  border-block-end: 1px solid var(--pb-line);
+  padding: 0.48rem 0.65rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.atlas-table-scroll thead th,
+.atlas-table-scroll tbody tr:nth-child(even) > * {
+  background: var(--surface-card);
+}
+
+.atlas-table-scroll tbody th {
+  font-weight: 600;
+}
+
+.atlas-table-wide:not(.atlas-table-repeated) th:first-child {
+  inset-inline-start: 0;
+  position: sticky;
+}
+
+.atlas-table-wide td:nth-child(2),
+.atlas-table-repeated td:nth-child(even) {
+  white-space: nowrap;
+}
+
+.atlas-table-repeated tr > :nth-child(2n + 3) {
+  border-inline-start: 1px solid var(--pb-line);
+}
+
+.atlas-table-frame :is(.atlas-table-note, .atlas-scroll-tip) {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding-block: 0.5rem;
+}
+
+.atlas-scroll-tip {
+  display: none;
+}
+
+.atlas-legend {
+  display: grid;
+  gap: 0.85rem;
+  padding-block-end: 1rem;
+}
+
+.atlas-legend-group h4 {
+  color: var(--text-primary);
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.atlas-legend ul {
+  display: grid;
+  gap: 0.3rem 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.atlas-legend li {
+  align-items: baseline;
+  display: flex;
+  font-size: 0.9rem;
+  gap: 0.4rem;
+  line-height: 1.4;
+}
+
+.atlas-legend-group:has([data-line]) ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.atlas-legend-mark {
+  color: var(--text-primary);
+  flex: none;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", var(--font-ui);
+  font-size: 1.03rem;
+  font-weight: 700;
+  text-align: center;
+  width: 1.8rem;
+}
+
+.atlas-legend-mark[data-line] {
+  align-self: start;
+  border-block-start: 2px solid var(--action-primary);
+  margin-block-start: 0.68em;
+}
+
+.atlas-legend-mark[data-line="tense"],
+.atlas-legend-mark[data-line="adjustment"] {
+  border-color: var(--pb-copper);
+}
+
+.atlas-legend-mark[data-line="conjunction"] {
+  border-color: var(--pb-gold);
+}
+
+.atlas-legend-mark[data-line="adjustment"] {
+  border-block-start-style: dashed;
+}
+
+.report-atlas :focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+@container (max-width: 26.99rem) {
+  .atlas-scroll-tip {
+    display: block;
+  }
+}
+
+@container (max-width: 45.99rem) {
+  .atlas-table-repeated .atlas-scroll-tip {
+    display: block;
+  }
+}
+
+@media (max-width: 25rem) {
+  .atlas-tabs a {
+    font-size: 0.84rem;
+    padding-inline: 0.3rem;
+  }
+}

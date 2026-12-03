@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import FeaturedReading from "../../components/FeaturedReading.astro";
 import { homeCopy, uiCopy } from "../../data/site";
 import { isLang, languages, localizedPath } from "../../lib/i18n";
+import { getLatestSampleReportBySubjectAndReportType } from "../../lib/sampleReports";
+import { getReaderPresentation } from "../../lib/reportPresentation";
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -16,10 +19,19 @@ const copy = homeCopy[lang];
 const ui = uiCopy[lang];
 const descriptionParagraphs = copy.descriptionParagraphs ?? [copy.description];
 const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : localizedPath(lang, href));
+const report = getLatestSampleReportBySubjectAndReportType(lang, "core", "new-moon");
+const reader = report && getReaderPresentation(report);
+const focus = reader?.overview.pages[0];
+const reportLink = report && localizedPath(lang, `sample-reports/${report.slug}`);
+const readLabel = {
+  ja: "新月レポートを読む",
+  en: "Read the new moon report",
+  de: "Neumondzyklus-Report lesen"
+}[lang];
 ---
 
 <BaseLayout lang={lang} title={copy.title} description={copy.description}>
-  <section class="hero">
+  <section class:list={["hero", { "hero-with-reading": Boolean(focus) }]}>
     <div class="hero-copy">
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1>{copy.title}</h1>
@@ -36,6 +48,18 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
     </div>
   </section>
 
+  {focus && report && reportLink && (
+    <FeaturedReading
+      subject={reader?.cover?.subject ?? { ja: "コアブロックチェーン", en: "Core Blockchain", de: "Core Blockchain" }[lang]}
+      reportType={reader?.cover?.title ?? report.eyebrow}
+      period={reader?.cover?.period ?? report.period}
+      heading={focus.title}
+      intro={focus.intro}
+      href={reportLink}
+      linkLabel={readLabel}
+    />
+  )}
+
   {copy.blocks.length > 0 && (
     <section class="content-grid home-action-grid" aria-label={ui.homeRouteLabel}>
       {copy.blocks.map((block) => (
@@ -45,8 +69,24 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
             {block.body.map((paragraph) => <p>{paragraph}</p>)}
           </div>
           {block.link && <a class="button secondary" href={resolveLink(block.link.href)}>{block.link.label}</a>}
+          {!focus && reportLink && block.link?.href === "sample-reports" && (
+            <a class="home-published-reading" href={reportLink}>{readLabel}<span aria-hidden="true"> →</span></a>
+          )}
         </article>
       ))}
     </section>
   )}
 </BaseLayout>
+
+<style>
+  .home-published-reading {
+    color: var(--link-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+    justify-self: start;
+    text-underline-offset: 0.25em;
+  }
+  @media (min-width: 881px) {
+    .hero-with-reading { min-height: clamp(27rem, 48vw, 33rem); }
+  }
+</style>

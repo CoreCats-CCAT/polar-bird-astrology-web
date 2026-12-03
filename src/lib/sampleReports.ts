@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n";
 import type { ReportTypeKey, SampleSubjectKey } from "../data/site";
+import { splitLeadingReportPeriod } from "./sampleReportBody.mjs";
 
 type SampleReportSection = {
   heading: string;
@@ -112,7 +113,6 @@ function uniqueHeadingId(value: string, seen: Map<string, number>): string {
 }
 
 function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: SampleReportTocItem[] } {
-  const withoutTitle = markdown.replace(/^# .*(?:\n|$)/, "").trim();
   const html: string[] = [];
   const tableOfContents: SampleReportTocItem[] = [];
   const seenHeadingIds = new Map<string, number>();
@@ -135,7 +135,7 @@ function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: 
     listItems = [];
   };
 
-  for (const rawLine of withoutTitle.split("\n")) {
+  for (const rawLine of markdown.split("\n")) {
     const line = rawLine.trim();
     if (!line) {
       flushParagraph();
@@ -177,8 +177,7 @@ function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: 
 }
 
 function parseSections(markdown: string): { intro: string[]; sections: SampleReportSection[] } {
-  const withoutTitle = markdown.replace(/^# .*(?:\n|$)/, "").trim();
-  const parts = withoutTitle.split(/\n## /);
+  const parts = markdown.split(/^## /m);
   const intro = markdownParagraphs(parts.shift() || "");
   const sections = parts.map((part) => {
     const [headingLine, ...rest] = part.split("\n");
@@ -193,8 +192,9 @@ function parseSections(markdown: string): { intro: string[]; sections: SampleRep
 
 function parseSampleReport(path: string, raw: string): SampleReport {
   const { data, body } = parseFrontmatter(raw);
-  const { intro, sections } = parseSections(body);
-  const { bodyHtml, tableOfContents } = markdownToHtml(body);
+  const publicBody = splitLeadingReportPeriod(body).body.replace(/^#[ \t]+.*(?:\n|$)/, "").trim();
+  const { intro, sections } = parseSections(publicBody);
+  const { bodyHtml, tableOfContents } = markdownToHtml(publicBody);
   const lang = data.locale as Lang;
   const slug = data.slug;
   const subject = data.subject;
