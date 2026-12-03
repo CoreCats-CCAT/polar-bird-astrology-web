@@ -1,0 +1,65 @@
+---
+interface Props {
+  state?: "idle" | "thinking" | "speaking";
+  label?: string;
+  class?: string;
+  paused?: boolean;
+}
+
+const { state = "idle", label, class: className, paused = false } = Astro.props;
+---
+
+<span
+  class:list={["cinnamon-mascot", className]}
+  data-cinnamon-state={state}
+  data-cinnamon-paused={paused ? "true" : undefined}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+></span>
+
+<style>
+  .cinnamon-mascot {
+    --cinnamon-row: 0%;
+    --cinnamon-frames: 6;
+    --cinnamon-last-frame: 100%;
+    --cinnamon-duration: 3.8s;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--cinnamon-width, clamp(3.5rem, 14vw, 5.25rem));
+    max-inline-size: 100%;
+    aspect-ratio: 12 / 13;
+    background-image: url("/images/cinnamon/cinnamon-sprites.webp");
+    background-repeat: no-repeat;
+    background-size: 600% 300%;
+    background-position: 0% var(--cinnamon-row);
+    vertical-align: middle;
+    pointer-events: none;
+  }
+
+  [data-cinnamon-state="thinking"] {
+    --cinnamon-row: 50%;
+    --cinnamon-duration: 2.4s;
+  }
+
+  [data-cinnamon-state="speaking"] {
+    --cinnamon-row: 100%;
+    --cinnamon-frames: 4;
+    --cinnamon-last-frame: 60%;
+    --cinnamon-duration: 1.4s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cinnamon-mascot:not([data-cinnamon-paused="true"]) {
+      animation: cinnamon-frames var(--cinnamon-duration)
+        steps(var(--cinnamon-frames), jump-none) infinite;
+    }
+  }
+
+  @keyframes cinnamon-frames {
+    to {
+      background-position-x: var(--cinnamon-last-frame);
+    }
+  }
+</style>

@@ -10,10 +10,11 @@
     "preview": "astro preview",
     "check:release-samples": "node scripts/check-sample-release-completeness.mjs",
     "scan:public-boundary": "node scripts/scan-public-boundary.mjs",
-    "test": "node tests/publicContentBoundary.test.mjs && node tests/publicClaims.test.mjs && node tests/importCoreReportSet.test.mjs"
+    "test": "node tests/publicContentBoundary.test.mjs && node tests/publicClaims.test.mjs && node tests/importCoreReportSet.test.mjs && node --test \"tests/consultation*.test.mjs\""
   },
   "dependencies": {
-    "astro": "7.4.5"
+    "astro": "7.4.14",
+    "jose": "^6.2.19"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

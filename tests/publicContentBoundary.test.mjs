@@ -191,10 +191,14 @@ if (siteData.includes("export const sampleReports")) {
   throw new Error("Sample report content should be sourced from content/, not duplicated in src/data/site.ts");
 }
 
-for (const forbidden of ["src/pages/api", "functions"]) {
-  if (existsSync(join(root, forbidden))) {
-    throw new Error(`The public static site must not include dynamic surface: ${forbidden}`);
-  }
+if (existsSync(join(root, "src/pages/api"))) {
+  throw new Error("Report pages must remain static. Consultation requests use Pages Functions.");
+}
+
+const functionRoutes = JSON.parse(await readFile(join(root, "public/_routes.json"), "utf8"));
+if (functionRoutes.version !== 1 || functionRoutes.include?.length !== 1 ||
+    functionRoutes.include[0] !== "/api/consultation/*" || functionRoutes.exclude?.length !== 0) {
+  throw new Error("Only consultation requests should invoke a Pages Function.");
 }
 
 const trackedAgents = execFileSync("git", ["ls-files", "AGENTS.md"], {

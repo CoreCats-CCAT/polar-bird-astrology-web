@@ -19,6 +19,7 @@ claims.
 
 - A static Astro website.
 - Public sample reports in English, Japanese, and German.
+- A consultation panel and Cloudflare Pages Functions for CorePass sign-in and budgeted AI questions.
 - Public-facing approach and report-ordering preparation pages.
 - Public-safe Japanese homepage copy guidance.
 - Tests that prevent accidental private-data and unverified product claims.
@@ -28,7 +29,7 @@ claims.
 - Client profiles or birth data.
 - Raw chart data or generated private reports.
 - Payment receipts, sessions, logs, or secrets.
-- Server-side payment, wallet, or sign-in code.
+- Payment processing or wallet transactions.
 
 ## Local Development
 
@@ -54,7 +55,7 @@ The site is designed for static hosting. Cloudflare Pages can build it with:
 - output directory: `dist`
 - Node.js version: selected from the root `.node-version` file
 
-No server functions are required for the current public site.
+The reports and PDFs are static. Only `/api/consultation/*` invokes Pages Functions. Opening a report does not make an AI request. See [consultation setup](docs/consultation.md) to configure the optional service.
 
 The intended production domain is `polarbirdastrology.com`. The Cloudflare
 Pages project name can be `polarbirdastrology` so the temporary Pages URL stays

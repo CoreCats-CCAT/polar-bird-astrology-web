@@ -1,6 +1,7 @@
 ---
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import ConsultationDrawer from "../components/ConsultationDrawer.astro";
 import ThemeInit from "../components/ThemeInit.astro";
 import "../styles/global.css";
 import type { Lang } from "../lib/i18n";
@@ -24,7 +25,7 @@ const pageDescription =
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <meta name="description" content={pageDescription} />
     <meta name="color-scheme" content="light dark" />
     {robots && <meta name="robots" content={robots} />}
@@ -69,5 +70,6 @@ const pageDescription =
       </script>
       <SiteFooter lang={lang} />
     </div>
+    <ConsultationDrawer lang={lang} />
   </body>
 </html>

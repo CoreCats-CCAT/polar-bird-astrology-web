@@ -1,0 +1,247 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { DatabaseSync } from 'node:sqlite';
+import { test } from 'node:test';
+import { base64url, exportJWK, generateKeyPair, SignJWT } from 'jose';
+import { getConsultationSession } from '../functions/_shared/consultation-auth.js';
+import { onRequestGet as login } from '../functions/api/consultation/login.js';
+import { onRequestGet as callback } from '../functions/api/consultation/callback.js';
+import { onRequestGet as session } from '../functions/api/consultation/session.js';
+import { onRequestPost as logout } from '../functions/api/consultation/logout.js';
+
+const origin = 'https://astrology.example';
+const provider = 'https://auth.corepass.net';
+const coreId = 'ab' + '34'.repeat(21);
+const schema = await readFile(new URL('../migrations/0001_consultation_auth.sql', import.meta.url), 'utf8');
+const signingKey = await generateKeyPair('RS256');
+const publicJwk = { ...await exportJWK(signingKey.publicKey), kid: 'fixture', alg: 'RS256', use: 'sig' };
+
+function database() {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec(schema);
+  return {
+    sqlite,
+    prepare(sql) {
+      const statement = sqlite.prepare(sql);
+      return { bind: (...args) => ({
+        run: () => ({ meta: { changes: statement.run(...args).changes } }),
+        first: () => statement.get(...args) ?? null
+      }) };
+    },
+    batch(statements) {
+      sqlite.exec('BEGIN');
+      try {
+        const result = statements.map(statement => statement.run());
+        sqlite.exec('COMMIT');
+        return result;
+      } catch (error) {
+        sqlite.exec('ROLLBACK');
+        throw error;
+      }
+    }
+  };
+}
+
+function environment() {
+  return {
+    CONSULTATION_DB: database(), CONSULTATION_ORIGIN: origin,
+    CONSULTATION_AUTH_SECRET: base64url.encode(crypto.getRandomValues(new Uint8Array(32))),
+    COREPASS_CLIENT_ID: 'fixture-client', COREPASS_CLIENT_SECRET: 'fixture-client-password',
+    COREPASS_AUDIENCE: origin, COREPASS_API_KEY: 'fixture-provider-key'
+  };
+}
+
+function makeRequest(path, cookies = '', options = {}) {
+  return new Request(origin + path, { ...options, headers: { Cookie: cookies, ...options.headers } });
+}
+
+function cookieFrom(response, prefix) {
+  return response.headers.getSetCookie().find(value => value.startsWith(prefix))?.split(';')[0];
+}
+
+async function start(env, returnTo = '/en/#consultation') {
+  const response = await login({ request: makeRequest('/api/consultation/login?returnTo=' + encodeURIComponent(returnTo)), env });
+  assert.equal(response.status, 303);
+  const url = new URL(response.headers.get('Location'));
+  assert.equal(url.origin + url.pathname, provider + '/oauth2/auth');
+  assert.equal(url.searchParams.get('code_challenge_method'), 'S256');
+  assert.equal(url.searchParams.get('scope'), 'openid');
+  assert.equal(url.searchParams.get('redirect_uri'), origin + '/api/consultation/callback');
+  assert.match(response.headers.getSetCookie()[0], /HttpOnly; Secure; SameSite=Lax/);
+  const cookie = cookieFrom(response, '__Host-pb_consult_flow=');
+  const request = makeRequest('/api/consultation/callback?code=sample&state=' + url.searchParams.get('state'), cookie);
+  return { url, cookie, request };
+}
+
+// No external requests. The fixture signs the OIDC ID token and serves the
+// published Connector routes so verification runs through the public handlers.
+function mockProvider(t, env, flow, options = {}) {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.origin, provider);
+    assert.equal(init.redirect, 'error');
+    calls.push(parsed.pathname);
+    switch (parsed.pathname) {
+      case '/.well-known/openid-configuration':
+        return Response.json({
+          issuer: provider, authorization_endpoint: provider + '/oauth2/auth',
+          token_endpoint: provider + '/oauth2/token', jwks_uri: provider + '/.well-known/jwks.json'
+        });
+      case '/.well-known/jwks.json': return Response.json({ keys: [publicJwk] });
+      case '/oauth2/token': {
+        assert.equal(init.method, 'POST');
+        assert.equal(init.headers.Authorization, 'Basic ' + btoa(env.COREPASS_CLIENT_ID + ':' + env.COREPASS_CLIENT_SECRET));
+        assert.equal(init.body.get('code'), 'sample');
+        const encoded = new TextEncoder().encode(init.body.get('code_verifier'));
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoded));
+        assert.equal(base64url.encode(digest), flow.url.searchParams.get('code_challenge'));
+        if (options.oauthError) return Response.json({
+          error: options.oauthError, error_description: 'private fixture credential diagnostics'
+        }, { status: 401 });
+        const seconds = Math.floor(Date.now() / 1000);
+        const claims = {
+          sub: 'coreid:' + coreId, aud: env.COREPASS_CLIENT_ID, iss: provider,
+          exp: seconds + 7200, iat: seconds, nonce: flow.url.searchParams.get('nonce'), ...options.claims
+        };
+        const token = await new SignJWT(claims).setProtectedHeader({ alg: 'RS256', kid: 'fixture' })
+          .sign(options.key ?? signingKey.privateKey);
+        return Response.json({ id_token: token, access_token: 'fixture-unused-token' });
+      }
+      case '/api/v1/blockchain/verified': {
+        assert.equal(init.headers.Authorization, env.COREPASS_API_KEY);
+        assert.equal(parsed.searchParams.get('user'), coreId);
+        const fields = parsed.searchParams.getAll('items');
+        assert.deepEqual(fields, ['IDCARD_DOCUMENT_NUMBER', 'PASSPORT_DOCUMENT_NUMBER',
+          'RESIDENCE_PERMIT_DOCUMENT_NUMBER', 'DRIVER_LICENSE_DOCUMENT_NUMBER']);
+        if (options.status) return new Response('private fixture upstream detail', { status: options.status });
+        return Response.json({
+          success: true, data: options.invalidData ? {} : options.unverified
+            ? { unVerifiedItems: fields } : { verifiedItems: fields.slice(0, 1), unVerifiedItems: fields.slice(1) }
+        });
+      }
+      default: throw new Error('Unexpected upstream path');
+    }
+  });
+  return calls;
+}
+
+test('missing configuration disables login and visiting a page makes no upstream calls', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const request = makeRequest('/api/consultation/session');
+  assert.deepEqual(await (await session({ request, env: {} })).json(), { state: 'unavailable' });
+  assert.equal((await login({ request, env: {} })).status, 503);
+  assert.deepEqual(await (await session({ request, env: environment() })).json(), { state: 'login_required' });
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('verified login, one-time callback, private quota identity and revocable same-origin logout', async t => {
+  const env = environment();
+  const flow = await start(env);
+  const upstream = mockProvider(t, env, flow);
+  const [first, second] = await Promise.all([callback({ request: flow.request, env }), callback({ request: flow.request, env })]);
+  assert.deepEqual([first.status, second.status].sort(), [303, 400]);
+  const accepted = first.status === 303 ? first : second;
+  assert.equal(accepted.headers.get('location'), '/en/#consultation');
+  assert.match(accepted.headers.get('cache-control'), /no-store/);
+  const clientCookie = cookieFrom(accepted, '__Host-pb_consult_session=');
+  const sessionRequest = makeRequest('/api/consultation/session', clientCookie);
+  const identity = await getConsultationSession(sessionRequest, env);
+  assert.equal(identity.state, 'ready');
+  assert.match(identity.subject, /^[A-Za-z0-9_-]{43}$/);
+  const callsAfterLogin = upstream.length;
+  assert.deepEqual(await (await session({ request: sessionRequest, env })).json(), {
+    state: 'unavailable', signedIn: true, sessionTag: identity.sessionTag, sessionExpiresAt: identity.sessionExpiresAt
+  });
+  assert.equal(upstream.length, callsAfterLogin);
+  assert.equal(upstream.filter(url => url === '/oauth2/token').length, 1);
+  const stored = env.CONSULTATION_DB.sqlite.prepare('SELECT * FROM consultation_sessions').get();
+  assert.ok(stored.expires_at <= Math.floor(Date.now() / 1000) + 1800);
+  assert.ok(!JSON.stringify(stored).includes(coreId));
+  assert.ok(!clientCookie.includes(identity.subject));
+  const post = source => makeRequest('/api/consultation/logout', clientCookie, { method: 'POST', headers: { Origin: source } });
+  assert.equal((await logout({ request: post('https://other.example'), env })).status, 403);
+  assert.equal((await getConsultationSession(sessionRequest, env)).state, 'ready');
+  assert.equal((await logout({ request: post(origin), env })).status, 200);
+  assert.equal((await getConsultationSession(sessionRequest, env)).state, 'login_required');
+});
+
+test('status, OIDC validation, outage handling and safe callback return', async t => {
+  const otherKey = await generateKeyPair('RS256');
+  for (const [name, options, state, canCheckDocument] of [
+    ['unverified', { unverified: true }, 'verification_required', true],
+    ['provider unavailable', { status: 503 }, 'unavailable', true],
+    ['incomplete response', { invalidData: true }, 'unavailable', true],
+    ['token grant rejected', { oauthError: 'invalid_client' }, 'unavailable', false],
+    ['invalid signature', { key: otherKey.privateKey }, 'unavailable', false],
+    ['issuer', { claims: { iss: 'https://wrong.example' } }, 'unavailable', false],
+    ['audience', { claims: { aud: 'other' } }, 'unavailable', false],
+    ['authorized party', { claims: { azp: 'other' } }, 'unavailable', false],
+    ['expired', { claims: { exp: 1000 } }, 'unavailable', false],
+    ['nonce', { claims: { nonce: 'other' } }, 'unavailable', false]
+  ]) {
+    await t.test(name, async child => {
+      const env = environment();
+      const flow = await start(env, '//outside.example/');
+      const logs = [];
+      child.mock.method(console, 'warn', (...args) => logs.push(args));
+      const calls = mockProvider(child, env, flow, options);
+      const response = await callback({ request: flow.request, env });
+      assert.equal(response.headers.get('location'), '/ja/');
+      const req = makeRequest('/api/consultation/session', cookieFrom(response, '__Host-pb_consult_session='));
+      const current = await getConsultationSession(req, env);
+      assert.equal(current.state, state);
+      assert.equal(current.subject, undefined);
+      assert.match(current.sessionTag, /^[A-Za-z0-9_-]{43}$/);
+      const status = await (await session({ request: req, env })).json();
+      assert.equal(status.canReconnect === true, state === 'unavailable');
+      if (options.status) {
+        const logoutRequest = makeRequest('/api/consultation/logout', req.headers.get('cookie'), {
+          method: 'POST', headers: { Origin: origin }
+        });
+        assert.equal((await logout({ request: logoutRequest, env })).status, 200);
+        assert.equal((await getConsultationSession(req, env)).state, 'login_required');
+        assert.equal((await login({ request: makeRequest('/api/consultation/login'), env })).status, 303);
+      }
+      assert.equal(calls.includes('/api/v1/blockchain/verified'), canCheckDocument);
+      assert.ok(!JSON.stringify(logs).includes(coreId));
+      assert.ok(!JSON.stringify(logs).includes(env.COREPASS_API_KEY));
+      assert.ok(!JSON.stringify(logs).includes('private fixture'));
+      if (options.status) assert.deepEqual(logs[0][1], { stage: 'document_status', reason: 'http_error', status: 503 });
+      if (options.oauthError) assert.deepEqual(logs[0][1], { stage: 'token_exchange', reason: options.oauthError, status: 401 });
+      if (options.claims?.iss || options.claims?.aud) {
+        assert.equal(logs[0][1].claim, options.claims.iss ? 'iss' : 'aud');
+      }
+      env.CONSULTATION_DB.sqlite.exec('UPDATE consultation_sessions SET expires_at = 0');
+      assert.deepEqual(await getConsultationSession(req, env), { state: 'login_required' });
+    });
+  }
+});
+
+test('a missing session table fails closed and reports the migration issue without logging the cookie', async t => {
+  const env = environment();
+  const logs = [];
+  t.mock.method(console, 'warn', (...parts) => logs.push(parts));
+  env.CONSULTATION_DB.sqlite.exec('DROP TABLE consultation_sessions');
+  const token = base64url.encode(crypto.getRandomValues(new Uint8Array(32)));
+  const request = makeRequest('/api/consultation/session', '__Host-pb_consult_session=' + token);
+  assert.deepEqual(await (await session({ request, env })).json(), { state: 'unavailable' });
+  assert.equal(logs[0][1].stage, 'session_read');
+  assert.equal(logs[0][1].reason, 'no such table');
+  assert.ok(!JSON.stringify(logs).includes(token));
+});
+
+test('callback requires the browser-bound state and cancellation returns to the original page', async t => {
+  const env = environment();
+  const flow = await start(env);
+  const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  for (const request of [
+    new Request(flow.request.url),
+    makeRequest('/api/consultation/callback?state=wrong&code=sample', flow.cookie)
+  ]) assert.equal((await callback({ request, env })).status, 400);
+  const cancelled = makeRequest('/api/consultation/callback?error=access_denied&state=' + flow.url.searchParams.get('state'), flow.cookie);
+  const response = await callback({ request: cancelled, env });
+  assert.equal(response.headers.get('location'), '/en/#consultation');
+  assert.equal((await callback({ request: flow.request, env })).status, 400);
+  assert.equal(fetch.mock.callCount(), 0);
+});
