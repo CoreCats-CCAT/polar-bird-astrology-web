@@ -1,35 +1,22 @@
 ---
-import type { ReportTypeKey } from "../data/site";
-import type { SampleReport } from "../lib/sampleReports";
-import type { Lang } from "../lib/i18n";
-import { localizedPath } from "../lib/i18n";
-
-type ReportTypeCardCopy = {
-  key: ReportTypeKey;
-  label: string;
-  title: string;
-  summary: string;
-  focus: string;
-  emptyLabel: string;
-};
+import type { ReportTypeCopy } from "../data/site";
 
 type Props = {
-  lang: Lang;
-  report: ReportTypeCardCopy;
-  sampleReport?: SampleReport;
+  report: ReportTypeCopy;
+  href?: string;
+  period?: string;
   readLabel: string;
   focusLabel: string;
   periodLabel: string;
 };
 
-const { lang, report, sampleReport, readLabel, focusLabel, periodLabel } = Astro.props;
-const sampleReportHref = sampleReport ? localizedPath(lang, `sample-reports/${sampleReport.slug}`) : undefined;
+const { report, href, period, readLabel, focusLabel, periodLabel } = Astro.props;
 const titleLines = report.title.split("\n");
 const accessibleTitle = report.title.replace(/\s+/g, " ");
 ---
 
-<article class:list={["report-type-card", sampleReport ? "is-available" : "is-empty"]} data-report={report.key}>
-  {sampleReportHref && <a class="card-hit-link" href={sampleReportHref} aria-label={`${accessibleTitle} ${readLabel}`}></a>}
+<article class:list={["report-type-card", href ? "is-available" : "is-empty"]} data-report={report.key}>
+  {href && <a class="card-hit-link" href={href} aria-label={`${accessibleTitle} ${readLabel}`}></a>}
   <p class="eyebrow">{report.label}</p>
   <h2>
     {titleLines.map((line) => <span class="report-title-line">{line}</span>)}
@@ -40,16 +27,16 @@ const accessibleTitle = report.title.replace(/\s+/g, " ");
       <dt>{focusLabel}</dt>
       <dd>{report.focus}</dd>
     </div>
-    {sampleReport?.period && (
+    {period && (
       <div>
         <dt>{periodLabel}</dt>
-        <dd>{sampleReport.period}</dd>
+        <dd>{period}</dd>
       </div>
     )}
   </dl>
   <div class="card-actions">
     {
-      sampleReport ? (
+      href ? (
         <span class="button secondary" aria-hidden="true">
           {readLabel}
         </span>

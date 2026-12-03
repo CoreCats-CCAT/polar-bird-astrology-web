@@ -52,7 +52,7 @@ const languagePaths = Object.fromEntries(
     code,
     getSampleReport(code, slug)
       ? localizedPath(code, `sample-reports/${slug}`)
-      : localizedPath(code, "sample-reports")
+      : `${localizedPath(code, "sample-reports")}?subject=${sampleReport.subject}`
   ])
 ) as Partial<Record<typeof lang, string>>;
 

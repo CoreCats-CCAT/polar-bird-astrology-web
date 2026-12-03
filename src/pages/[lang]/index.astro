@@ -23,6 +23,12 @@ const report = getLatestSampleReportBySubjectAndReportType(lang, "core", "new-mo
 const reader = report && getReaderPresentation(report);
 const focus = reader?.overview.pages[0];
 const reportLink = report && localizedPath(lang, `sample-reports/${report.slug}`);
+const subject = reader?.cover?.subject ?? { ja: "コアブロックチェーン", en: "Core Blockchain", de: "Core Blockchain" }[lang];
+const start = report?.periodStart;
+const date = start ? new Date(`${start}T00:00:00Z`) : undefined;
+const issueDate = date && Number.isFinite(date.getTime()) && date.toISOString().startsWith(`${start}T`)
+  ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { month: "long", day: "numeric", timeZone: "UTC" }).format(date)
+  : undefined;
 const readLabel = {
   ja: "新月レポートを読む",
   en: "Read the new moon report",
@@ -36,10 +42,26 @@ const readLabel = {
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1>{copy.title}</h1>
       {descriptionParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <div class="hero-actions">
-        <a class="button primary" href={localizedPath(lang, "sample-reports")}>{ui.heroPrimary}</a>
-        <a class="button secondary" href={localizedPath(lang, "order")}>{ui.heroSecondary}</a>
-      </div>
+      {reportLink ? (
+        <div class="hero-actions hero-reading-actions">
+          <a class="button primary hero-edition" href={reportLink}>
+            <span class="edition-label">
+              <small>{subject}{issueDate && <> · <time datetime={start}>{issueDate}{lang === "ja" && "号"}</time></>}</small>
+              <strong>{ui.readCurrentCycle}</strong>
+            </span>
+            <span class="edition-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="hero-secondary-links">
+            <a href={localizedPath(lang, "sample-reports")}>{ui.browseSamples}</a>
+            <a class="hero-order-link" href={localizedPath(lang, "order")}>{ui.heroSecondary}</a>
+          </div>
+        </div>
+      ) : (
+        <div class="hero-actions">
+          <a class="button primary" href={localizedPath(lang, "sample-reports")}>{ui.heroPrimary}</a>
+          <a class="button secondary" href={localizedPath(lang, "order")}>{ui.heroSecondary}</a>
+        </div>
+      )}
     </div>
     <div class="hero-visual" aria-hidden="true">
       <span class="brand-seal">
@@ -50,7 +72,7 @@ const readLabel = {
 
   {focus && report && reportLink && (
     <FeaturedReading
-      subject={reader?.cover?.subject ?? { ja: "コアブロックチェーン", en: "Core Blockchain", de: "Core Blockchain" }[lang]}
+      subject={subject}
       reportType={reader?.cover?.title ?? report.eyebrow}
       period={reader?.cover?.period ?? report.period}
       heading={focus.title}
@@ -79,6 +101,49 @@ const readLabel = {
 </BaseLayout>
 
 <style>
+  .hero-reading-actions {
+    align-items: center;
+    gap: 0.55rem 1.3rem;
+  }
+  .hero-edition {
+    gap: 1.4rem;
+    justify-content: space-between;
+    line-height: 1.4;
+    min-height: 3.85rem;
+    padding: 0.62rem 1.05rem;
+  }
+  .edition-label { display: grid; gap: 0.13rem; }
+  .edition-label small { font-size: 0.76rem; font-weight: 600; }
+  .edition-label strong { font-size: 1.05rem; }
+  .edition-arrow { font: 500 1.12rem/1 var(--font-ui); }
+  .hero-edition:is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 2px var(--surface-reading), 0 0 0 4px var(--action-primary);
+  }
+  .hero-secondary-links {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-secondary-links a {
+    align-items: center;
+    color: var(--link-color);
+    display: inline-flex;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.35;
+    min-height: 2rem;
+    text-underline-offset: 0.28em;
+  }
+  .hero-secondary-links .hero-order-link {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: inherit;
+  }
+  @media (max-width: 600px) {
+    .hero-actions.hero-reading-actions { align-items: stretch; display: grid; gap: 0.12rem; }
+    .hero-secondary-links { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 0.05rem 1.2rem; }
+    .hero-secondary-links a { min-height: 2.75rem; }
+  }
   .home-published-reading {
     color: var(--link-color);
     font-size: 0.88rem;

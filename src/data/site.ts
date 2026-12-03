@@ -38,6 +38,10 @@ type NavItem = {
 type UiCopy = {
   heroPrimary: string;
   heroSecondary: string;
+  readCurrentCycle: string;
+  browseSamples: string;
+  openReport: string;
+  reportShortcuts: Record<ReportTypeKey, { label: string; scope: string }>;
   reportHubEyebrow: string;
   reportHubTitle: string;
   reportHubDescription: string;
@@ -633,6 +637,14 @@ export const uiCopy: Record<Lang, UiCopy> = {
   en: {
     heroPrimary: "Read sample reports",
     heroSecondary: "Report ordering",
+    readCurrentCycle: "Read this new moon cycle",
+    browseSamples: "Browse samples",
+    openReport: "Open a report",
+    reportShortcuts: {
+      natal: { label: "Natal chart", scope: "Foundations" },
+      "solar-return": { label: "Solar return", scope: "One year" },
+      "new-moon": { label: "New moon", scope: "One cycle" }
+    },
     reportHubEyebrow: "Currently published",
     reportHubTitle: "Three Views on Core Blockchain",
     reportHubDescription:
@@ -679,6 +691,14 @@ export const uiCopy: Record<Lang, UiCopy> = {
   ja: {
     heroPrimary: "サンプルレポートを読む",
     heroSecondary: "レポート注文",
+    readCurrentCycle: "今期の新月を読む",
+    browseSamples: "サンプル一覧を見る",
+    openReport: "レポートを開く",
+    reportShortcuts: {
+      natal: { label: "出生図", scope: "基本構造" },
+      "solar-return": { label: "太陽回帰", scope: "1年" },
+      "new-moon": { label: "新月", scope: "約1か月" }
+    },
     reportHubEyebrow: "現在公開中",
     reportHubTitle: `${coreBlockchainJa}を読み解く三つの視点`,
     reportHubDescription:
@@ -725,6 +745,14 @@ export const uiCopy: Record<Lang, UiCopy> = {
   de: {
     heroPrimary: "Beispielreports lesen",
     heroSecondary: "Reportbestellung",
+    readCurrentCycle: "Aktuellen Neumond lesen",
+    browseSamples: "Alle Beispiele",
+    openReport: "Report öffnen",
+    reportShortcuts: {
+      natal: { label: "Radix", scope: "Grundstruktur" },
+      "solar-return": { label: "Solar Return", scope: "Ein Jahr" },
+      "new-moon": { label: "Neumond", scope: "Ein Zyklus" }
+    },
     reportHubEyebrow: "Derzeit veröffentlicht",
     reportHubTitle: "Drei Blickwinkel auf Core Blockchain",
     reportHubDescription:

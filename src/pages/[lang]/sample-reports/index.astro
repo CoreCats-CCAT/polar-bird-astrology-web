@@ -15,7 +15,13 @@ if (!isLang(lang)) {
 }
 
 const ui = uiCopy[lang];
-const subjects = sampleSubjects[lang];
+const subjects = sampleSubjects[lang].map((subject) => ({
+  ...subject,
+  reports: subject.reports.map((report) => {
+    const sample = getLatestSampleReportBySubjectAndReportType(lang, subject.key, report.key);
+    return { ...report, href: sample && localizedPath(lang, `sample-reports/${sample.slug}`), period: sample?.period };
+  })
+}));
 const reportTypeGuide = reportTypeGuideCopy[lang];
 const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : localizedPath(lang, href));
 ---
@@ -58,6 +64,24 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
           data-sample-subject-panel={subject.key}
           hidden={index !== 0}
         >
+          {subject.reports.some((report) => report.href) && (
+            <nav class="report-shortcuts" aria-labelledby={`report-shortcuts-${subject.key}`}>
+              <p id={`report-shortcuts-${subject.key}`}>{ui.openReport}</p>
+              <div class="report-shortcut-row">
+                {subject.reports.map((report) => {
+                  const Tag = report.href ? "a" : "span";
+                  const { label, scope } = ui.reportShortcuts[report.key];
+                  return (
+                    <Tag class="report-shortcut" href={report.href}>
+                      <strong>{label}</strong>
+                      <small>{report.href ? scope : report.emptyLabel}</small>
+                      {report.href && <span class="shortcut-arrow" aria-hidden="true">→</span>}
+                    </Tag>
+                  );
+                })}
+              </div>
+            </nav>
+          )}
           <div class="section-heading compact sample-subject-intro">
             <p class="eyebrow">{subject.eyebrow}</p>
             <h3>{subject.title}</h3>
@@ -66,9 +90,9 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
           <div class="report-grid">
             {subject.reports.map((report) => (
               <ReportTypeCard
-                lang={lang}
                 report={report}
-                sampleReport={getLatestSampleReportBySubjectAndReportType(lang, subject.key, report.key)}
+                href={report.href}
+                period={report.period}
                 readLabel={ui.readNoteLabel}
                 focusLabel={ui.focusLabel}
                 periodLabel={ui.periodLabel}
@@ -86,9 +110,10 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
       switchers.forEach((switcher) => {
         const tabs = Array.from(switcher.querySelectorAll("[data-sample-subject-tab]"));
         const panels = Array.from(switcher.querySelectorAll("[data-sample-subject-panel]"));
+        const languageLinks = document.querySelectorAll(".language-nav a");
         const keys = tabs.map((tab) => tab.dataset.sampleSubjectTab).filter(Boolean);
 
-        const setActive = (key, updateHash = false) => {
+        const setActive = (key, updateAddress = false) => {
           const nextKey = keys.includes(key) ? key : keys[0];
           tabs.forEach((tab) => {
             const active = tab.dataset.sampleSubjectTab === nextKey;
@@ -98,20 +123,34 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
           panels.forEach((panel) => {
             panel.hidden = panel.dataset.sampleSubjectPanel !== nextKey;
           });
-          if (updateHash) {
-            history.replaceState(null, "", `#sample-subject-${nextKey}`);
+          for (const link of languageLinks) {
+            const target = new URL(link.href);
+            target.searchParams.set("subject", nextKey);
+            link.href = target.href;
+          }
+          if (updateAddress) {
+            const address = new URL(location.href);
+            address.searchParams.set("subject", nextKey);
+            address.hash = "";
+            history.replaceState(history.state, "", address);
           }
         };
 
         tabs.forEach((tab) => {
           tab.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             setActive(tab.dataset.sampleSubjectTab, true);
           });
         });
 
-        const initialKey = location.hash.replace(/^#sample-subject-/, "");
-        setActive(initialKey || keys[0]);
+        const selectFromAddress = () => {
+          const url = new URL(location.href);
+          const legacyKey = url.hash.match(/^#sample-subject-(.+)$/)?.[1];
+          setActive(keys.includes(legacyKey) ? legacyKey : url.searchParams.get("subject"));
+        };
+        selectFromAddress();
+        window.addEventListener("hashchange", selectFromAddress);
       });
     })();
   </script>
@@ -126,3 +165,51 @@ const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : locali
     </article>
   </section>
 </BaseLayout>
+
+<style>
+  .report-shortcuts {
+    align-self: start;
+    display: grid;
+    gap: 0.52rem;
+    max-width: 620px;
+    width: 100%;
+  }
+  .report-shortcuts > p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .report-shortcut-row { display: grid; gap: 0.42rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .report-shortcut {
+    align-content: center;
+    background: var(--surface-reading);
+    border: 1px solid var(--button-secondary-border);
+    color: var(--text-primary);
+    display: grid;
+    gap: 0.1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    line-height: 1.35;
+    min-height: 3.85rem;
+    padding: 0.6rem 0.8rem;
+    text-decoration: none;
+  }
+  .report-shortcut strong {
+    color: var(--link-color);
+    font-size: 1rem;
+    grid-area: 1 / 1;
+    overflow-wrap: anywhere;
+  }
+  .report-shortcut small { color: var(--text-secondary); font-size: 0.75rem; grid-area: 2 / 1; }
+  .shortcut-arrow {
+    align-self: center;
+    color: var(--link-color);
+    font: 500 0.96rem/1 var(--font-ui);
+    grid-area: 1 / 2 / 3;
+  }
+  a.report-shortcut:is(:hover, :focus-visible) { background: var(--button-secondary-bg); border-color: var(--link-color); }
+  span.report-shortcut { border-style: dashed; }
+  @media (max-width: 600px) { .report-shortcut { padding: 0.56rem 0.52rem; } }
+  @media (max-width: 345px) { .shortcut-arrow { display: none; } }
+</style>

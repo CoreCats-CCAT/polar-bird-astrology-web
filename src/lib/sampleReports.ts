@@ -27,6 +27,7 @@ export type SampleReport = {
   chartAlt?: string;
   coverImage?: string;
   period?: string;
+  periodStart?: string;
   intro: string[];
   sections: SampleReportSection[];
   tableOfContents: SampleReportTocItem[];
@@ -192,7 +193,10 @@ function parseSections(markdown: string): { intro: string[]; sections: SampleRep
 
 function parseSampleReport(path: string, raw: string): SampleReport {
   const { data, body } = parseFrontmatter(raw);
-  const publicBody = splitLeadingReportPeriod(body).body.replace(/^#[ \t]+.*(?:\n|$)/, "").trim();
+  const { body: reportBody, period } = splitLeadingReportPeriod(body);
+  const publicBody = reportBody.replace(/^#[ \t]+.*(?:\n|$)/, "").trim();
+  // Earlier imports keep the cycle dates only in frontmatter as YYYY.MM.DD.
+  const periodStart = period?.start ?? data.period?.match(/^\d{4}[.-]\d{2}[.-]\d{2}\b/)?.[0].replaceAll(".", "-");
   const { intro, sections } = parseSections(publicBody);
   const { bodyHtml, tableOfContents } = markdownToHtml(publicBody);
   const lang = data.locale as Lang;
@@ -226,6 +230,7 @@ function parseSampleReport(path: string, raw: string): SampleReport {
     chartAlt: data.chartAlt,
     coverImage: data.coverImage,
     period: data.period,
+    periodStart,
     intro,
     sections,
     tableOfContents,
