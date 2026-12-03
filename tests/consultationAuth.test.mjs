@@ -11,7 +11,13 @@ import { onRequestPost as logout } from '../functions/api/consultation/logout.js
 
 const origin = 'https://astrology.example';
 const provider = 'https://auth.corepass.net';
+const clientId = 'fixture-client';
 const coreId = 'ab' + '34'.repeat(21);
+const browserHeaders = {
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Sec-Fetch-Mode': 'navigate',
+  'Sec-Fetch-Dest': 'document'
+};
 const schema = await readFile(new URL('../migrations/0001_consultation_auth.sql', import.meta.url), 'utf8');
 const signingKey = await generateKeyPair('RS256');
 const publicJwk = { ...await exportJWK(signingKey.publicKey), kid: 'fixture', alg: 'RS256', use: 'sig' };
@@ -46,7 +52,7 @@ function environment() {
   return {
     CONSULTATION_DB: database(), CONSULTATION_ORIGIN: origin,
     CONSULTATION_AUTH_SECRET: base64url.encode(crypto.getRandomValues(new Uint8Array(32))),
-    COREPASS_CLIENT_ID: 'fixture-client', COREPASS_CLIENT_SECRET: 'fixture-client-password',
+    COREPASS_CLIENT_ID: clientId, COREPASS_CLIENT_SECRET: 'fixture-client-password',
     COREPASS_AUDIENCE: origin, COREPASS_API_KEY: 'fixture-provider-key'
   };
 }
@@ -66,6 +72,7 @@ async function start(env, returnTo = '/en/#consultation') {
   assert.equal(url.origin + url.pathname, provider + '/oauth2/auth');
   assert.equal(url.searchParams.get('code_challenge_method'), 'S256');
   assert.equal(url.searchParams.get('scope'), 'openid');
+  assert.equal(url.searchParams.get('audience'), env.COREPASS_AUDIENCE);
   assert.equal(url.searchParams.get('redirect_uri'), origin + '/api/consultation/callback');
   assert.match(response.headers.getSetCookie()[0], /HttpOnly; Secure; SameSite=Lax/);
   const cookie = cookieFrom(response, '__Host-pb_consult_flow=');
@@ -139,9 +146,14 @@ test('verified login, one-time callback, private quota identity and revocable sa
   const env = environment();
   const flow = await start(env);
   const upstream = mockProvider(t, env, flow);
-  const [first, second] = await Promise.all([callback({ request: flow.request, env }), callback({ request: flow.request, env })]);
+  const request = new Request(flow.request, { headers: { ...browserHeaders, Cookie: flow.cookie } });
+  const [first, second] = await Promise.all([callback({ request, env }), callback({ request, env })]);
   assert.deepEqual([first.status, second.status].sort(), [303, 400]);
   const accepted = first.status === 303 ? first : second;
+  const rejected = first.status === 400 ? first : second;
+  assert.match(rejected.headers.get('content-type'), /^text\/html\b/);
+  assert.equal(rejected.headers.get('location'), null);
+  assert.deepEqual(rejected.headers.getSetCookie(), []);
   assert.equal(accepted.headers.get('location'), '/en/#consultation');
   assert.match(accepted.headers.get('cache-control'), /no-store/);
   const clientCookie = cookieFrom(accepted, '__Host-pb_consult_session=');
@@ -166,16 +178,29 @@ test('verified login, one-time callback, private quota identity and revocable sa
   assert.equal((await getConsultationSession(sessionRequest, env)).state, 'login_required');
 });
 
+test('a single client audience in an array with a matching authorized party can sign in', async t => {
+  const env = environment();
+  const flow = await start(env);
+  mockProvider(t, env, flow, { claims: { aud: [clientId], azp: clientId } });
+  const response = await callback({ request: flow.request, env });
+  const req = makeRequest('/api/consultation/session', cookieFrom(response, '__Host-pb_consult_session='));
+  assert.equal((await getConsultationSession(req, env)).state, 'ready');
+});
+
 test('status, OIDC validation, outage handling and safe callback return', async t => {
   const otherKey = await generateKeyPair('RS256');
   for (const [name, options, state, canCheckDocument] of [
-    ['unverified', { unverified: true }, 'verification_required', true],
+    ['unverified', { unverified: true, claims: { aud: [clientId] } }, 'verification_required', true],
     ['provider unavailable', { status: 503 }, 'unavailable', true],
     ['incomplete response', { invalidData: true }, 'unavailable', true],
     ['token grant rejected', { oauthError: 'invalid_client' }, 'unavailable', false],
     ['invalid signature', { key: otherKey.privateKey }, 'unavailable', false],
     ['issuer', { claims: { iss: 'https://wrong.example' } }, 'unavailable', false],
     ['audience', { claims: { aud: 'other' } }, 'unavailable', false],
+    ['additional audience with matching authorized party',
+      { claims: { aud: [clientId, origin], azp: clientId } }, 'unavailable', false],
+    ['additional audience without authorized party',
+      { claims: { aud: [clientId, origin] } }, 'unavailable', false],
     ['authorized party', { claims: { azp: 'other' } }, 'unavailable', false],
     ['expired', { claims: { exp: 1000 } }, 'unavailable', false],
     ['nonce', { claims: { nonce: 'other' } }, 'unavailable', false]
@@ -209,7 +234,10 @@ test('status, OIDC validation, outage handling and safe callback return', async 
       assert.ok(!JSON.stringify(logs).includes('private fixture'));
       if (options.status) assert.deepEqual(logs[0][1], { stage: 'document_status', reason: 'http_error', status: 503 });
       if (options.oauthError) assert.deepEqual(logs[0][1], { stage: 'token_exchange', reason: options.oauthError, status: 401 });
-      if (options.claims?.iss || options.claims?.aud) {
+      if (Array.isArray(options.claims?.aud) && options.claims.aud.length > 1) {
+        assert.equal(logs[0][1].stage, 'identity_token');
+        assert.equal(logs[0][1].reason, 'multiple_audiences');
+      } else if (!canCheckDocument && (options.claims?.iss || options.claims?.aud)) {
         assert.equal(logs[0][1].claim, options.claims.iss ? 'iss' : 'aud');
       }
       env.CONSULTATION_DB.sqlite.exec('UPDATE consultation_sessions SET expires_at = 0');
@@ -242,6 +270,65 @@ test('callback requires the browser-bound state and cancellation returns to the 
   const cancelled = makeRequest('/api/consultation/callback?error=access_denied&state=' + flow.url.searchParams.get('state'), flow.cookie);
   const response = await callback({ request: cancelled, env });
   assert.equal(response.headers.get('location'), '/en/#consultation');
-  assert.equal((await callback({ request: flow.request, env })).status, 400);
+  const replay = await callback({ request: flow.request, env });
+  assert.equal(replay.status, 400);
+  assert.deepEqual(await replay.json(), { state: 'login_required' });
   assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('browser recovery offers localized home links after a lost or expired login', async t => {
+  const env = environment();
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const flow = await start(env, '/de/sample-reports');
+  const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const path = '/api/consultation/callback?state=' + flow.url.searchParams.get('state')
+    + '&code=callback-code-canary&returnTo=' + encodeURIComponent('https://outside.example/untrusted');
+  const inputs = [
+    { cookie: '', language: 'fr-CA,de-DE;q=0.9,en-US;q=0.5', expected: 'de' },
+    { cookie: flow.cookie, language: 'de;q=0.2,en-GB;q=0.8', expected: 'en', elapsed: 601_000 },
+    { cookie: '', language: 'fr,ja;q=0', expected: 'ja' }
+  ];
+
+  for (const { cookie, language, expected, elapsed } of inputs) {
+    if (elapsed) t.mock.timers.tick(elapsed);
+    const request = makeRequest(path, cookie, { headers: {
+      ...browserHeaders, 'Accept-Language': language, Referer: 'https://outside.example/referrer'
+    } });
+    const response = await callback({ request, env });
+    assert.equal(response.status, 400);
+    assert.match(response.headers.get('content-type'), /^text\/html\b/);
+    assert.match(response.headers.get('cache-control'), /no-store/);
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(response.headers.get('location'), null);
+    assert.deepEqual(response.headers.getSetCookie(), []);
+    const body = await response.text();
+    assert.ok(body.includes(`<html lang="${expected}">`));
+    assert.match(body, /AI相談.*CorePassでログイン/);
+    assert.match(body, /Ask AI.*Sign in with CorePass/);
+    assert.match(body, /KI fragen.*Mit CorePass anmelden/);
+    assert.deepEqual([...body.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort(),
+      ['#de', '#en', '#ja', '/de', '/en', '/ja']);
+    assert.doesNotMatch(body, /callback-code-canary|outside\.example/);
+    assert.ok(!body.includes(flow.url.searchParams.get('state')));
+  }
+
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(env.CONSULTATION_DB.sqlite.prepare('SELECT COUNT(*) AS count FROM consultation_sessions').get().count, 0);
+  assert.equal(env.CONSULTATION_DB.sqlite.prepare('SELECT COUNT(*) AS count FROM consultation_used_logins').get().count, 0);
+});
+
+test('non-navigation and JSON clients keep the callback error contract', async () => {
+  const env = environment();
+  for (const headers of [
+    {},
+    { Accept: '*/*' },
+    { Accept: 'application/json,text/html;q=0.5' },
+    { ...browserHeaders, Accept: 'text/html;q=0,*/*;q=0.8' },
+    { Accept: 'text/html', 'Sec-Fetch-Mode': 'cors', 'Sec-Fetch-Dest': 'empty' }
+  ]) {
+    const response = await callback({ request: makeRequest('/api/consultation/callback', '', { headers }), env });
+    assert.equal(response.status, 400);
+    assert.match(response.headers.get('content-type'), /^application\/json\b/);
+    assert.deepEqual(await response.json(), { state: 'login_required' });
+  }
 });

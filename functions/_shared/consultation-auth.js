@@ -205,8 +205,11 @@ async function authenticate(env, code, flow) {
     algorithms: ['RS256'], issuer, audience: env.COREPASS_CLIENT_ID,
     requiredClaims: ['sub', 'iat', 'exp', 'nonce']
   });
-  const multipleAudiences = Array.isArray(payload.aud) && payload.aud.length > 1;
-  if ((multipleAudiences || payload.azp !== undefined) && payload.azp !== env.COREPASS_CLIENT_ID) {
+  // jwtVerify checks client ID membership. This site trusts a single recipient.
+  if (Array.isArray(payload.aud) && payload.aud.length !== 1) {
+    throw new AuthFailure('identity_token', 'multiple_audiences');
+  }
+  if (payload.azp !== undefined && payload.azp !== env.COREPASS_CLIENT_ID) {
     throw new AuthFailure('identity_token', 'authorized_party');
   }
   if (!Number.isSafeInteger(payload.iat) || !Number.isSafeInteger(payload.exp) ||
