@@ -43,7 +43,7 @@ function setupConsultation() {
   const authChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel("polarbird-consultation-auth") : null;
   const endpoint = "/api/consultation";
   const encoder = new TextEncoder();
-  let state: SessionState | "checking" = "checking";
+  let state: SessionState | "checking" | "signed_in_unavailable" = "checking";
   let signedIn = false;
   let voiceAvailable = false;
   let canReconnect = false;
@@ -96,7 +96,7 @@ function setupConsultation() {
     login.hidden = state !== "login_required" && state !== "verification_required" && !canReconnect;
     logout.hidden = !signedIn && !canReconnect;
     logout.disabled = busy || state === "checking";
-    retry.hidden = canReconnect || (state !== "unavailable" && state !== "limit_reached");
+    retry.hidden = canReconnect || !["unavailable", "signed_in_unavailable", "limit_reached"].includes(state);
     const message = notice || (tooLong ? copy.tooLong : state === "ready" ? "" : copy[state]);
     if (status.textContent !== message) status.textContent = message;
     voice.sync();
@@ -171,6 +171,7 @@ function setupConsultation() {
       state = isSessionState(result?.state) && (result.state !== "ready" || nextTag) ? result.state : "unavailable";
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
       canReconnect = state === "unavailable" && result?.canReconnect === true && !!nextTag;
+      if (state === "unavailable" && signedIn && nextTag && !canReconnect) state = "signed_in_unavailable";
       clearTimeout(expiryTimer);
       if (nextTag && Number.isSafeInteger(result.sessionExpiresAt)) {
         expiryTimer = window.setTimeout(() => void readSession(false), Math.max(1000, result.sessionExpiresAt * 1000 - Date.now()));
