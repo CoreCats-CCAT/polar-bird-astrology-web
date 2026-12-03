@@ -80,7 +80,7 @@ function mockProvider(t, env, flow, options = {}) {
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const parsed = new URL(url);
     assert.equal(parsed.origin, provider);
-    assert.equal(init.redirect, 'error');
+    assert.equal(init.redirect, 'manual');
     calls.push(parsed.pathname);
     switch (parsed.pathname) {
       case '/.well-known/openid-configuration':

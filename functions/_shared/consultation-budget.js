@@ -1,7 +1,7 @@
 import { errorCategory } from './consultation-ai.js';
 
 // Global Standard text pricing. The rate card must match the operator's grant.
-const modelRates = new Map([
+export const modelRates = new Map([
   ['gpt-6-luna', { card: 'standard-0.10-0.125-0.50', maxInputRate: 0.125, outputRate: 0.5, outputLimit: 1024 }],
   ['gpt-6.2-sol', { card: 'standard-2.00-2.50-10.00', maxInputRate: 2.5, outputRate: 10, outputLimit: 2048 }],
 ]);
@@ -10,8 +10,8 @@ const modelRates = new Map([
 // The actual serialized prompt must fit in 56 KiB. The long-context tariff cannot apply.
 const inputTokenCeiling = 65536;
 const expiryMarginSeconds = 300;
-const cycleCeilingMicrousd = 200_000_000;
-const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
+export const cycleCeilingMicrousd = 200_000_000;
+export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
 const audioCost = 4500; // Reserve a full minute for each validated recording of up to 60 seconds.
 const encoder = new TextEncoder();
 

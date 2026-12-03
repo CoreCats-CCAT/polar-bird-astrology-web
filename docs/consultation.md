@@ -29,11 +29,35 @@ Keep these documents outside the static output and source repository. The server
 
 ## Allocate a billing period
 
-Check the linked organization's actual remaining promotional credit and expiry before allocating a period. Use a project and organization whose available credit is reserved for this service. Keep purchased credit and automatic recharge out of the funding path. Other applications sharing the organization can consume its balance independently. [Subscription API credit](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) · [OpenAI spend limits](https://developers.openai.com/api/docs/guides/spend-limits)
+Verify the linked organization's eligible free promotional credit, remaining amount, and actual period start and expiry. Use only the unspent free portion. Exclude purchased balances and automatic recharge. Identify funds committed to other uses and confirm the selected model's current pricing. Each new period needs its own verification and registration. [Subscription API credit](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) · [OpenAI spend limits](https://developers.openai.com/api/docs/guides/spend-limits) · [Model pricing](https://developers.openai.com/api/docs/pricing/)
 
-Register one `consultation_grants` row for the verified billing period. `starts_at` and `expires_at` are UTC Unix seconds. `budget_microusd` is the portion available to this service in millionths of a US dollar, up to 200,000,000 for a period. Set `organization_id`, `project_id`, `model` and the matching `rate_card` from `functions/_shared/consultation-budget.js`. Confirm current provider prices when funding the period. `daily_limit` defaults to three questions per participant per UTC day. The operator can adjust it within the same overall allocation. A fresh database has no allocation and the service does not renew one automatically.
+Prepare a private UTF-8 JSON file outside the repository. These example values illustrate the format.
 
-A single D1 write reserves the maximum charge before each provider call. The reservation stays in the ledger if the response is lost. The last five minutes of a grant are closed to new questions. To stop an active period early, reduce its budget to zero while leaving its reservations intact. [Model pricing](https://developers.openai.com/api/docs/pricing/)
+```json
+{
+  "startsAt": "2026-01-01T00:00:00Z",
+  "expiresAt": "2026-02-01T00:00:00Z",
+  "organizationId": "org-example",
+  "projectId": "proj_example",
+  "model": "gpt-6-luna",
+  "verifiedFreeRemainingUsd": "163.74",
+  "earmarkedElsewhereUsd": "8.25"
+}
+```
+
+Generate the D1 statement locally. Omitting the output path prints it to standard output.
+
+```sh
+node scripts/prepare-consultation-grant.mjs ../private/grant.json ../private/grant.sql
+```
+
+The command subtracts earmarked funds from the verified remaining free amount, floors the result at zero, and caps it at USD 200 for the actual promotional period. The example allocates USD 155.49 (155,490,000 microdollars). Enter dollar amounts as decimal strings, with up to 18 decimal places. The command rounds down to whole microdollars after subtraction. Set `"voice": true` only after verifying the transcription rate below. Text and optional audio rate-card identifiers come from the service's own rate table.
+
+When staging and production draw from the same organization, divide the USD 200 period ceiling between them using `allocationCapUsd` in each environment's input. Also assign distinct shares of the verified remaining balance. Include the other environment's outstanding share in `earmarkedElsewhereUsd`, along with outside commitments. For example, with USD 90 free after outside commitments, reserving USD 10 for staging leaves at most USD 80 for production. Separate D1 databases cannot enforce a shared ceiling.
+
+Review the generated SQL and execute it once against the intended environment's migrated D1 database. Read back the stored dates, scope, rates, budget and reserved amount. A plain insert lets the database reject duplicate and overlapping periods, including concurrent attempts. If a retry reports an overlap, inspect the existing row before acting. The end time is exclusive. The database supports periods up to 31 days. The daily limit defaults to three questions per participant per UTC day.
+
+Each provider call reserves its maximum charge in D1 first. A lost response retains that reservation. New questions close five minutes before expiry. To revise an active allocation, update only `budget_microusd` in its existing row, selected by `starts_at`. This field is a **total ceiling**. For example, with USD 12 already reserved and USD 50 verified for additional requests, set the total to 62,000,000 microdollars, subject to the period ceiling and this environment's share. When verifying additional funds, deduct outstanding commitments and provider charges that may still be missing from the displayed balance. If usage is changing during reconciliation, set the budget to zero to pause new reservations while checking those amounts. Keep the reservation rows and `reserved_microusd` intact, including when stopping the period early by setting its budget to zero.
 
 ## Voice input and regeneration
 

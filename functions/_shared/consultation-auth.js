@@ -102,7 +102,7 @@ function diagnostic(stage, error) {
 async function providerFetch(stage, url, options) {
   let response;
   try {
-    response = await fetch(url, { ...options, redirect: 'error', signal: options?.signal ?? AbortSignal.timeout(8000) });
+    response = await fetch(url, { ...options, redirect: 'manual', signal: options?.signal ?? AbortSignal.timeout(8000) });
   } catch (error) {
     throw new AuthFailure(stage, ['AbortError', 'TimeoutError'].includes(error?.name) ? 'timeout' : 'connection');
   }

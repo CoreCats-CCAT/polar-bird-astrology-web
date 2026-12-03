@@ -165,6 +165,7 @@ test('approved input reaches standard Responses only after a funded reservation'
   assert.equal(f.reserved(), 184320);
   const [url, init] = f.provider.mock.calls[0].arguments;
   assert.equal(url, 'https://api.openai.com/v1/responses');
+  assert.equal(init.redirect, 'manual');
   assert.ok(init.signal instanceof AbortSignal);
   assert.equal(init.headers['OpenAI-Organization'], 'org-fixture');
   assert.equal(init.headers['OpenAI-Project'], 'proj_fixture');
@@ -333,6 +334,22 @@ test('unknown delivery and provider balance exhaustion consume their reservation
   for (const safe of ['TimeoutError', 'provider_status', 'credit_balance_exhausted', 'req_fixture']) assert.ok(logs.includes(safe));
   for (const sensitive of [key, message.question, token, subject]) assert.ok(!logs.includes(sensitive));
   assert.equal(f.provider.mock.callCount(), 2);
+});
+
+test('provider spending limits are reported separately from temporary rate limits', async t => {
+  const f = fixture(t);
+  f.grant({ daily: 4 });
+  for (const [code, state] of [
+    ['organization_spend_limit_exceeded', 'limit_reached'],
+    ['project_spend_limit_exceeded', 'limit_reached'],
+    ['api_key_spend_limit_exceeded', 'limit_reached'],
+    ['rate_limit_exceeded', 'rate_limited'],
+  ]) {
+    f.provider.mock.mockImplementationOnce(async () => Response.json({ error: { code } }, { status: 429 }));
+    assert.deepEqual(await (await f.ask({ ...message, question: code })).json(), { state });
+  }
+  assert.equal(f.provider.mock.callCount(), 4);
+  assert.equal(f.reserved(), 4 * grantCost);
 });
 
 test('unexpected storage and malformed provider failures remain distinguishable without raw diagnostics', async t => {

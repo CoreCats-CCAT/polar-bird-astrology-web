@@ -1,4 +1,8 @@
 const providerDeadlineMs = 45000;
+const spendingLimits = new Set([
+  'credit_balance_exhausted', 'insufficient_quota', 'organization_spend_limit_exceeded',
+  'project_spend_limit_exceeded', 'api_key_spend_limit_exceeded',
+]);
 
 // Log only bounded categories and the provider's correlation ID. Text, raw exceptions,
 // response bodies, identities, credentials, and request headers never enter diagnostics.
@@ -27,7 +31,7 @@ async function providerJson(reservation, env, endpoint, payload) {
   if (!multipart) headers['Content-Type'] = 'application/json';
   const response = await fetch('https://api.openai.com/v1/' + endpoint, {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(providerDeadlineMs),
     headers,
     body: multipart ? payload : JSON.stringify(payload),
@@ -35,11 +39,12 @@ async function providerJson(reservation, env, endpoint, payload) {
   const id = responseId(response);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    const known = ['credit_balance_exhausted', 'insufficient_quota', 'rate_limit_exceeded',
+    const known = ['rate_limit_exceeded',
       'model_not_found', 'invalid_api_key', 'invalid_value', 'unsupported_parameter', 'server_error'];
-    const code = known.includes(error?.error?.code) ? error.error.code : 'unclassified';
+    const reported = error?.error?.code;
+    const code = spendingLimits.has(reported) || known.includes(reported) ? reported : 'unclassified';
     console.warn('consultation-api', { stage: 'provider_status', endpoint, status: response.status, code, id });
-    if (['credit_balance_exhausted', 'insufficient_quota'].includes(code)) return { state: 'limit_reached' };
+    if (spendingLimits.has(code)) return { state: 'limit_reached' };
     return { state: response.status === 429 ? 'rate_limited' : 'unavailable' };
   }
   try {
