@@ -99,6 +99,7 @@ type SampleSubjectCopy = {
 };
 
 export const repoUrl = "https://github.com/CoreCats-CCAT/polar-bird-astrology-web";
+export const corePayUrl = "https://corepay.money/";
 export const coreBlockchainUrl = "https://coreblockchain.net/";
 export const coreCatsUrl = "https://core-cats.pages.dev/";
 const coreBlockchainJa = "コアブロックチェーン";
@@ -232,19 +233,19 @@ export const chartLegendGroups: Record<Lang, ChartLegendGroup[]> = {
 export const navItems: Record<Lang, NavItem[]> = {
   en: [
     { href: "sample-reports", label: "Samples" },
-    { href: "order", label: "Order info", badge: "Planned" },
+    { href: "order", label: "Order", badge: "soon" },
     { href: "approach", label: "Approach" },
     { href: "writer", label: "Writer" }
   ],
   ja: [
     { href: "sample-reports", label: "サンプルレポート" },
-    { href: "order", label: "レポート注文", badge: "準備中" },
+    { href: "order", label: "レポート注文", badge: "soon" },
     { href: "approach", label: "読み方と方針" },
     { href: "writer", label: "書き手" }
   ],
   de: [
     { href: "sample-reports", label: "Beispielreports" },
-    { href: "order", label: "Bestellinfos", badge: "Geplant" },
+    { href: "order", label: "Bestellen", badge: "soon" },
     { href: "approach", label: "Leseweise" },
     { href: "writer", label: "Autor" }
   ]
@@ -631,7 +632,7 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
 export const uiCopy: Record<Lang, UiCopy> = {
   en: {
     heroPrimary: "Read sample reports",
-    heroSecondary: "Report ordering (in preparation)",
+    heroSecondary: "Report ordering",
     reportHubEyebrow: "Currently published",
     reportHubTitle: "Three Views on Core Blockchain",
     reportHubDescription:
@@ -651,7 +652,7 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "Choose a Sample Subject",
     readNoteLabel: "Read",
-    orderStatusLabel: "Report ordering (in preparation)",
+    orderStatusLabel: "View ordering details",
     sampleReportsBackLabel: "Back to sample reports",
     otherSamplesLabel: "Other sample reports",
     otherSamplesShortLabel: "Other samples",
@@ -671,13 +672,13 @@ export const uiCopy: Record<Lang, UiCopy> = {
     footerLinks: {
       sampleReports: "Sample Reports",
       approach: "How we read",
-      order: "Order information",
+      order: "Report ordering",
       writer: "Writer"
     }
   },
   ja: {
     heroPrimary: "サンプルレポートを読む",
-    heroSecondary: "レポート注文（受付準備中）",
+    heroSecondary: "レポート注文",
     reportHubEyebrow: "現在公開中",
     reportHubTitle: `${coreBlockchainJa}を読み解く三つの視点`,
     reportHubDescription:
@@ -697,7 +698,7 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "サンプル対象を選ぶ",
     readNoteLabel: "読む",
-    orderStatusLabel: "レポート注文（受付準備中）",
+    orderStatusLabel: "レポート注文へ",
     sampleReportsBackLabel: "サンプルレポートへ戻る",
     otherSamplesLabel: "他のサンプルレポート",
     otherSamplesShortLabel: "他のサンプル",
@@ -717,13 +718,13 @@ export const uiCopy: Record<Lang, UiCopy> = {
     footerLinks: {
       sampleReports: "サンプルレポート",
       approach: "読み方と方針",
-      order: "注文について",
+      order: "レポート注文",
       writer: "書き手"
     }
   },
   de: {
     heroPrimary: "Beispielreports lesen",
-    heroSecondary: "Bestellstart in Vorbereitung",
+    heroSecondary: "Reportbestellung",
     reportHubEyebrow: "Derzeit veröffentlicht",
     reportHubTitle: "Drei Blickwinkel auf Core Blockchain",
     reportHubDescription:
@@ -743,7 +744,7 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "Beispielthema wählen",
     readNoteLabel: "Lesen",
-    orderStatusLabel: "Bestellstart in Vorbereitung",
+    orderStatusLabel: "Informationen zur Bestellung",
     sampleReportsBackLabel: "Zurück zu den Beispielreports",
     otherSamplesLabel: "Weitere Beispielreports",
     otherSamplesShortLabel: "Weitere Beispiele",
@@ -763,7 +764,7 @@ export const uiCopy: Record<Lang, UiCopy> = {
     footerLinks: {
       sampleReports: "Beispielreports",
       approach: "Leseweise",
-      order: "Bestellinfos",
+      order: "Reportbestellung",
       writer: "Autor"
     }
   }
@@ -787,11 +788,12 @@ export const homeCopy: Record<Lang, PageCopy> = {
         link: { href: "sample-reports", label: "Browse sample reports" }
       },
       {
-        heading: "Report ordering",
+        heading: "Ordering reports with CorePay",
         body: [
-          "We're preparing to accept orders. We'll share how to order on the order information page before orders open."
+          "Polar Bird Astrology is preparing a simple cross-border report ordering and payment flow using CorePay.",
+          "As CorePay expands token support for the Core Blockchain ecosystem, the plan is to make payment possible with a range of tokens."
         ],
-        link: { href: "order", label: "Order information" }
+        link: { href: "order", label: "Report ordering" }
       },
       {
         heading: "How we read",
@@ -819,9 +821,10 @@ export const homeCopy: Record<Lang, PageCopy> = {
         link: { href: "sample-reports", label: "サンプル一覧を見る" }
       },
       {
-        heading: "レポート注文",
+        heading: "CorePayでのレポート注文",
         body: [
-          "注文受付は準備中です。受付方法は、受付を始める前に注文のご案内ページでお知らせします。"
+          "CorePayを使い、国境を越えた簡単なレポート注文・支払い導線を準備しています。",
+          `${coreBlockchainJa}の対応に合わせてさまざまなトークンで支払えるようになる予定です。`
         ],
         link: { href: "order", label: "注文について" }
       },
@@ -851,11 +854,12 @@ export const homeCopy: Record<Lang, PageCopy> = {
         link: { href: "sample-reports", label: "Zur Übersicht der Beispielreports" }
       },
       {
-        heading: "Reportbestellung",
+        heading: "Reports mit CorePay bestellen",
         body: [
-          "Wir bereiten den Bestellstart vor. Wie Sie bestellen können, geben wir vorab auf der Bestellseite bekannt."
+          "Polar Bird Astrology bereitet mit CorePay einen einfachen grenzüberschreitenden Bestell- und Zahlungsablauf für Reports vor.",
+          "Mit der Token-Unterstützung von CorePay für das Core-Blockchain-Ökosystem sollen künftig Zahlungen mit verschiedenen Token möglich werden."
         ],
-        link: { href: "order", label: "Bestellinfos" }
+        link: { href: "order", label: "Reportbestellung" }
       },
       {
         heading: "Leseweise und Grundsätze",
@@ -897,52 +901,52 @@ export const reportTypeGuideCopy: Record<Lang, TextBlock> = {
 
 export const paytoOrderPage: Record<Lang, PageCopy> = {
   en: {
-    title: "PayTo as a Possible Way to Order",
-    eyebrow: "Preparing to accept orders",
+    title: "PayTo Order Flow",
+    eyebrow: "PayTo order flow in preparation",
     description:
-      "Polar Bird Astrology is considering confirming orders through Gmail and sending individual PayTo payment links.",
+      "Polar Bird Astrology is preparing an order flow that combines Gmail-based order confirmation with individual PayTo payment links.",
     blocks: [
       {
         heading: "Order code and Gmail confirmation",
         body: [
-          "Under this proposal, each order would use a private order code and continue in a Gmail thread.",
+          "When this flow is ready to be shown, each order will use a private order code and continue in a Gmail thread.",
           "Birth details, delivery email addresses, names, and Core IDs will not be entered on the public website."
         ]
       },
       {
         heading: "Individual PayTo link or QR",
         body: [
-          "Each order would receive an individual PayTo link or QR code. Shared payment links and public QR examples will not be published here.",
-          "The PayTo link would associate the report name with the order code. Payment confirmation or transaction details would be checked in the same Gmail thread."
+          "Payment is planned to use an individual PayTo link or QR for each order. Shared payment links and public QR examples will not be published here.",
+          "The PayTo link is intended to connect the report name and order code. After payment, the confirmation screen or transaction information will be checked in the same Gmail thread."
         ]
       },
       {
         heading: "Confirmation and delivery",
         body: [
           "A same-amount transfer or transaction hash alone will not be treated as proof of the order.",
-          "We'll share how to order, when to expect the PDF report, and what follow-up questions can cover before orders open."
+          "Delivery timing for the PDF report and the scope of any follow-up question will be made clear before ordering opens."
         ]
       }
     ],
     links: [{ href: "sample-reports", label: "Read sample reports" }]
   },
   ja: {
-    title: "PayToを使った注文の検討案",
-    eyebrow: "注文受付は準備中",
+    title: "PayTo注文導線の準備",
+    eyebrow: "PayToでの注文導線を準備中",
     description:
-      "Polar Bird Astrologyでは、Gmailで注文を確認し、PayToで支払いを案内する方法を検討しています。",
+      "Polar Bird Astrologyの占星術レポートを、Gmailでの注文確認とPayToでの支払い案内を組み合わせて注文できる導線を準備しています。",
     blocks: [
       {
         heading: "注文コードとGmail確認",
         body: [
-          "この方法では、注文ごとに個別の注文コードを発行し、Gmailのスレッドで必要事項を確認します。",
+          "実際に案内できる段階では、注文ごとに発行する個別の注文コードを使い、Gmailのスレッドで必要事項を確認する予定です。",
           "公開サイトでは、出生情報、納品先メールアドレス、氏名、Core IDを入力させる形にはしません。"
         ]
       },
       {
         heading: "個別のPayToリンクまたはQR",
         body: [
-          "支払いには、注文ごとに発行するPayToリンクまたはQRを使う案です。固定リンクや共通QRは公開しません。",
+          "支払いには、注文ごとに個別発行するPayToリンクまたはQRを案内する予定です。固定リンクや共通QRは公開しません。",
           "PayToリンクには、レポート名と注文コードを紐づけ、支払い後の確認画面やトランザクション情報を同じGmailスレッドで照合する想定です。"
         ]
       },
@@ -950,37 +954,37 @@ export const paytoOrderPage: Record<Lang, PageCopy> = {
         heading: "確認と納品",
         body: [
           "同額の入金やトランザクションハッシュだけでは、注文者本人の支払いとして扱わない方針です。",
-          "注文方法、PDFレポートの納品目安、注文後に質問できる範囲は、受付を始める前にお知らせします。"
+          "PDFレポートの納品目安や注文後の質問範囲は、注文受付開始前にこのページで分かるようにします。"
         ]
       }
     ],
     links: [{ href: "sample-reports", label: "サンプルレポートを読む" }]
   },
   de: {
-    title: "PayTo als möglicher Bestellweg",
-    eyebrow: "Bestellstart in Vorbereitung",
+    title: "PayTo-Bestellablauf",
+    eyebrow: "PayTo-Bestellung in Vorbereitung",
     description:
-      "Polar Bird Astrology prüft, ob Bestellungen per Gmail bestätigt und individuelle PayTo-Zahlungslinks verschickt werden können.",
+      "Polar Bird Astrology bereitet einen Bestellablauf vor, der Bestellbestätigung per Gmail mit individuellen PayTo-Zahlungslinks verbindet.",
     blocks: [
       {
         heading: "Bestellcode und Bestätigung per Gmail",
         body: [
-          "Nach diesem Vorschlag hätte jede Bestellung einen eigenen Bestellcode und würde in einem Gmail-Verlauf bestätigt.",
+          "Wenn dieser Ablauf bereit ist, erhält jede Bestellung einen privaten Bestellcode und wird in einem Gmail-Thread weitergeführt.",
           "Geburtsdaten, Liefer-E-Mail-Adressen, Namen und Core IDs werden nicht auf der öffentlichen Website eingegeben."
         ]
       },
       {
         heading: "Individueller PayTo-Link oder QR-Code",
         body: [
-          "Für jede Bestellung wäre ein eigener PayTo-Link oder QR-Code vorgesehen. Gemeinsame Zahlungslinks und öffentliche QR-Beispiele werden hier nicht veröffentlicht.",
-          "Der PayTo-Link würde den Reportnamen mit dem Bestellcode verknüpfen. Die Zahlungsbestätigung oder die Transaktionsdaten würden im selben Gmail-Verlauf geprüft."
+          "Die Zahlung soll für jede Bestellung über einen individuellen PayTo-Link oder QR-Code erfolgen. Gemeinsame Zahlungslinks und öffentliche QR-Beispiele werden hier nicht veröffentlicht.",
+          "Der PayTo-Link soll Reportname und Bestellcode verbinden. Nach der Zahlung werden Bestätigungsbildschirm oder Transaktionsinformationen im selben Gmail-Thread geprüft."
         ]
       },
       {
         heading: "Prüfung und Lieferung",
         body: [
           "Eine gleich hohe Zahlung oder ein Transaktionshash allein gilt nicht als Nachweis für die Bestellung.",
-          "Vor dem Bestellstart geben wir bekannt, wie Sie bestellen können, wann Sie den PDF-Report erhalten und welche Rückfragen möglich sind."
+          "Lieferzeit für den PDF-Report und Umfang einer möglichen Anschlussfrage werden vor Öffnung der Bestellung klar angegeben."
         ]
       }
     ],
@@ -991,21 +995,29 @@ export const paytoOrderPage: Record<Lang, PageCopy> = {
 export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   en: {
     order: {
-      title: "Report Order Information",
-      eyebrow: "Preparing to accept orders",
+      title: "Report Ordering",
+      eyebrow: "CorePay order flow in preparation",
       description:
-        "We'll share how to order Polar Bird Astrology reports on this page before orders open.",
+        "Polar Bird Astrology is preparing a way to order astrology reports online.",
       blocks: [
         {
-          heading: "Sample reports",
+          heading: "Ordering reports with CorePay",
           body: [
-            "The sample list shows which reports you can read on this site.",
+            "Polar Bird Astrology is preparing a simple cross-border report ordering and payment flow using CorePay.",
+            "As CorePay expands token support for the Core Blockchain ecosystem, the plan is to make payment possible with a range of tokens."
+          ]
+        },
+        {
+          heading: "Sample reports to read before ordering",
+          body: [
+            "The sample reports cover Core Blockchain, Steve Jobs, and Leonardo da Vinci.",
             "They are shaped for personal self-understanding, as gifts, and as readings for observing the flow of a business or community."
           ],
           link: { href: "sample-reports", label: "Browse sample reports" }
         }
       ],
       links: [
+        { href: corePayUrl, label: "CorePay website" },
         { href: coreBlockchainUrl, label: "Core Blockchain website" }
       ]
     },
@@ -1118,21 +1130,29 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   },
   ja: {
     order: {
-      title: "レポート注文のご案内",
-      eyebrow: "注文受付は準備中",
+      title: "レポート注文",
+      eyebrow: "CorePayでの注文導線を準備中",
       description:
-        "レポートの注文方法は、受付を始める前にこのページでお知らせします。",
+        "Polar Bird Astrologyの占星術レポートを注文できる導線を準備しています。",
       blocks: [
         {
-          heading: "サンプルレポート",
+          heading: "CorePayでのレポート注文",
           body: [
-            "公開中のレポートはサンプル一覧から読めます。",
+            "CorePayを使い、国境を越えた簡単なレポート注文・支払い導線を準備しています。",
+            `${coreBlockchainJaWithEnglish}の対応に合わせてさまざまなトークンで支払えるようになる予定です。`
+          ]
+        },
+        {
+          heading: "注文前に読めるレポート例",
+          body: [
+            `${coreBlockchainJa}、${steveJobsJa}、${leonardoDaVinciJa}を題材にしたサンプルレポートを公開しています。`,
             "個人の自己理解や贈りものとしても、事業やコミュニティの流れを観察する読み物としても使える形で整えています。"
           ],
           link: { href: "sample-reports", label: "サンプル一覧を見る" }
         }
       ],
       links: [
+        { href: corePayUrl, label: "CorePay公式サイトを見る" },
         { href: coreBlockchainUrl, label: `${coreBlockchainJa}公式サイトを見る` }
       ]
     },
@@ -1245,21 +1265,29 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   },
   de: {
     order: {
-      title: "Informationen zur Reportbestellung",
-      eyebrow: "Bestellstart in Vorbereitung",
+      title: "Reportbestellung",
+      eyebrow: "CorePay-Bestellung in Vorbereitung",
       description:
-        "Wie Sie Reports von Polar Bird Astrology bestellen können, geben wir vor dem Bestellstart auf dieser Seite bekannt.",
+        "Polar Bird Astrology bereitet eine Möglichkeit vor, astrologische Reports online zu bestellen.",
       blocks: [
         {
-          heading: "Beispielreports",
+          heading: "Reports mit CorePay bestellen",
           body: [
-            "In der Übersicht sehen Sie, welche Reports Sie auf dieser Website lesen können.",
+            "Polar Bird Astrology bereitet mit CorePay einen einfachen grenzüberschreitenden Bestell- und Zahlungsablauf für Reports vor.",
+            "Mit der Token-Unterstützung von CorePay für das Core-Blockchain-Ökosystem sollen künftig Zahlungen mit verschiedenen Token möglich werden."
+          ]
+        },
+        {
+          heading: "Beispielreports vor der Bestellung",
+          body: [
+            "Die Beispielreports behandeln Core Blockchain, Steve Jobs und Leonardo da Vinci.",
             "Sie sind so gestaltet, dass sie persönliches Selbstverstehen unterstützen und auch als Geschenk funktionieren. Zugleich eignen sie sich als Lektüre, mit der sich der Fluss eines Unternehmens oder einer Community beobachten lässt."
           ],
           link: { href: "sample-reports", label: "Zur Übersicht der Beispielreports" }
         }
       ],
       links: [
+        { href: corePayUrl, label: "CorePay-Website" },
         { href: coreBlockchainUrl, label: "Website von Core Blockchain" }
       ]
     },
