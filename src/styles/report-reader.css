@@ -39,6 +39,10 @@
   background: var(--reader-cover-image, var(--image-aurora-cover)) center 19% / cover no-repeat #063b44;
   box-shadow: var(--shadow-paper);
 }
+:root[data-theme="dark"] .reader-cover[data-default-cover] {
+  background-image: var(--image-dark-aurora-cover);
+  background-position: center 42%;
+}
 .reader-cover-panel {
   width: min(34rem, 100%);
   padding: clamp(1.15rem, 2.7cqi, 2.05rem);

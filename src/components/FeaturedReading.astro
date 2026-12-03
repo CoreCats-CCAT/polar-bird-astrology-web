@@ -49,6 +49,10 @@ const { subject, reportType, period, heading, intro, href, linkLabel } = Astro.p
     display: grid;
     padding: clamp(1.1rem, 2.5vw, 2rem);
   }
+  :global(:root[data-theme="dark"]) .reading-cover {
+    background-image: var(--image-dark-aurora-cover);
+    background-position: center 42%;
+  }
   .reading-imprint {
     background: color-mix(in srgb, var(--surface-reading) 94%, transparent);
     border-inline-start: var(--line-accent);
