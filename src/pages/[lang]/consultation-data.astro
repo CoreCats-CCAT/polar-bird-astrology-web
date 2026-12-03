@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isLang, languages, localizedPath, type Lang } from "../../lib/i18n";
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) throw new Error(`Unsupported language: ${lang}`);
+
+type Copy = {
+  title: string;
+  eyebrow: string;
+  intro: string;
+  sections: { title: string; paragraphs: string[] }[];
+  sourcesTitle: string;
+  openAiLabel: string;
+  corePassLabel: string;
+  returnHint: string;
+};
+
+const localizedCopy: Record<Lang, Copy> = {
+  ja: {
+    title: "AIの利用と情報の取扱い",
+    eyebrow: "占星術相談",
+    intro: "シナモンに質問すると、どの情報が送られ、どこに記録されるかを説明します。",
+    sections: [
+      {
+        title: "質問を送るとき",
+        paragraphs: ["「送信」または「回答を再生成」を押すと、質問、直近のやりとり、閲覧中のページの情報と、そのページに応じて選んだレポートや関連資料を、回答を作るためにOpenAIへ送ります。"],
+      },
+      {
+        title: "音声入力を使うとき",
+        paragraphs: ["「停止して文字起こし」を押すと、音声をOpenAIの文字起こしAPIへ送ります。上限で自動停止した場合は「文字起こし」を押すと送ります。文字起こしは下書きとして入力欄に入り、確認・修正できます。質問として送るには、改めて「送信」を押します。"],
+      },
+      {
+        title: "CorePassでのログイン",
+        paragraphs: ["ログイン時にCore IDを一時的に使い、本人確認書類に関する項目が確認済みかをCorePassに照会します。照会で受け取るのは確認状況です。サイトはログイン状態と利用枠の管理に、Core IDから作った仮名の識別子を使います。"],
+      },
+      {
+        title: "サイトでの保持",
+        paragraphs: ["サイトのサーバーに会話本文や録音を保存しません。会話は開いているページ内で保持され、ページの移動・再読み込みやログアウトで相談画面の履歴が消えます。利用枠の管理には、仮名の識別子と利用量を記録します。"],
+      },
+      {
+        title: "OpenAIでの取扱い",
+        paragraphs: [
+          "OpenAIは、明示的に共有を有効にした場合を除き、APIのデータをモデル学習に使いません。この相談では、回答をあとから呼び出すための保存を無効にしています。処理のための一時キャッシュはOpenAIの仕様に従います。",
+          "OpenAIの標準条件では、不正利用の監視記録に質問や回答が通常は最長30日残る場合があります。法令対応や安全確保のため、この期間が延びる場合もあります。",
+          "OpenAIの公開仕様では、音声の文字起こしAPIに不正利用の監視記録や機能のためのデータ保持はありません。文字起こしを質問として送信すると、質問と同じ取扱いになります。",
+        ],
+      },
+    ],
+    sourcesTitle: "各サービスの公開資料",
+    openAiLabel: "OpenAI APIのデータ取扱い",
+    corePassLabel: "CorePassの確認状況の照会",
+    returnHint: "相談画面から開いた場合は、このタブを閉じて元の画面に戻れます。",
+  },
+  en: {
+    title: "How AI Handles Your Information",
+    eyebrow: "Astrology consultation",
+    intro: "Here’s what gets sent when you ask Cinnamon a question and where that information is kept.",
+    sections: [
+      {
+        title: "When you send a question",
+        paragraphs: ["When you select Send or Regenerate reply, we send your question, recent messages, information about the page you are viewing, and selected material from the report and related sources to OpenAI to generate an answer."],
+      },
+      {
+        title: "When you use voice input",
+        paragraphs: ["Select Stop and transcribe to send the audio to OpenAI’s transcription API. If recording stops at the time limit, select Transcribe to send the audio. The transcript appears as a draft you can review and edit. Select Send separately to submit your question."],
+      },
+      {
+        title: "Signing in with CorePass",
+        paragraphs: ["When you sign in, we briefly use your Core ID to ask CorePass whether an identity-document field has been verified. CorePass returns the verification status. We use a pseudonymous identifier derived from your Core ID to manage sign-in and usage limits."],
+      },
+      {
+        title: "What the site keeps",
+        paragraphs: ["The site does not store conversation text or recordings on its servers. The conversation stays on the page you have open. Reloading, leaving the page, or signing out clears the history shown in the consultation panel. We keep a pseudonymous identifier and usage records to enforce usage limits."],
+      },
+      {
+        title: "How OpenAI handles the data",
+        paragraphs: [
+          "OpenAI does not use API data to train its models unless data sharing is expressly enabled. We turn off storage for retrieving answers later. Temporary caching for processing follows OpenAI’s API documentation.",
+          "With OpenAI’s default settings, questions and answers may appear in abuse monitoring logs for up to 30 days. OpenAI may keep these logs longer for legal or safety reasons.",
+          "OpenAI’s documentation lists no abuse monitoring or application data retention for its transcription API. If you send a transcript as a question, the same terms as for any other question apply.",
+        ],
+      },
+    ],
+    sourcesTitle: "Official service documentation",
+    openAiLabel: "OpenAI API data controls",
+    corePassLabel: "CorePass verification status checks",
+    returnHint: "If you opened this notice from the consultation panel, close this tab to return to the consultation.",
+  },
+  de: {
+    title: "KI-Nutzung und Umgang mit Daten",
+    eyebrow: "Astrologische Beratung",
+    intro: "Hier erfahren Sie, welche Informationen übermittelt werden, wenn Sie Cinnamon eine Frage stellen, und wo sie gespeichert werden.",
+    sections: [
+      {
+        title: "Wenn Sie eine Frage senden",
+        paragraphs: ["Wenn Sie „Senden“ oder „Antwort neu erstellen“ wählen, übermitteln wir Ihre Frage, den letzten Teil des Gesprächs und Angaben zur geöffneten Seite an OpenAI. Für die Antwort übermitteln wir außerdem ausgewählte Inhalte aus dem Report und zugehörigen Quellen."],
+      },
+      {
+        title: "Wenn Sie die Spracheingabe nutzen",
+        paragraphs: ["Mit „Stoppen und transkribieren“ senden Sie die Aufnahme an die Transkriptions-API von OpenAI. Stoppt die Aufnahme am Zeitlimit, senden Sie sie mit „Transkribieren“. Der Text erscheint als Entwurf im Eingabefeld. Dort können Sie ihn prüfen und bearbeiten. Mit „Senden“ übermitteln Sie Ihre Frage."],
+      },
+      {
+        title: "Anmeldung mit CorePass",
+        paragraphs: ["Bei der Anmeldung verwenden wir Ihre Core ID vorübergehend, um bei CorePass abzufragen, ob ein Ausweismerkmal verifiziert wurde. CorePass meldet den Prüfstatus. Für die Anmeldung und die Begrenzung der Nutzung verwenden wir eine pseudonyme Kennung, die wir aus Ihrer Core ID ableiten."],
+      },
+      {
+        title: "Was die Website speichert",
+        paragraphs: ["Die Website speichert Gesprächsinhalte und Aufnahmen nicht auf ihren Servern. Der Verlauf bleibt auf der geöffneten Seite. Wenn Sie die Seite neu laden, sie verlassen oder sich abmelden, verschwindet der Verlauf aus dem Beratungsfenster. Für das Nutzungslimit speichern wir eine pseudonyme Kennung und Nutzungsdaten."],
+      },
+      {
+        title: "Wie OpenAI die Daten verarbeitet",
+        paragraphs: [
+          "OpenAI nutzt API-Daten nur dann für das Modelltraining, wenn die Datenfreigabe ausdrücklich aktiviert wurde. Wir deaktivieren die Speicherung zum späteren Abruf von Antworten. Die vorübergehende Zwischenspeicherung richtet sich nach der API-Dokumentation von OpenAI.",
+          "Bei den Standardeinstellungen von OpenAI können Fragen und Antworten bis zu 30 Tage in Protokollen zur Missbrauchsüberwachung verbleiben. Für rechtliche Zwecke oder zum Schutz vor Schäden kann OpenAI diese Protokolle länger aufbewahren.",
+          "Laut OpenAI-Dokumentation fallen bei der Transkriptions-API weder Protokolle zur Missbrauchsüberwachung noch gespeicherte Anwendungsdaten an. Wenn Sie den transkribierten Text als Frage senden, gelten dieselben Bedingungen wie für andere Fragen.",
+        ],
+      },
+    ],
+    sourcesTitle: "Offizielle Dokumentation der Dienste",
+    openAiLabel: "Umgang mit Daten in der OpenAI-API",
+    corePassLabel: "Abfrage des Prüfstatus bei CorePass",
+    returnHint: "Wenn Sie diesen Hinweis aus der Beratung geöffnet haben, schließen Sie diesen Tab, um zur Beratung zurückzukehren.",
+  },
+};
+
+const copy = localizedCopy[lang];
+const languagePaths = {
+  ja: localizedPath("ja", "consultation-data"),
+  en: localizedPath("en", "consultation-data"),
+  de: localizedPath("de", "consultation-data"),
+};
+---
+
+<BaseLayout lang={lang} title={copy.title} description={copy.intro} languagePaths={languagePaths}>
+  <section class="page-heading">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.title}</h1>
+    <p data-policy-intro>{copy.intro}</p>
+  </section>
+
+  <div class="article-flow">
+    {copy.sections.map((section) => (
+      <article>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </article>
+    ))}
+    <nav class="page-links" aria-label={copy.sourcesTitle}>
+      <a class="text-link" href="https://developers.openai.com/api/docs/guides/your-data">{copy.openAiLabel}</a>
+      <a class="text-link" href="https://docs.corepass.net/corepass-connector/kyc/api/#check-which-fields-are-verified">{copy.corePassLabel}</a>
+    </nav>
+    <p>{copy.returnHint}</p>
+  </div>
+</BaseLayout>

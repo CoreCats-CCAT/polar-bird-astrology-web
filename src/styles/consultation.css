@@ -1,5 +1,5 @@
 :root {
-  --chat-width: clamp(22rem, 30vw, 27rem);
+  --chat-width: max(20rem, 33.333333vw);
 }
 
 .consultation-panel {
@@ -195,55 +195,65 @@
   text-decoration-color: var(--button-secondary-border);
   text-underline-offset: 0.2em;
 }
+.consultation-message .consultation-regenerate {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  min-height: 2rem;
+}
 .consultation-compose {
-  align-items: end;
+  display: grid;
+  gap: 0.4rem;
+}
+.consultation-compose textarea {
   background: var(--surface-page);
   border: 1px solid var(--pb-line);
-  border-radius: 0.85rem;
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.55rem;
-}
-.consultation-compose:focus-within { border-color: var(--pb-teal); }
-.consultation-compose textarea {
-  background: transparent;
-  border: 0;
+  border-radius: 0.6rem;
   color: var(--text-primary);
-  flex: 1;
   font-size: 1rem;
   line-height: 1.45;
   margin: 0;
+  max-height: min(12rem, 28dvh);
+  min-height: 3.5rem;
   min-width: 0;
-  outline: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.2rem;
-  resize: none;
+  padding: 0.55rem 0.65rem;
+  resize: vertical;
+  width: 100%;
 }
+.consultation-compose textarea:focus-visible { outline: 2px solid var(--pb-teal); outline-offset: 1px; }
 .consultation-compose textarea::placeholder { color: var(--text-muted); }
-.consultation-compose button {
+.consultation-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+.consultation-controls [data-send] {
   align-items: center;
   background: var(--button-primary-bg);
   border: none;
-  border-radius: 50%;
+  border-radius: 0.55rem;
   color: var(--button-primary-text);
-  display: inline-flex;
+  display: flex;
   flex: 0 0 auto;
-  height: 2.25rem;
+  font: 650 0.92rem/1.4 var(--font-ui);
   justify-content: center;
-  padding: 0;
-  width: 2.25rem;
+  margin-inline-start: auto;
+  min-height: 2.75rem;
+  min-width: 4rem;
+  padding: 0.4rem 0.9rem;
 }
-.consultation-compose button:disabled { cursor: default; opacity: 0.45; }
-.consultation-compose button svg { height: 1.1rem; width: 1.1rem; }
+.consultation-controls [data-send]:disabled { cursor: default; opacity: 0.45; }
 .consultation-data-use {
   color: var(--text-muted);
-  font-size: 0.73rem;
+  font-size: 0.78rem;
   line-height: 1.5;
   margin: 0.4rem 0 0;
 }
+.consultation-data-use a { color: var(--link-color); text-underline-offset: 0.2em; }
 
-@media (min-width: 1120px) {
+@media (min-width: 681px) {
   :root[data-chat-open] .site-shell > main {
     margin-left: max(0px, calc((100% - var(--chat-width) - var(--container-wide)) / 2));
     width: calc(100% - var(--chat-width));

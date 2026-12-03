@@ -1,6 +1,8 @@
 ---
 import CinnamonMascot from "./CinnamonMascot.astro";
-import type { Lang } from "../lib/i18n";
+import ConsultationResize from "./ConsultationResize.astro";
+import ConsultationVoice from "./ConsultationVoice.astro";
+import { localizedPath, type Lang } from "../lib/i18n";
 import { consultationCopy } from "../lib/consultationCopy";
 import "../styles/consultation.css";
 
@@ -9,6 +11,7 @@ const copy = consultationCopy[lang];
 ---
 
 <dialog id="consultation-panel" class="consultation-panel" aria-labelledby="consultation-title">
+  <ConsultationResize lang={lang} />
   <div class="consultation-head">
     <span class="consultation-small-mascot" data-small-mascot></span>
     <h2 id="consultation-title" tabindex="-1" autofocus>{copy.title}</h2>
@@ -43,11 +46,15 @@ const copy = consultationCopy[lang];
     </div>
     <form class="consultation-compose" data-compose autocomplete="off">
       <textarea rows="2" data-question aria-label={copy.placeholder} aria-describedby="consultation-data-use" placeholder={copy.placeholder} autocomplete="off"></textarea>
-      <button type="submit" data-send aria-label={copy.send} title={copy.send} disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
-      </button>
+      <div class="consultation-controls">
+        <ConsultationVoice lang={lang} />
+        <button type="submit" data-send aria-label={copy.send} disabled>{copy.sendLabel}</button>
+      </div>
     </form>
-    <p class="consultation-data-use" id="consultation-data-use">{copy.dataUse}</p>
+    <p class="consultation-data-use" id="consultation-data-use">
+      <span data-disclosure-text>{copy.dataUse}</span>{" "}
+      <a href={localizedPath(lang, "consultation-data")} target="_blank" rel="noopener noreferrer">{copy.dataLink}<span class="sr-only">{copy.newTab}</span></a>
+    </p>
   </div>
 </dialog>
 

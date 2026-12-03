@@ -19,19 +19,18 @@ function responseId(response) {
   return /^req_[a-zA-Z0-9-]{1,80}$/.test(id ?? '') ? id : undefined;
 }
 
-export async function generateAnswer(reservation, env, prompt) {
+async function providerJson(reservation, env, endpoint, payload) {
   if (Math.floor(Date.now() / 1000) >= reservation.dispatchBefore) return { state: 'unavailable' };
-  const response = await fetch('https://api.openai.com/v1/responses', {
+  const multipart = payload instanceof FormData;
+  const headers = { Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+    'OpenAI-Organization': reservation.organization, 'OpenAI-Project': reservation.project };
+  if (!multipart) headers['Content-Type'] = 'application/json';
+  const response = await fetch('https://api.openai.com/v1/' + endpoint, {
     method: 'POST',
     redirect: 'error',
     signal: AbortSignal.timeout(providerDeadlineMs),
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-      'OpenAI-Organization': reservation.organization, 'OpenAI-Project': reservation.project },
-    body: JSON.stringify({
-      model: reservation.model, ...prompt, store: false, service_tier: 'default',
-      prompt_cache_options: { mode: 'explicit', ttl: '30m' }, reasoning: { effort: 'low' },
-      max_output_tokens: reservation.outputLimit,
-    }),
+    headers,
+    body: multipart ? payload : JSON.stringify(payload),
   });
   const id = responseId(response);
   if (!response.ok) {
@@ -39,17 +38,41 @@ export async function generateAnswer(reservation, env, prompt) {
     const known = ['credit_balance_exhausted', 'insufficient_quota', 'rate_limit_exceeded',
       'model_not_found', 'invalid_api_key', 'invalid_value', 'unsupported_parameter', 'server_error'];
     const code = known.includes(error?.error?.code) ? error.error.code : 'unclassified';
-    console.warn('consultation-api', { stage: 'provider_status', status: response.status, code, id });
+    console.warn('consultation-api', { stage: 'provider_status', endpoint, status: response.status, code, id });
     if (['credit_balance_exhausted', 'insufficient_quota'].includes(code)) return { state: 'limit_reached' };
     return { state: response.status === 429 ? 'rate_limited' : 'unavailable' };
   }
-  let body;
   try {
-    body = await response.json();
+    return { body: await response.json(), id };
   } catch (error) {
-    console.warn('consultation-api', { stage: 'provider_output', id, reason: errorCategory(error) });
+    console.warn('consultation-api', { stage: 'provider_output', endpoint, id, reason: errorCategory(error) });
     return { state: 'error' };
   }
+}
+
+export async function transcribeAudio(reservation, env, bytes, locale) {
+  const form = new FormData();
+  form.set('file', new Blob([bytes], { type: 'audio/wav' }), 'question.wav');
+  form.set('model', reservation.model);
+  form.set('languages[]', locale);
+  const result = await providerJson(reservation, env, 'audio/transcriptions', form);
+  if (result.state) return result;
+  const text = result.body?.text;
+  if (typeof text !== 'string' || !text.trim()) {
+    console.warn('consultation-api', { stage: 'transcription_output', id: result.id, reason: 'missing_text' });
+    return { state: 'error' };
+  }
+  return { text: text.trim() };
+}
+
+export async function generateAnswer(reservation, env, prompt) {
+  const result = await providerJson(reservation, env, 'responses', {
+    model: reservation.model, ...prompt, store: false, service_tier: 'default',
+    prompt_cache_options: { mode: 'explicit', ttl: '30m' }, reasoning: { effort: 'low' },
+    max_output_tokens: reservation.outputLimit,
+  });
+  if (result.state) return result;
+  const { body, id } = result;
   const answer = Array.isArray(body?.output) ? body.output
     .filter(item => item?.type === 'message' && item.role === 'assistant' && Array.isArray(item.content))
     .flatMap(item => item.content)

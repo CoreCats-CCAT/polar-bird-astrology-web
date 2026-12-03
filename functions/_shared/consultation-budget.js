@@ -11,30 +11,32 @@ const modelRates = new Map([
 const inputTokenCeiling = 65536;
 const expiryMarginSeconds = 300;
 const cycleCeilingMicrousd = 200_000_000;
+const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
+const audioCost = 4500; // Reserve a full minute for each validated recording of up to 60 seconds.
 const encoder = new TextEncoder();
 
 function hex(buffer) {
   return Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function receiptKeys(secret, subject, payload) {
+async function receiptKeys(secret, subject, payload, audio) {
   // Scope both tags to the ledger. A database reader cannot test guesses at chat text.
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const [actor, request] = await Promise.all([
-    crypto.subtle.sign('HMAC', key, encoder.encode('consultation/quota/' + subject)),
+    crypto.subtle.sign('HMAC', key, encoder.encode((audio ? 'consultation/voice-quota/' : 'consultation/quota/') + subject)),
     crypto.subtle.sign('HMAC', key, encoder.encode('consultation/retry/' + subject + '/' + JSON.stringify(payload))),
   ]);
   return { actor: hex(actor), request: hex(request) };
 }
 
-async function loadFundedGrant(env) {
+async function loadFundedGrant(env, audio = false) {
   const db = env.CONSULTATION_DB;
   if (!db || typeof env.OPENAI_API_KEY !== 'string' || !env.OPENAI_API_KEY.trim()) {
     console.warn('consultation-api', { stage: 'provider_configuration' });
     return { state: 'unavailable' };
   }
   const grant = await db.prepare(`
-    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, budget_microusd, reserved_microusd
+    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd
     FROM consultation_grants WHERE starts_at <= unixepoch() AND expires_at > unixepoch() + ?
   `).bind(expiryMarginSeconds).first();
   if (!grant) {
@@ -55,27 +57,29 @@ async function loadFundedGrant(env) {
   }
 
   // USD per million tokens numerically equals micro-USD per token.
-  const cost = Math.ceil(inputTokenCeiling * rates.maxInputRate + rates.outputLimit * rates.outputRate);
-  if (grant.budget_microusd - grant.reserved_microusd < cost) return { state: 'limit_reached' };
-  return { state: 'ready', grant, rates, cost };
+  if (audio && grant.audio_rate_card !== audioRateCard) return { state: 'unavailable' };
+  const cost = audio ? audioCost : Math.ceil(inputTokenCeiling * rates.maxInputRate + rates.outputLimit * rates.outputRate);
+  const remaining = grant.budget_microusd - grant.reserved_microusd;
+  if (remaining < cost) return { state: 'limit_reached' };
+  return { state: 'ready', grant, rates, cost, voiceAvailable: grant.audio_rate_card === audioRateCard && remaining >= audioCost };
 }
 
 export async function getConsultationAvailability(env) {
   try {
-    const { state } = await loadFundedGrant(env);
-    return { state };
+    const { state, voiceAvailable } = await loadFundedGrant(env);
+    return voiceAvailable ? { state, voiceAvailable } : { state };
   } catch (error) {
     console.warn('consultation-api', { stage: 'budget_status', reason: errorCategory(error) });
     return { state: 'unavailable' };
   }
 }
 
-export async function reserveConsultation(env, subject, payload) {
-  const funding = await loadFundedGrant(env);
+export async function reserveConsultation(env, subject, payload, { audio = false } = {}) {
+  const funding = await loadFundedGrant(env, audio);
   if (funding.state !== 'ready') return { state: funding.state };
   const { grant, rates, cost } = funding;
   const db = env.CONSULTATION_DB;
-  const keys = await receiptKeys(env.CONSULTATION_AUTH_SECRET, subject, payload);
+  const keys = await receiptKeys(env.CONSULTATION_AUTH_SECRET, subject, payload, audio);
   // One SQLite write (including the charge trigger) serializes all allocators.
   // Recheck every billing assumption at the point of commitment.
   const reserved = await db.prepare(`
@@ -83,6 +87,7 @@ export async function reserveConsultation(env, subject, payload) {
     SELECT starts_at, unixepoch(), ?, ?, ? FROM consultation_grants
     WHERE starts_at = ? AND starts_at <= unixepoch() AND expires_at > unixepoch() + ?
       AND model = ? AND rate_card = ? AND organization_id = ? AND project_id = ?
+      AND (? = 0 OR audio_rate_card = ?)
       AND budget_microusd BETWEEN 0 AND ? AND reserved_microusd BETWEEN 0 AND ?
       AND budget_microusd - reserved_microusd >= ?
       AND (SELECT COUNT(*) FROM consultation_reservations
@@ -91,12 +96,13 @@ export async function reserveConsultation(env, subject, payload) {
            WHERE subject_key = ? AND request_key = ? AND created_at >= unixepoch() - 86400)
     RETURNING cost_microusd
   `).bind(keys.actor, keys.request, cost, grant.starts_at, expiryMarginSeconds,
-    grant.model, grant.rate_card, grant.organization_id, grant.project_id, cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
+    grant.model, grant.rate_card, grant.organization_id, grant.project_id, Number(audio), audioRateCard,
+    cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
     keys.actor, keys.actor, keys.request).first();
   if (reserved?.cost_microusd !== cost) {
-    const current = await getConsultationAvailability(env);
+    const current = await loadFundedGrant(env, audio);
     return { state: current.state === 'ready' ? 'rate_limited' : current.state };
   }
-  return { state: 'ready', model: grant.model, outputLimit: rates.outputLimit,
+  return { state: 'ready', model: audio ? 'gpt-transcribe' : grant.model, outputLimit: rates.outputLimit,
     organization: grant.organization_id, project: grant.project_id, dispatchBefore: grant.expires_at - expiryMarginSeconds };
 }

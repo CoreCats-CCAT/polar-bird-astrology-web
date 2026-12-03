@@ -1,0 +1,73 @@
+---
+import type { Lang } from "../lib/i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const label = {
+  ja: "相談パネルの幅",
+  en: "Chat panel width",
+  de: "Breite des Chatfensters"
+}[lang];
+const hint = {
+  ja: "境界をドラッグするか、左右の矢印キーで幅を調整できます。",
+  en: "Drag the divider or use the left and right arrow keys to resize.",
+  de: "Ziehen Sie die Trennlinie oder ändern Sie die Breite mit den Pfeiltasten."
+}[lang];
+---
+
+<div
+  class="consultation-resize"
+  data-consultation-resize
+  tabindex="0"
+  role="separator"
+  aria-orientation="vertical"
+  aria-controls="consultation-panel"
+  aria-label={label}
+  aria-describedby="consultation-resize-hint"
+  aria-valuenow="33"
+  title={hint}
+></div>
+<span id="consultation-resize-hint" class="sr-only">{hint}</span>
+
+<style>
+  .consultation-resize {
+    cursor: col-resize;
+    inset: 0 auto 0 0;
+    outline: 0;
+    position: absolute;
+    touch-action: none;
+    user-select: none;
+    width: 14px;
+    z-index: 1;
+  }
+  .consultation-resize::before, .consultation-resize::after {
+    content: "";
+    position: absolute;
+  }
+  .consultation-resize::before {
+    background: var(--button-secondary-border);
+    border-radius: 3px;
+    height: 2.5rem;
+    inset: 50% auto auto 3px;
+    transform: translateY(-50%);
+    width: 4px;
+  }
+  .consultation-resize:is(:hover, :focus-visible, [data-dragging])::before {
+    background: var(--pb-teal);
+  }
+  .consultation-resize:is(:hover, :focus-visible, [data-dragging])::after {
+    border-inline-start: 2px solid var(--pb-teal);
+    inset: 0 auto 0 0;
+  }
+  @media (pointer: coarse) {
+    .consultation-resize { width: 24px; }
+  }
+  @media (max-width: 680px) {
+    .consultation-resize { display: none; }
+  }
+</style>
+
+<script>
+  import { setupConsultationResize } from "../scripts/consultationResize";
+  const handle = document.querySelector<HTMLElement>("[data-consultation-resize]");
+  if (handle) setupConsultationResize(handle);
+</script>

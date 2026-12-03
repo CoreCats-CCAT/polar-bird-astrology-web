@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { onRequest } from '../functions/api/consultation/ask.js';
+import { onRequest as transcribe } from '../functions/api/consultation/transcribe.js';
 import { onRequestGet as getSession } from '../functions/api/consultation/session.js';
 import { getConsultationAvailability } from '../functions/_shared/consultation-budget.js';
 
@@ -19,7 +20,7 @@ const message = { question: 'What stands out in the public reading?', locale: 'e
 function fixture(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
-  for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql']) {
+  for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql']) {
     db.exec(readFileSync(new URL('../migrations/' + filename, import.meta.url), 'utf8'));
   }
   const now = Math.floor(Date.now() / 1000);
@@ -60,8 +61,99 @@ function fixture(t) {
     return onRequest({ request, env });
   }
   const reserved = () => db.prepare('SELECT SUM(reserved_microusd) AS amount FROM consultation_grants').get().amount;
-  return { ask, grant, reserved, env, db, provider, warn, pack, now };
+  function voice(body, headers = {}) {
+    return transcribe({ env, request: new Request(origin + '/api/consultation/transcribe?locale=en', {
+      method: 'POST', body, headers: { 'Content-Type': 'audio/wav', Origin: origin,
+        Cookie: '__Host-pb_consult_session=' + token, 'X-Consultation-Session': sessionTag, ...headers },
+    }) });
+  }
+  const enableVoice = () => db.exec("UPDATE consultation_grants SET audio_rate_card = 'gpt-transcribe-0.0045-per-minute'");
+  return { ask, grant, reserved, env, db, provider, warn, pack, now, voice, enableVoice };
 }
+
+function syntheticWav(samples = 16000) {
+  const bytes = Buffer.alloc(44 + samples * 2);
+  bytes.write('RIFF', 0);
+  bytes.writeUInt32LE(bytes.length - 8, 4);
+  bytes.write('WAVEfmt ', 8);
+  bytes.writeUInt32LE(16, 16);
+  bytes.writeUInt16LE(1, 20);
+  bytes.writeUInt16LE(1, 22);
+  bytes.writeUInt32LE(16000, 24);
+  bytes.writeUInt32LE(32000, 28);
+  bytes.writeUInt16LE(2, 32);
+  bytes.writeUInt16LE(16, 34);
+  bytes.write('data', 36);
+  bytes.writeUInt32LE(samples * 2, 40);
+  return bytes;
+}
+
+test('an explicit regeneration is funded once per intended action, within the question allowance', async t => {
+  const f = fixture(t);
+  f.grant({ daily: 3 });
+  assert.ok((await (await f.ask()).json()).answer);
+  assert.equal((await f.ask(message, { 'X-Consultation-Regeneration': 'bad-id' })).status, 400);
+  const headers = { 'X-Consultation-Regeneration': crypto.randomUUID() };
+  const outcomes = await Promise.all([f.ask(message, headers), f.ask(message, headers)].map(async p => (await p).json()));
+  assert.equal(outcomes.filter(result => result.answer).length, 1);
+  assert.equal(outcomes.filter(result => result.state === 'rate_limited').length, 1);
+  assert.equal((await f.ask(message, headers)).status, 429);
+  assert.equal(f.provider.mock.callCount(), 2);
+  assert.ok((await (await f.ask(message, { 'X-Consultation-Regeneration': crypto.randomUUID() })).json()).answer);
+  assert.equal((await f.ask(message, { 'X-Consultation-Regeneration': crypto.randomUUID() })).status, 429);
+  assert.equal(f.provider.mock.callCount(), 3);
+  assert.equal(f.reserved(), 3 * grantCost);
+});
+
+test('dictation requires opt-in, a matching session, and validated PCM; its allowance preserves a full question', async t => {
+  const f = fixture(t);
+  const audio = syntheticWav(60 * 16000);
+  f.grant({ daily: 1 });
+  assert.deepEqual(await (await f.voice(audio)).json(), { state: 'unavailable' });
+  f.enableVoice();
+  assert.equal((await getConsultationAvailability(f.env)).voiceAvailable, true);
+  assert.equal((await f.voice(audio, { 'X-Consultation-Session': 'stale' })).status, 409);
+  assert.equal((await f.voice(audio, { Cookie: '' })).status, 401);
+  assert.equal((await f.voice(syntheticWav(60 * 16000 + 1))).status, 400);
+  const invalid = syntheticWav();
+  invalid.writeUInt32LE(8000, 24);
+  assert.equal((await f.voice(invalid)).status, 400);
+  invalid.writeUInt32LE(16000, 24);
+  invalid.writeUInt32LE(50, 40);
+  assert.equal((await f.voice(invalid)).status, 400);
+  assert.equal(f.provider.mock.callCount(), 0);
+  f.provider.mock.mockImplementationOnce(async (url, init) => {
+    assert.equal(url, 'https://api.openai.com/v1/audio/transcriptions');
+    assert.equal(init.body.get('model'), 'gpt-transcribe');
+    assert.equal(init.body.get('languages[]'), 'en');
+    assert.equal(init.headers['OpenAI-Organization'], 'org-fixture');
+    const file = init.body.get('file');
+    assert.equal(file.type, 'audio/wav');
+    assert.deepEqual(Buffer.from(await file.arrayBuffer()), audio);
+    return Response.json({ text: 'Editable question.' });
+  });
+  assert.deepEqual(await (await f.voice(audio)).json(), { text: 'Editable question.' });
+  assert.deepEqual(await (await f.voice(syntheticWav())).json(), { state: 'rate_limited' });
+  assert.ok((await (await f.ask()).json()).answer);
+  assert.equal(f.reserved(), grantCost + 4500);
+});
+
+test('audio retries and concurrent text share the same last dollars, including on unknown delivery', async t => {
+  const f = fixture(t);
+  const audio = syntheticWav();
+  f.grant({ budget: grantCost });
+  f.enableVoice();
+  f.provider.mock.mockImplementation(async () => { throw new DOMException('fixture-audio', 'TimeoutError'); });
+  const results = await Promise.all([f.voice(audio), f.voice(audio), f.ask()].map(async p => (await p).json()));
+  assert.equal(results.filter(result => result.state === 'unavailable').length, 1);
+  assert.equal(f.provider.mock.callCount(), 1);
+  assert.ok([4500, grantCost].includes(f.reserved()));
+  f.db.exec('UPDATE consultation_grants SET budget_microusd = 200000');
+  if (f.reserved() === grantCost) await f.voice(audio);
+  const calls = f.provider.mock.callCount();
+  assert.deepEqual(await (await f.voice(audio)).json(), { state: 'rate_limited' });
+  assert.equal(f.provider.mock.callCount(), calls);
+});
 
 test('approved input reaches standard Responses only after a funded reservation', async t => {
   const f = fixture(t);
