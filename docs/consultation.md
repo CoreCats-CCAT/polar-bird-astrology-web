@@ -10,11 +10,13 @@ Bind a D1 database as `CONSULTATION_DB` and a KV namespace as `CONSULTATION_READ
 | --- | --- |
 | `CONSULTATION_ORIGIN` | The registered HTTPS website origin, without a trailing slash |
 | `COREPASS_CLIENT_ID` and `COREPASS_AUDIENCE` | The personal-login client and its registered audience |
-| `COREPASS_CLIENT_SECRET` and `COREPASS_API_KEY` | Pages secrets for code exchange and the verified-fields lookup |
+| `COREPASS_TOKEN_AUTH_METHOD` | `none` for a public client. Confidential clients default to `client_secret_basic`. Both use S256 PKCE. |
+| `COREPASS_CLIENT_SECRET` | Pages secret for a confidential client. Leave unset for a public client. |
+| `COREPASS_API_KEY` | Pages secret containing the API token shown when creating a key for this application. It authorizes the verified-fields lookup. |
 | `CONSULTATION_AUTH_SECRET` | A Pages secret containing 32 random bytes encoded as unpadded base64url |
 | `OPENAI_API_KEY` | A server-side project key for the organization receiving the confirmed allocation |
 
-The authorization request sends `COREPASS_AUDIENCE`. The signed ID token must name `COREPASS_CLIENT_ID` as its sole audience (`aud`), either as a string or as a one-element array. If the token includes an authorized party (`azp`), it must also match `COREPASS_CLIENT_ID`.
+Verify the application domain and use the client type shown at registration in the [CorePass Dashboard](https://dashboard.corepass.net/). For a public client, the server sends the client ID and the PKCE verifier at code exchange. The authorization request sends `COREPASS_AUDIENCE`. The signed ID token must name `COREPASS_CLIENT_ID` as its sole audience (`aud`), either as a string or as a one-element array. If the token includes an authorized party (`azp`), it must also match `COREPASS_CLIENT_ID`.
 
 Register `/api/consultation/callback` on the website origin as the OAuth redirect URI. The server requests the `openid` scope and uses the CoreID from the signed login token to ask CorePass whether a supported document number has been verified. The lookup returns field names and verification status. The server processes the CoreID in memory and stores a keyed pseudonym for the session and usage limit. Signing out revokes that session. [CorePass login](https://docs.corepass.net/corepass-connector/authentication/) · [Verified fields](https://docs.corepass.net/corepass-connector/kyc/api/#check-which-fields-are-verified)
 

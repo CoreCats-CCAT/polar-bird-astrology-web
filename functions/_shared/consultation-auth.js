@@ -28,9 +28,14 @@ async function hash(value) {
 
 function configured(request, env) {
   const url = new URL(request.url);
+  const method = env.COREPASS_TOKEN_AUTH_METHOD ?? 'client_secret_basic';
+  const credentialsReady = method === 'none'
+    ? !env.COREPASS_CLIENT_SECRET
+    : method === 'client_secret_basic' && typeof env.COREPASS_CLIENT_SECRET === 'string'
+      && env.COREPASS_CLIENT_SECRET.trim().length > 0;
   return url.protocol === 'https:' && url.origin === env.CONSULTATION_ORIGIN
     && !!env.CONSULTATION_DB && tokenPattern.test(env.CONSULTATION_AUTH_SECRET ?? '')
-    && [env.COREPASS_CLIENT_ID, env.COREPASS_CLIENT_SECRET, env.COREPASS_AUDIENCE, env.COREPASS_API_KEY]
+    && credentialsReady && [env.COREPASS_CLIENT_ID, env.COREPASS_AUDIENCE, env.COREPASS_API_KEY]
       .every(value => typeof value === 'string' && value.trim().length > 0);
 }
 
@@ -191,14 +196,19 @@ async function consumeFlow(env, flow) {
 
 async function authenticate(env, code, flow) {
   const issuer = await trustedIssuer();
-  const basic = btoa(encodeCredential(env.COREPASS_CLIENT_ID) + ':' + encodeCredential(env.COREPASS_CLIENT_SECRET));
+  const body = new URLSearchParams({
+    grant_type: 'authorization_code', code, redirect_uri: env.CONSULTATION_ORIGIN + callbackPath,
+    code_verifier: flow.verifier
+  });
+  const tokenHeaders = {};
+  if (env.COREPASS_TOKEN_AUTH_METHOD === 'none') {
+    body.set('client_id', env.COREPASS_CLIENT_ID);
+  } else {
+    const credentials = encodeCredential(env.COREPASS_CLIENT_ID) + ':' + encodeCredential(env.COREPASS_CLIENT_SECRET);
+    tokenHeaders.Authorization = 'Basic ' + btoa(credentials);
+  }
   const tokens = await providerJson('token_exchange', provider + '/oauth2/token', {
-    method: 'POST',
-    headers: { Authorization: 'Basic ' + basic },
-    body: new URLSearchParams({
-      grant_type: 'authorization_code', code, redirect_uri: env.CONSULTATION_ORIGIN + callbackPath,
-      code_verifier: flow.verifier
-    })
+    method: 'POST', headers: tokenHeaders, body
   });
   if (typeof tokens?.id_token !== 'string') throw new AuthFailure('identity_token', 'missing_token');
   const { payload } = await jwtVerify(tokens.id_token, keys, {

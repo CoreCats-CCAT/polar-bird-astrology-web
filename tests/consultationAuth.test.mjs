@@ -98,7 +98,14 @@ function mockProvider(t, env, flow, options = {}) {
       case '/.well-known/jwks.json': return Response.json({ keys: [publicJwk] });
       case '/oauth2/token': {
         assert.equal(init.method, 'POST');
-        assert.equal(init.headers.Authorization, 'Basic ' + btoa(env.COREPASS_CLIENT_ID + ':' + env.COREPASS_CLIENT_SECRET));
+        if (options.publicClient) {
+          assert.equal(new Headers(init.headers).has('Authorization'), false);
+          assert.equal(init.body.get('client_id'), env.COREPASS_CLIENT_ID);
+        } else {
+          assert.equal(init.headers.Authorization, 'Basic ' + btoa(env.COREPASS_CLIENT_ID + ':' + env.COREPASS_CLIENT_SECRET));
+          assert.equal(init.body.has('client_id'), false);
+        }
+        assert.equal(init.body.has('client_secret'), false);
         assert.equal(init.body.get('code'), 'sample');
         const encoded = new TextEncoder().encode(init.body.get('code_verifier'));
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoded));
@@ -140,6 +147,31 @@ test('missing configuration disables login and visiting a page makes no upstream
   assert.equal((await login({ request, env: {} })).status, 503);
   assert.deepEqual(await (await session({ request, env: environment() })).json(), { state: 'login_required' });
   assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('public clients exchange the code with their client ID and the matching S256 verifier', async t => {
+  const env = environment();
+  delete env.COREPASS_CLIENT_SECRET;
+  env.COREPASS_TOKEN_AUTH_METHOD = 'none';
+  const flow = await start(env);
+  const calls = mockProvider(t, env, flow, { publicClient: true });
+  const result = await callback({ request: flow.request, env });
+  assert.equal(result.status, 303);
+  const loggedIn = makeRequest('/api/consultation/session', cookieFrom(result, '__Host-pb_consult_session='));
+  assert.equal((await getConsultationSession(loggedIn, env)).state, 'ready');
+  assert.ok(calls.includes('/api/v1/blockchain/verified'));
+});
+
+test('missing or conflicting client credentials cannot start a login', async () => {
+  const env = environment();
+  const request = makeRequest('/api/consultation/login');
+  for (const settings of [
+    { COREPASS_CLIENT_SECRET: '' },
+    { COREPASS_TOKEN_AUTH_METHOD: 'none' },
+    { COREPASS_TOKEN_AUTH_METHOD: 'unsupported' }
+  ]) {
+    assert.equal((await login({ request, env: { ...env, ...settings } })).status, 503);
+  }
 });
 
 test('verified login, one-time callback, private quota identity and revocable same-origin logout', async t => {
