@@ -111,7 +111,7 @@ test('dictation requires opt-in, a matching session, and validated PCM; its allo
   f.grant({ daily: 1 });
   assert.deepEqual(await (await f.voice(audio)).json(), { state: 'unavailable' });
   f.enableVoice();
-  assert.equal((await getConsultationAvailability(f.env)).voiceAvailable, true);
+  assert.deepEqual(await getConsultationAvailability(f.env), { state: 'ready', voiceAvailable: true, voiceDailyLimit: 1 });
   assert.equal((await f.voice(audio, { 'X-Consultation-Session': 'stale' })).status, 409);
   assert.equal((await f.voice(audio, { Cookie: '' })).status, 401);
   assert.equal((await f.voice(syntheticWav(60 * 16000 + 1))).status, 400);
@@ -289,6 +289,19 @@ test('availability reflects missing configuration and mid-cycle reductions witho
   assert.deepEqual(await getConsultationAvailability(f.env), { state: 'unavailable' });
   f.grant();
   assert.deepEqual(await sessionState(), { state: 'ready', signedIn: true, sessionTag, sessionExpiresAt: f.now + 3600 });
+  f.enableVoice();
+  assert.equal((await sessionState()).voiceDailyLimit, 3);
+  f.db.exec('UPDATE consultation_grants SET daily_limit = 2');
+  assert.equal((await sessionState()).voiceDailyLimit, 2);
+  // A partial or incompatible data source can omit a valid count. Keep the
+  // earlier voice-availability response and avoid publishing a guessed limit.
+  for (const daily_limit of [undefined, 0]) {
+    const env = { ...f.env, CONSULTATION_DB: { prepare: sql => ({ bind: (...args) => ({
+      first: async () => ({ ...await f.env.CONSULTATION_DB.prepare(sql).bind(...args).first(), daily_limit }),
+    }) }) } };
+    assert.deepEqual(await getConsultationAvailability(env), { state: 'ready', voiceAvailable: true });
+  }
+  assert.equal(f.provider.mock.callCount(), 0);
   assert.deepEqual(await getConsultationAvailability({ ...f.env, OPENAI_API_KEY: '' }), { state: 'unavailable' });
   assert.deepEqual(await getConsultationAvailability({ ...f.env, CONSULTATION_DB: null }), { state: 'unavailable' });
   f.db.exec("UPDATE consultation_grants SET model = 'unconfirmed-model'");

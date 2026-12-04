@@ -3,9 +3,10 @@ import { isLang } from "../lib/i18n";
 export const voiceCopy = {
   ja: {
     start: "音声入力", stop: "停止して文字起こし", transcribe: "文字起こし", discard: "破棄",
-    hint: "1回の録音は最長60秒です。",
-    waiting: "マイクの使用を許可してください。", recording: "録音中", held: "60秒で録音を停止しました。「文字起こし」を押すと処理を始めます。",
-    sending: "音声を文字にしています…", done: "入力欄に追記しました。内容を確認して送信してください。",
+    hint: "録音は1回60秒まで。",
+    daily: (n: number) => `文字起こしは1日${n}回まで（日本時間の午前9時に更新）。`,
+    waiting: "マイクの使用を許可してください。", recording: "録音中", held: "60秒で録音を停止しました。「文字起こし」を押して音声を送信してください。",
+    sending: "音声を文字にしています…", done: "下書きに追記しました。続けて録音するか、内容を編集して送信してください。",
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
     unavailable: "現在は文字で入力できます。", unsupported: "このブラウザでは文字で入力してください。",
     interrupted: "録音が中断されました。もう一度お試しください。", empty: "音声から文字を読み取れませんでした。",
@@ -14,8 +15,9 @@ export const voiceCopy = {
   en: {
     start: "Dictate", stop: "Stop and transcribe", transcribe: "Transcribe", discard: "Discard",
     hint: "Record up to 60 seconds at a time.",
-    waiting: "Allow microphone access to start.", recording: "Recording", held: "Recording stopped at 60 seconds. Select Transcribe to continue.",
-    sending: "Transcribing…", done: "Text added to your draft. Review it before sending.",
+    daily: (n: number) => `Up to ${n} transcription${n === 1 ? "" : "s"} per UTC day.`,
+    waiting: "Allow microphone access to start.", recording: "Recording", held: "Recording stopped at 60 seconds. Select Transcribe to send the audio.",
+    sending: "Transcribing…", done: "Added to your draft. Record more, or edit and send your question.",
     permission: "Check your browser’s microphone settings and try again.",
     unavailable: "You can type your question.", unsupported: "Please type your question in this browser.",
     interrupted: "Recording was interrupted. Please try again.", empty: "No speech could be transcribed.",
@@ -24,8 +26,9 @@ export const voiceCopy = {
   de: {
     start: "Diktieren", stop: "Stoppen und transkribieren", transcribe: "Transkribieren", discard: "Verwerfen",
     hint: "Bis zu 60 Sekunden pro Aufnahme.",
-    waiting: "Bitte den Mikrofonzugriff erlauben.", recording: "Aufnahme läuft", held: "Die Aufnahme wurde nach 60 Sekunden gestoppt. Zum Fortfahren bitte „Transkribieren“ wählen.",
-    sending: "Die Aufnahme wird transkribiert…", done: "Der Text wurde ergänzt. Bitte vor dem Senden prüfen.",
+    daily: (n: number) => `Bis zu ${n === 1 ? "eine Transkription" : n + " Transkriptionen"} pro Tag (UTC).`,
+    waiting: "Bitte den Mikrofonzugriff erlauben.", recording: "Aufnahme läuft", held: "Aufnahme nach 60 Sekunden gestoppt. Zum Senden der Aufnahme „Transkribieren“ wählen.",
+    sending: "Die Aufnahme wird transkribiert…", done: "Text im Entwurf ergänzt. Weiter diktieren oder die Frage bearbeiten und senden.",
     permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
     unavailable: "Die Frage kann eingetippt werden.", unsupported: "Bitte die Frage in diesem Browser eintippen.",
     interrupted: "Die Aufnahme wurde unterbrochen. Bitte erneut versuchen.", empty: "Es konnte keine Sprache transkribiert werden.",
@@ -66,6 +69,7 @@ async function pcmWave(recording: Blob) {
 
 type VoiceHooks = {
   getReadyTag(): string | null;
+  getDailyLimit(): number | null;
   getSessionTag(): string | null;
   refreshSession(): Promise<boolean>;
   onChange(): void;
@@ -106,8 +110,14 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     button.setAttribute("aria-pressed", String(phase === "recording"));
     root!.toggleAttribute("data-recording", phase === "recording");
     discard.hidden = !current || phase === "transcribing" || phase === "stopping";
-    const hint = hooks.getReadyTag() ? root!.dataset.voiceHint ?? labels.hint : root!.dataset.voiceUnavailable ?? labels.unavailable;
-    const text = message || (supported ? hint : labels.unsupported);
+    let text = message;
+    if (!text && supported && hooks.getReadyTag()) {
+      text = root!.dataset.voiceHint ?? labels.hint;
+      const limit = hooks.getDailyLimit();
+      if (limit !== null) text += (lang === "ja" ? "" : " ") + labels.daily(limit);
+    } else if (!text) {
+      text = supported ? root!.dataset.voiceUnavailable ?? labels.unavailable : labels.unsupported;
+    }
     if (text !== status.textContent) status.textContent = text;
   }
 

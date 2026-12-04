@@ -47,6 +47,7 @@ function setupConsultation() {
   let state: SessionState | "checking" | "signed_in_unavailable" = "checking";
   let signedIn = false;
   let voiceAvailable = false;
+  let voiceDailyLimit: number | null = null;
   let canReconnect = false;
   let sessionTag: string | null = null;
   let expiryTimer = 0;
@@ -60,6 +61,7 @@ function setupConsultation() {
   let latestReply: { row: HTMLElement; payload: QuestionPayload } | undefined;
   const voice = setupConsultationVoice(panel, {
     getReadyTag: () => panel.open && voiceAvailable && !busy && state === "ready" ? sessionTag : null,
+    getDailyLimit: () => voiceDailyLimit,
     getSessionTag: () => sessionTag,
     refreshSession: () => readSession(false, true),
     onChange: sync,
@@ -69,14 +71,24 @@ function setupConsultation() {
   const root = document.documentElement;
   new ResizeObserver(() => {
     root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    fitViewport();
   }).observe(header);
 
   function fitViewport() {
+    if (!panel!.open) return;
+    if (!mobile.matches) {
+      const bottom = `${Math.max(0, header.getBoundingClientRect().bottom)}px`;
+      if (panel!.style.getPropertyValue("--chat-header-bottom") !== bottom) {
+        panel!.style.setProperty("--chat-header-bottom", bottom);
+      }
+      return;
+    }
     const viewport = window.visualViewport;
-    if (!panel!.open || !viewport || !mobile.matches) return;
+    if (!viewport) return;
     panel!.style.setProperty("--chat-view-height", `${viewport.height}px`);
     panel!.style.setProperty("--chat-view-top", `${viewport.offsetTop}px`);
   }
+  window.addEventListener("scroll", fitViewport, { passive: true });
   window.visualViewport?.addEventListener("resize", fitViewport);
   window.visualViewport?.addEventListener("scroll", fitViewport);
 
@@ -169,11 +181,14 @@ function setupConsultation() {
         // A temporary session-store failure supplies no identity to compare.
         state = "unavailable";
         voiceAvailable = false;
+        voiceDailyLimit = null;
         return false;
       }
       if (sessionTag && sessionTag !== nextTag) resetConversation();
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
+      voiceDailyLimit = voiceAvailable && Number.isSafeInteger(result.voiceDailyLimit) && result.voiceDailyLimit >= 1
+        ? result.voiceDailyLimit : null;
       state = isSessionState(result?.state) && (result.state !== "ready" || nextTag) ? result.state : "unavailable";
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
       canReconnect = state === "unavailable" && result?.canReconnect === true && !!nextTag;
@@ -356,6 +371,7 @@ function setupConsultation() {
     clearTimeout(expiryTimer);
     sessionTag = null;
     voiceAvailable = false;
+    voiceDailyLimit = null;
     canReconnect = false;
     signedIn = false;
     state = "login_required";

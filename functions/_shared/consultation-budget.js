@@ -36,7 +36,7 @@ async function loadFundedGrant(env, audio = false) {
     return { state: 'unavailable' };
   }
   const grant = await db.prepare(`
-    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd
+    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd, daily_limit
     FROM consultation_grants WHERE starts_at <= unixepoch() AND expires_at > unixepoch() + ?
   `).bind(expiryMarginSeconds).first();
   if (!grant) {
@@ -66,8 +66,12 @@ async function loadFundedGrant(env, audio = false) {
 
 export async function getConsultationAvailability(env) {
   try {
-    const { state, voiceAvailable } = await loadFundedGrant(env);
-    return voiceAvailable ? { state, voiceAvailable } : { state };
+    const { state, voiceAvailable, grant } = await loadFundedGrant(env);
+    if (!voiceAvailable) return { state };
+    const limit = grant.daily_limit;
+    return Number.isSafeInteger(limit) && limit >= 1
+      ? { state, voiceAvailable, voiceDailyLimit: limit }
+      : { state, voiceAvailable };
   } catch (error) {
     console.warn('consultation-api', { stage: 'budget_status', reason: errorCategory(error) });
     return { state: 'unavailable' };

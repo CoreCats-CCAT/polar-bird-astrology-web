@@ -9,8 +9,8 @@
   box-shadow: -12px 10px 44px rgba(2, 25, 33, 0.14);
   color: var(--text-primary);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: calc(100dvh - var(--header-height, 5.3rem));
-  inset: var(--header-height, 5.3rem) 0 auto auto;
+  height: auto;
+  inset: var(--chat-header-bottom, var(--header-height, 5.3rem)) 0 0 auto;
   margin: 0;
   max-height: none;
   max-width: 100%;
