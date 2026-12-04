@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { isLang, languages, localizedPath, type Lang } from "../../lib/i18n";
+import { maxAudioSeconds } from "../../lib/consultation-limits.mjs";
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -8,6 +9,7 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang;
 if (!isLang(lang)) throw new Error(`Unsupported language: ${lang}`);
+const maxVoiceMinutes = Math.floor(maxAudioSeconds / 60);
 
 type Copy = {
   title: string;
@@ -32,7 +34,7 @@ const localizedCopy: Record<Lang, Copy> = {
       },
       {
         title: "音声入力を使うとき",
-        paragraphs: ["「停止して文字起こし」を押すと、音声をOpenAIの文字起こしAPIへ送ります。上限で自動停止した場合は「文字起こし」を押すと送ります。文字起こしは下書きとして入力欄に入り、確認・修正できます。質問として送るには、改めて「送信」を押します。"],
+        paragraphs: [`「音声入力」で録音を始め、「完了」で音声をOpenAIの文字起こしAPIへ送ります。録音がファイルサイズの上限（約${maxVoiceMinutes}分）に達すると、自動で送ります。録音中に「取消」を選ぶと録音を破棄します。文字起こしの結果は入力欄の下書きに追加されます。内容を確認・修正し、質問するときに「送信」を押してください。`],
       },
       {
         title: "CorePassでのログイン",
@@ -67,7 +69,7 @@ const localizedCopy: Record<Lang, Copy> = {
       },
       {
         title: "When you use voice input",
-        paragraphs: ["Select Stop and transcribe to send the audio to OpenAI’s transcription API. If recording stops at the time limit, select Transcribe to send the audio. The transcript appears as a draft you can review and edit. Select Send separately to submit your question."],
+        paragraphs: [`Select Dictate to start recording. Done sends the audio to OpenAI’s transcription API. When the recording reaches the file size limit (about ${maxVoiceMinutes} minutes), it is sent automatically. Cancel during recording to discard it. The transcript is added to your draft. Review or edit it, then select Send when you want to ask your question.`],
       },
       {
         title: "Signing in with CorePass",
@@ -102,7 +104,7 @@ const localizedCopy: Record<Lang, Copy> = {
       },
       {
         title: "Wenn Sie die Spracheingabe nutzen",
-        paragraphs: ["Mit „Stoppen und transkribieren“ senden Sie die Aufnahme an die Transkriptions-API von OpenAI. Stoppt die Aufnahme am Zeitlimit, senden Sie sie mit „Transkribieren“. Der Text erscheint als Entwurf im Eingabefeld. Dort können Sie ihn prüfen und bearbeiten. Mit „Senden“ übermitteln Sie Ihre Frage."],
+        paragraphs: [`Mit „Diktieren“ starten Sie die Aufnahme. Mit „Fertig“ senden Sie sie an die Transkriptions-API von OpenAI. Erreicht die Aufnahme die maximale Dateigröße (nach etwa ${maxVoiceMinutes} Minuten), wird sie automatisch gesendet. Mit „Abbrechen“ können Sie die laufende Aufnahme verwerfen. Der Text wird Ihrem Entwurf hinzugefügt. Prüfen oder bearbeiten Sie ihn und wählen Sie „Senden“, wenn Sie Ihre Frage stellen möchten.`],
       },
       {
         title: "Anmeldung mit CorePass",

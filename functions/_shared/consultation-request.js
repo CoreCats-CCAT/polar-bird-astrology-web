@@ -1,9 +1,13 @@
 import { getConsultationSession } from './consultation-auth.js';
 
 const statuses = {
-  invalid_request: 400, login_required: 401, verification_required: 403,
+  invalid_request: 400, input_too_long: 413, login_required: 401, verification_required: 403,
   limit_reached: 429, rate_limited: 429, unavailable: 503, error: 502, session_changed: 409,
 };
+
+export function validOperationId(id) {
+  return id === null || /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id);
+}
 
 export function reply(body) {
   return Response.json(body, {

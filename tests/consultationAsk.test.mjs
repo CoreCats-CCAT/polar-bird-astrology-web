@@ -6,7 +6,8 @@ import test from 'node:test';
 import { onRequest } from '../functions/api/consultation/ask.js';
 import { onRequest as transcribe } from '../functions/api/consultation/transcribe.js';
 import { onRequestGet as getSession } from '../functions/api/consultation/session.js';
-import { getConsultationAvailability } from '../functions/_shared/consultation-budget.js';
+import { getConsultationAvailability, reserveConsultation, settleAnswer } from '../functions/_shared/consultation-budget.js';
+import { audioSampleRate, maxAudioSeconds, maxQuestionBytes, maxRequestBytes, maxAudioWavBytes } from '../src/lib/consultation-limits.mjs';
 
 const origin = 'https://consultation.example';
 const token = 'x'.repeat(43);
@@ -14,7 +15,7 @@ const tokenHash = value => createHash('sha256').update(value).digest('base64url'
 const sessionTag = tokenHash('consultation-ui-generation-v1:' + tokenHash(token));
 const subject = 's'.repeat(43);
 const key = 'fixture-provider-key';
-const grantCost = 8704;
+const oneShortAnswerBudget = 20000;
 const message = { question: 'What stands out in the public reading?', locale: 'en', pagePath: '/en/', history: [] };
 
 function fixture(t) {
@@ -26,7 +27,7 @@ function fixture(t) {
   const now = Math.floor(Date.now() / 1000);
   db.prepare('INSERT INTO consultation_sessions VALUES (?, ?, ?, ?)').run(
     createHash('sha256').update(token).digest('base64url'), 'ready', subject, now + 3600);
-  function grant({ start = now - 60, end = now + 3600, budget = 10 * grantCost, daily = 3,
+  function grant({ start = now - 60, end = now + 3600, budget = 1_000_000, daily = 3,
     model = 'gpt-6-luna', card = 'standard-0.10-0.125-0.50' } = {}) {
     db.prepare(`INSERT INTO consultation_grants
       (starts_at, expires_at, budget_microusd, organization_id, project_id, model, rate_card, daily_limit)
@@ -40,9 +41,22 @@ function fixture(t) {
       asOf: '2020-01-01', statement: 'Synthetic reference.' }],
   };
   const env = {
-    CONSULTATION_DB: { prepare: sql => ({ bind: (...args) => ({
-      first: async () => db.prepare(sql).get(...args) ?? null,
-    }) }) },
+    CONSULTATION_DB: {
+      prepare: sql => ({ bind: (...args) => ({
+        first: async () => db.prepare(sql).get(...args) ?? null,
+        run: () => db.prepare(sql).run(...args),
+      }) }),
+      async batch(statements) {
+        db.exec('BEGIN');
+        try {
+          statements.forEach(stmt => stmt.run());
+          db.exec('COMMIT');
+        } catch (error) {
+          db.exec('ROLLBACK');
+          throw error;
+        }
+      },
+    },
     CONSULTATION_READINGS: { get: async () => JSON.stringify(pack) },
     CONSULTATION_ORIGIN: origin, CONSULTATION_AUTH_SECRET: 'f'.repeat(43),
     COREPASS_CLIENT_ID: 'fixture', COREPASS_CLIENT_SECRET: 'fixture',
@@ -68,7 +82,19 @@ function fixture(t) {
     }) });
   }
   const enableVoice = () => db.exec("UPDATE consultation_grants SET audio_rate_card = 'gpt-transcribe-0.0045-per-minute'");
-  return { ask, grant, reserved, env, db, provider, warn, pack, now, voice, enableVoice };
+  function maximumCharges() {
+    return provider.mock.calls.reduce((total, { arguments: [url, init] }) => {
+      if (url.endsWith('/audio/transcriptions')) return total +
+        4500 * Math.ceil((init.body.get('file').size - 44) / (32000 * 60));
+      const { instructions, input, model, max_output_tokens } = JSON.parse(init.body);
+      const tokens = Math.min(922000, Buffer.byteLength(JSON.stringify({ instructions, input })) + 8192 + 32 * input.length);
+      const inputRate = model === 'gpt-6.2-sol' ? 2.5 : 0.125;
+      const outputRate = model === 'gpt-6.2-sol' ? 10 : 0.5;
+      return total + Math.ceil(tokens * inputRate * (tokens > 272000 ? 2 : 1) +
+        max_output_tokens * outputRate * (tokens > 272000 ? 1.5 : 1));
+    }, 0);
+  }
+  return { ask, grant, reserved, env, db, provider, warn, pack, now, voice, enableVoice, maximumCharges };
 }
 
 function syntheticWav(samples = 16000) {
@@ -88,7 +114,7 @@ function syntheticWav(samples = 16000) {
   return bytes;
 }
 
-test('an explicit regeneration is funded once per intended action, within the question allowance', async t => {
+test('explicit regenerations pass the old daily count and are funded once per intended action', async t => {
   const f = fixture(t);
   f.grant({ daily: 3 });
   assert.ok((await (await f.ask()).json()).answer);
@@ -100,9 +126,9 @@ test('an explicit regeneration is funded once per intended action, within the qu
   assert.equal((await f.ask(message, headers)).status, 429);
   assert.equal(f.provider.mock.callCount(), 2);
   assert.ok((await (await f.ask(message, { 'X-Consultation-Regeneration': crypto.randomUUID() })).json()).answer);
-  assert.equal((await f.ask(message, { 'X-Consultation-Regeneration': crypto.randomUUID() })).status, 429);
-  assert.equal(f.provider.mock.callCount(), 3);
-  assert.equal(f.reserved(), 3 * grantCost);
+  assert.equal((await f.ask(message, { 'X-Consultation-Regeneration': crypto.randomUUID() })).status, 200);
+  assert.equal(f.provider.mock.callCount(), 4);
+  assert.equal(f.reserved(), f.maximumCharges());
 });
 
 test('dictation requires opt-in, a matching session, and validated PCM; its allowance preserves a full question', async t => {
@@ -111,10 +137,10 @@ test('dictation requires opt-in, a matching session, and validated PCM; its allo
   f.grant({ daily: 1 });
   assert.deepEqual(await (await f.voice(audio)).json(), { state: 'unavailable' });
   f.enableVoice();
-  assert.deepEqual(await getConsultationAvailability(f.env), { state: 'ready', voiceAvailable: true, voiceDailyLimit: 1 });
+  assert.deepEqual(await getConsultationAvailability(f.env), { state: 'ready', voiceAvailable: true });
   assert.equal((await f.voice(audio, { 'X-Consultation-Session': 'stale' })).status, 409);
   assert.equal((await f.voice(audio, { Cookie: '' })).status, 401);
-  assert.equal((await f.voice(syntheticWav(60 * 16000 + 1))).status, 400);
+  assert.equal((await f.voice(syntheticWav(Math.floor((maxAudioWavBytes - 44) / 2) + 1))).status, 400);
   const invalid = syntheticWav();
   invalid.writeUInt32LE(8000, 24);
   assert.equal((await f.voice(invalid)).status, 400);
@@ -133,23 +159,27 @@ test('dictation requires opt-in, a matching session, and validated PCM; its allo
     return Response.json({ text: 'Editable question.' });
   });
   assert.deepEqual(await (await f.voice(audio)).json(), { text: 'Editable question.' });
-  assert.deepEqual(await (await f.voice(syntheticWav())).json(), { state: 'rate_limited' });
+  for (const samples of [16000, 60 * 16000 + 1, Math.floor(maxAudioSeconds * audioSampleRate)]) {
+    f.provider.mock.mockImplementationOnce(async () => Response.json({ text: 'Editable question.' }));
+    assert.equal((await f.voice(syntheticWav(samples))).status, 200);
+  }
+  assert.equal(f.reserved(), (1 + 1 + 2 + 14) * 4500);
   assert.ok((await (await f.ask()).json()).answer);
-  assert.equal(f.reserved(), grantCost + 4500);
+  assert.equal(f.reserved(), f.maximumCharges());
 });
 
 test('audio retries and concurrent text share the same last dollars, including on unknown delivery', async t => {
   const f = fixture(t);
   const audio = syntheticWav();
-  f.grant({ budget: grantCost });
+  f.grant({ budget: oneShortAnswerBudget });
   f.enableVoice();
   f.provider.mock.mockImplementation(async () => { throw new DOMException('fixture-audio', 'TimeoutError'); });
   const results = await Promise.all([f.voice(audio), f.voice(audio), f.ask()].map(async p => (await p).json()));
   assert.equal(results.filter(result => result.state === 'unavailable').length, 1);
   assert.equal(f.provider.mock.callCount(), 1);
-  assert.ok([4500, grantCost].includes(f.reserved()));
+  assert.equal(f.reserved(), f.maximumCharges());
   f.db.exec('UPDATE consultation_grants SET budget_microusd = 200000');
-  if (f.reserved() === grantCost) await f.voice(audio);
+  if (f.reserved() !== 4500) await f.voice(audio);
   const calls = f.provider.mock.callCount();
   assert.deepEqual(await (await f.voice(audio)).json(), { state: 'rate_limited' });
   assert.equal(f.provider.mock.callCount(), calls);
@@ -157,12 +187,13 @@ test('audio retries and concurrent text share the same last dollars, including o
 
 test('approved input reaches standard Responses only after a funded reservation', async t => {
   const f = fixture(t);
-  f.grant({ budget: 184320, model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
-  const body = { ...message, history: [{ role: 'assistant', content: 'Earlier discussion.' }] };
+  f.grant({ budget: 4_000_000, model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
+  const body = { ...message, question: '星の意味は？'.repeat(20000),
+    history: [{ role: 'assistant', content: 'Earlier discussion. '.repeat(3000) }] };
   const response = await f.ask(body);
   assert.deepEqual(await response.json(), { answer: 'Synthetic answer.' });
   assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.equal(f.reserved(), 184320);
+  assert.equal(f.reserved(), f.maximumCharges());
   const [url, init] = f.provider.mock.calls[0].arguments;
   assert.equal(url, 'https://api.openai.com/v1/responses');
   assert.equal(init.redirect, 'manual');
@@ -171,12 +202,13 @@ test('approved input reaches standard Responses only after a funded reservation'
   assert.equal(init.headers['OpenAI-Project'], 'proj_fixture');
   const payload = JSON.parse(init.body);
   assert.equal(payload.model, 'gpt-6.2-sol');
-  assert.equal(payload.max_output_tokens, 2048);
+  assert.equal(payload.max_output_tokens, 32768);
+  assert.equal(payload.reasoning.effort, 'high');
   assert.equal(payload.store, false);
   assert.equal(payload.service_tier, 'default');
   assert.equal(payload.tools, undefined);
   assert.match(payload.instructions, /Synthetic cycle interpretation/);
-  assert.deepEqual(payload.input, [...body.history, { role: 'user', content: message.question }]);
+  assert.deepEqual(payload.input, [{ role: 'assistant', content: body.history[0].content.trim() }, { role: 'user', content: body.question }]);
   for (const value of [key, token, subject]) assert.ok(!init.body.includes(value));
   const ledger = JSON.stringify(f.db.prepare('SELECT * FROM consultation_reservations').all());
   for (const value of [key, token, subject, message.question, body.history[0].content, 'Synthetic answer.']) {
@@ -184,15 +216,70 @@ test('approved input reaches standard Responses only after a funded reservation'
   }
 });
 
+test('completed, verified usage returns only the unused charge without returning usage to the client', async t => {
+  const f = fixture(t);
+  f.grant({ model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
+  f.provider.mock.mockImplementationOnce(async () => Response.json({
+    status: 'completed', model: 'gpt-6.2-sol', service_tier: 'default',
+    usage: { input_tokens: 1000, output_tokens: 200, total_tokens: 1200 },
+    output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Settled answer.' }] }],
+  }));
+  assert.deepEqual(await (await f.ask()).json(), { answer: 'Settled answer.' });
+  assert.equal(f.reserved(), 4500);
+  assert.equal(f.db.prepare('SELECT cost_microusd FROM consultation_reservations').get().cost_microusd, 4500);
+  assert.equal((await f.ask()).status, 429);
+  assert.equal(f.provider.mock.callCount(), 1);
+});
+
+test('ceiling, long-context tariff, uncertain usage and repeated settlements preserve the budget', async t => {
+  const f = fixture(t);
+  f.grant({ budget: 10_000_000, model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
+  const reserve = await reserveConsultation(f.env, subject, message, { inputTokens: 2_000_000 });
+  assert.equal(f.reserved(), 922000 * 5 + 32768 * 15);
+  const usage = { input_tokens: 272001, output_tokens: 12000, total_tokens: 284001 };
+  const valid = { model: reserve.model, serviceTier: 'default', usage };
+  for (const result of [{}, { ...valid, serviceTier: 'priority' }, { ...valid, model: 'other-model' },
+    { ...valid, usage: { ...usage, total_tokens: 1 } }, { ...valid, usage: { input_tokens: 922001, output_tokens: 1, total_tokens: 922002 } }]) {
+    await settleAnswer(f.env, reserve, result);
+    assert.equal(f.reserved(), reserve.cost);
+  }
+  await Promise.all([settleAnswer(f.env, reserve, valid), settleAnswer(f.env, reserve, valid)]);
+  assert.equal(f.reserved(), 272001 * 5 + 12000 * 15);
+  assert.equal(f.provider.mock.callCount(), 0);
+});
+
+test('an intentional repeat can reuse the same question or recording while each operation stays idempotent', async t => {
+  const f = fixture(t);
+  f.grant({ daily: 1 });
+  f.enableVoice();
+  f.provider.mock.mockImplementation(async url => url.endsWith('/transcriptions') ?
+    Response.json({ text: 'Repeated recording.' }) : Response.json({
+      model: 'gpt-6-luna', status: 'completed', service_tier: 'default',
+      usage: { input_tokens: 800, output_tokens: 200, total_tokens: 1000 },
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Repeated answer.' }] }],
+    }));
+  const wav = syntheticWav();
+  for (const send of [headers => f.ask(message, headers), headers => f.voice(wav, headers)]) {
+    assert.equal((await send({ 'X-Consultation-Request': 'incorrect' })).status, 400);
+    const headers = { 'X-Consultation-Request': crypto.randomUUID() };
+    const parallel = await Promise.all([send(headers), send(headers)]);
+    assert.deepEqual(parallel.map(response => response.status).sort(), [200, 429]);
+    assert.equal((await send(headers)).status, 429);
+    assert.equal((await send({ 'X-Consultation-Request': crypto.randomUUID() })).status, 200);
+  }
+  assert.equal(f.reserved(), 2 * 200 + 2 * 4500);
+  assert.equal(f.provider.mock.callCount(), 4);
+});
+
 test('competing questions cannot spend the final reservation twice', async t => {
   const f = fixture(t);
-  f.grant({ budget: grantCost });
+  f.grant({ budget: oneShortAnswerBudget });
   const outcomes = await Promise.all(['first', 'second', 'third'].map(async question =>
     (await f.ask({ ...message, question })).json()));
   assert.equal(outcomes.filter(outcome => outcome.answer).length, 1);
   assert.equal(outcomes.filter(outcome => outcome.state === 'limit_reached').length, 2);
   assert.equal(f.provider.mock.callCount(), 1);
-  assert.equal(f.reserved(), grantCost);
+  assert.equal(f.reserved(), f.maximumCharges());
 });
 
 test('an open tab cannot send its previous conversation using another login', async t => {
@@ -229,15 +316,16 @@ test('an open tab cannot send its previous conversation using another login', as
   assert.equal(f.provider.mock.callCount(), 1);
 });
 
-test('retries and daily limits also hold with spare credit', async t => {
+test('retries remain blocked while subsequent questions use available credit', async t => {
   const f = fixture(t);
   f.grant({ daily: 2 });
   const outcomes = await Promise.all([f.ask(), f.ask()].map(async response => (await response).json()));
   assert.equal(outcomes.filter(outcome => outcome.answer).length, 1);
   assert.equal(outcomes.filter(outcome => outcome.state === 'rate_limited').length, 1);
   assert.ok((await (await f.ask({ ...message, question: 'Second question' })).json()).answer);
-  assert.deepEqual(await (await f.ask({ ...message, question: 'Third question' })).json(), { state: 'rate_limited' });
-  assert.equal(f.provider.mock.callCount(), 2);
+  assert.ok((await (await f.ask({ ...message, question: 'Third question' })).json()).answer);
+  assert.ok((await (await f.ask({ ...message, question: 'Fourth question' })).json()).answer);
+  assert.equal(f.provider.mock.callCount(), 4);
 });
 
 test('unconfirmed, expired, near expiry, future and mismatched grants fail closed', async t => {
@@ -290,17 +378,10 @@ test('availability reflects missing configuration and mid-cycle reductions witho
   f.grant();
   assert.deepEqual(await sessionState(), { state: 'ready', signedIn: true, sessionTag, sessionExpiresAt: f.now + 3600 });
   f.enableVoice();
-  assert.equal((await sessionState()).voiceDailyLimit, 3);
+  assert.equal((await sessionState()).voiceAvailable, true);
+  assert.equal(Object.hasOwn(await sessionState(), 'voiceDailyLimit'), false);
   f.db.exec('UPDATE consultation_grants SET daily_limit = 2');
-  assert.equal((await sessionState()).voiceDailyLimit, 2);
-  // A partial or incompatible data source can omit a valid count. Keep the
-  // earlier voice-availability response and avoid publishing a guessed limit.
-  for (const daily_limit of [undefined, 0]) {
-    const env = { ...f.env, CONSULTATION_DB: { prepare: sql => ({ bind: (...args) => ({
-      first: async () => ({ ...await f.env.CONSULTATION_DB.prepare(sql).bind(...args).first(), daily_limit }),
-    }) }) } };
-    assert.deepEqual(await getConsultationAvailability(env), { state: 'ready', voiceAvailable: true });
-  }
+  assert.equal(Object.hasOwn(await sessionState(), 'voiceDailyLimit'), false);
   assert.equal(f.provider.mock.callCount(), 0);
   assert.deepEqual(await getConsultationAvailability({ ...f.env, OPENAI_API_KEY: '' }), { state: 'unavailable' });
   assert.deepEqual(await getConsultationAvailability({ ...f.env, CONSULTATION_DB: null }), { state: 'unavailable' });
@@ -312,7 +393,7 @@ test('availability reflects missing configuration and mid-cycle reductions witho
   assert.deepEqual(await getConsultationAvailability(f.env), { state: 'limit_reached' });
   assert.deepEqual(await sessionState(), { state: 'limit_reached', signedIn: true, sessionTag, sessionExpiresAt: f.now + 3600 });
   assert.deepEqual(await (await f.ask({ ...message, question: 'After reduction?' })).json(), { state: 'limit_reached' });
-  assert.equal(f.reserved(), grantCost);
+  assert.equal(f.reserved(), f.maximumCharges());
   assert.equal(f.provider.mock.callCount(), 1);
 });
 
@@ -321,9 +402,9 @@ test('first-party origin, verified session, current coverage and UTF-8 bounds ar
   f.grant();
   assert.equal((await f.ask(message, { Origin: 'https://other.example' })).status, 400);
   assert.deepEqual(await (await f.ask(message, { Cookie: '' })).json(), { state: 'login_required' });
-  assert.equal((await f.ask({ ...message, question: '星'.repeat(801) })).status, 400);
+  assert.equal((await f.ask({ ...message, question: 'a'.repeat(maxQuestionBytes + 1) })).status, 413);
   assert.equal((await f.ask({ ...message, history: [{ role: 'system', content: 'Test' }] })).status, 400);
-  assert.equal((await f.ask({ ...message, extra: 'a'.repeat(33000) })).status, 400);
+  assert.deepEqual(await (await f.ask({ ...message, extra: 'a'.repeat(maxRequestBytes) })).json(), { state: 'input_too_long' });
   f.pack.cycles = [];
   assert.deepEqual(await (await f.ask()).json(), { state: 'unavailable' });
   f.db.exec("UPDATE consultation_sessions SET state = 'verification_required', subject = NULL");
@@ -342,7 +423,7 @@ test('unknown delivery and provider balance exhaustion consume their reservation
     error: { code: 'credit_balance_exhausted', message: message.question + key },
   }, { status: 429, headers: { 'x-request-id': 'req_fixture' } }));
   assert.deepEqual(await (await f.ask({ ...message, question: 'New question.' })).json(), { state: 'limit_reached' });
-  assert.equal(f.reserved(), 2 * grantCost);
+  assert.equal(f.reserved(), f.maximumCharges());
   const logs = JSON.stringify(f.warn.mock.calls.map(call => call.arguments));
   for (const safe of ['TimeoutError', 'provider_status', 'credit_balance_exhausted', 'req_fixture']) assert.ok(logs.includes(safe));
   for (const sensitive of [key, message.question, token, subject]) assert.ok(!logs.includes(sensitive));
@@ -362,7 +443,7 @@ test('provider spending limits are reported separately from temporary rate limit
     assert.deepEqual(await (await f.ask({ ...message, question: code })).json(), { state });
   }
   assert.equal(f.provider.mock.callCount(), 4);
-  assert.equal(f.reserved(), 4 * grantCost);
+  assert.equal(f.reserved(), f.maximumCharges());
 });
 
 test('unexpected storage and malformed provider failures remain distinguishable without raw diagnostics', async t => {
@@ -383,7 +464,7 @@ test('unexpected storage and malformed provider failures remain distinguishable 
     status: 200, headers: { 'x-request-id': 'req_fixture' },
   }));
   assert.deepEqual(await (await f.ask()).json(), { state: 'error' });
-  assert.equal(f.reserved(), grantCost);
+  assert.equal(f.reserved(), f.maximumCharges());
   const logs = JSON.stringify(f.warn.mock.calls.map(call => call.arguments));
   for (const safe of ['budget', 'SQLITE_IOERR', 'provider_output', 'SyntaxError', 'req_fixture']) assert.ok(logs.includes(safe));
   assert.ok(!logs.includes(diagnosticMarker));

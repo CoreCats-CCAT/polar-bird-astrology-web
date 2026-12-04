@@ -1,19 +1,26 @@
 import { errorCategory } from './consultation-ai.js';
+import { audioSampleRate, maxAudioSeconds, solMaxInputTokens } from '../../src/lib/consultation-limits.mjs';
 
 // Global Standard text pricing. The rate card must match the operator's grant.
 export const modelRates = new Map([
-  ['gpt-6-luna', { card: 'standard-0.10-0.125-0.50', maxInputRate: 0.125, outputRate: 0.5, outputLimit: 1024 }],
-  ['gpt-6.2-sol', { card: 'standard-2.00-2.50-10.00', maxInputRate: 2.5, outputRate: 10, outputLimit: 2048 }],
+  ['gpt-6-luna', { card: 'standard-0.10-0.125-0.50', maxInputRate: 0.125, outputRate: 0.5, inputCeiling: 1_050_000 }],
+  ['gpt-6.2-sol', { card: 'standard-2.00-2.50-10.00', maxInputRate: 2.5, outputRate: 10, inputCeiling: solMaxInputTokens }],
 ]);
 
-// One byte per token plus room for message framing and server instructions.
-// The actual serialized prompt must fit in 56 KiB. The long-context tariff cannot apply.
-const inputTokenCeiling = 65536;
+const outputLimit = 32768; // Includes hidden reasoning and the visible answer.
 const expiryMarginSeconds = 300;
 export const cycleCeilingMicrousd = 200_000_000;
 export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
-const audioCost = 4500; // Reserve a full minute for each validated recording of up to 60 seconds.
+const audioMinuteCost = 4500;
 const encoder = new TextEncoder();
+
+// USD per million tokens equals micro-USD per token. Charge all input at
+// the highest applicable 30-minute cache rate, without assuming a cache hit.
+function textCost(rates, input, output) {
+  const longContext = input > 272000;
+  return Math.ceil(input * rates.maxInputRate * (longContext ? 2 : 1) +
+    output * rates.outputRate * (longContext ? 1.5 : 1));
+}
 
 function hex(buffer) {
   return Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -29,14 +36,14 @@ async function receiptKeys(secret, subject, payload, audio) {
   return { actor: hex(actor), request: hex(request) };
 }
 
-async function loadFundedGrant(env, audio = false) {
+async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
   const db = env.CONSULTATION_DB;
   if (!db || typeof env.OPENAI_API_KEY !== 'string' || !env.OPENAI_API_KEY.trim()) {
     console.warn('consultation-api', { stage: 'provider_configuration' });
     return { state: 'unavailable' };
   }
   const grant = await db.prepare(`
-    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd, daily_limit
+    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd
     FROM consultation_grants WHERE starts_at <= unixepoch() AND expires_at > unixepoch() + ?
   `).bind(expiryMarginSeconds).first();
   if (!grant) {
@@ -56,32 +63,37 @@ async function loadFundedGrant(env, audio = false) {
     return { state: 'unavailable' };
   }
 
-  // USD per million tokens numerically equals micro-USD per token.
+  const audio = audioSamples !== undefined;
+  if (audio && (!Number.isSafeInteger(audioSamples) || audioSamples < 1 || audioSamples > audioSampleRate * maxAudioSeconds)) {
+    return { state: 'invalid_request' };
+  }
+  if (!Number.isSafeInteger(inputTokens) || inputTokens < 0) return { state: 'invalid_request' };
   if (audio && grant.audio_rate_card !== audioRateCard) return { state: 'unavailable' };
-  const cost = audio ? audioCost : Math.ceil(inputTokenCeiling * rates.maxInputRate + rates.outputLimit * rates.outputRate);
+  // A valid request cannot be billed for input beyond the model's input window.
+  const boundedInput = Math.min(inputTokens, rates.inputCeiling);
+  const cost = audio ? Math.ceil(audioSamples / (audioSampleRate * 60)) * audioMinuteCost :
+    textCost(rates, boundedInput, outputLimit);
   const remaining = grant.budget_microusd - grant.reserved_microusd;
   if (remaining < cost) return { state: 'limit_reached' };
-  return { state: 'ready', grant, rates, cost, voiceAvailable: grant.audio_rate_card === audioRateCard && remaining >= audioCost };
+  return { state: 'ready', grant, cost, boundedInput, voiceAvailable: grant.audio_rate_card === audioRateCard && remaining >= audioMinuteCost };
 }
 
 export async function getConsultationAvailability(env) {
   try {
-    const { state, voiceAvailable, grant } = await loadFundedGrant(env);
-    if (!voiceAvailable) return { state };
-    const limit = grant.daily_limit;
-    return Number.isSafeInteger(limit) && limit >= 1
-      ? { state, voiceAvailable, voiceDailyLimit: limit }
-      : { state, voiceAvailable };
+    const { state, voiceAvailable } = await loadFundedGrant(env);
+    return voiceAvailable ? { state, voiceAvailable } : { state };
   } catch (error) {
     console.warn('consultation-api', { stage: 'budget_status', reason: errorCategory(error) });
     return { state: 'unavailable' };
   }
 }
 
-export async function reserveConsultation(env, subject, payload, { audio = false } = {}) {
-  const funding = await loadFundedGrant(env, audio);
+export async function reserveConsultation(env, subject, payload, units) {
+  if (!units || (!units.inputTokens && !units.audioSamples)) return { state: 'invalid_request' };
+  const audio = units.audioSamples !== undefined;
+  const funding = await loadFundedGrant(env, units);
   if (funding.state !== 'ready') return { state: funding.state };
-  const { grant, rates, cost } = funding;
+  const { grant, cost } = funding;
   const db = env.CONSULTATION_DB;
   const keys = await receiptKeys(env.CONSULTATION_AUTH_SECRET, subject, payload, audio);
   // One SQLite write (including the charge trigger) serializes all allocators.
@@ -94,19 +106,52 @@ export async function reserveConsultation(env, subject, payload, { audio = false
       AND (? = 0 OR audio_rate_card = ?)
       AND budget_microusd BETWEEN 0 AND ? AND reserved_microusd BETWEEN 0 AND ?
       AND budget_microusd - reserved_microusd >= ?
-      AND (SELECT COUNT(*) FROM consultation_reservations
-           WHERE subject_key = ? AND created_at >= unixepoch('now','start of day')) < daily_limit
       AND NOT EXISTS (SELECT 1 FROM consultation_reservations
            WHERE subject_key = ? AND request_key = ? AND created_at >= unixepoch() - 86400)
-    RETURNING cost_microusd
+    RETURNING rowid AS id, cost_microusd
   `).bind(keys.actor, keys.request, cost, grant.starts_at, expiryMarginSeconds,
     grant.model, grant.rate_card, grant.organization_id, grant.project_id, Number(audio), audioRateCard,
     cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
-    keys.actor, keys.actor, keys.request).first();
+    keys.actor, keys.request).first();
   if (reserved?.cost_microusd !== cost) {
-    const current = await loadFundedGrant(env, audio);
+    const current = await loadFundedGrant(env, units);
     return { state: current.state === 'ready' ? 'rate_limited' : current.state };
   }
-  return { state: 'ready', model: audio ? 'gpt-transcribe' : grant.model, outputLimit: rates.outputLimit,
-    organization: grant.organization_id, project: grant.project_id, dispatchBefore: grant.expires_at - expiryMarginSeconds };
+  return { state: 'ready', model: audio ? 'gpt-transcribe' : grant.model, outputLimit,
+    grantStart: grant.starts_at, id: reserved.id, requestKey: keys.request, cost,
+    inputTokens: audio ? undefined : funding.boundedInput,
+    organization: grant.organization_id, project: grant.project_id, expiresAt: grant.expires_at,
+    dispatchBefore: grant.expires_at - expiryMarginSeconds };
+}
+
+export async function settleAnswer(env, reservation, result) {
+  if (result.model !== reservation.model || result.serviceTier !== 'default') {
+    console.warn('consultation-api', { stage: 'settlement', reason: 'unconfirmed_model_or_tier' });
+    return;
+  }
+  const input = result.usage?.input_tokens;
+  const output = result.usage?.output_tokens;
+  if (!Number.isSafeInteger(input) || input < 1 || input > reservation.inputTokens ||
+      !Number.isSafeInteger(output) || output < 1 || output > reservation.outputLimit ||
+      result.usage.total_tokens !== input + output) {
+    console.warn('consultation-api', { stage: 'settlement', reason: 'unconfirmed_usage' });
+    return;
+  }
+  const cost = textCost(modelRates.get(reservation.model), input, output);
+  if (cost >= reservation.cost) return;
+  const key = [reservation.id, reservation.requestKey, reservation.grantStart, reservation.cost];
+  const matches = 'rowid = ? AND request_key = ? AND grant_start = ? AND cost_microusd = ?';
+  const db = env.CONSULTATION_DB;
+  try {
+    // Both writes commit together. Only the original charge can release
+    // the surplus, even if settlement is retried after a lost database reply.
+    await db.batch([
+      db.prepare(`UPDATE consultation_grants SET reserved_microusd = reserved_microusd - ?
+        WHERE starts_at = ? AND EXISTS (SELECT 1 FROM consultation_reservations WHERE ${matches})`)
+        .bind(reservation.cost - cost, reservation.grantStart, ...key),
+      db.prepare(`UPDATE consultation_reservations SET cost_microusd = ? WHERE ${matches}`).bind(cost, ...key),
+    ]);
+  } catch (error) {
+    console.warn('consultation-api', { stage: 'settlement', reason: errorCategory(error) });
+  }
 }

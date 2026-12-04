@@ -1,11 +1,13 @@
 import { isLang } from "../lib/i18n";
+import { audioSampleRate, maxAudioSeconds } from "../lib/consultation-limits.mjs";
+
+const maxMinutes = Math.floor(maxAudioSeconds / 60);
 
 export const voiceCopy = {
   ja: {
-    start: "音声入力", stop: "停止して文字起こし", transcribe: "文字起こし", discard: "破棄",
-    hint: "録音は1回60秒まで。",
-    daily: (n: number) => `文字起こしは1日${n}回まで（日本時間の午前9時に更新）。`,
-    waiting: "マイクの使用を許可してください。", recording: "録音中", held: "60秒で録音を停止しました。「文字起こし」を押して音声を送信してください。",
+    start: "音声入力", stop: "完了", discard: "取消",
+    hint: `「完了」を押すか、録音が約${maxMinutes}分に達すると、音声をOpenAIへ送って文字起こしします。結果は下書きに追加します。`,
+    waiting: "マイクの使用を許可してください。", recording: "録音中",
     sending: "音声を文字にしています…", done: "下書きに追記しました。続けて録音するか、内容を編集して送信してください。",
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
     unavailable: "現在は文字で入力できます。", unsupported: "このブラウザでは文字で入力してください。",
@@ -13,10 +15,9 @@ export const voiceCopy = {
     error: "文字起こしができませんでした。", limit: "音声入力の利用上限に達しました。"
   },
   en: {
-    start: "Dictate", stop: "Stop and transcribe", transcribe: "Transcribe", discard: "Discard",
-    hint: "Record up to 60 seconds at a time.",
-    daily: (n: number) => `Up to ${n} transcription${n === 1 ? "" : "s"} per UTC day.`,
-    waiting: "Allow microphone access to start.", recording: "Recording", held: "Recording stopped at 60 seconds. Select Transcribe to send the audio.",
+    start: "Dictate", stop: "Done", discard: "Cancel",
+    hint: `Your audio is sent to OpenAI when you select Done or automatically after about ${maxMinutes} minutes. The transcript is added to your draft.`,
+    waiting: "Allow microphone access to start.", recording: "Recording",
     sending: "Transcribing…", done: "Added to your draft. Record more, or edit and send your question.",
     permission: "Check your browser’s microphone settings and try again.",
     unavailable: "You can type your question.", unsupported: "Please type your question in this browser.",
@@ -24,10 +25,9 @@ export const voiceCopy = {
     error: "The audio could not be transcribed.", limit: "The voice input limit has been reached."
   },
   de: {
-    start: "Diktieren", stop: "Stoppen und transkribieren", transcribe: "Transkribieren", discard: "Verwerfen",
-    hint: "Bis zu 60 Sekunden pro Aufnahme.",
-    daily: (n: number) => `Bis zu ${n === 1 ? "eine Transkription" : n + " Transkriptionen"} pro Tag (UTC).`,
-    waiting: "Bitte den Mikrofonzugriff erlauben.", recording: "Aufnahme läuft", held: "Aufnahme nach 60 Sekunden gestoppt. Zum Senden der Aufnahme „Transkribieren“ wählen.",
+    start: "Diktieren", stop: "Fertig", discard: "Abbrechen",
+    hint: `Mit „Fertig“ senden Sie die Aufnahme an OpenAI. Nach etwa ${maxMinutes} Minuten wird sie automatisch gesendet. Der Text wird Ihrem Entwurf hinzugefügt.`,
+    waiting: "Bitte den Mikrofonzugriff erlauben.", recording: "Aufnahme läuft",
     sending: "Die Aufnahme wird transkribiert…", done: "Text im Entwurf ergänzt. Weiter diktieren oder die Frage bearbeiten und senden.",
     permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
     unavailable: "Die Frage kann eingetippt werden.", unsupported: "Bitte die Frage in diesem Browser eintippen.",
@@ -36,16 +36,13 @@ export const voiceCopy = {
   }
 } as const;
 
-const rate = 16000;
-const maxSeconds = 60;
-
 // decodeAudioData resamples to the OfflineAudioContext's rate, including input
 // from devices which do not support a native 16 kHz recording rate.
 async function pcmWave(recording: Blob) {
-  const decoder = new OfflineAudioContext(1, 1, rate);
+  const decoder = new OfflineAudioContext(1, 1, audioSampleRate);
   const audio = await decoder.decodeAudioData(await recording.arrayBuffer());
-  const frames = Math.min(audio.length, maxSeconds * rate);
-  if (!frames || !audio.numberOfChannels || audio.sampleRate !== rate) throw new Error("audio_format");
+  const frames = Math.min(audio.length, maxAudioSeconds * audioSampleRate);
+  if (!frames || !audio.numberOfChannels || audio.sampleRate !== audioSampleRate) throw new Error("audio_format");
   const samples = new ArrayBuffer(44 + 2 * frames);
   const view = new DataView(samples);
   function marker(offset: number, value: string) {
@@ -54,7 +51,7 @@ async function pcmWave(recording: Blob) {
   marker(0, "RIFF"); view.setUint32(4, samples.byteLength - 8, true);
   marker(8, "WAVE"); marker(12, "fmt "); view.setUint32(16, 16, true);
   view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-  view.setUint32(24, rate, true); view.setUint32(28, 2 * rate, true);
+  view.setUint32(24, audioSampleRate, true); view.setUint32(28, 2 * audioSampleRate, true);
   view.setUint16(32, 2, true); view.setUint16(34, 16, true);
   marker(36, "data"); view.setUint32(40, frames * 2, true);
   const channels = Array.from({ length: audio.numberOfChannels }, (_, n) => audio.getChannelData(n));
@@ -69,19 +66,19 @@ async function pcmWave(recording: Blob) {
 
 type VoiceHooks = {
   getReadyTag(): string | null;
-  getDailyLimit(): number | null;
   getSessionTag(): string | null;
   refreshSession(): Promise<boolean>;
   onChange(): void;
 };
 type Recording = {
   tag: string;
-  phase: "permission" | "recording" | "stopping" | "held" | "transcribing";
+  phase: "permission" | "recording" | "stopping" | "transcribing";
   chunks: Blob[];
   abort: AbortController;
   stream?: MediaStream;
   recorder?: MediaRecorder;
   timer?: number;
+  clock?: number;
   frame?: number;
   audio?: AudioContext;
 };
@@ -96,6 +93,9 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
   const label = root.querySelector<HTMLElement>("[data-voice-label]")!;
   const discard = root.querySelector<HTMLButtonElement>("[data-voice-cancel]")!;
   const wave = root.querySelector<SVGPolylineElement>("[data-voice-wave]")!;
+  const duration = root.querySelector<HTMLElement>("[data-voice-duration]")!;
+  const hint = root.querySelector<HTMLElement>("[data-voice-guidance]")!;
+  if (root.dataset.voiceHint) hint.textContent = root.dataset.voiceHint;
   const status = root.querySelector<HTMLElement>(".voice-status")!;
   const supported = !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder === "function" &&
     typeof OfflineAudioContext === "function";
@@ -106,16 +106,13 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     const phase = current?.phase;
     button.disabled = !supported || !panel.open || !hooks.getReadyTag() ||
       phase === "permission" || phase === "stopping" || phase === "transcribing";
-    label.textContent = phase === "recording" ? labels.stop : phase === "held" ? labels.transcribe : labels.start;
-    button.setAttribute("aria-pressed", String(phase === "recording"));
+    button.hidden = phase === "stopping" || phase === "transcribing";
+    label.textContent = phase === "recording" ? labels.stop : labels.start;
     root!.toggleAttribute("data-recording", phase === "recording");
-    discard.hidden = !current || phase === "transcribing" || phase === "stopping";
+    discard.hidden = !current;
+    hint.hidden = !!current || !supported || !hooks.getReadyTag();
     let text = message;
-    if (!text && supported && hooks.getReadyTag()) {
-      text = root!.dataset.voiceHint ?? labels.hint;
-      const limit = hooks.getDailyLimit();
-      if (limit !== null) text += (lang === "ja" ? "" : " ") + labels.daily(limit);
-    } else if (!text) {
+    if (!text && hint.hidden && !question.readOnly) {
       text = supported ? root!.dataset.voiceUnavailable ?? labels.unavailable : labels.unsupported;
     }
     if (text !== status.textContent) status.textContent = text;
@@ -123,6 +120,7 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
 
   function releaseMicrophone(take: Recording) {
     clearTimeout(take.timer);
+    clearInterval(take.clock);
     if (take.frame !== undefined) cancelAnimationFrame(take.frame);
     root!.removeAttribute("data-wave");
     if (take.audio && take.audio.state !== "closed") void take.audio.close().catch(() => {});
@@ -171,7 +169,8 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
   }
 
   async function transcribe(take: Recording) {
-    if (current !== take || !panel.open || document.hidden || hooks.getReadyTag() !== take.tag) return finish();
+    if (current !== take) return;
+    if (!panel.open || document.hidden || hooks.getReadyTag() !== take.tag) return finish();
     take.phase = "transcribing";
     message = labels.sending;
     refresh();
@@ -185,8 +184,8 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
       }
       if (current !== take || !panel.open || document.hidden) return;
       const result = await fetch("/api/consultation/transcribe?locale=" + lang, {
-        method: "POST", headers: { "Content-Type": "audio/wav", "X-Consultation-Session": take.tag },
-        body: wav, signal: AbortSignal.any([take.abort.signal, AbortSignal.timeout(120000)])
+        method: "POST", headers: { "Content-Type": "audio/wav", "X-Consultation-Session": take.tag, "X-Consultation-Request": crypto.randomUUID() },
+        body: wav, signal: take.abort.signal
       });
       const data = await result.json();
       if (current !== take) return;
@@ -205,20 +204,16 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     }
   }
 
-  function stop(take: Recording, send: boolean) {
+  function stop(take: Recording) {
     if (current !== take || take.phase !== "recording") return;
     const recorder = take.recorder;
     if (!recorder || recorder.state !== "recording" || !take.stream?.active) return finish(labels.interrupted);
     take.phase = "stopping";
+    message = labels.sending;
     recorder.addEventListener("stop", () => {
       if (current !== take) return;
       if (!take.chunks.length) return finish(labels.empty);
-      if (send) void transcribe(take);
-      else {
-        take.phase = "held";
-        message = labels.held;
-        refresh();
-      }
+      void transcribe(take);
     }, { once: true });
     recorder.stop();
     releaseMicrophone(take);
@@ -250,7 +245,13 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
       recorder.start();
       take.phase = "recording";
       message = labels.recording;
-      take.timer = window.setTimeout(() => stop(take, false), maxSeconds * 1000);
+      const startedAt = performance.now();
+      duration.textContent = "0:00";
+      take.clock = window.setInterval(() => {
+        const seconds = Math.floor((performance.now() - startedAt) / 1000);
+        duration.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      }, 1000);
+      take.timer = window.setTimeout(() => stop(take), maxAudioSeconds * 1000);
       drawWave(take, stream);
       refresh();
     } catch (error) {
@@ -262,8 +263,7 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     const tag = hooks.getReadyTag();
     if (!event.isTrusted || !tag || !panel.open || document.hidden || button.disabled) return;
     if (!current) void start(tag);
-    else if (current.phase === "recording") stop(current, true);
-    else if (current.phase === "held") void transcribe(current);
+    else if (current.phase === "recording") stop(current);
   });
   discard.addEventListener("click", () => finish());
   document.addEventListener("visibilitychange", () => { if (document.hidden && current) finish(); });

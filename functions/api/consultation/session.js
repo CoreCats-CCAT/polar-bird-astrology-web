@@ -11,9 +11,6 @@ export async function onRequestGet({ request, env }) {
   const availability = env.CONSULTATION_READINGS
     ? await getConsultationAvailability(env)
     : { state: 'unavailable' };
-  if (availability.voiceAvailable) {
-    details.voiceAvailable = true;
-    details.voiceDailyLimit = availability.voiceDailyLimit;
-  }
+  if (availability.voiceAvailable) details.voiceAvailable = true;
   return authResponse(availability.state, 200, { ...details, signedIn: true });
 }

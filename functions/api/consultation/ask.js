@@ -1,11 +1,10 @@
 import { errorCategory, generateAnswer } from '../../_shared/consultation-ai.js';
-import { reserveConsultation } from '../../_shared/consultation-budget.js';
-import { postSession, readBoundedBody, reply } from '../../_shared/consultation-request.js';
+import { reserveConsultation, settleAnswer } from '../../_shared/consultation-budget.js';
+import { postSession, readBoundedBody, reply, validOperationId } from '../../_shared/consultation-request.js';
 import { getConsultationReading } from '../../_shared/consultation-reading.js';
+import { maxQuestionBytes, maxRequestBytes, maxPromptBytes } from '../../../src/lib/consultation-limits.mjs';
 
 const encoder = new TextEncoder();
-const requestByteLimit = 32768;
-const promptByteLimit = 56 * 1024;
 
 function limitedText(value, maxBytes) {
   return typeof value === 'string' && value.trim() !== '' && encoder.encode(value).length <= maxBytes;
@@ -13,16 +12,17 @@ function limitedText(value, maxBytes) {
 
 async function readPayload(request) {
   try {
-    const bytes = await readBoundedBody(request, requestByteLimit);
-    if (!bytes) return null;
+    const bytes = await readBoundedBody(request, maxRequestBytes);
+    if (!bytes) return request.body ? { state: 'input_too_long' } : null;
     const { question, history, pagePath, locale } = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-    if (!limitedText(question, 2400) || !['en', 'ja', 'de'].includes(locale) ||
+    if (typeof question !== 'string' || !question.trim() || !['en', 'ja', 'de'].includes(locale) ||
         !limitedText(pagePath, 384) || !/^\/(?!\/)[\w/%.-]*$/.test(pagePath) ||
-        !Array.isArray(history) || history.length > 6) return null;
+        !Array.isArray(history)) return null;
+    if (encoder.encode(question).length > maxQuestionBytes) return { state: 'input_too_long' };
     const messages = [];
-    for (const turn of history) {
+    for (const turn of history.slice(-6)) {
       if (!turn || !['user', 'assistant'].includes(turn.role) ||
-          !limitedText(turn.content, turn.role === 'user' ? 2400 : 8192)) return null;
+          !limitedText(turn.content, maxRequestBytes)) return null;
       messages.push({ role: turn.role, content: turn.content.trim() });
     }
     return { question: question.trim(), locale, pagePath, history: messages };
@@ -38,8 +38,10 @@ export async function onRequest({ request, env }) {
     if (session.state !== 'ready') return reply(session);
     stage = 'input';
     const payload = await readPayload(request);
+    if (payload?.state) return reply(payload);
     const regeneration = request.headers.get('X-Consultation-Regeneration');
-    if (!payload || (regeneration !== null && !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(regeneration))) {
+    const submission = request.headers.get('X-Consultation-Request');
+    if (!payload || !validOperationId(regeneration) || !validOperationId(submission)) {
       return reply({ state: 'invalid_request' });
     }
     stage = 'reading';
@@ -55,15 +57,23 @@ export async function onRequest({ request, env }) {
       ].join('\n\n'),
       input: [...payload.history, { role: 'user', content: payload.question }],
     };
-    if (encoder.encode(JSON.stringify(prompt)).length > promptByteLimit) return reply({ state: 'invalid_request' });
+    const bytes = encoder.encode(JSON.stringify(prompt)).length;
+    if (bytes > maxPromptBytes) return reply({ state: 'input_too_long' });
+    // Byte-level tokenization needs at most one token per UTF-8 byte.
+    // Allow additional room for model framing, including each message boundary.
+    const inputTokens = bytes + 8192 + 32 * prompt.input.length;
     stage = 'budget';
-    const retryIdentity = regeneration ? { regeneration: regeneration.toLowerCase() } : payload;
-    const reservation = await reserveConsultation(env, session.subject, retryIdentity);
+    let retryIdentity = payload;
+    if (regeneration) retryIdentity = { regeneration: regeneration.toLowerCase() };
+    else if (submission) retryIdentity = { submission: submission.toLowerCase() };
+    const reservation = await reserveConsultation(env, session.subject, retryIdentity, { inputTokens });
     if (reservation.state !== 'ready') return reply(reservation);
     stage = 'provider';
-    // Do not retry or release reservations: a timeout or lost response can still be billable.
+    // Keep the reservation until a complete response confirms the billable usage.
     const result = await generateAnswer(reservation, env, prompt);
-    return reply(result);
+    if (result.state) return reply({ state: result.state });
+    await settleAnswer(env, reservation, result);
+    return reply({ answer: result.answer });
   } catch (error) {
     console.warn('consultation-api', { stage, reason: errorCategory(error) });
     return reply({ state: 'unavailable' });

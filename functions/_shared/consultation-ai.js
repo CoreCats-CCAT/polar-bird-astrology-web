@@ -1,4 +1,5 @@
-const providerDeadlineMs = 45000;
+const consultationReasoningEffort = 'high';
+const providerDeadlineMs = 10 * 60 * 1000;
 const spendingLimits = new Set([
   'credit_balance_exhausted', 'insufficient_quota', 'organization_spend_limit_exceeded',
   'project_spend_limit_exceeded', 'api_key_spend_limit_exceeded',
@@ -24,7 +25,9 @@ function responseId(response) {
 }
 
 async function providerJson(reservation, env, endpoint, payload) {
-  if (Math.floor(Date.now() / 1000) >= reservation.dispatchBefore) return { state: 'unavailable' };
+  const now = Date.now();
+  if (now >= reservation.dispatchBefore * 1000) return { state: 'unavailable' };
+  const timeout = Math.min(providerDeadlineMs, reservation.expiresAt * 1000 - now);
   const multipart = payload instanceof FormData;
   const headers = { Authorization: `Bearer ${env.OPENAI_API_KEY}`,
     'OpenAI-Organization': reservation.organization, 'OpenAI-Project': reservation.project };
@@ -32,19 +35,20 @@ async function providerJson(reservation, env, endpoint, payload) {
   const response = await fetch('https://api.openai.com/v1/' + endpoint, {
     method: 'POST',
     redirect: 'manual',
-    signal: AbortSignal.timeout(providerDeadlineMs),
+    signal: AbortSignal.timeout(timeout),
     headers,
     body: multipart ? payload : JSON.stringify(payload),
   });
   const id = responseId(response);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    const known = ['rate_limit_exceeded',
+    const known = ['rate_limit_exceeded', 'context_length_exceeded',
       'model_not_found', 'invalid_api_key', 'invalid_value', 'unsupported_parameter', 'server_error'];
     const reported = error?.error?.code;
     const code = spendingLimits.has(reported) || known.includes(reported) ? reported : 'unclassified';
     console.warn('consultation-api', { stage: 'provider_status', endpoint, status: response.status, code, id });
     if (spendingLimits.has(code)) return { state: 'limit_reached' };
+    if (endpoint === 'responses' && code === 'context_length_exceeded') return { state: 'input_too_long' };
     return { state: response.status === 429 ? 'rate_limited' : 'unavailable' };
   }
   try {
@@ -73,7 +77,8 @@ export async function transcribeAudio(reservation, env, bytes, locale) {
 export async function generateAnswer(reservation, env, prompt) {
   const result = await providerJson(reservation, env, 'responses', {
     model: reservation.model, ...prompt, store: false, service_tier: 'default',
-    prompt_cache_options: { mode: 'explicit', ttl: '30m' }, reasoning: { effort: 'low' },
+    prompt_cache_options: { mode: 'explicit', ttl: '30m' },
+    reasoning: { effort: reservation.model === 'gpt-6.2-sol' ? consultationReasoningEffort : 'low' },
     max_output_tokens: reservation.outputLimit,
   });
   if (result.state) return result;
@@ -89,5 +94,5 @@ export async function generateAnswer(reservation, env, prompt) {
       reason: ['max_output_tokens', 'content_filter'].includes(reason) ? reason : 'missing_completed_answer' });
     return { state: 'error' };
   }
-  return { answer };
+  return { answer, usage: body.usage, model: body.model, serviceTier: body.service_tier };
 }

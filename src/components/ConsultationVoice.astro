@@ -5,23 +5,25 @@ import { voiceCopy } from "../scripts/consultationVoice";
 const { lang } = Astro.props as { lang: Lang };
 const copy = voiceCopy[lang];
 ---
-<div class="consultation-voice" data-voice data-lang={lang} data-voice-hint={copy.hint}>
+<div class="consultation-voice" data-voice data-lang={lang}>
   <div class="voice-controls">
-    <button type="button" data-voice-record aria-pressed="false" aria-describedby="consultation-voice-status" disabled>
+    <button type="button" data-voice-record aria-describedby="consultation-voice-guidance consultation-voice-status" disabled>
       <svg class="voice-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/>
       </svg>
-      <svg class="voice-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="6" y="6" width="12" height="12" rx="2"/>
+      <svg class="voice-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 12 4 4L19 6"/>
       </svg>
       <span data-voice-label>{copy.start}</span>
     </button>
     <svg class="voice-wave" viewBox="0 0 64 18" aria-hidden="true">
       <polyline data-voice-wave points="0,9 64,9" fill="none" stroke="currentColor" stroke-width="1.5"/>
     </svg>
+    <span class="voice-duration" data-voice-duration aria-hidden="true"></span>
     <button type="button" class="voice-cancel" data-voice-cancel hidden>{copy.discard}</button>
   </div>
   <span id="consultation-voice-status" class="voice-status" role="status" aria-live="polite"></span>
+  <span id="consultation-voice-guidance" class="voice-guidance" data-voice-guidance hidden>{copy.hint}</span>
 </div>
 
 <style>
@@ -34,12 +36,17 @@ const copy = voiceCopy[lang];
     height: auto; min-height: 2.75rem; min-width: 2.75rem; padding: .25rem .35rem; width: auto;
   }
   .consultation-voice button:disabled { cursor: default; opacity: .55; }
-  .consultation-voice button[hidden], .voice-stop, .voice-wave { display: none; }
+  .consultation-voice [hidden], .voice-stop, .voice-wave, .voice-duration { display: none; }
   .voice-mic, .voice-stop { flex: 0 0 1.15rem; height: 1.15rem; width: 1.15rem; }
-  .consultation-voice[data-recording] .voice-stop, .consultation-voice[data-wave] .voice-wave { display: block; }
+  .consultation-voice[data-recording] .voice-stop, .consultation-voice[data-wave] .voice-wave,
+  .consultation-voice[data-recording] .voice-duration { display: block; }
   .consultation-voice[data-recording] .voice-mic { display: none; }
-  .voice-controls .voice-wave { color: var(--pb-teal); height: 1.1rem; width: 3.25rem; }
+  .consultation-voice[data-recording] [data-voice-record] {
+    background: var(--button-primary-bg); border-radius: 1.5rem; color: var(--button-primary-text); padding-inline: .75rem;
+  }
+  .voice-controls .voice-wave { color: var(--pb-teal); height: 1.1rem; width: 2.5rem; }
+  .voice-duration { color: var(--text-primary); font-size: .82rem; font-variant-numeric: tabular-nums; }
   .voice-controls .voice-cancel { color: var(--text-muted); font-weight: 400; text-decoration: underline; }
-  .voice-status { color: var(--text-secondary); display: block; font-size: .73rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .voice-status, .voice-guidance { color: var(--text-secondary); display: block; font-size: .76rem; line-height: 1.45; overflow-wrap: anywhere; }
   .voice-status:empty { display: none; }
 </style>

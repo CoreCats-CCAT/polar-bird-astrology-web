@@ -1,4 +1,5 @@
 import { consultationCopy } from "../lib/consultationCopy";
+import { maxQuestionBytes, maxRequestBytes } from "../lib/consultation-limits.mjs";
 import { isLang } from "../lib/i18n";
 import { setupConsultationVoice } from "./consultationVoice";
 import { renderConsultationAnswer } from "./consultationAnswer";
@@ -47,7 +48,6 @@ function setupConsultation() {
   let state: SessionState | "checking" | "signed_in_unavailable" = "checking";
   let signedIn = false;
   let voiceAvailable = false;
-  let voiceDailyLimit: number | null = null;
   let canReconnect = false;
   let sessionTag: string | null = null;
   let expiryTimer = 0;
@@ -61,7 +61,6 @@ function setupConsultation() {
   let latestReply: { row: HTMLElement; payload: QuestionPayload } | undefined;
   const voice = setupConsultationVoice(panel, {
     getReadyTag: () => panel.open && voiceAvailable && !busy && state === "ready" ? sessionTag : null,
-    getDailyLimit: () => voiceDailyLimit,
     getSessionTag: () => sessionTag,
     refreshSession: () => readSession(false, true),
     onChange: sync,
@@ -99,12 +98,13 @@ function setupConsultation() {
   }
 
   function sync() {
-    const tooLong = encoder.encode(question.value.trim()).length > 2400;
+    const draft = question.value.trim();
+    const tooLong = draft.length > maxQuestionBytes / 3 && encoder.encode(draft).length > maxQuestionBytes;
     const canAsk = !busy && !voice.busy && state === "ready" && !!sessionTag;
-    send.disabled = !canAsk || tooLong || !question.value.trim();
+    send.disabled = !canAsk || tooLong || !draft;
     regenerate.disabled = !canAsk;
     for (const button of suggestions) button.disabled = busy || voice.busy;
-    question.readOnly = busy || voice.busy;
+    question.readOnly = busy;
     question.setAttribute("aria-invalid", String(tooLong));
     login.hidden = state !== "login_required" && state !== "verification_required" && !canReconnect;
     logout.hidden = !signedIn && !canReconnect;
@@ -181,14 +181,11 @@ function setupConsultation() {
         // A temporary session-store failure supplies no identity to compare.
         state = "unavailable";
         voiceAvailable = false;
-        voiceDailyLimit = null;
         return false;
       }
       if (sessionTag && sessionTag !== nextTag) resetConversation();
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
-      voiceDailyLimit = voiceAvailable && Number.isSafeInteger(result.voiceDailyLimit) && result.voiceDailyLimit >= 1
-        ? result.voiceDailyLimit : null;
       state = isSessionState(result?.state) && (result.state !== "ready" || nextTag) ? result.state : "unavailable";
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
       canReconnect = state === "unavailable" && result?.canReconnect === true && !!nextTag;
@@ -281,11 +278,8 @@ function setupConsultation() {
 
   function makePayload(content: string): QuestionPayload {
     const previous = history.slice(-6);
-    while (previous.some((m) => encoder.encode(m.content).length > (m.role === "assistant" ? 8192 : 2400))) {
-      previous.splice(0, 2);
-    }
     const payload = { question: content, locale: lang, pagePath: location.pathname, history: previous };
-    while (previous.length && encoder.encode(JSON.stringify(payload)).length > 32768) previous.splice(0, 2);
+    while (previous.length && encoder.encode(JSON.stringify(payload)).length > maxRequestBytes) previous.splice(0, 2);
     return payload;
   }
 
@@ -306,10 +300,10 @@ function setupConsultation() {
     request = controller;
     try {
       const headers = new Headers({ "Content-Type": "application/json", "X-Consultation-Session": submissionTag });
-      if (target) headers.set("X-Consultation-Regeneration", crypto.randomUUID());
+      headers.set(target ? "X-Consultation-Regeneration" : "X-Consultation-Request", crypto.randomUUID());
       const response = await fetch(`${endpoint}/ask`, {
         method: "POST", headers,
-        body: JSON.stringify(payload), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(120000)])
+        body: JSON.stringify(payload), signal: controller.signal
       });
       const result = await response.json();
       if (controller.signal.aborted) return;
@@ -321,7 +315,7 @@ function setupConsultation() {
       }
       if (!response.ok || typeof result?.answer !== "string" || !result.answer.trim()) {
         if (isSessionState(result?.state) && result.state !== "ready") state = result.state;
-        throw new Error(result?.state === "rate_limited" ? "rate_limited" : "error");
+        throw new Error(["input_too_long", "rate_limited"].includes(result?.state) ? result.state : "error");
       }
       // The account can change while the provider is answering in another tab.
       let checked = await readSession(false, true);
@@ -349,7 +343,12 @@ function setupConsultation() {
         if (!history.length) resetConversation();
         question.value = current.content;
       }
-      notice = state !== "ready" ? "" : error instanceof Error && error.message === "rate_limited" ? copy.rate_limited : copy.error;
+      if (state === "ready") {
+        const reason = error instanceof Error ? error.message : "";
+        notice = reason === "input_too_long" ? copy.tooLong : reason === "rate_limited" ? copy.rate_limited : copy.error;
+      } else {
+        notice = "";
+      }
       setBird("idle");
     } finally {
       if (request === controller) {
@@ -371,7 +370,6 @@ function setupConsultation() {
     clearTimeout(expiryTimer);
     sessionTag = null;
     voiceAvailable = false;
-    voiceDailyLimit = null;
     canReconnect = false;
     signedIn = false;
     state = "login_required";
