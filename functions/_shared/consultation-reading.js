@@ -5,7 +5,7 @@ const encoder = new TextEncoder();
 const instructions = [
   "Answer in the reader's locale as an independent astrologer speaking to someone following Core Blockchain (XCB).",
   "For a timing question, lead with the supported window and explain which chart contacts or phase give it meaning. Describe what a community member could observe if something is shared.",
-  "Use currentCycle for present timing. selectedReport refers only to the article being read and its stated period. Do not apply an XCB chart to another subject.",
+  "Use currentCycle for present timing. When currentCycle is null, explain the gap for questions about the present. Describe the dates of upcomingCycle as future in the reader's language. selectedReport refers only to the article being read and its stated period. Do not apply an XCB chart to another subject.",
   "Keep dates in UTC unless converting them explicitly. Match the precision of the evidence. Outside the supplied coverage, say which period can be read.",
   "Differentiate an astrological interpretation from an actual announcement. For claims about real-world project activity, use the relevant dated officialSources statements and cite their URLs. Absence of a statement does not establish that nothing happened.",
   "Do not infer a product schedule, promise a market outcome, give trading advice, or substitute the unrelated Core DAO project."
@@ -15,31 +15,32 @@ function hasText(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-// The runtime clock reports milliseconds. A finer boundary first takes
-// effect on the first observable millisecond at or after that instant.
-function boundaryMillis(value) {
+// Fixed-width UTC timestamps sort chronologically at the precision of the evidence.
+function utcInstant(value) {
   const match = typeof value === "string" &&
     /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?Z$/.exec(value);
-  if (!match) return NaN;
+  if (!match) return null;
   const seconds = Date.parse(match[1] + "Z");
-  if (!Number.isFinite(seconds) || new Date(seconds).toISOString().slice(0, 19) !== match[1]) return NaN;
-  const nanoseconds = Number((match[2] ?? "").padEnd(9, "0"));
-  return seconds + Math.ceil(nanoseconds / 1e6);
+  if (!Number.isFinite(seconds) || new Date(seconds).toISOString().slice(0, 19) !== match[1]) return null;
+  return match[1] + "." + (match[2] ?? "").padEnd(9, "0") + "Z";
 }
 
-function currentCycle(cycles, now) {
+function selectCycle(cycles, now) {
   if (!Array.isArray(cycles)) return null;
-  let current = null;
+  const periods = [];
   for (const cycle of cycles) {
-    const start = boundaryMillis(cycle?.startsAt);
-    const end = boundaryMillis(cycle?.endsAt);
-    if (!(start < end) || !hasText(cycle.reading)) return null;
-    if (start <= now && now < end) {
-      if (current) return null;
-      current = { startsAt: cycle.startsAt, endsAt: cycle.endsAt, reading: cycle.reading };
-    }
+    const start = utcInstant(cycle?.startsAt);
+    const end = utcInstant(cycle?.endsAt);
+    if (!start || !end || start >= end || !hasText(cycle.reading)) return null;
+    periods.push({ start, end, cycle });
   }
-  return current;
+  periods.sort((a, b) => a.start.localeCompare(b.start));
+  if (periods.some(({ start }, i) => i > 0 && start < periods[i - 1].end)) return null;
+  const next = periods.find(({ end }) => now < end);
+  if (!next) return null;
+  const { startsAt, endsAt, reading } = next.cycle;
+  const cycle = { startsAt, endsAt, reading };
+  return next.start <= now ? { currentCycle: cycle } : { currentCycle: null, upcomingCycle: cycle };
 }
 
 function isXcbSource(url) {
@@ -63,8 +64,8 @@ function sourceStatements(sources, now) {
     if (!hasText(source?.title) || !hasText(source.statement) || !hasText(source.url) ||
         !isXcbSource(source.url) || typeof source.asOf !== "string" ||
         !/^\d{4}-\d{2}-\d{2}$/.test(source.asOf)) return null;
-    const asOf = boundaryMillis(source.asOf + "T00:00:00Z");
-    if (!(asOf <= now)) return null;
+    const asOf = utcInstant(source.asOf + "T00:00:00Z");
+    if (!asOf || asOf > now) return null;
     official.push({ title: source.title, url: source.url, asOf: source.asOf, statement: source.statement });
   }
   return official;
@@ -96,19 +97,20 @@ export async function getConsultationReading(env, { locale, pagePath }) {
   const { readingApproach } = pack;
   if (readingApproach !== undefined &&
       (!hasText(readingApproach) || encoder.encode(readingApproach).byteLength > 4096)) return null;
-  const now = Date.now();
-  const cycle = currentCycle(pack.cycles, now);
+  const asOf = new Date(Date.now()).toISOString();
+  const now = utcInstant(asOf);
+  const cycle = selectCycle(pack.cycles, now);
   const sources = sourceStatements(pack.officialSources, now);
   if (!cycle || !sources) return null;
 
   const context = JSON.stringify({
     subject: "Core Blockchain (XCB)",
     locale,
-    asOf: new Date(now).toISOString(),
+    asOf,
     page,
     readingApproach,
     selectedReport: report && { title: report.title, period: report.period, reading: report.reading },
-    currentCycle: cycle,
+    ...cycle,
     officialSources: sources
   });
   if (encoder.encode(instructions + context).byteLength > maxReadingBytes) return null;

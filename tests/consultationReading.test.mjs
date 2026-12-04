@@ -42,6 +42,7 @@ test("selects the active cycle on every approved page, independently of the sele
       const reading = await getConsultationReading(store(pack), { locale, pagePath: pagePath + "/" });
       const context = JSON.parse(reading.context);
       assert.equal(context.currentCycle.reading, after.reading);
+      assert.equal(Object.hasOwn(context, "upcomingCycle"), false);
       assert.deepEqual(context.selectedReport, pack.pages[pagePath]);
       assert.deepEqual(context.officialSources, pack.officialSources);
       assert.equal(context.locale, locale);
@@ -50,6 +51,40 @@ test("selects the active cycle on every approved page, independently of the sele
       assert.doesNotMatch(reading.context, /Earlier cycle|should stay private/);
     }
   }
+});
+
+test("offers the earliest upcoming cycle on general and report pages in every locale", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2030-01-31T23:59:59.999Z"));
+  for (const locale of ["ja", "en", "de"]) {
+    const pack = example(locale);
+    pack.officialSources[0].asOf = "2030-01-31";
+    pack.cycles = [after, { ...before, unpublishedNote: "should stay private" }];
+    for (const pagePath of Object.keys(pack.pages)) {
+      const result = await getConsultationReading(store(pack), { locale, pagePath });
+      const context = JSON.parse(result.context);
+      assert.equal(context.currentCycle, null);
+      assert.deepEqual(context.upcomingCycle, before);
+      assert.deepEqual(context.selectedReport, pack.pages[pagePath]);
+      assert.equal(context.locale, locale);
+      assert.doesNotMatch(result.context, /Later cycle|should stay private/);
+      assert.match(result.instructions, /dates of upcomingCycle as future in the reader's language/);
+    }
+  }
+});
+
+test("covers a gap with the next dated cycle and stops after the final cycle", async (t) => {
+  const pack = example();
+  pack.cycles = [{ ...before, endsAt: "2030-02-28T00:00:00Z" }, after];
+  const query = { locale: "en", pagePath: "/en/sample-reports/older-report" };
+  const clock = t.mock.method(Date, "now", () => Date.parse(pack.cycles[0].endsAt));
+  const result = await getConsultationReading(store(pack), query);
+  const context = JSON.parse(result.context);
+  assert.equal(context.currentCycle, null);
+  assert.deepEqual(context.upcomingCycle, after);
+  assert.deepEqual(context.selectedReport, pack.pages[query.pagePath]);
+  assert.doesNotMatch(result.context, /Earlier cycle/);
+  clock.mock.mockImplementation(() => Date.parse(after.endsAt));
+  assert.equal(await getConsultationReading(store(pack), query), null);
 });
 
 test("supplies the operator's localized reading approach as evidence context", async (t) => {
@@ -90,6 +125,9 @@ test("rejects unknown pages, wrong locales, missing or mismatched evidence and a
   assert.equal(await getConsultationReading({}, query), null);
   for (const override of [
     { subject: "core-dao" }, { cycles: [after, after] }, { cycles: [null] },
+    { cycles: [after, { ...after, startsAt: after.endsAt, endsAt: after.startsAt }] },
+    { cycles: [before, { ...after, startsAt: "2030-03-01T12:00:00.123456788Z" }] },
+    { cycles: [before, after, { ...after, startsAt: "2030-03-30T00:00:00Z" }] },
     { cycles: [{ ...after, startsAt: "2030-02-31T00:00:00Z" }] },
     { cycles: [{ ...after, reading: "界".repeat(12_000) }] },
     { pages: { "/en": { title: "No period" } } },

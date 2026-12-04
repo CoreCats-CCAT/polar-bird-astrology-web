@@ -25,7 +25,7 @@ Register `/api/consultation/callback` on the website origin as the OAuth redirec
 Provide an approved JSON document in KV for each language, under `xcb:v1:ja`, `xcb:v1:en` and `xcb:v1:de`. Each document contains `version` (1), `subject` (`xcb`), `locale`, and the following fields.
 
 - `pages` maps localized paths without a trailing slash to the selected article's `title`, `period` and `reading`. Use `null` for a general page where no article is selected.
-- `cycles` contains `startsAt`, `endsAt` and `reading` for each prepared cycle. Use UTC timestamps. The end is exclusive. Exactly one cycle must cover the time of a question.
+- `cycles` contains `startsAt`, `endsAt` and `reading` for each prepared cycle. Use non-overlapping UTC periods with an exclusive end. When no cycle covers the time of a question, the consultation uses the earliest upcoming cycle and identifies its dates as future. If all cycles have ended or the list is empty, the reading is unavailable.
 - `officialSources` provides the `title`, `url`, `asOf` date and supported `statement` for each Core Blockchain source.
 - Optional `readingApproach` describes the approved interpretation method. Keep it within 4 KiB. The combined context and instructions must fit within 32 KiB per request.
 
