@@ -145,11 +145,11 @@
   justify-items: start;
   min-width: 0;
 }
-.consultation-message strong {
+.consultation-message > strong {
   color: var(--text-muted);
   font: 600 0.75rem/1.4 var(--font-ui);
 }
-.consultation-message p {
+.consultation-message p, .consultation-answer li {
   color: var(--text-primary);
   font-size: 0.94rem;
   line-height: 1.75;
@@ -164,7 +164,10 @@
   border-radius: 0.8rem 0.2rem 0.8rem 0.8rem;
   padding: 0.55rem 0.85rem;
 }
-.consultation-assistant strong { color: var(--pb-teal); }
+.consultation-assistant > strong { color: var(--pb-teal); }
+.consultation-answer { display: grid; gap: 0.65rem; min-width: 0; }
+.consultation-answer ul { margin: 0; padding-inline-start: 1.4em; }
+.consultation-answer li + li { margin-block-start: 0.25rem; }
 
 .consultation-foot {
   background: var(--surface-reading);

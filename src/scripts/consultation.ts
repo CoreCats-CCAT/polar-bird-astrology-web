@@ -1,6 +1,7 @@
 import { consultationCopy } from "../lib/consultationCopy";
 import { isLang } from "../lib/i18n";
 import { setupConsultationVoice } from "./consultationVoice";
+import { renderConsultationAnswer } from "./consultationAnswer";
 
 type Message = { role: "user" | "assistant"; content: string };
 type QuestionPayload = { question: string; locale: string; pagePath: string; history: Message[] };
@@ -127,8 +128,13 @@ function setupConsultation() {
     row.className = `consultation-message consultation-${item.role}`;
     const author = document.createElement("strong");
     author.textContent = copy[item.role];
-    const body = document.createElement("p");
-    body.textContent = item.content;
+    const body = document.createElement(item.role === "assistant" ? "div" : "p");
+    if (item.role === "assistant") {
+      body.className = "consultation-answer";
+      renderConsultationAnswer(body, item.content);
+    } else {
+      body.textContent = item.content;
+    }
     row.append(author, body);
     thread.append(row);
     return row;
@@ -309,7 +315,7 @@ function setupConsultation() {
       if (!checked) throw new Error("session_check");
       const answer: Message = { role: "assistant", content: result.answer };
       if (target) {
-        target.row.querySelector("p")!.textContent = answer.content;
+        renderConsultationAnswer(target.row.querySelector<HTMLElement>(".consultation-answer")!, answer.content);
         history[history.length - 1] = answer;
       } else {
         const atEnd = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop < 40;
