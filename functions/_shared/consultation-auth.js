@@ -9,10 +9,8 @@ const sessionSeconds = 1800;
 const shortSessionSeconds = 300;
 const tokenPattern = /^[A-Za-z0-9_-]{43}$/;
 const utf8 = new TextEncoder();
-const documentFields = [
-  'IDCARD_DOCUMENT_NUMBER', 'PASSPORT_DOCUMENT_NUMBER',
-  'RESIDENCE_PERMIT_DOCUMENT_NUMBER', 'DRIVER_LICENSE_DOCUMENT_NUMBER'
-];
+const documentFields = ['IDCARD', 'PASSPORT', 'RESIDENCE_PERMIT', 'DRIVER_LICENSE']
+  .flatMap(document => ['DOCUMENT_NUMBER', 'NAME', 'NAME_EN', 'DOB'].map(field => document + '_' + field));
 const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
 const jwksUrl = provider + '/.well-known/jwks.json';
 const keys = createRemoteJWKSet(new URL(jwksUrl), {

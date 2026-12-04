@@ -126,12 +126,17 @@ function mockProvider(t, env, flow, options = {}) {
         assert.equal(init.headers.Authorization, env.COREPASS_API_KEY);
         assert.equal(parsed.searchParams.get('user'), coreId);
         const fields = parsed.searchParams.getAll('items');
-        assert.deepEqual(fields, ['IDCARD_DOCUMENT_NUMBER', 'PASSPORT_DOCUMENT_NUMBER',
-          'RESIDENCE_PERMIT_DOCUMENT_NUMBER', 'DRIVER_LICENSE_DOCUMENT_NUMBER']);
+        assert.deepEqual(fields, [
+          'IDCARD_DOCUMENT_NUMBER', 'IDCARD_NAME', 'IDCARD_NAME_EN', 'IDCARD_DOB',
+          'PASSPORT_DOCUMENT_NUMBER', 'PASSPORT_NAME', 'PASSPORT_NAME_EN', 'PASSPORT_DOB',
+          'RESIDENCE_PERMIT_DOCUMENT_NUMBER', 'RESIDENCE_PERMIT_NAME', 'RESIDENCE_PERMIT_NAME_EN', 'RESIDENCE_PERMIT_DOB',
+          'DRIVER_LICENSE_DOCUMENT_NUMBER', 'DRIVER_LICENSE_NAME', 'DRIVER_LICENSE_NAME_EN', 'DRIVER_LICENSE_DOB'
+        ]);
         if (options.status) return new Response('private fixture upstream detail', { status: options.status });
+        const verifiedItems = options.verifiedFields ?? ['IDCARD_DOCUMENT_NUMBER'];
         return Response.json({
           success: true, data: options.invalidData ? {} : options.unverified
-            ? { unVerifiedItems: fields } : { verifiedItems: fields.slice(0, 1), unVerifiedItems: fields.slice(1) }
+            ? { unVerifiedItems: fields } : { verifiedItems, unVerifiedItems: fields.filter(field => !verifiedItems.includes(field)) }
         });
       }
       default: throw new Error('Unexpected upstream path');
@@ -171,6 +176,19 @@ test('missing or conflicting client credentials cannot start a login', async () 
     { COREPASS_TOKEN_AUTH_METHOD: 'unsupported' }
   ]) {
     assert.equal((await login({ request, env: { ...env, ...settings } })).status, 503);
+  }
+});
+
+test('verified identity-document attributes qualify without a verified document number', async t => {
+  for (const field of ['PASSPORT_NAME', 'RESIDENCE_PERMIT_NAME_EN', 'DRIVER_LICENSE_DOB']) {
+    await t.test(field, async child => {
+      const env = environment();
+      const flow = await start(env);
+      mockProvider(child, env, flow, { verifiedFields: [field] });
+      const result = await callback({ request: flow.request, env });
+      const request = makeRequest('/api/consultation/session', cookieFrom(result, '__Host-pb_consult_session='));
+      assert.equal((await getConsultationSession(request, env)).state, 'ready');
+    });
   }
 });
 
@@ -223,6 +241,7 @@ test('status, OIDC validation, outage handling and safe callback return', async 
   const otherKey = await generateKeyPair('RS256');
   for (const [name, options, state, canCheckDocument] of [
     ['unverified', { unverified: true, claims: { aud: [clientId] } }, 'verification_required', true],
+    ['contact alone', { verifiedFields: ['EMAIL'] }, 'verification_required', true],
     ['provider unavailable', { status: 503 }, 'unavailable', true],
     ['incomplete response', { invalidData: true }, 'unavailable', true],
     ['token grant rejected', { oauthError: 'invalid_client' }, 'unavailable', false],
