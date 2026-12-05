@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ConsultationPrivacyText, { type Passage } from "../../components/ConsultationPrivacyText.astro";
 import { isLang, languages, localizedPath } from "../../lib/i18n";
 import { maxAudioSeconds, maxAudioWavBytes } from "../../lib/consultation-limits.mjs";
 
@@ -16,7 +17,7 @@ const documentation = {
   cloudflareRecovery: "https://developers.cloudflare.com/d1/reference/time-travel/",
   corePassCheck: "https://docs.corepass.net/corepass-connector/kyc/api/#check-which-fields-are-verified",
   corePassPrivacy: "https://corepass.net/privacy-policy",
-  openAiRetention: "https://developers.openai.com/api/docs/guides/your-data",
+  openAiRetention: "https://developers.openai.com/api/docs/guides/your-data#data-retention-controls-for-abuse-monitoring",
   openAiSharing: "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
 };
 
@@ -25,9 +26,9 @@ type SourceLink = { source: keyof typeof documentation; label: string };
 type Section = {
   id: string;
   title: string;
-  paragraphs: string[];
+  paragraphs: Passage[];
   links?: SourceLink[];
-  detail?: { title: string; paragraphs: string[]; links?: SourceLink[] };
+  detail?: { title: string; paragraphs: Passage[]; links?: SourceLink[] };
 };
 
 type Copy = {
@@ -49,12 +50,12 @@ const translations = {
       {
         id: "sign-in", title: "CorePassでの本人確認",
         paragraphs: [
-          "ログイン時、サイトはCore IDを受け取り、身分証のどの項目が確認済みかをCorePassに照会します。たとえば氏名について分かるのは、確認済みかどうかだけです。OpenAIに送る相談内容にCore IDや確認結果は添えません。",
+          { before: "ログイン時、サイトはCore IDを受け取り、身分証のどの項目が確認済みかをCorePassに照会します。たとえば氏名について分かるのは、確認済みかどうかだけです。", emphasis: "OpenAIに送る相談内容に、Core IDや確認結果は添えません。" },
         ],
         detail: {
           title: "対象の身分証と確認記録",
           paragraphs: [
-            "IDカード、パスポート、在留許可証、運転免許証のいずれかで、氏名（原語または英語表記）・生年月日・書類番号のうち一つでもCorePassで確認済みなら相談できます。サイトは項目ごとの確認結果を保存しません。CorePass側での照会記録の保存期間は公表されていません。",
+            { before: "IDカード、パスポート、在留許可証、運転免許証のいずれかで、氏名（原語または英語表記）・生年月日・書類番号のうち一つでもCorePassで確認済みなら相談できます。", emphasis: "サイトは項目ごとの確認結果を保存しません。", after: "CorePassの公開資料には、この照会の記録をいつまで残すかは記載されていません。" },
           ],
           links: [{ source: "corePassCheck", label: "CorePassが返す確認結果" }, { source: "corePassPrivacy", label: "CorePassのプライバシーポリシー" }],
         },
@@ -62,7 +63,7 @@ const translations = {
       {
         id: "question", title: "シナモンに相談するとき",
         paragraphs: [
-          "質問を送ると、質問文と直前のやり取りがOpenAIに届きます。サイトは、どのページを何語で読んでいるかも伝え、シナモンが回答に使う占星術レポートや参考資料を添えます。",
+          { emphasis: "手入力した質問は、送信するまでOpenAIに届きません。", after: "送信時には、直前のやり取り、読んでいるページと表示言語、シナモンが回答に使う占星術レポートや参考資料も送ります。" },
           "「同じ質問でもう一度聞く」を選ぶと、元の質問と、そのときに添えたやり取りをもう一度送ります。",
         ],
       },
@@ -70,29 +71,29 @@ const translations = {
         id: "voice", title: "音声で入力するとき",
         paragraphs: [
           `「完了」を押すと、録音と表示言語をOpenAIに送って文字にします。${megabytes} MB（約${minutes}分）に達すると自動で送ります。録音中なら送る前に取り消せます。`,
-          "文字になった内容は入力欄に戻ります。必要に応じて直し、質問したいときに送信してください。",
+          { before: "文字になった内容は入力欄で直せます。", emphasis: "質問として送るかは、文章を確かめてから決められます。" },
         ],
       },
       {
         id: "retention", title: "相談内容の保存期間",
         paragraphs: [
-          "このサイトは質問・回答・録音を相談履歴として保存しません。画面にある会話は、ページを離れるか再読み込みしたとき、またはログインが終了したときに消えます。",
-          "OpenAIでは、不正利用を調べるための記録に質問や回答が通常最長30日残る場合があります。法令で求められる場合や被害を防ぐために必要な場合は、それより長く残ることがあります。",
-          "OpenAIは文字起こし用の録音を監視記録や履歴に残さないとしています。文字になった内容を質問として送ると、その文章には質問と同じ保存条件が適用されます。",
+          { emphasis: "このサイトは質問・回答・録音を相談履歴として保存しません。", after: "画面にある会話は、ページを離れるか再読み込みしたとき、またはログインが終了したときに消えます。" },
+          { before: "OpenAIでは、不正利用を調べるための記録に", emphasis: "質問や回答が通常最長30日残る場合があります。", after: "法令で求められる場合や被害を防ぐために必要な場合は、それより長く残ることがあります。" },
+          { emphasis: "OpenAIは文字起こし用の音声を監視記録や履歴に残さないとしています。", after: "文字になった内容を質問として送ると、その文章には質問と同じ保存条件が適用されます。" },
         ],
         links: [{ source: "openAiRetention", label: "OpenAIの保存期間" }],
         detail: {
           title: "サイトに残るログイン・利用記録",
           paragraphs: [
-            "サイトはCore IDから作った専用の識別子でログインと利用を記録します。ログインは最長30分で、ログアウトするとその記録を削除します。期限が切れた記録は次のログイン手続きの際に削除します。",
-            "利用明細には利用者と送信を区別する識別子、利用日時、サイトが負担する費用の見込み額が残ります。2日を過ぎた明細は次の明細が加わるときに削除します。削除後もCloudflareの復元用コピーには残る場合があり、復元できる期間はプランにより直近7日または30日です。",
+            "サイトはCore IDから作った識別子で、ログインと利用日時を記録します。ログインは最長30分です。ログアウトするとログイン記録を削除し、期限切れの記録は次のログイン手続きの際に削除します。",
+            "利用記録は、2日を過ぎてから次の利用記録が加わるときに削除します。削除したログイン・利用記録も、Cloudflareの復元用コピーには残る場合があります。復元できるのは、プランに応じて直近7日または30日分です。",
           ],
           links: [{ source: "cloudflareRecovery", label: "Cloudflareの復元期間" }],
         },
       },
       {
         id: "training", title: "AIの学習への利用",
-        paragraphs: ["このサイトは、質問や回答をOpenAIの基盤モデルの学習用に提供する設定をオフにしています。OpenAIは一部のサービスから受け取った内容を、不正利用を検出する仕組みの学習や安全性の評価に使う場合があります。"],
+        paragraphs: [{ emphasis: "このサイトは、質問や回答をOpenAIの基盤モデルの学習用に提供する設定をオフにしています。", after: "OpenAIは一部のAPI利用者から受け取った内容を、不正利用を検出する仕組みの学習や安全性の評価に使う場合があります。" }],
         links: [{ source: "openAiSharing", label: "OpenAIのデータ共有と安全性評価" }],
       },
     ],
@@ -107,17 +108,17 @@ const translations = {
     sections: [
       {
         id: "sign-in", title: "ID verification with CorePass",
-        paragraphs: ["At sign-in, the site receives your Core ID and asks CorePass which details on your ID document have been verified. For your name, for example, the site learns only whether it has been verified. Your Core ID and verification results are never attached to requests to OpenAI."],
+        paragraphs: [{ before: "At sign-in, the site receives your Core ID and asks CorePass which details on your ID have been verified. For your name, for example, the site learns only whether it has been verified. ", emphasis: "The site does not include your Core ID or verification results in requests to OpenAI." }],
         detail: {
           title: "Accepted documents and verification records",
-          paragraphs: ["You can use an ID card, passport, residence permit or driver’s license. CorePass must have verified your name (in its original language or in English), your date of birth or the document number. Any one of these is enough. The site does not keep individual verification results. CorePass does not publish a retention period for these checks."],
+          paragraphs: [{ before: "You can use an ID card, passport, residence permit or driver’s license. CorePass must have verified your name (in its original language or in English), your date of birth or the document number. Any one of these is enough. ", emphasis: "The site does not keep the results for individual fields.", after: " CorePass’s public documentation does not say how long it keeps records of these checks." }],
           links: [{ source: "corePassCheck", label: "What CorePass returns in a verification check" }, { source: "corePassPrivacy", label: "CorePass privacy policy" }],
         },
       },
       {
         id: "question", title: "Asking Cinnamon a question",
         paragraphs: [
-          "When you send a question, OpenAI receives it along with recent messages from your chat. The site tells OpenAI which page you’re reading and in which language, and includes the astrology reports and sources Cinnamon uses to answer.",
+          { emphasis: "OpenAI receives your typed question only when you send it.", after: " The site also sends recent messages from your chat, the page you’re reading, its language, and the astrology reports and sources Cinnamon uses to answer." },
           "If you select “Ask the same question again”, the site resends the original question with the messages that accompanied it.",
         ],
       },
@@ -125,29 +126,29 @@ const translations = {
         id: "voice", title: "Using voice input",
         paragraphs: [
           `When you select Done, the site sends your recording and display language to OpenAI for transcription. At ${megabytes} MB (about ${minutes} minutes), the recording is sent automatically. You can cancel while it is still recording.`,
-          "The transcript appears in the text box. You can edit it and send it when you’re ready to ask your question.",
+          { before: "The transcript appears in the text box, where you can edit it. ", emphasis: "You decide whether to send it as a question after you’ve read it." },
         ],
       },
       {
         id: "retention", title: "How long your chat is kept",
         paragraphs: [
-          "This site does not save questions, replies or recordings as a chat history. The conversation on screen clears when you leave or reload the page, or when your sign-in ends.",
-          "OpenAI may keep questions and replies in records used to detect abuse, normally for up to 30 days. It may keep them longer if required by law or needed to prevent harm.",
-          "OpenAI says it does not keep recordings sent for transcription in abuse-monitoring logs or store them for later use. If you send the transcript as a question, the retention terms for questions apply to that text.",
+          { emphasis: "This site does not save questions, replies or recordings as a chat history.", after: " The conversation on screen clears when you leave or reload the page, or when your sign-in ends." },
+          { emphasis: "OpenAI may keep questions and replies for up to 30 days under normal circumstances", after: " in logs used to detect abuse. It may keep them longer if required by law or needed to prevent harm." },
+          { emphasis: "OpenAI says it does not keep recordings sent for transcription in abuse-monitoring logs or store them for later use.", after: " If you send the transcript as a question, the retention terms for questions apply to that text." },
         ],
         links: [{ source: "openAiRetention", label: "OpenAI’s retention periods" }],
         detail: {
           title: "Sign-in and usage records on this site",
           paragraphs: [
-            "The site creates an identifier from your Core ID for its sign-in and usage records. A sign-in lasts up to 30 minutes. Signing out deletes that record. Expired records are deleted the next time the site processes a sign-in.",
-            "Usage records include identifiers for the user and the request, the time, and the estimated cost to the site. Records older than two days are deleted when a new one is added. Deleted records may remain in Cloudflare’s recovery copies, which cover the last 7 or 30 days depending on the plan.",
+            "The site uses an identifier derived from your Core ID to record your sign-in and when you use the service. A sign-in lasts up to 30 minutes. Signing out deletes the sign-in record. Expired records are deleted the next time the site processes a sign-in.",
+            "Usage records older than two days are deleted when the next usage record is added. Deleted sign-in and usage records may remain in Cloudflare’s recovery copies, which cover the last 7 or 30 days depending on the plan.",
           ],
           links: [{ source: "cloudflareRecovery", label: "Cloudflare’s recovery periods" }],
         },
       },
       {
         id: "training", title: "AI training",
-        paragraphs: ["This site has turned off sharing questions and replies for training OpenAI’s foundation models. OpenAI may use content from some services to train systems that detect abuse and to evaluate safety."],
+        paragraphs: [{ emphasis: "This site has turned off sharing questions and replies for training OpenAI’s foundation models.", after: " OpenAI may use content from some API customers to train systems that detect abuse and to evaluate safety." }],
         links: [{ source: "openAiSharing", label: "How OpenAI handles data sharing and safety evaluations" }],
       },
     ],
@@ -162,17 +163,17 @@ const translations = {
     sections: [
       {
         id: "sign-in", title: "Ausweisprüfung mit CorePass",
-        paragraphs: ["Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob er bestätigt ist. Ihre Core ID und die Prüfergebnisse werden bei Anfragen an OpenAI nicht mitgeschickt."],
+        paragraphs: [{ before: "Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob er bestätigt ist. ", emphasis: "Bei Anfragen an OpenAI übermittelt die Website weder Ihre Core ID noch die Prüfergebnisse." }],
         detail: {
           title: "Ausweisdokumente und Prüfprotokolle",
-          paragraphs: ["Sie können einen Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein verwenden. Für den Chat genügt es, wenn CorePass auf einem dieser Dokumente Ihren Namen (in der Originalsprache oder auf Englisch), Ihr Geburtsdatum oder die Dokumentnummer bestätigt hat. Die Website speichert die einzelnen Prüfergebnisse nicht. CorePass gibt keine Speicherfrist für solche Prüfanfragen an."],
+          paragraphs: [{ before: "Sie können einen Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein verwenden. Für den Chat genügt es, wenn CorePass auf einem dieser Dokumente Ihren Namen (in der Originalsprache oder auf Englisch), Ihr Geburtsdatum oder die Dokumentnummer bestätigt hat. ", emphasis: "Die Website speichert die einzelnen Prüfergebnisse nicht.", after: " Die öffentlichen Unterlagen von CorePass nennen keine Speicherfrist für solche Prüfanfragen." }],
           links: [{ source: "corePassCheck", label: "Welche Angaben CorePass bei einer Prüfung zurückgibt" }, { source: "corePassPrivacy", label: "Datenschutzerklärung von CorePass" }],
         },
       },
       {
         id: "question", title: "Eine Frage an Cinnamon stellen",
         paragraphs: [
-          "Wenn Sie eine Frage senden, erhält OpenAI auch die letzten Nachrichten aus Ihrem Gespräch. Die Website teilt mit, welche Seite Sie in welcher Sprache lesen, und sendet die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt.",
+          { emphasis: "Erst wenn Sie Ihre getippte Frage absenden, erhält OpenAI den Text.", after: " Die Website übermittelt dabei auch die letzten Nachrichten aus Ihrem Gespräch, die Seite, die Sie gerade lesen, deren Sprache sowie die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt." },
           "Mit „Dieselbe Frage erneut stellen“ senden Sie die ursprüngliche Frage zusammen mit den Nachrichten, die beim ersten Senden mitgeschickt wurden.",
         ],
       },
@@ -180,29 +181,29 @@ const translations = {
         id: "voice", title: "Eine Frage diktieren",
         paragraphs: [
           `Mit „Fertig“ senden Sie Ihre Aufnahme und die Anzeigesprache zur Transkription an OpenAI. Bei ${megabytes} MB (etwa ${minutes} Minuten) wird die Aufnahme automatisch gesendet. Während der Aufnahme können Sie sie verwerfen.`,
-          "Der Text erscheint im Eingabefeld. Sie können ihn bearbeiten und als Frage absenden, wenn Sie möchten.",
+          { before: "Der Text erscheint im Eingabefeld und lässt sich dort bearbeiten. ", emphasis: "Sie können ihn in Ruhe lesen und dann entscheiden, ob Sie ihn als Frage absenden." },
         ],
       },
       {
         id: "retention", title: "Speicherdauer Ihrer Chatdaten",
         paragraphs: [
-          "Diese Website speichert Fragen, Antworten und Aufnahmen nicht als Chatverlauf. Das Gespräch auf dem Bildschirm wird gelöscht, wenn Sie die Seite verlassen oder neu laden oder Ihre Anmeldung endet.",
-          "Zur Erkennung von Missbrauch kann OpenAI Fragen und Antworten normalerweise bis zu 30 Tage speichern. Wenn es gesetzlich vorgeschrieben oder zum Schutz vor Schäden nötig ist, kann OpenAI sie länger aufbewahren.",
-          "Nach eigenen Angaben speichert OpenAI Aufnahmen zur Transkription weder in Protokollen zur Missbrauchserkennung noch zur späteren Verwendung. Senden Sie den Text als Frage, gelten für ihn die Speicherfristen für Fragen.",
+          { emphasis: "Diese Website speichert Fragen, Antworten und Aufnahmen nicht als Chatverlauf.", after: " Das Gespräch auf dem Bildschirm wird gelöscht, wenn Sie die Seite verlassen oder neu laden oder Ihre Anmeldung endet." },
+          { before: "Zur Erkennung von Missbrauch ", emphasis: "kann OpenAI Fragen und Antworten normalerweise bis zu 30 Tage speichern.", after: " Wenn es gesetzlich vorgeschrieben oder zum Schutz vor Schäden nötig ist, kann OpenAI sie länger aufbewahren." },
+          { emphasis: "Nach eigenen Angaben speichert OpenAI Aufnahmen zur Transkription weder in Protokollen zur Missbrauchserkennung noch zur späteren Verwendung.", after: " Senden Sie den Text als Frage, gelten für ihn die Speicherfristen für Fragen." },
         ],
         links: [{ source: "openAiRetention", label: "Speicherfristen bei OpenAI" }],
         detail: {
           title: "Anmelde- und Nutzungsdaten auf dieser Website",
           paragraphs: [
-            "Aus Ihrer Core ID erstellt die Website eine eigene Kennung für die Anmeldung und die Erfassung der Nutzung. Eine Anmeldung gilt bis zu 30 Minuten. Beim Abmelden wird der Eintrag gelöscht. Abgelaufene Einträge werden beim nächsten Anmeldevorgang gelöscht.",
-            "Pro Nutzung erfasst die Website Kennungen für Nutzer und Anfrage, den Zeitpunkt und die voraussichtlichen Kosten für die Website. Einträge, die älter als zwei Tage sind, werden beim nächsten neuen Eintrag gelöscht. In Wiederherstellungskopien bei Cloudflare können sie länger erhalten bleiben. Diese Kopien decken je nach Tarif die letzten 7 oder 30 Tage ab.",
+            "Die Website verwendet eine aus Ihrer Core ID abgeleitete Kennung, um Ihre Anmeldung und den Zeitpunkt der Nutzung zu erfassen. Eine Anmeldung gilt bis zu 30 Minuten. Beim Abmelden wird der Anmeldeeintrag gelöscht. Abgelaufene Einträge werden beim nächsten Anmeldevorgang gelöscht.",
+            "Nutzungseinträge, die älter als zwei Tage sind, werden beim nächsten neuen Nutzungseintrag gelöscht. Gelöschte Anmelde- und Nutzungseinträge können in den Wiederherstellungskopien bei Cloudflare erhalten bleiben. Diese Kopien decken je nach Tarif die letzten 7 oder 30 Tage ab.",
           ],
           links: [{ source: "cloudflareRecovery", label: "Wiederherstellungsfristen bei Cloudflare" }],
         },
       },
       {
         id: "training", title: "Nutzung für das KI-Training",
-        paragraphs: ["Für diesen Chat ist die Freigabe von Fragen und Antworten zum Training der Basismodelle von OpenAI ausgeschaltet. OpenAI kann Inhalte aus bestimmten Diensten verwenden, um Systeme zur Missbrauchserkennung zu trainieren und die Sicherheit zu bewerten."],
+        paragraphs: [{ emphasis: "Für diesen Chat ist die Freigabe von Fragen und Antworten zum Training der Basismodelle von OpenAI ausgeschaltet.", after: " OpenAI kann Inhalte bestimmter API-Kunden verwenden, um Systeme zur Missbrauchserkennung zu trainieren und die Sicherheit zu bewerten." }],
         links: [{ source: "openAiSharing", label: "Datenfreigabe und Sicherheitsbewertungen bei OpenAI" }],
       },
     ],
@@ -210,6 +211,7 @@ const translations = {
 } satisfies Record<typeof lang, Copy>;
 
 const copy: Copy = translations[lang];
+const sourceWindow = { ja: "新しいタブで開きます", en: "Opens in a new tab", de: "Öffnet in einem neuen Tab" }[lang];
 const languagePaths = Object.fromEntries(languages.map((code) => [code, localizedPath(code, "consultation-data")]));
 const title = copy.title.join(lang === "ja" ? "" : " ");
 const description = copy.intro.map(({ text, emphasis }) => text + emphasis).join(lang === "ja" ? "" : " ");
@@ -221,7 +223,7 @@ const description = copy.intro.map(({ text, emphasis }) => text + emphasis).join
       <header class="introduction">
         <h1>{lang === "ja" ? copy.title.map((phrase) => <span>{phrase}</span>) : title}</h1>
         <div class="lead" data-policy-intro>
-          {copy.intro.map(({ text, emphasis }) => <p>{text}<strong>{emphasis}</strong></p>)}
+          {copy.intro.map(({ text, emphasis }) => <p><ConsultationPrivacyText passage={{ before: text, emphasis }} /></p>)}
         </div>
       </header>
 
@@ -233,24 +235,25 @@ const description = copy.intro.map(({ text, emphasis }) => text + emphasis).join
       </nav>
 
       <div class="notice-body">
+        <span id="source-window" hidden>{sourceWindow}</span>
         {copy.sections.map((section) => (
           <section id={section.id} class="topic">
             <h2>{section.title}</h2>
-            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.paragraphs.map((passage) => <p><ConsultationPrivacyText passage={passage} /></p>)}
             {section.detail && (
               <details class="record-details">
                 <summary>{section.detail.title}</summary>
-                {section.detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.detail.paragraphs.map((passage) => <p><ConsultationPrivacyText passage={passage} /></p>)}
                 {section.detail.links && (
                   <ul class="references">
-                    {section.detail.links.map((link) => <li><a href={documentation[link.source]}>{link.label}</a></li>)}
+                    {section.detail.links.map((link) => <li><a href={documentation[link.source]} target="_blank" rel="noopener noreferrer" aria-describedby="source-window">{link.label}<span aria-hidden="true">&nbsp;↗</span></a></li>)}
                   </ul>
                 )}
               </details>
             )}
             {section.links && (
               <ul class="references">
-                {section.links.map((link) => <li><a href={documentation[link.source]}>{link.label}</a></li>)}
+                {section.links.map((link) => <li><a href={documentation[link.source]} target="_blank" rel="noopener noreferrer" aria-describedby="source-window">{link.label}<span aria-hidden="true">&nbsp;↗</span></a></li>)}
               </ul>
             )}
           </section>
@@ -284,12 +287,6 @@ const description = copy.intro.map(({ text, emphasis }) => text + emphasis).join
   .notice p + p { margin-top: .65rem; }
   .notice .lead { color: var(--text-primary); font-size: 1.06rem; margin-top: .9rem; }
   .lead p + p { margin-top: .3rem; }
-  .lead strong {
-    background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--pb-gold) 38%, transparent) 62%, color-mix(in srgb, var(--pb-gold) 38%, transparent) 94%, transparent 94%);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    font-weight: 700;
-  }
   .contents { border-block: 1px solid var(--pb-line); padding-block: .7rem; }
   .contents h2 { color: var(--text-secondary); font: 650 .95rem/1.5 var(--font-ui); }
   .contents ul, .references { list-style: none; margin: 0; padding: 0; }

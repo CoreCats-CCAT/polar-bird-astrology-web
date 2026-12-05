@@ -1,0 +1,6 @@
+---
+export type Passage = string | { before?: string; emphasis: string; after?: string };
+interface Props { passage: Passage }
+const { passage } = Astro.props;
+---
+{typeof passage === "string" ? passage : <>{passage.before}<strong class="text-marker">{passage.emphasis}</strong>{passage.after}</>}
