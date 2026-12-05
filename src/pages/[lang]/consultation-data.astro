@@ -102,45 +102,45 @@ const translations = {
     title: ["Privacy for CorePass sign-in and AI chat"],
     intro: [
       { text: "CorePass verifies your ID. ", emphasis: "You don’t need to submit it to this site." },
-      { text: "When you sign in, the site operator ", emphasis: "receives neither an image of your ID nor the details printed on it." },
+      { text: "When you sign in, the site operator ", emphasis: "does not receive an image of your ID or any of the details printed on it." },
     ],
     contents: "On this page",
     sections: [
       {
         id: "sign-in", title: "ID verification with CorePass",
-        paragraphs: [{ before: "At sign-in, the site receives your Core ID and asks CorePass which details on your ID have been verified. For your name, for example, the site learns only whether it has been verified. ", emphasis: "The site does not include your Core ID or verification results in requests to OpenAI." }],
+        paragraphs: [{ before: "When you sign in, the site receives your Core ID and asks CorePass which details on your ID it has verified. For example, the site learns only whether CorePass has verified your name. ", emphasis: "The site does not include your Core ID or verification results in requests to OpenAI." }],
         detail: {
           title: "Accepted documents and verification records",
-          paragraphs: [{ before: "You can use an ID card, passport, residence permit or driver’s license. CorePass must have verified your name (in its original language or in English), your date of birth or the document number. Any one of these is enough. ", emphasis: "The site does not keep the results for individual fields.", after: " CorePass’s public documentation does not say how long it keeps records of these checks." }],
+          paragraphs: [{ before: "You can use an ID card, passport, residence permit or driver’s license. CorePass must have verified your name (in its original language or in English), your date of birth or the document number. Any one of these is enough. ", emphasis: "The site does not keep these individual verification results.", after: " CorePass’s public documentation does not say how long it keeps records of these checks." }],
           links: [{ source: "corePassCheck", label: "What CorePass returns in a verification check" }, { source: "corePassPrivacy", label: "CorePass privacy policy" }],
         },
       },
       {
         id: "question", title: "Asking Cinnamon a question",
         paragraphs: [
-          { emphasis: "OpenAI receives your typed question only when you send it.", after: " The site also sends recent messages from your chat, the page you’re reading, its language, and the astrology reports and sources Cinnamon uses to answer." },
-          "If you select “Ask the same question again”, the site resends the original question with the messages that accompanied it.",
+          { emphasis: "OpenAI receives your typed question only when you send it.", after: " The site also tells OpenAI which page you’re reading and in which language. It includes recent messages from your chat and the astrology reports and reference material Cinnamon uses to answer." },
+          "If you select “Ask the same question again”, the site resends your original question along with the chat messages it sent the first time.",
         ],
       },
       {
         id: "voice", title: "Using voice input",
         paragraphs: [
-          `When you select Done, the site sends your recording and display language to OpenAI for transcription. At ${megabytes} MB (about ${minutes} minutes), the recording is sent automatically. You can cancel while it is still recording.`,
-          { before: "The transcript appears in the text box, where you can edit it. ", emphasis: "You decide whether to send it as a question after you’ve read it." },
+          `When you select “Done”, the site sends your recording and your language setting to OpenAI for transcription. If the recording reaches ${megabytes} MB (about ${minutes} minutes), the site sends it automatically. While recording, you can select “Discard recording” to stop without sending the audio.`,
+          { before: "The transcript appears in the text box, where you can edit it. ", emphasis: "After reviewing it, you can decide whether to send it as a question." },
         ],
       },
       {
         id: "retention", title: "How long your chat is kept",
         paragraphs: [
-          { emphasis: "This site does not save questions, replies or recordings as a chat history.", after: " The conversation on screen clears when you leave or reload the page, or when your sign-in ends." },
-          { emphasis: "OpenAI may keep questions and replies for up to 30 days under normal circumstances", after: " in logs used to detect abuse. It may keep them longer if required by law or needed to prevent harm." },
-          { emphasis: "OpenAI says it does not keep recordings sent for transcription in abuse-monitoring logs or store them for later use.", after: " If you send the transcript as a question, the retention terms for questions apply to that text." },
+          { emphasis: "This site does not keep a chat history of your questions, replies or recordings.", after: " The conversation disappears from your screen when you leave or reload the page, or when your session ends." },
+          { before: "To detect abuse, ", emphasis: "OpenAI may keep questions and replies in its logs, normally for up to 30 days.", after: " It may keep them longer if required by law or needed to prevent harm." },
+          { emphasis: "OpenAI says it does not keep audio sent for transcription in its abuse-monitoring logs or in a history of your recordings.", after: " If you send the transcript as a question, the same retention rules apply as for a typed question." },
         ],
         links: [{ source: "openAiRetention", label: "OpenAI’s retention periods" }],
         detail: {
           title: "Sign-in and usage records on this site",
           paragraphs: [
-            "The site uses an identifier derived from your Core ID to record your sign-in and when you use the service. A sign-in lasts up to 30 minutes. Signing out deletes the sign-in record. Expired records are deleted the next time the site processes a sign-in.",
+            "The site links your sign-in and the dates and times you use the chat to an identifier based on your Core ID. Your session lasts up to 30 minutes. If you sign out, the site deletes your sign-in record. If the session expires, the site deletes the record the next time it processes a sign-in.",
             "Usage records older than two days are deleted when the next usage record is added. Deleted sign-in and usage records may remain in Cloudflare’s recovery copies, which cover the last 7 or 30 days depending on the plan.",
           ],
           links: [{ source: "cloudflareRecovery", label: "Cloudflare’s recovery periods" }],
@@ -148,7 +148,7 @@ const translations = {
       },
       {
         id: "training", title: "AI training",
-        paragraphs: [{ emphasis: "This site has turned off sharing questions and replies for training OpenAI’s foundation models.", after: " OpenAI may use content from some API customers to train systems that detect abuse and to evaluate safety." }],
+        paragraphs: [{ emphasis: "This site has turned off the option to share questions and replies with OpenAI for training its foundation models.", after: " OpenAI may use content from some API customers to train systems that detect abuse and to evaluate safety." }],
         links: [{ source: "openAiSharing", label: "How OpenAI handles data sharing and safety evaluations" }],
       },
     ],
@@ -163,42 +163,42 @@ const translations = {
     sections: [
       {
         id: "sign-in", title: "Ausweisprüfung mit CorePass",
-        paragraphs: [{ before: "Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob er bestätigt ist. ", emphasis: "Bei Anfragen an OpenAI übermittelt die Website weder Ihre Core ID noch die Prüfergebnisse." }],
+        paragraphs: [{ before: "Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob CorePass ihn bestätigt hat. ", emphasis: "Bei Anfragen an OpenAI übermittelt die Website weder Ihre Core ID noch die Prüfergebnisse." }],
         detail: {
           title: "Ausweisdokumente und Prüfprotokolle",
           paragraphs: [{ before: "Sie können einen Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein verwenden. Für den Chat genügt es, wenn CorePass auf einem dieser Dokumente Ihren Namen (in der Originalsprache oder auf Englisch), Ihr Geburtsdatum oder die Dokumentnummer bestätigt hat. ", emphasis: "Die Website speichert die einzelnen Prüfergebnisse nicht.", after: " Die öffentlichen Unterlagen von CorePass nennen keine Speicherfrist für solche Prüfanfragen." }],
-          links: [{ source: "corePassCheck", label: "Welche Angaben CorePass bei einer Prüfung zurückgibt" }, { source: "corePassPrivacy", label: "Datenschutzerklärung von CorePass" }],
+          links: [{ source: "corePassCheck", label: "Was CorePass bei der Ausweisprüfung meldet" }, { source: "corePassPrivacy", label: "Datenschutzerklärung von CorePass" }],
         },
       },
       {
         id: "question", title: "Eine Frage an Cinnamon stellen",
         paragraphs: [
-          { emphasis: "Erst wenn Sie Ihre getippte Frage absenden, erhält OpenAI den Text.", after: " Die Website übermittelt dabei auch die letzten Nachrichten aus Ihrem Gespräch, die Seite, die Sie gerade lesen, deren Sprache sowie die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt." },
-          "Mit „Dieselbe Frage erneut stellen“ senden Sie die ursprüngliche Frage zusammen mit den Nachrichten, die beim ersten Senden mitgeschickt wurden.",
+          { emphasis: "OpenAI erhält Ihre eingetippte Frage erst, wenn Sie sie absenden.", after: " Die Website teilt OpenAI dabei mit, welche Seite Sie in welcher Sprache lesen. Sie sendet auch die letzten Nachrichten aus dem Chat sowie die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt." },
+          "Wenn Sie „Dieselbe Frage erneut stellen“ wählen, erhält OpenAI Ihre ursprüngliche Frage und die damals mitgesendeten Nachrichten noch einmal.",
         ],
       },
       {
         id: "voice", title: "Eine Frage diktieren",
         paragraphs: [
-          `Mit „Fertig“ senden Sie Ihre Aufnahme und die Anzeigesprache zur Transkription an OpenAI. Bei ${megabytes} MB (etwa ${minutes} Minuten) wird die Aufnahme automatisch gesendet. Während der Aufnahme können Sie sie verwerfen.`,
+          `Wenn Sie „Fertig“ wählen, sendet die Website Ihre Aufnahme zusammen mit der eingestellten Sprache zur Transkription an OpenAI. Erreicht die Aufnahme ${megabytes} MB (etwa ${minutes} Minuten), wird sie automatisch gesendet. Solange die Aufnahme läuft, können Sie mit „Aufnahme verwerfen“ abbrechen, ohne sie zu senden.`,
           { before: "Der Text erscheint im Eingabefeld und lässt sich dort bearbeiten. ", emphasis: "Sie können ihn in Ruhe lesen und dann entscheiden, ob Sie ihn als Frage absenden." },
         ],
       },
       {
         id: "retention", title: "Speicherdauer Ihrer Chatdaten",
         paragraphs: [
-          { emphasis: "Diese Website speichert Fragen, Antworten und Aufnahmen nicht als Chatverlauf.", after: " Das Gespräch auf dem Bildschirm wird gelöscht, wenn Sie die Seite verlassen oder neu laden oder Ihre Anmeldung endet." },
-          { before: "Zur Erkennung von Missbrauch ", emphasis: "kann OpenAI Fragen und Antworten normalerweise bis zu 30 Tage speichern.", after: " Wenn es gesetzlich vorgeschrieben oder zum Schutz vor Schäden nötig ist, kann OpenAI sie länger aufbewahren." },
-          { emphasis: "Nach eigenen Angaben speichert OpenAI Aufnahmen zur Transkription weder in Protokollen zur Missbrauchserkennung noch zur späteren Verwendung.", after: " Senden Sie den Text als Frage, gelten für ihn die Speicherfristen für Fragen." },
+          { emphasis: "Diese Website speichert Fragen, Antworten und Aufnahmen nicht als Chatverlauf.", after: " Der Verlauf verschwindet aus dem Chatfenster, wenn Sie die Seite verlassen, sie neu laden oder Ihre Sitzung endet." },
+          { emphasis: "OpenAI kann Fragen und Antworten in Protokollen zur Missbrauchserkennung speichern, in der Regel bis zu 30 Tage lang.", after: " Wenn es gesetzlich vorgeschrieben oder zum Schutz vor Schäden nötig ist, kann OpenAI sie länger aufbewahren." },
+          { emphasis: "Laut OpenAI werden Audioaufnahmen bei der Transkription weder in den Protokollen zur Missbrauchserkennung noch im Verlauf gespeichert.", after: " Senden Sie den transkribierten Text als Frage, gelten dafür dieselben Speicherfristen wie für eine eingetippte Frage." },
         ],
         links: [{ source: "openAiRetention", label: "Speicherfristen bei OpenAI" }],
         detail: {
           title: "Anmelde- und Nutzungsdaten auf dieser Website",
           paragraphs: [
-            "Die Website verwendet eine aus Ihrer Core ID abgeleitete Kennung, um Ihre Anmeldung und den Zeitpunkt der Nutzung zu erfassen. Eine Anmeldung gilt bis zu 30 Minuten. Beim Abmelden wird der Anmeldeeintrag gelöscht. Abgelaufene Einträge werden beim nächsten Anmeldevorgang gelöscht.",
-            "Nutzungseinträge, die älter als zwei Tage sind, werden beim nächsten neuen Nutzungseintrag gelöscht. Gelöschte Anmelde- und Nutzungseinträge können in den Wiederherstellungskopien bei Cloudflare erhalten bleiben. Diese Kopien decken je nach Tarif die letzten 7 oder 30 Tage ab.",
+            "Die Website erstellt aus Ihrer Core ID eine Kennung. Damit erfasst sie Ihre Anmeldung und den Zeitpunkt der Chatnutzung. Ihre Sitzung dauert höchstens 30 Minuten. Wenn Sie sich abmelden, löscht die Website den Eintrag zu Ihrer Sitzung. Läuft die Sitzung ab, löscht die Website den Eintrag bei der nächsten Anmeldung auf der Website.",
+            "Sobald die Website eine neue Nutzung erfasst, löscht sie Nutzungseinträge, die älter als zwei Tage sind. Gelöschte Anmelde- und Nutzungseinträge können in Sicherungskopien bei Cloudflare erhalten bleiben. Je nach Tarif lässt sich der Datenbestand der letzten 7 oder 30 Tage wiederherstellen.",
           ],
-          links: [{ source: "cloudflareRecovery", label: "Wiederherstellungsfristen bei Cloudflare" }],
+          links: [{ source: "cloudflareRecovery", label: "Wie lange sich Daten bei Cloudflare wiederherstellen lassen" }],
         },
       },
       {
