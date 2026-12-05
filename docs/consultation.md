@@ -4,7 +4,7 @@ The header opens a consultation alongside the current page. The reports, PDFs an
 
 ## Configure a Pages environment
 
-Bind a D1 database as `CONSULTATION_DB` and a KV namespace as `CONSULTATION_READINGS`. Apply the SQL files in `migrations/` to that environment's D1 database in numeric order. Preview and production use separate bindings, OAuth clients and credentials.
+Bind a D1 database as `CONSULTATION_DB`. Pages Functions read the published reports through the built-in `ASSETS` binding. The `CONSULTATION_READINGS` KV binding is optional and supplies verified supplementary material. Apply the SQL files in `migrations/` to that environment's D1 database in numeric order. Preview and production use separate bindings, OAuth clients and credentials.
 
 | Setting | Value |
 | --- | --- |
@@ -22,14 +22,11 @@ Register `/api/consultation/callback` on the website origin as the OAuth redirec
 
 ## Supply reading material
 
-Provide an approved JSON document in KV for each language, under `xcb:v1:ja`, `xcb:v1:en` and `xcb:v1:de`. Each document contains `version` (1), `subject` (`xcb`), `locale`, and the following fields.
+The site build produces `/{lang}/consultation-readings.json` from the same published report editions used for the reader pages, for `ja`, `en` and `de`. Deploy these JSON files together with the pages. The consultation function reads the file for the reader’s language from the current Pages deployment through `env.ASSETS`. Publishing a revised report updates the answer material with the same release.
 
-- `pages` maps localized paths without a trailing slash to the selected article's `title`, `period` and `reading`. Use `null` for a general page where no article is selected.
-- `cycles` contains `startsAt`, `endsAt` and `reading` for each prepared cycle. Use non-overlapping UTC periods with an exclusive end. When no cycle covers the time of a question, the consultation uses the earliest upcoming cycle and identifies its dates as future. If all cycles have ended or the list is empty, the reading is unavailable.
-- `officialSources` provides the `title`, `url`, `asOf` date and supported `statement` for each Core Blockchain source.
-- Optional `readingApproach` describes the approved interpretation method. Keep it within 4 KiB. The combined context and instructions must fit within 32 KiB per request.
+The JSON is a public static asset. Include only material approved for the website. A report’s subject and period belong to that edition. A newly edited historical report still describes its original period. A general page has no selected article.
 
-Keep these documents outside the static output and source repository. The server sends the selected context, question and recent conversation to OpenAI for answering, using `store: false`. The site keeps chat text in page memory. Reloading, navigating away or signing out clears it. [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+Keep optional, verified supplementary material in KV. For example, a dated official source can support a factual statement about Core Blockchain. The published report text comes from the static asset even when KV is available. The server sends the selected material, question and recent conversation to OpenAI for answering, using `store: false`. The site keeps chat text in page memory. Reloading, navigating away or signing out clears it. [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
 
 ## Allocate a billing period
 

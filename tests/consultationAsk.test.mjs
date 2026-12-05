@@ -34,11 +34,13 @@ function fixture(t) {
       VALUES (?, ?, ?, 'org-fixture', 'proj_fixture', ?, ?, ?)`).run(start, end, budget, model, card, daily);
   }
   const pack = {
-    version: 1, subject: 'xcb', locale: 'en', pages: { '/en': null },
-    cycles: [{ startsAt: new Date((now - 3600) * 1000).toISOString(),
-      endsAt: new Date((now + 3600) * 1000).toISOString(), reading: 'Synthetic cycle interpretation.' }],
-    officialSources: [{ url: 'https://coreblockchain.net/', title: 'Example source',
-      asOf: '2020-01-01', statement: 'Synthetic reference.' }],
+    lang: 'en',
+    reports: [{
+      slug: 'steve-jobs-natal', subject: 'steve-jobs', reportType: 'natal',
+      title: 'Synthetic published report', url: '/en/sample-reports/steve-jobs-natal',
+      intro: 'Synthetic published introduction.',
+      sections: [{ id: 'heading-example', level: 2, heading: 'Example reading', body: 'Synthetic natal interpretation.' }],
+    }],
   };
   const env = {
     CONSULTATION_DB: {
@@ -57,7 +59,10 @@ function fixture(t) {
         }
       },
     },
-    CONSULTATION_READINGS: { get: async () => JSON.stringify(pack) },
+    ASSETS: { fetch: async request => {
+      assert.equal(request.url, origin + '/en/consultation-readings.json');
+      return Response.json(pack);
+    } },
     CONSULTATION_ORIGIN: origin, CONSULTATION_AUTH_SECRET: 'f'.repeat(43),
     COREPASS_CLIENT_ID: 'fixture', COREPASS_CLIENT_SECRET: 'fixture',
     COREPASS_API_KEY: 'fixture', COREPASS_AUDIENCE: 'fixture', OPENAI_API_KEY: key,
@@ -207,12 +212,33 @@ test('approved input reaches standard Responses only after a funded reservation'
   assert.equal(payload.store, false);
   assert.equal(payload.service_tier, 'default');
   assert.equal(payload.tools, undefined);
-  assert.match(payload.instructions, /Synthetic cycle interpretation/);
-  assert.deepEqual(payload.input, [{ role: 'assistant', content: body.history[0].content.trim() }, { role: 'user', content: body.question }]);
+  assert.doesNotMatch(payload.instructions, /Synthetic natal interpretation/);
+  assert.match(payload.input[0].content, /Synthetic natal interpretation/);
+  assert.equal(JSON.parse(payload.input[1].content.split('\n')[1]).currentPageReport, null);
+  assert.deepEqual(payload.input.slice(2), [{ role: 'assistant', content: body.history[0].content.trim() }, { role: 'user', content: body.question }]);
   for (const value of [key, token, subject]) assert.ok(!init.body.includes(value));
   const ledger = JSON.stringify(f.db.prepare('SELECT * FROM consultation_reservations').all());
   for (const value of [key, token, subject, message.question, body.history[0].content, 'Synthetic answer.']) {
     assert.ok(!ledger.includes(value));
+  }
+});
+
+test('regeneration at the same report URL uses the updated published release', async t => {
+  const f = fixture(t);
+  f.grant();
+  const body = { ...message, pagePath: f.pack.reports[0].url + '/' };
+  assert.deepEqual(await (await f.ask(body)).json(), { answer: 'Synthetic answer.' });
+  f.pack.reports[0].sections[0].body = 'Updated natal interpretation from the new release.';
+  const headers = { 'X-Consultation-Regeneration': crypto.randomUUID() };
+  assert.deepEqual(await (await f.ask(body, headers)).json(), { answer: 'Synthetic answer.' });
+
+  const [before, after] = f.provider.mock.calls.map(call => JSON.parse(call.arguments[1].body));
+  assert.match(before.input[0].content, /Synthetic natal interpretation/);
+  assert.match(after.input[0].content, /Updated natal interpretation/);
+  assert.doesNotMatch(after.input[0].content, /Synthetic natal interpretation/);
+  for (const payload of [before, after]) {
+    assert.equal(JSON.parse(payload.input[1].content.split('\n')[1]).currentPageReport, f.pack.reports[0].url);
+    assert.deepEqual(payload.input.at(-1), { role: 'user', content: body.question });
   }
 });
 
@@ -397,7 +423,7 @@ test('availability reflects missing configuration and mid-cycle reductions witho
   assert.equal(f.provider.mock.callCount(), 1);
 });
 
-test('first-party origin, verified session, current coverage and UTF-8 bounds are required', async t => {
+test('first-party origin, verified session, published material and UTF-8 bounds are required', async t => {
   const f = fixture(t);
   f.grant();
   assert.equal((await f.ask(message, { Origin: 'https://other.example' })).status, 400);
@@ -405,7 +431,7 @@ test('first-party origin, verified session, current coverage and UTF-8 bounds ar
   assert.equal((await f.ask({ ...message, question: 'a'.repeat(maxQuestionBytes + 1) })).status, 413);
   assert.equal((await f.ask({ ...message, history: [{ role: 'system', content: 'Test' }] })).status, 400);
   assert.deepEqual(await (await f.ask({ ...message, extra: 'a'.repeat(maxRequestBytes) })).json(), { state: 'input_too_long' });
-  f.pack.cycles = [];
+  f.pack.reports = [];
   assert.deepEqual(await (await f.ask()).json(), { state: 'unavailable' });
   f.db.exec("UPDATE consultation_sessions SET state = 'verification_required', subject = NULL");
   assert.deepEqual(await (await f.ask()).json(), { state: 'verification_required' });

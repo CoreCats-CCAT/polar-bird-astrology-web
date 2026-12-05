@@ -1,6 +1,6 @@
 import type { Lang } from "./i18n";
 import type { ReportTypeKey, SampleSubjectKey } from "../data/site";
-import { splitLeadingReportPeriod } from "./sampleReportBody.mjs";
+import { publishedReportPeriod, splitLeadingReportPeriod } from "./sampleReportBody.mjs";
 
 type SampleReportSection = {
   heading: string;
@@ -11,6 +11,11 @@ export type SampleReportTocItem = {
   id: string;
   level: 2 | 3;
   title: string;
+};
+
+type ReadingText = {
+  intro: string;
+  sections: { id: string; level: 2 | 3; heading: string; body: string }[];
 };
 
 export type SampleReport = {
@@ -28,6 +33,8 @@ export type SampleReport = {
   coverImage?: string;
   period?: string;
   periodStart?: string;
+  readingPeriod?: { start: string; end: string };
+  reading: ReadingText;
   intro: string[];
   sections: SampleReportSection[];
   tableOfContents: SampleReportTocItem[];
@@ -113,18 +120,27 @@ function uniqueHeadingId(value: string, seen: Map<string, number>): string {
   return count === 0 ? base : `${base}-${count + 1}`;
 }
 
-function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: SampleReportTocItem[] } {
+function markdownToHtml(markdown: string) {
   const html: string[] = [];
   const tableOfContents: SampleReportTocItem[] = [];
+  const reading: ReadingText = { intro: "", sections: [] };
   const seenHeadingIds = new Map<string, number>();
   let paragraph: string[] = [];
   let listItems: string[] = [];
+
+  const appendReadingBlock = (text: string) => {
+    const section = reading.sections.at(-1);
+    if (section) section.body += (section.body ? "\n\n" : "") + text;
+    else reading.intro += (reading.intro ? "\n\n" : "") + text;
+  };
 
   const flushParagraph = () => {
     if (paragraph.length === 0) {
       return;
     }
-    html.push(`<p>${renderInlineMarkdown(paragraph.join(" "))}</p>`);
+    const text = paragraph.join(" ");
+    html.push(`<p>${renderInlineMarkdown(text)}</p>`);
+    appendReadingBlock(plainMarkdownText(text));
     paragraph = [];
   };
 
@@ -133,6 +149,7 @@ function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: 
       return;
     }
     html.push(`<ul>${listItems.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</ul>`);
+    appendReadingBlock(listItems.map(plainMarkdownText).join("\n"));
     listItems = [];
   };
 
@@ -148,10 +165,12 @@ function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: 
     if (heading) {
       flushParagraph();
       flushList();
-      const level = heading[1].length;
+      const level = heading[1].length as 2 | 3;
       const title = heading[2].trim();
       const id = uniqueHeadingId(title, seenHeadingIds);
-      tableOfContents.push({ id, level: level as 2 | 3, title: plainMarkdownText(title) });
+      const plainTitle = plainMarkdownText(title);
+      tableOfContents.push({ id, level, title: plainTitle });
+      reading.sections.push({ id, level, heading: plainTitle, body: "" });
       if (level === 2) {
         html.push(`<div class="section-mark" aria-hidden="true"></div>`);
       }
@@ -174,7 +193,7 @@ function markdownToHtml(markdown: string): { bodyHtml: string; tableOfContents: 
 
   flushParagraph();
   flushList();
-  return { bodyHtml: html.join("\n"), tableOfContents };
+  return { bodyHtml: html.join("\n"), tableOfContents, reading };
 }
 
 function parseSections(markdown: string): { intro: string[]; sections: SampleReportSection[] } {
@@ -198,7 +217,7 @@ function parseSampleReport(path: string, raw: string): SampleReport {
   // Earlier imports keep the cycle dates only in frontmatter as YYYY.MM.DD.
   const periodStart = period?.start ?? data.period?.match(/^\d{4}[.-]\d{2}[.-]\d{2}\b/)?.[0].replaceAll(".", "-");
   const { intro, sections } = parseSections(publicBody);
-  const { bodyHtml, tableOfContents } = markdownToHtml(publicBody);
+  const { bodyHtml, tableOfContents, reading } = markdownToHtml(publicBody);
   const lang = data.locale as Lang;
   const slug = data.slug;
   const subject = data.subject;
@@ -231,6 +250,8 @@ function parseSampleReport(path: string, raw: string): SampleReport {
     coverImage: data.coverImage,
     period: data.period,
     periodStart,
+    readingPeriod: publishedReportPeriod(period, data.period, lang),
+    reading,
     intro,
     sections,
     tableOfContents,

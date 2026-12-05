@@ -13,7 +13,7 @@ function parsePeriodLine(line) {
   const range = line.match(datedPeriodLine)?.[1];
   const utc = range ? range.match(isoRange) : line.match(structuredUtcPeriodLine);
   if (utc) {
-    return { start: utc[1].slice(0, 10), end: utc[2].slice(0, 10), utc: true };
+    return { start: utc[1].slice(0, 10), end: utc[2].slice(0, 10), utc: true, startUtc: utc[1], endUtc: utc[2] };
   }
 
   const legacy = range?.match(oldJapaneseRange);
@@ -25,6 +25,35 @@ function parsePeriodLine(line) {
       utc: false
     };
   }
+}
+
+function publishedDate(value, locale) {
+  const numeric = value.match(/^(\d{4})[.-](\d{2})[.-](\d{2})$/);
+  if (numeric) return numeric.slice(1).join("-");
+
+  const japanese = value.match(/^(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日$/);
+  if (japanese) return `${japanese[1]}-${japanese[2].padStart(2, "0")}-${japanese[3].padStart(2, "0")}`;
+
+  const named = value.match(/^(\d{1,2})\.?\s+(\p{L}+)\s+(\d{4})$/u);
+  if (!named) return;
+  const formatter = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  for (let month = 1; month <= 12; month++) {
+    if (formatter.format(Date.UTC(2000, month - 1, 1)) === named[2]) {
+      return `${named[3]}-${String(month).padStart(2, "0")}-${named[1].padStart(2, "0")}`;
+    }
+  }
+}
+
+// Keep source precision: a calendar date does not identify an instant in UTC.
+export function publishedReportPeriod(leadingPeriod, frontmatterPeriod, locale) {
+  if (leadingPeriod) {
+    return { start: leadingPeriod.startUtc ?? leadingPeriod.start, end: leadingPeriod.endUtc ?? leadingPeriod.end };
+  }
+  const range = frontmatterPeriod?.replace(/\s*\(UTC\)\s*$/i, "").trim().split(/\s+[-–—~〜]\s+/);
+  if (range?.length !== 2) return;
+  const start = publishedDate(range[0], locale);
+  const end = publishedDate(range[1], locale);
+  if (start && end) return { start, end };
 }
 
 /** @param {string} markdown Body Markdown after frontmatter has been read. */

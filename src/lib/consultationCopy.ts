@@ -1,8 +1,8 @@
 import type { Lang } from "./i18n";
 
 export const japaneseExamplePhrases = [
-  ["次の発表があるとしたら、", "今月いつ頃", "動きが表に出やすそう？"],
-  ["今の新月サイクルで、", "コミュニティの反応を", "見るポイントは？"]
+  ["星の配置を一つ選んで、", "レポートでの読み方を教えて。"],
+  ["出生図と太陽回帰では、", "どんな違いが読み取れる？"]
 ];
 
 export const consultationCopy = {
@@ -11,7 +11,7 @@ export const consultationCopy = {
     title: "占星術AI相談",
     close: "相談を閉じる",
     welcome: ["星まわりから、", "何を読みましょうか？"],
-    intro: ["コアブロックチェーンの星の動きを、", "シナモンと一緒に読み解けます。"],
+    intro: ["レポートに出てくる星の配置や", "その意味をシナモンに聞けます。"],
     exampleHeading: "質問の例",
     suggestions: japaneseExamplePhrases.map((parts) => parts.join("")),
     placeholder: "星まわりについて質問する…",
@@ -50,11 +50,11 @@ export const consultationCopy = {
     title: "Ask the astrology AI",
     close: "Close chat",
     welcome: "What would you like to explore in the chart?",
-    intro: "Ask Cinnamon about the astrology of Core Blockchain.",
+    intro: "Ask Cinnamon about the chart placements in the reports and what they mean.",
     exampleHeading: "Example questions",
     suggestions: [
-      "If there’s another announcement this month, when does the chart suggest activity could become more visible?",
-      "What should I look for in the community’s response during this new moon cycle?"
+      "Can you show me how one of the reports interprets a chart placement?",
+      "What does a solar return tell me that a natal chart doesn’t?"
     ],
     placeholder: "Ask about the chart…",
     send: "Send question",
@@ -92,11 +92,11 @@ export const consultationCopy = {
     title: "Astrologie-KI fragen",
     close: "Chat schließen",
     welcome: "Was möchten Sie im Horoskop erkunden?",
-    intro: "Lesen Sie mit Cinnamon das Horoskop von Core Blockchain.",
+    intro: "Fragen Sie Cinnamon nach den Planetenstellungen in den Reports und ihrer Bedeutung.",
     exampleHeading: "Beispielfragen",
     suggestions: [
-      "Falls es diesen Monat eine Ankündigung gibt, wann könnten Entwicklungen laut Horoskop sichtbar werden?",
-      "Worauf kann ich in diesem Neumondzyklus achten, wenn ich die Reaktionen der Community beobachte?"
+      "Können Sie an einem Beispiel erklären, wie eine Planetenstellung im Report gedeutet wird?",
+      "Was zeigt ein Solar Return im Vergleich zur Radix?"
     ],
     placeholder: "Eine Frage zum Horoskop stellen…",
     send: "Frage senden",

@@ -2,146 +2,181 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getConsultationReading } from "../functions/_shared/consultation-reading.js";
 
-const boundary = "2030-03-01T12:00:00.123456789Z";
-const before = { startsAt: "2030-02-01T00:00:00Z", endsAt: boundary, reading: "Earlier cycle." };
-const after = { startsAt: boundary, endsAt: "2030-04-01T00:00:00Z", reading: "Later cycle." };
+const origin = "https://consultation.example";
 
-function example(locale = "en") {
+function report(lang, subject, reportType, period) {
+  const slug = subject + "-" + reportType;
   return {
-    version: 1, locale, subject: "xcb",
-    pages: {
-      [`/${locale}`]: null,
-      [`/${locale}/writer`]: null,
-      [`/${locale}/sample-reports/historical-figure`]: null,
-      [`/${locale}/sample-reports/older-report`]: {
-        title: "An earlier report", period: "Last year", reading: "Historical evidence."
-      }
-    },
-    cycles: [before, after],
-    officialSources: [{
-      title: "Core Blockchain", asOf: "2030-02-01", url: "https://coreblockchain.net/",
-      statement: "Public protocol reference."
-    }]
+    slug, subject, reportType, title: subject + " " + reportType, url: "/" + lang + "/sample-reports/" + slug,
+    period, intro: "Published introduction for " + subject,
+    sections: [
+      { id: "heading-概要", level: 2, heading: "Overview", body: "" },
+      { id: "heading-interpretation", level: 3, heading: "Interpretation", body: "Published reading for " + slug },
+    ],
   };
 }
 
-function store(pack) {
-  return { CONSULTATION_READINGS: { get: async (key, type) => {
-    assert.equal(key, `xcb:v1:${pack.locale}`);
-    assert.equal(type, "text");
-    return JSON.stringify(pack);
-  } } };
+function release(lang = "en") {
+  return {
+    lang,
+    reports: [
+      report(lang, "core", "new-moon", {
+        start: "2030-03-01T12:00:00.123456789Z", end: "2030-04-01T00:00:00Z",
+      }),
+      report(lang, "steve-jobs", "natal"),
+      report(lang, "leonardo-da-vinci", "solar-return", { start: "1500-04-15", end: "1501-04-15" }),
+    ],
+  };
 }
 
-test("selects the active cycle on every approved page, independently of the selected report", async (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2030-03-02T00:00:00Z"));
+function assets(read, lang = "en") {
+  return {
+    ASSETS: { fetch: async request => {
+      assert.ok(request instanceof Request);
+      assert.equal(request.url, origin + "/" + lang + "/consultation-readings.json");
+      assert.equal(request.method, "GET");
+      assert.equal(request.redirect, "error");
+      assert.equal(request.headers.get("Authorization"), null);
+      assert.equal(request.headers.get("Cookie"), null);
+      return read();
+    } },
+  };
+}
+
+function get(env, pagePath = "/en", locale = "en") {
+  return getConsultationReading(env, { locale, pagePath, origin });
+}
+
+test("supplies all published subjects and sections on general and report pages in each language", async t => {
+  t.mock.method(Date, "now", () => Date.parse("2035-01-01T00:00:00Z"));
   for (const locale of ["ja", "en", "de"]) {
-    const pack = example(locale);
-    pack.cycles[1] = { ...after, unpublishedNote: "should stay private" };
-    for (const pagePath of Object.keys(pack.pages)) {
-      const reading = await getConsultationReading(store(pack), { locale, pagePath: pagePath + "/" });
+    const pack = release(locale);
+    pack.reports[1].unpublished = "private report metadata";
+    pack.reports[1].sections[1].unpublished = "private section metadata";
+    const env = assets(() => Response.json(pack), locale);
+    for (const [path, selected] of [
+      ["/" + locale + "/", null],
+      ["/" + locale + "/order/payto", null],
+      [pack.reports[0].url, pack.reports[0].url],
+      [pack.reports[1].url + "/", pack.reports[1].url],
+    ]) {
+      const reading = await get(env, path, locale);
       const context = JSON.parse(reading.context);
-      assert.equal(context.currentCycle.reading, after.reading);
-      assert.equal(Object.hasOwn(context, "upcomingCycle"), false);
-      assert.deepEqual(context.selectedReport, pack.pages[pagePath]);
-      assert.deepEqual(context.officialSources, pack.officialSources);
-      assert.equal(context.locale, locale);
-      assert.equal(context.page, pagePath);
-      assert.equal(Object.hasOwn(context, "readingApproach"), false);
-      assert.doesNotMatch(reading.context, /Earlier cycle|should stay private/);
+      const requestContext = JSON.parse(reading.requestContext);
+      assert.deepEqual(requestContext, {
+        locale, asOf: "2035-01-01T00:00:00.000Z", page: path.replace(/\/$/, ""), currentPageReport: selected,
+      });
+      assert.deepEqual(context.reports.map(item => item.subject), ["core", "steve-jobs", "leonardo-da-vinci"]);
+      assert.deepEqual(context.reports.map(item => item.period), pack.reports.map(item => item.period));
+      assert.equal(context.reports[1].sections[0].body, "");
+      assert.equal(context.reports[1].sections[1].heading, "Interpretation");
+      assert.match(reading.instructions, /Cinnamon/);
+      assert.match(reading.instructions, /exact report title and section heading/);
+      assert.match(reading.instructions, /keeping their charts and evidence separate/);
+      assert.match(reading.instructions, /outside what the published material can support/);
+      assert.doesNotMatch(reading.context, /private (report|section) metadata/);
     }
   }
 });
 
-test("offers the earliest upcoming cycle on general and report pages in every locale", async (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2030-01-31T23:59:59.999Z"));
-  for (const locale of ["ja", "en", "de"]) {
-    const pack = example(locale);
-    pack.officialSources[0].asOf = "2030-01-31";
-    pack.cycles = [after, { ...before, unpublishedNote: "should stay private" }];
-    for (const pagePath of Object.keys(pack.pages)) {
-      const result = await getConsultationReading(store(pack), { locale, pagePath });
-      const context = JSON.parse(result.context);
-      assert.equal(context.currentCycle, null);
-      assert.deepEqual(context.upcomingCycle, before);
-      assert.deepEqual(context.selectedReport, pack.pages[pagePath]);
-      assert.equal(context.locale, locale);
-      assert.doesNotMatch(result.context, /Later cycle|should stay private/);
-      assert.match(result.instructions, /dates of upcomingCycle as future in the reader's language/);
-    }
+test("uses the next published edition, including rewrites at the same report URL", async t => {
+  const clock = t.mock.method(Date, "now", () => Date.parse("2030-03-25T00:00:00Z"));
+  let pack = release();
+  const env = assets(() => Response.json(pack));
+  const corePath = pack.reports[0].url;
+  const jobsPath = pack.reports[1].url;
+  pack.reports[0].sections[1].body = "Previous lunar edition";
+  pack.reports[1].sections[1].body = "Previous version of the natal reading";
+  assert.match((await get(env, corePath)).context, /Previous lunar edition/);
+
+  pack = release();
+  pack.reports[0].period = { start: "2030-04-01T00:00:00Z", end: "2030-05-01T00:00:00Z" };
+  pack.reports[0].sections[1].body = "Replacement lunar edition";
+  pack.reports[1].sections[1].body = "Edited reading at an unchanged URL";
+  clock.mock.mockImplementation(() => Date.parse("2030-04-01T00:00:00Z"));
+  for (const path of ["/en", corePath, jobsPath]) {
+    const result = await get(env, path);
+    assert.match(result.context, /Replacement lunar edition/);
+    assert.match(result.context, /Edited reading at an unchanged URL/);
+    assert.doesNotMatch(result.context, /Previous (lunar|version)/);
+    assert.equal(JSON.parse(result.context).reports[0].period.start, "2030-04-01T00:00:00Z");
   }
 });
 
-test("covers a gap with the next dated cycle and stops after the final cycle", async (t) => {
-  const pack = example();
-  pack.cycles = [{ ...before, endsAt: "2030-02-28T00:00:00Z" }, after];
-  const query = { locale: "en", pagePath: "/en/sample-reports/older-report" };
-  const clock = t.mock.method(Date, "now", () => Date.parse(pack.cycles[0].endsAt));
-  const result = await getConsultationReading(store(pack), query);
+test("uses only validated Core supplemental facts and reading notes from optional KV", async t => {
+  t.mock.method(Date, "now", () => Date.parse("2030-03-02T00:00:00Z"));
+  const pack = release();
+  const env = assets(() => Response.json(pack));
+  const supplement = {
+    version: 1, locale: "en", subject: "xcb",
+    readingApproach: "Reviewed Core reading approach.",
+    officialSources: [
+      { title: "Confirmed source", url: "https://coreblockchain.net/", asOf: "2030-03-01", statement: "Published fact." },
+      { title: "Unrelated", url: "https://coredao.org/", asOf: "2030-03-01", statement: "Ignore this." },
+      { title: "Future", url: "https://coreblockchain.net/", asOf: "2040-03-01", statement: "Ignore this too." },
+    ],
+    cycles: [{ reading: "Old cycle text in KV" }],
+    pages: { "/en": { reading: "Old page text in KV" } },
+  };
+  env.CONSULTATION_READINGS = { get: async (key, type) => {
+    assert.equal(key, "xcb:v1:en");
+    assert.equal(type, "text");
+    return JSON.stringify(supplement);
+  } };
+  const result = await get(env);
   const context = JSON.parse(result.context);
-  assert.equal(context.currentCycle, null);
-  assert.deepEqual(context.upcomingCycle, after);
-  assert.deepEqual(context.selectedReport, pack.pages[query.pagePath]);
-  assert.doesNotMatch(result.context, /Earlier cycle/);
-  clock.mock.mockImplementation(() => Date.parse(after.endsAt));
-  assert.equal(await getConsultationReading(store(pack), query), null);
+  assert.deepEqual(context.coreBackground, {
+    readingApproach: supplement.readingApproach, officialSources: [supplement.officialSources[0]],
+  });
+  assert.doesNotMatch(result.context, /Old (cycle|page) text|Ignore this/);
+  assert.doesNotMatch(result.instructions, /Reviewed Core reading approach/);
+
+  const warn = t.mock.method(console, "warn", () => {});
+  env.CONSULTATION_READINGS = { get: async () => { throw new TypeError("private transport detail"); } };
+  assert.equal(JSON.parse((await get(env)).context).coreBackground, undefined);
+  assert.match(JSON.stringify(warn.mock.calls.map(call => call.arguments)), /reading_supplement.*TypeError/);
+  assert.doesNotMatch(JSON.stringify(warn.mock.calls.map(call => call.arguments)), /private transport detail/);
 });
 
-test("supplies the operator's localized reading approach as evidence context", async (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2030-03-02T00:00:00Z"));
-  for (const locale of ["ja", "en", "de"]) {
-    const pack = example(locale);
-    pack.readingApproach = `Reviewed interpretation notes in ${locale}.`;
-    const result = await getConsultationReading(store(pack), { locale, pagePath: `/${locale}` });
-    assert.equal(JSON.parse(result.context).readingApproach, pack.readingApproach);
-    assert.equal(result.instructions.includes(pack.readingApproach), false);
+test("rejects unlisted pages, incorrect language and malformed published reports", async t => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const env = assets(() => Response.json(release()));
+  for (const path of ["/en/unknown", "/en/sample-reports/removed", "/ja", "/en/../en", "https://example.org/en"]) {
+    assert.equal(await get(env, path), null);
   }
-});
-
-test("switches at the exact cycle boundary without opening the next cycle early", async (t) => {
-  const clock = t.mock.method(Date, "now");
-  const env = store(example());
-  const query = { locale: "en", pagePath: "/en" };
-  for (const [at, expected] of [
-    ["2030-01-31T23:59:59.999Z", null],
-    [before.startsAt, before.reading],
-    ["2030-03-01T12:00:00.123Z", before.reading],
-    ["2030-03-01T12:00:00.124Z", after.reading],
-    [after.endsAt, null]
+  assert.equal(await get({}), null);
+  for (const modify of [
+    pack => { pack.lang = "de"; },
+    pack => { pack.reports = []; },
+    pack => { pack.reports.push(pack.reports[0]); },
+    pack => { pack.reports[0].url = "https://example.org/en/sample-reports/core-new-moon"; },
+    pack => { pack.reports[0].period.end = "2030-04-31T00:00:00Z"; },
+    pack => { pack.reports[0].period.end = "2030-04-01"; },
+    pack => { pack.reports[0].period.end = "2030-03-01T12:00:00.123456788Z"; },
+    pack => { pack.reports[0].sections[1].id = pack.reports[0].sections[0].id; },
+    pack => { pack.reports[0].sections[1].body = null; },
   ]) {
-    clock.mock.mockImplementation(() => Date.parse(at));
-    const result = await getConsultationReading(env, query);
-    assert.equal(result && JSON.parse(result.context).currentCycle.reading, expected);
+    const pack = release();
+    modify(pack);
+    assert.equal(await get(assets(() => Response.json(pack))), null);
   }
+  assert.equal(await get(assets(() => new Response(null, { status: 404 }))), null);
+  assert.equal(await get(assets(() => new Response("private malformed asset"))), null);
+  const logs = JSON.stringify(warn.mock.calls.map(call => call.arguments));
+  assert.match(logs, /asset_binding/);
+  assert.match(logs, /asset_schema/);
+  assert.match(logs, /asset_status/);
+  assert.doesNotMatch(logs, /private malformed asset/);
 });
 
-test("rejects unknown pages, wrong locales, missing or mismatched evidence and ambiguous timing", async (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2030-03-02T00:00:00Z"));
-  const query = { locale: "en", pagePath: "/en" };
-  const env = store(example());
-  for (const pagePath of ["/en/unknown", "/ja", "/en/../en", "https://example.org/en"]) {
-    assert.equal(await getConsultationReading(env, { ...query, pagePath }), null);
-  }
-  assert.equal(await getConsultationReading({}, query), null);
-  for (const override of [
-    { subject: "core-dao" }, { cycles: [after, after] }, { cycles: [null] },
-    { cycles: [after, { ...after, startsAt: after.endsAt, endsAt: after.startsAt }] },
-    { cycles: [before, { ...after, startsAt: "2030-03-01T12:00:00.123456788Z" }] },
-    { cycles: [before, after, { ...after, startsAt: "2030-03-30T00:00:00Z" }] },
-    { cycles: [{ ...after, startsAt: "2030-02-31T00:00:00Z" }] },
-    { cycles: [{ ...after, reading: "界".repeat(12_000) }] },
-    { pages: { "/en": { title: "No period" } } },
-    { readingApproach: "  " }, { readingApproach: null }, { readingApproach: "界".repeat(1400) },
-    { officialSources: [] },
-    { officialSources: [{ ...example().officialSources[0], url: "https://coredao.org/" }] },
-    { officialSources: [{ ...example().officialSources[0], asOf: "2030-03-03" }] }
-  ]) {
-    assert.equal(await getConsultationReading(store({ ...example(), ...override }), query), null);
-  }
-  for (const raw of [null, "{", JSON.stringify(example("de"))]) {
-    assert.equal(await getConsultationReading({ CONSULTATION_READINGS: { get: async () => raw } }, query), null);
-  }
-  const failedStore = { get: async () => { throw new Error("sensitive upstream details"); } };
-  await assert.rejects(getConsultationReading({ CONSULTATION_READINGS: failedStore }, query),
-    { message: "Consultation reading storage unavailable" });
+test("reads beyond the old excerpt size and rejects an oversized asset without truncating", async t => {
+  const pack = release();
+  pack.reports[2].sections[1].body = "Published passage. ".repeat(4096) + "End of released section";
+  const valid = await get(assets(() => Response.json(pack)));
+  assert.match(valid.context, /End of released section/);
+
+  const warn = t.mock.method(console, "warn", () => {});
+  pack.reports[2].sections[1].body = "x".repeat(1024 * 1024);
+  assert.equal(await get(assets(() => Response.json(pack))), null);
+  assert.match(JSON.stringify(warn.mock.calls.map(call => call.arguments)), /asset_size/);
 });

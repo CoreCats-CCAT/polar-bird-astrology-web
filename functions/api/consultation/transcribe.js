@@ -25,7 +25,7 @@ export async function onRequest({ request, env }) {
   try {
     const session = await postSession(request, env, 'audio/wav');
     if (session.state !== 'ready') return reply(session);
-    if (!env.CONSULTATION_READINGS) return reply({ state: 'unavailable' });
+    if (!env.ASSETS?.fetch) return reply({ state: 'unavailable' });
     stage = 'voice_input';
     const locale = new URL(request.url).searchParams.get('locale');
     const submission = request.headers.get('X-Consultation-Request');

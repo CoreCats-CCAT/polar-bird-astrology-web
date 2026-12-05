@@ -8,7 +8,7 @@ export async function onRequestGet({ request, env }) {
   if (state === 'unavailable') return authResponse(state, 200, { ...details, canReconnect: true });
   if (state !== 'ready') return authResponse(state, 200, { ...details, signedIn: true });
 
-  const availability = env.CONSULTATION_READINGS
+  const availability = env.ASSETS?.fetch
     ? await getConsultationAvailability(env)
     : { state: 'unavailable' };
   if (availability.voiceAvailable) details.voiceAvailable = true;
