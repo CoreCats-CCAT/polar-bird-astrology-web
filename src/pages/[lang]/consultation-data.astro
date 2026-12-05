@@ -51,16 +51,17 @@ type Copy = {
 const translations = {
   ja: {
     title: ["CorePassと", "AI相談の", "プライバシー"],
-    intro: "本人確認にはCorePassを使います。質問への回答や録音の文字起こしをOpenAIに依頼するとき、サイトはCore IDや本人確認の結果を添えません。",
+    intro: "身分証の確認はCorePassで済むため、このサイトに提出する必要はありません。ログイン時、サイトの運営者は身分証の画像も、氏名や生年月日などの記載内容も受け取りません。",
     returnHint: "このタブを閉じると、元の相談に戻れます。",
     contents: "目次",
     topics: [
       {
         id: "sign-in", label: "CorePassでの本人確認", title: "ログインで何が伝わるか",
         paragraphs: [
+          "ログイン時、サイトはCore IDを受け取り、身分証のどの項目が確認済みかをCorePassに照会します。たとえば氏名について届くのは、確認済みかどうかという結果です。",
           "対象の身分証は、IDカード、パスポート、在留許可証、運転免許証です。このうち一つで、氏名（原語または英字表記）・生年月日・書類番号のいずれかがCorePassで確認済みなら相談できます。メールアドレスや電話番号の確認は不要です。",
-          "ログイン時、サイトはCore IDを受け取り、身分証の項目ごとの確認状況を照会します。身分証に書かれた内容や画像は受け取りません。",
-          "サイトはCore IDから専用の識別子を作り、ログインと利用の記録に使います。項目ごとの確認結果は保存しません。CorePassに質問や録音が届くこともありません。",
+          "サイトはCore IDから専用の識別子を作り、ログインと利用の記録に使います。項目ごとの確認結果は保存しません。",
+          "質問や録音はCorePassには送りません。回答や文字起こしをOpenAIに依頼するときも、Core IDや確認結果は添えません。",
         ],
       },
       {
@@ -105,16 +106,17 @@ const translations = {
   },
   en: {
     title: ["Privacy for CorePass sign-in and AI chat"],
-    intro: "This site checks your verification status with CorePass. When it asks OpenAI to answer a question or transcribe a recording, it does not include your Core ID or verification results.",
+    intro: "CorePass verifies your ID, so you don’t need to submit it to this site. When you sign in, the site operator receives neither an image of your ID nor the details printed on it, such as your name or date of birth.",
     returnHint: "Close this tab to return to your chat.",
     contents: "On this page",
     topics: [
       {
         id: "sign-in", label: "CorePass verification", title: "What does the site learn when you sign in?",
         paragraphs: [
+          "At sign-in, the site receives your Core ID and asks CorePass which details on your ID document have been verified. For your name, for instance, the site only learns whether CorePass has verified it.",
           "You can chat if CorePass has verified at least one detail on your ID card, passport, residence permit or driver’s license. That can be your name (in your own language or in English), date of birth or document number. You don’t need to verify your email address or phone number.",
-          "At sign-in, the site receives your Core ID and uses it to ask which of those details CorePass has verified. It does not receive the details themselves or an image of your ID.",
-          "The site uses your Core ID to create an identifier for its own sign-in and usage records. It does not save verification results for individual fields. CorePass does not receive your questions or recordings.",
+          "The site uses your Core ID to create an identifier for its own sign-in and usage records. It does not save verification results for individual fields.",
+          "CorePass does not receive your questions or recordings. When the site asks OpenAI to answer a question or transcribe a recording, it does not include your Core ID or verification results.",
         ],
       },
       {
@@ -159,16 +161,17 @@ const translations = {
   },
   de: {
     title: ["Datenschutz bei CorePass-Login und KI-Chat"],
-    intro: "Bei der Anmeldung fragt die Website Ihren Prüfstatus bei CorePass ab. Wenn sie OpenAI eine Frage zum Beantworten oder eine Aufnahme zum Transkribieren sendet, übermittelt sie dabei weder Ihre Core ID noch das Prüfergebnis.",
+    intro: "CorePass prüft Ihren Ausweis. Sie müssen ihn auf dieser Website nicht vorlegen. Bei der Anmeldung erhält der Betreiber weder ein Bild Ihres Ausweises noch die darin enthaltenen Angaben wie Ihren Namen oder Ihr Geburtsdatum.",
     returnHint: "Schließen Sie diesen Tab, um zu Ihrem Chat zurückzukehren.",
     contents: "Auf dieser Seite",
     topics: [
       {
         id: "sign-in", label: "Prüfung über CorePass", title: "Was erfährt die Website bei der Anmeldung?",
         paragraphs: [
+          "Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen meldet CorePass zum Beispiel nur, ob er bestätigt ist.",
           "Für den Chat genügt es, wenn CorePass eine Angabe auf Ihrem Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein bestätigt hat. Das kann Ihr Name in der Originalsprache oder auf Englisch sein, Ihr Geburtsdatum oder die Dokumentnummer. Ihre E-Mail-Adresse und Ihre Telefonnummer müssen Sie dafür nicht bestätigen.",
-          "Bei der Anmeldung erhält die Website Ihre Core ID und fragt damit bei CorePass ab, welche dieser Angaben bestätigt sind. Die Angaben selbst und ein Bild des Dokuments erhält die Website nicht.",
-          "Aus Ihrer Core ID erstellt die Website eine eigene Kennung, mit der sie Ihre Anmeldung und die Nutzung des Chats erfasst. Die Prüfergebnisse zu einzelnen Angaben speichert sie nicht. CorePass erhält weder Ihre Fragen noch Ihre Aufnahmen.",
+          "Aus Ihrer Core ID erstellt die Website eine eigene Kennung, mit der sie Ihre Anmeldung und die Nutzung des Chats erfasst. Die Prüfergebnisse zu einzelnen Angaben speichert sie nicht.",
+          "CorePass erhält weder Ihre Fragen noch Ihre Aufnahmen. Wenn die Website OpenAI eine Frage zum Beantworten oder eine Aufnahme zum Transkribieren sendet, übermittelt sie dabei weder Ihre Core ID noch die Prüfergebnisse.",
         ],
       },
       {
