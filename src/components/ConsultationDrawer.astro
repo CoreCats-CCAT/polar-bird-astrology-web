@@ -34,12 +34,11 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
         ? copy.intro.map((phrase) => <span class="consultation-phrase">{phrase}</span>)
         : copy.intro}</p>
       <div class="consultation-signin" data-signin>
-        <p data-signin-status role="status"></p>
-        <p class="consultation-signin-detail" id="consultation-signin-detail">{copy.corepassData}</p>
+        <p id="consultation-signin-status" data-signin-status role="status"></p>
         <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer" aria-description={copy.opensNewTab}>
           {copy.dataLink}
         </a>
-        <a class="consultation-action consultation-signin-action" data-login aria-describedby="consultation-signin-detail" hidden>{copy.login}</a>
+        <a class="consultation-action consultation-signin-action" data-login aria-describedby="consultation-signin-status" hidden>{copy.login}</a>
       </div>
       <div class="consultation-suggestions">
         <h4 class="consultation-example-heading">{copy.exampleHeading}</h4>

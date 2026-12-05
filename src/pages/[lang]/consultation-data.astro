@@ -58,7 +58,8 @@ const translations = {
       {
         id: "sign-in", label: "CorePassでの本人確認", title: "ログインで何が伝わるか",
         paragraphs: [
-          "ログイン時、サイトはCore IDを受け取り、氏名・生年月日・書類番号などの項目が確認済みかをCorePassに照会します。届くのは項目ごとの確認結果です。身分証に書かれた内容や画像は受け取りません。",
+          "対象の身分証は、IDカード、パスポート、在留許可証、運転免許証です。このうち一つで、氏名（原語または英字表記）・生年月日・書類番号のいずれかがCorePassで確認済みなら相談できます。メールアドレスや電話番号の確認は不要です。",
+          "ログイン時、サイトはCore IDを受け取り、身分証の項目ごとの確認状況を照会します。身分証に書かれた内容や画像は受け取りません。",
           "サイトはCore IDから専用の識別子を作り、ログインと利用の記録に使います。項目ごとの確認結果は保存しません。CorePassに質問や録音が届くこともありません。",
         ],
       },
@@ -111,7 +112,8 @@ const translations = {
       {
         id: "sign-in", label: "CorePass verification", title: "What does the site learn when you sign in?",
         paragraphs: [
-          "At sign-in, the site receives your Core ID and asks CorePass which details on your ID document have been verified, such as your name, date of birth and document number. CorePass returns the status of each field. The site does not receive the details themselves or an image of your ID.",
+          "You can chat if CorePass has verified at least one detail on your ID card, passport, residence permit or driver’s license. That can be your name (in your own language or in English), date of birth or document number. You don’t need to verify your email address or phone number.",
+          "At sign-in, the site receives your Core ID and uses it to ask which of those details CorePass has verified. It does not receive the details themselves or an image of your ID.",
           "The site uses your Core ID to create an identifier for its own sign-in and usage records. It does not save verification results for individual fields. CorePass does not receive your questions or recordings.",
         ],
       },
@@ -164,7 +166,8 @@ const translations = {
       {
         id: "sign-in", label: "Prüfung über CorePass", title: "Was erfährt die Website bei der Anmeldung?",
         paragraphs: [
-          "Bei der Anmeldung erhält die Website Ihre Core ID. Damit fragt sie bei CorePass ab, welche Angaben auf Ihrem Ausweis bereits geprüft sind, etwa Name, Geburtsdatum und Ausweisnummer. CorePass meldet den Prüfstatus jeder Angabe. Die Angaben selbst und ein Bild des Ausweises erhält die Website nicht.",
+          "Für den Chat genügt es, wenn CorePass eine Angabe auf Ihrem Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein bestätigt hat. Das kann Ihr Name in der Originalsprache oder auf Englisch sein, Ihr Geburtsdatum oder die Dokumentnummer. Ihre E-Mail-Adresse und Ihre Telefonnummer müssen Sie dafür nicht bestätigen.",
+          "Bei der Anmeldung erhält die Website Ihre Core ID und fragt damit bei CorePass ab, welche dieser Angaben bestätigt sind. Die Angaben selbst und ein Bild des Dokuments erhält die Website nicht.",
           "Aus Ihrer Core ID erstellt die Website eine eigene Kennung, mit der sie Ihre Anmeldung und die Nutzung des Chats erfasst. Die Prüfergebnisse zu einzelnen Angaben speichert sie nicht. CorePass erhält weder Ihre Fragen noch Ihre Aufnahmen.",
         ],
       },

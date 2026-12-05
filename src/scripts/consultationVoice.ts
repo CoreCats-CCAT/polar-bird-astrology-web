@@ -19,7 +19,7 @@ export const voiceCopy = {
     error: "文字起こしができませんでした。", limit: "サイト共通の無料枠が足りず、この録音を文字起こしできません。",
     rateLimited: "文字起こしが混み合っています。少し待ってからお試しください。",
     signIn: "音声入力を使うには、もう一度ログインしてください。",
-    verify: "音声入力にはCorePassでの本人確認が必要です。",
+    verify: "音声入力するには、CorePassで身分証の確認を済ませてから、もう一度ログインしてください。",
     sessionChanged: "ログイン状態が変わったため、この録音は下書きに追加されませんでした。"
   },
   en: {
@@ -36,7 +36,7 @@ export const voiceCopy = {
     error: "The audio could not be transcribed.", limit: "The site’s shared free credit won’t cover transcription of this recording.",
     rateLimited: "Transcription is busy. Please try again in a moment.",
     signIn: "Please sign in again to use dictation.",
-    verify: "Verify your identity with CorePass to use dictation.",
+    verify: "To use dictation, verify an ID document in CorePass, then sign in again.",
     sessionChanged: "Your sign-in changed. This recording was not added to your draft."
   },
   de: {
@@ -53,7 +53,7 @@ export const voiceCopy = {
     error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Das gemeinsame Gratisguthaben der Website reicht nicht für die Transkription dieser Aufnahme.",
     rateLimited: "Die Transkription ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.",
     signIn: "Melden Sie sich erneut an, um zu diktieren.",
-    verify: "Bestätigen Sie Ihre Identität mit CorePass, um zu diktieren.",
+    verify: "Zum Diktieren lassen Sie Ihren Ausweis in CorePass prüfen und melden Sie sich danach erneut an.",
     sessionChanged: "Ihre Anmeldung hat sich geändert. Die Aufnahme wurde nicht in den Entwurf übernommen."
   }
 } as const;
