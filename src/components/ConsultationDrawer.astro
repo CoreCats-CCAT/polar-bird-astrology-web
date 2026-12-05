@@ -8,7 +8,7 @@ import "../styles/consultation.css";
 
 const { lang } = Astro.props as { lang: Lang };
 const copy = consultationCopy[lang];
-const dataPath = localizedPath(lang, "consultation-data") + "?from=chat";
+const dataPath = localizedPath(lang, "consultation-data");
 const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((text) => [text]);
 ---
 
