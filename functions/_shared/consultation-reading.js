@@ -120,8 +120,8 @@ async function coreSupplement(env, locale, now) {
   }
 }
 
-function unavailableRelease(reason, status) {
-  console.warn("consultation-api", { stage: "reading_release", reason, status });
+function unavailableRelease(reason, status, operation) {
+  console.warn("consultation-api", { stage: "reading_release", reason, status, operation });
   return null;
 }
 
@@ -133,17 +133,20 @@ export async function getConsultationReading(env, { locale, pagePath, origin }) 
   if (typeof env.ASSETS?.fetch !== "function") return unavailableRelease("asset_binding");
 
   let asset;
+  let operation = "request";
   try {
     const url = new URL(`/${locale}/consultation-readings.json`, origin);
-    const response = await env.ASSETS.fetch(new Request(url, {
-      headers: { Accept: "application/json" }, redirect: "error",
-    }));
+    const request = new Request(url, { headers: { Accept: "application/json" }, redirect: "manual" });
+    operation = "fetch";
+    const response = await env.ASSETS.fetch(request);
     if (!response.ok) return unavailableRelease("asset_status", response.status);
+    operation = "read";
     const bytes = await readBoundedBody(response, maxReleaseBytes);
     if (!bytes) return unavailableRelease("asset_size");
+    operation = "decode";
     asset = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch (error) {
-    return unavailableRelease(errorCategory(error));
+    return unavailableRelease(errorCategory(error), undefined, operation);
   }
   const reports = publishedReports(asset, locale);
   if (!reports) return unavailableRelease("asset_schema");

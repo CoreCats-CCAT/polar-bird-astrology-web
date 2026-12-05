@@ -35,7 +35,7 @@ function assets(read, lang = "en") {
       assert.ok(request instanceof Request);
       assert.equal(request.url, origin + "/" + lang + "/consultation-readings.json");
       assert.equal(request.method, "GET");
-      assert.equal(request.redirect, "error");
+      assert.equal(request.redirect, "manual");
       assert.equal(request.headers.get("Authorization"), null);
       assert.equal(request.headers.get("Cookie"), null);
       return read();
@@ -161,12 +161,15 @@ test("rejects unlisted pages, incorrect language and malformed published reports
     assert.equal(await get(assets(() => Response.json(pack))), null);
   }
   assert.equal(await get(assets(() => new Response(null, { status: 404 }))), null);
+  assert.equal(await get(assets(() => Response.redirect("https://example.org/", 302))), null);
+  assert.equal(await get(assets(() => { throw new TypeError("private transport detail"); })), null);
   assert.equal(await get(assets(() => new Response("private malformed asset"))), null);
   const logs = JSON.stringify(warn.mock.calls.map(call => call.arguments));
   assert.match(logs, /asset_binding/);
   assert.match(logs, /asset_schema/);
   assert.match(logs, /asset_status/);
-  assert.doesNotMatch(logs, /private malformed asset/);
+  assert.match(logs, /TypeError[^}]*"operation":"fetch"/);
+  assert.doesNotMatch(logs, /private malformed asset|private transport detail/);
 });
 
 test("reads beyond the old excerpt size and rejects an oversized asset without truncating", async t => {
