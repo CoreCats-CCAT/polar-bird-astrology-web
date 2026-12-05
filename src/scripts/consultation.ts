@@ -28,17 +28,23 @@ function setupConsultation() {
   const question = panel.querySelector<HTMLTextAreaElement>("[data-question]")!;
   const form = panel.querySelector<HTMLFormElement>("[data-compose]")!;
   const send = panel.querySelector<HTMLButtonElement>("[data-send]")!;
+  const keyboardHint = panel.querySelector<HTMLElement>("[data-keyboard-hint]")!;
+  const foot = panel.querySelector<HTMLElement>("[data-foot]")!;
   const status = panel.querySelector<HTMLElement>("[data-status]")!;
+  const signIn = panel.querySelector<HTMLElement>("[data-signin]")!;
+  const signInStatus = panel.querySelector<HTMLElement>("[data-signin-status]")!;
   const login = panel.querySelector<HTMLAnchorElement>("[data-login]")!;
   const logout = panel.querySelector<HTMLButtonElement>("[data-logout]")!;
   const retry = panel.querySelector<HTMLButtonElement>("[data-retry]")!;
   const close = panel.querySelector<HTMLButtonElement>("[data-close]")!;
+  const exampleList = panel.querySelector<HTMLElement>("[data-example-list]")!;
   const suggestions = panel.querySelectorAll<HTMLButtonElement>("[data-suggestion]");
   const regenerate = document.createElement("button");
   regenerate.type = "button";
   regenerate.className = "consultation-action consultation-regenerate";
   regenerate.dataset.regenerate = "";
   regenerate.textContent = copy.regenerate;
+  regenerate.setAttribute("aria-describedby", "consultation-data-use");
   const mobile = matchMedia("(max-width: 680px)");
   const openKey = "polarbird-consultation-open";
   const loginKey = "polarbird-consultation-login";
@@ -47,6 +53,7 @@ function setupConsultation() {
   const encoder = new TextEncoder();
   let state: SessionState | "checking" | "signed_in_unavailable" = "checking";
   let signedIn = false;
+  let verified = false;
   let voiceAvailable = false;
   let canReconnect = false;
   let sessionTag: string | null = null;
@@ -67,11 +74,36 @@ function setupConsultation() {
   });
 
   const header = document.querySelector<HTMLElement>(".site-header")!;
+  const panelHead = panel.querySelector<HTMLElement>(".consultation-head")!;
   const root = document.documentElement;
   new ResizeObserver(() => {
     root.style.setProperty("--header-height", `${header.offsetHeight}px`);
     fitViewport();
   }).observe(header);
+  const panelResize = new ResizeObserver(fitPanelScroll);
+  for (const part of [panel, panelHead, foot]) panelResize.observe(part);
+
+  function chatScroller() {
+    return panel!.hasAttribute("data-single-scroll") ? panel! : scroll;
+  }
+
+  function fitPanelScroll() {
+    if (!panel!.open) return;
+    const available = panel!.clientHeight - panelHead.offsetHeight - (foot.hidden ? 0 : foot.offsetHeight);
+    const singleScroll = available < 160;
+    if (panel!.hasAttribute("data-single-scroll") === singleScroll) return;
+    const previousScroller = chatScroller();
+    const top = previousScroller.scrollTop;
+    previousScroller.scrollTop = 0;
+    panel!.toggleAttribute("data-single-scroll", singleScroll);
+    chatScroller().scrollTop = top;
+  }
+
+  function scrollToMessage(row: HTMLElement) {
+    const viewport = chatScroller();
+    const inset = viewport === panel ? panelHead.offsetHeight : 0;
+    viewport.scrollTop += row.getBoundingClientRect().top - viewport.getBoundingClientRect().top - inset - 12;
+  }
 
   function fitViewport() {
     if (!panel!.open) return;
@@ -100,22 +132,40 @@ function setupConsultation() {
   function sync() {
     const draft = question.value.trim();
     const tooLong = draft.length > maxQuestionBytes / 3 && encoder.encode(draft).length > maxQuestionBytes;
-    const canAsk = !busy && !voice.busy && state === "ready" && !!sessionTag;
+    const canAsk = verified && !busy && !voice.busy && state === "ready";
+    const showExampleControls = state === "ready" && verified && !question.value;
+    const showSignIn = state === "login_required" || state === "verification_required" || canReconnect;
+    const showKeyboardHint = !mobile.matches && state === "ready";
     send.disabled = !canAsk || tooLong || !draft;
     regenerate.disabled = !canAsk;
-    for (const button of suggestions) button.disabled = busy || voice.busy;
-    question.readOnly = busy;
+    exampleList.hidden = showExampleControls;
+    for (const button of suggestions) {
+      button.hidden = !showExampleControls;
+      button.disabled = !canAsk;
+    }
+    question.readOnly = busy || !verified;
+    form.hidden = !verified;
+    keyboardHint.hidden = !showKeyboardHint;
+    question.setAttribute("aria-describedby", showKeyboardHint
+      ? "consultation-keyboard-hint consultation-data-use"
+      : "consultation-data-use");
     question.setAttribute("aria-invalid", String(tooLong));
-    login.hidden = state !== "login_required" && state !== "verification_required" && !canReconnect;
+    signIn.hidden = verified && !showSignIn;
+    login.hidden = !showSignIn;
+    foot.hidden = showSignIn;
     logout.hidden = !signedIn && !canReconnect;
     logout.disabled = busy || state === "checking";
     retry.hidden = canReconnect || !["unavailable", "signed_in_unavailable", "limit_reached"].includes(state);
+    retry.textContent = state === "limit_reached" ? copy.recheck : copy.retry;
     const message = notice || (tooLong ? copy.tooLong : state === "ready" ? "" : copy[state]);
-    if (status.textContent !== message) status.textContent = message;
+    const footMessage = showSignIn ? "" : message;
+    const signInMessage = showSignIn ? message : "";
+    if (status.textContent !== footMessage) status.textContent = footMessage;
+    if (signInStatus.textContent !== signInMessage) signInStatus.textContent = signInMessage;
     voice.sync();
   }
 
-  function resetConversation() {
+  function resetConversation(message = "") {
     voice.cancel();
     request?.abort();
     request = undefined;
@@ -126,7 +176,7 @@ function setupConsultation() {
     question.value = "";
     portrait.append(mascot);
     welcome.hidden = false;
-    notice = "";
+    notice = message;
     setBird("idle");
     sync();
   }
@@ -177,32 +227,43 @@ function setupConsultation() {
       if (controller.signal.aborted) return false;
       const nextTag = typeof result?.sessionTag === "string" && /^[A-Za-z0-9_-]{43}$/.test(result.sessionTag)
         ? result.sessionTag : null;
-      if (!nextTag && result?.state === "unavailable") {
-        // A temporary session-store failure supplies no identity to compare.
-        state = "unavailable";
-        voiceAvailable = false;
-        return false;
+      // Without an explicit sign-out or a valid session identity, keep the
+      // current draft while the site reconnects.
+      if (!response.ok || !isSessionState(result?.state) || (!nextTag && result.state !== "login_required")) {
+        return sessionUnavailable();
       }
-      if (sessionTag && sessionTag !== nextTag) resetConversation();
+      if (sessionTag && sessionTag !== nextTag) resetConversation(!nextTag && verified ? copy.sessionEnded : "");
+      if (nextTag && sessionTag !== nextTag) notice = "";
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
-      state = isSessionState(result?.state) && (result.state !== "ready" || nextTag) ? result.state : "unavailable";
+      state = result.state;
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
-      canReconnect = state === "unavailable" && result?.canReconnect === true && !!nextTag;
-      if (state === "unavailable" && signedIn && nextTag && !canReconnect) state = "signed_in_unavailable";
+      canReconnect = state === "unavailable" && result?.canReconnect === true;
+      verified = !!nextTag && signedIn && state !== "verification_required" && !canReconnect;
+      if (state === "unavailable" && verified) state = "signed_in_unavailable";
       clearTimeout(expiryTimer);
       if (nextTag && Number.isSafeInteger(result.sessionExpiresAt)) {
-        expiryTimer = window.setTimeout(() => void readSession(false), Math.max(1000, result.sessionExpiresAt * 1000 - Date.now()));
+        expiryTimer = window.setTimeout(() => {
+          if (sessionTag !== nextTag) return;
+          forgetSession(verified ? copy.sessionEnded : "");
+          void readSession(false, true);
+        }, Math.max(0, result.sessionExpiresAt * 1000 - Date.now()));
       }
       return true;
     } catch {
       if (controller.signal.aborted) return false;
-      state = "unavailable";
-      return false;
+      return sessionUnavailable();
     } finally {
       if (sessionRequest === controller) sessionRequest = undefined;
       sync();
     }
+  }
+
+  function sessionUnavailable() {
+    state = verified ? "signed_in_unavailable" : "unavailable";
+    voiceAvailable = false;
+    canReconnect = false;
+    return false;
   }
 
   function rememberOpen(open: boolean) {
@@ -218,6 +279,7 @@ function setupConsultation() {
     root.dataset.chatOpen = "true";
     trigger!.setAttribute("aria-expanded", "true");
     fitViewport();
+    fitPanelScroll();
     if (focus) title.focus({ preventScroll: true });
     rememberOpen(true);
     void readSession();
@@ -256,11 +318,13 @@ function setupConsultation() {
     if (mobile.matches) panel.showModal();
     else panel.show();
     fitViewport();
+    sync();
   });
 
   retry.addEventListener("click", () => void readSession());
   suggestions.forEach((button, index) => {
     button.addEventListener("click", () => {
+      if (button.hidden || button.disabled || question.value) return;
       question.value = copy.suggestions[index];
       question.focus({ preventScroll: true });
       sync();
@@ -270,9 +334,9 @@ function setupConsultation() {
   let compositionEndedAt = -Infinity;
   question.addEventListener("compositionend", (event) => { compositionEndedAt = event.timeStamp; });
   question.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.timeStamp - compositionEndedAt > 30 && !mobile.matches) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.timeStamp - compositionEndedAt > 30 && !mobile.matches && !send.disabled) {
       event.preventDefault();
-      if (!send.disabled) form.requestSubmit();
+      form.requestSubmit();
     }
   });
 
@@ -287,7 +351,8 @@ function setupConsultation() {
     if (!sessionTag || (regenerating ? !latestReply || regenerate.disabled : send.disabled)) return;
     const submissionTag = sessionTag;
     const target = regenerating ? latestReply : undefined;
-    const payload = target?.payload ?? makePayload(question.value.trim());
+    const draft = question.value;
+    const payload = target?.payload ?? makePayload(draft.trim());
     const current: Message = { role: "user", content: payload.question };
     const userRow = target ? null : addMessage(current);
     busy = true;
@@ -295,7 +360,12 @@ function setupConsultation() {
     if (!target) question.value = "";
     sync();
     setBird("thinking");
-    if (!target) scroll.scrollTop = scroll.scrollHeight;
+    const sendingViewport = chatScroller();
+    if (userRow) {
+      if (sendingViewport === panel) scrollToMessage(userRow);
+      else sendingViewport.scrollTop = sendingViewport.scrollHeight;
+    }
+    const sendingPosition = sendingViewport.scrollTop;
     const controller = new AbortController();
     request = controller;
     try {
@@ -308,14 +378,13 @@ function setupConsultation() {
       const result = await response.json();
       if (controller.signal.aborted) return;
       if (result?.state === "session_changed" || result?.state === "login_required" || result?.state === "verification_required") {
-        forgetSession();
-        state = "checking";
-        await readSession(true, true);
+        forgetSession(result.state === "login_required" ? copy.sessionEnded : "");
+        await readSession(false, true);
         return;
       }
       if (!response.ok || typeof result?.answer !== "string" || !result.answer.trim()) {
-        if (isSessionState(result?.state) && result.state !== "ready") state = result.state;
-        throw new Error(["input_too_long", "rate_limited"].includes(result?.state) ? result.state : "error");
+        const reason = result?.state;
+        throw new Error(["input_too_long", "rate_limited", "limit_reached"].includes(reason) ? reason : "error");
       }
       // The account can change while the provider is answering in another tab.
       let checked = await readSession(false, true);
@@ -327,12 +396,15 @@ function setupConsultation() {
         renderConsultationAnswer(target.row.querySelector<HTMLElement>(".consultation-answer")!, answer.content);
         history[history.length - 1] = answer;
       } else {
-        const atEnd = scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop < 40;
+        const viewport = chatScroller();
+        const atEnd = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop < 40;
+        const stillAtQuestion = viewport === panel && viewport === sendingViewport &&
+          Math.abs(viewport.scrollTop - sendingPosition) < 40;
         const reply = addMessage(answer);
         history.push(current, answer);
         reply.append(regenerate);
         latestReply = { row: reply, payload };
-        if (atEnd) scroll.scrollTop += reply.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 12;
+        if (atEnd || stillAtQuestion) scrollToMessage(reply);
       }
       notice = "";
       setBird("speaking");
@@ -341,11 +413,14 @@ function setupConsultation() {
       if (userRow) {
         userRow.remove();
         if (!history.length) resetConversation();
-        question.value = current.content;
+        question.value = draft;
       }
       if (state === "ready") {
         const reason = error instanceof Error ? error.message : "";
-        notice = reason === "input_too_long" ? copy.tooLong : reason === "rate_limited" ? copy.rate_limited : copy.error;
+        if (reason === "input_too_long") notice = copy.tooLong;
+        else if (reason === "limit_reached") notice = copy.requestLimit;
+        else if (reason === "rate_limited") notice = copy.rate_limited;
+        else notice = target ? copy.regenerateError : copy.error;
       } else {
         notice = "";
       }
@@ -365,15 +440,16 @@ function setupConsultation() {
   });
   regenerate.addEventListener("click", () => void ask(true));
 
-  function forgetSession() {
+  function forgetSession(message = "") {
     sessionRequest?.abort();
     clearTimeout(expiryTimer);
     sessionTag = null;
     voiceAvailable = false;
     canReconnect = false;
     signedIn = false;
+    verified = false;
     state = "login_required";
-    resetConversation();
+    resetConversation(message);
   }
   authChannel?.addEventListener("message", (event) => {
     if (event.data === "logout") {
@@ -398,7 +474,7 @@ function setupConsultation() {
       sync();
     }
   });
-  window.addEventListener("pagehide", resetConversation);
+  window.addEventListener("pagehide", () => resetConversation());
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     try {

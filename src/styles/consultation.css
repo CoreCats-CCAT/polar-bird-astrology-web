@@ -22,7 +22,19 @@
 }
 
 .consultation-panel[open] { display: grid; }
-.consultation-panel [hidden] { display: none; }
+.consultation-panel[open][data-single-scroll] {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.consultation-panel[data-single-scroll] .consultation-head {
+  background: var(--surface-reading);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.consultation-panel[data-single-scroll] .consultation-scroll { overflow: visible; }
+.consultation-panel [hidden] { display: none !important; }
 .consultation-panel button, .consultation-panel textarea { font: inherit; }
 .consultation-panel button { cursor: pointer; }
 .consultation-panel svg {
@@ -110,6 +122,57 @@
   margin: 0.65rem 0 1.5rem;
   text-wrap: pretty;
 }
+.consultation-phrase:lang(ja) { display: inline-block; max-inline-size: 100%; }
+:lang(ja):is(.consultation-signin p, .consultation-suggestions li, .consultation-suggestions button > span, .consultation-status p) {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.consultation-signin {
+  border-block: var(--line-hair);
+  display: grid;
+  gap: .55rem;
+  justify-items: start;
+  padding: 1rem 0;
+  text-align: start;
+  width: 100%;
+}
+.consultation-signin p { color: var(--text-primary); font-size: .94rem; line-height: 1.65; margin: 0; }
+.consultation-signin .consultation-signin-detail { color: var(--text-secondary); font-size: .86rem; }
+.consultation-data-link { color: var(--link-color); text-underline-offset: .2em; }
+.consultation-new-tab { display: inline-block; font-size: .93em; }
+.consultation-signin .consultation-data-link { font-size: .85rem; }
+.consultation-panel .consultation-signin .consultation-signin-action {
+  align-items: center;
+  background: var(--button-primary-bg);
+  border-radius: .55rem;
+  color: var(--button-primary-text);
+  display: inline-flex;
+  font: 650 .92rem/1.45 var(--font-ui);
+  margin-block-start: .25rem;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  text-decoration: none;
+}
+.consultation-panel .consultation-signin .consultation-signin-action:is(:hover, :focus-visible) { text-decoration: underline; }
+.consultation-welcome .consultation-example-heading {
+  color: var(--text-secondary);
+  font: 650 .86rem/1.5 var(--font-ui);
+  margin: 1rem 0 .45rem;
+  text-align: start;
+  width: 100%;
+}
+.consultation-example-list {
+  color: var(--text-secondary);
+  display: grid;
+  font-size: .89rem;
+  gap: .5rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  text-align: start;
+  width: 100%;
+}
 
 .consultation-suggestions {
   display: grid;
@@ -172,7 +235,7 @@
 .consultation-foot {
   background: var(--surface-reading);
   border-top: var(--line-hair);
-  padding: 0.7rem 1rem max(0.85rem, env(safe-area-inset-bottom));
+  padding: .9rem 1rem max(1rem, env(safe-area-inset-bottom));
 }
 .consultation-status {
   align-items: baseline;
@@ -206,7 +269,12 @@
 }
 .consultation-compose {
   display: grid;
-  gap: 0.4rem;
+  gap: .45rem;
+}
+.consultation-keyboard-hint {
+  color: var(--text-secondary);
+  font: 400 .76rem/1.5 var(--font-ui);
+  margin: 0;
 }
 .consultation-compose textarea {
   background: var(--surface-page);
@@ -228,9 +296,11 @@
 .consultation-compose textarea:focus-visible { outline: 2px solid var(--pb-teal); outline-offset: 1px; }
 .consultation-compose textarea::placeholder { color: var(--text-muted); }
 .consultation-controls {
-  align-items: center;
-  display: flex;
-  gap: 0.55rem;
+  align-items: start;
+  display: grid;
+  gap: .75rem .55rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-block-start: .55rem;
 }
 .consultation-controls [data-send] {
   align-items: center;
@@ -239,7 +309,8 @@
   border-radius: 0.55rem;
   color: var(--button-primary-text);
   display: flex;
-  flex: 0 0 auto;
+  grid-column: 2;
+  grid-row: 1;
   font: 650 0.92rem/1.4 var(--font-ui);
   justify-content: center;
   margin-inline-start: auto;
@@ -249,10 +320,10 @@
 }
 .consultation-controls [data-send]:disabled { cursor: default; opacity: 0.45; }
 .consultation-data-use {
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  margin: 0.4rem 0 0;
+  color: var(--text-secondary);
+  font-size: .82rem;
+  line-height: 1.6;
+  margin: 0 0 .25rem;
 }
 .consultation-data-use a { color: var(--link-color); text-underline-offset: 0.2em; }
 
@@ -273,6 +344,7 @@
   .consultation-panel::backdrop { background: var(--surface-reading); }
   .consultation-welcome { padding-top: 1.5rem; }
   .consultation-head { padding-top: max(0.5rem, env(safe-area-inset-top)); }
+  .consultation-keyboard-hint { display: none; }
 }
 @media (max-height: 680px) {
   .consultation-welcome {
@@ -291,7 +363,8 @@
   }
   .consultation-welcome h3 { font-size: 1.13rem; }
   .consultation-welcome > p { font-size: 0.82rem; margin: 0.2rem 0 0; }
-  .consultation-suggestions { grid-column: 1 / -1; margin-top: 0.75rem; }
+  .consultation-suggestions, .consultation-example-list, .consultation-example-heading, .consultation-signin { grid-column: 1 / -1; }
+  .consultation-signin { margin-top: .9rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .consultation-panel[open] { animation: consultation-enter 160ms ease-out both; }

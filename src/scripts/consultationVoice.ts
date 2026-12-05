@@ -1,38 +1,60 @@
 import { isLang } from "../lib/i18n";
-import { audioSampleRate, maxAudioSeconds } from "../lib/consultation-limits.mjs";
+import { audioSampleRate, maxAudioSeconds, maxAudioWavBytes } from "../lib/consultation-limits.mjs";
 
 const maxMinutes = Math.floor(maxAudioSeconds / 60);
+const maxMegabytes = maxAudioWavBytes / 1_000_000;
 
 export const voiceCopy = {
   ja: {
-    start: "音声入力", stop: "完了", discard: "取消",
-    hint: `「完了」を押すか、録音が約${maxMinutes}分に達すると、音声をOpenAIへ送って文字起こしします。結果は下書きに追加します。`,
-    waiting: "マイクの使用を許可してください。", recording: "録音中",
-    sending: "音声を文字にしています…", done: "下書きに追記しました。続けて録音するか、内容を編集して送信してください。",
+    start: "音声入力", stop: "完了", cancel: "中止", discard: "録音を破棄", skip: "下書きに追加しない",
+    hint: `「完了」で録音をOpenAIに送ります。${maxMegabytes} MB（約${maxMinutes}分）で自動送信します。文字起こしは下書きになり、編集してから質問を送れます。`,
+    waiting: "録音するにはマイクの使用を許可してください。",
+    recording: `録音中。「完了」で音声をOpenAIに送って文字起こしします。${maxMegabytes} MB（約${maxMinutes}分）で自動送信します。`,
+    preparing: "録音の送信を準備しています…", sending: "録音を送信し、OpenAIで文字起こししています…",
+    done: "下書きに追加しました。内容を確認・編集してから質問を送れます。",
+    discarded: "録音を破棄しました。", skipped: "文字起こしを下書きに追加せずに終了しました。",
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
     unavailable: "現在は文字で入力できます。", unsupported: "このブラウザでは文字で入力してください。",
     interrupted: "録音が中断されました。もう一度お試しください。", empty: "音声から文字を読み取れませんでした。",
-    error: "文字起こしができませんでした。", limit: "音声入力の利用上限に達しました。"
+    error: "文字起こしができませんでした。", limit: "今期の無料枠は全員で共有しています。残りの枠ではこの録音を文字にできません。",
+    rateLimited: "文字起こしが混み合っています。少し待ってからお試しください。",
+    signIn: "音声入力を使うには、もう一度ログインしてください。",
+    verify: "音声入力にはCorePassでの本人確認が必要です。",
+    sessionChanged: "ログイン状態が変わったため、この録音は下書きに追加されませんでした。"
   },
   en: {
-    start: "Dictate", stop: "Done", discard: "Cancel",
-    hint: `Your audio is sent to OpenAI when you select Done or automatically after about ${maxMinutes} minutes. The transcript is added to your draft.`,
-    waiting: "Allow microphone access to start.", recording: "Recording",
-    sending: "Transcribing…", done: "Added to your draft. Record more, or edit and send your question.",
+    start: "Dictate", stop: "Done", cancel: "Cancel", discard: "Discard recording", skip: "Skip adding to draft",
+    hint: `Done sends the recording to OpenAI. At ${maxMegabytes} MB (about ${maxMinutes} minutes), it is sent automatically. You can edit the transcript in your draft before sending your question.`,
+    waiting: "Allow microphone access to start.",
+    recording: `Recording. Done sends the audio to OpenAI for transcription. At ${maxMegabytes} MB (about ${maxMinutes} minutes), it is sent automatically.`,
+    preparing: "Preparing the recording…", sending: "Sending the recording to OpenAI for transcription…",
+    done: "Transcript added to your draft. Review or edit it before sending your question.",
+    discarded: "Recording discarded.", skipped: "The transcript was left out of your draft.",
     permission: "Check your browser’s microphone settings and try again.",
     unavailable: "You can type your question.", unsupported: "Please type your question in this browser.",
     interrupted: "Recording was interrupted. Please try again.", empty: "No speech could be transcribed.",
-    error: "The audio could not be transcribed.", limit: "The voice input limit has been reached."
+    error: "The audio could not be transcribed.", limit: "There is too little shared free credit left this period to transcribe this recording.",
+    rateLimited: "Transcription is busy. Please try again in a moment.",
+    signIn: "Please sign in again to use dictation.",
+    verify: "Verify your identity with CorePass to use dictation.",
+    sessionChanged: "Your sign-in changed. This recording was not added to your draft."
   },
   de: {
-    start: "Diktieren", stop: "Fertig", discard: "Abbrechen",
-    hint: `Mit „Fertig“ senden Sie die Aufnahme an OpenAI. Nach etwa ${maxMinutes} Minuten wird sie automatisch gesendet. Der Text wird Ihrem Entwurf hinzugefügt.`,
-    waiting: "Bitte den Mikrofonzugriff erlauben.", recording: "Aufnahme läuft",
-    sending: "Die Aufnahme wird transkribiert…", done: "Text im Entwurf ergänzt. Weiter diktieren oder die Frage bearbeiten und senden.",
+    start: "Diktieren", stop: "Fertig", cancel: "Abbrechen", discard: "Aufnahme verwerfen", skip: "Text nicht übernehmen",
+    hint: `Mit „Fertig“ senden Sie die Aufnahme an OpenAI. Bei ${maxMegabytes} MB (etwa ${maxMinutes} Minuten) wird sie automatisch gesendet. Den Text können Sie im Entwurf bearbeiten, bevor Sie Ihre Frage senden.`,
+    waiting: "Bitte den Mikrofonzugriff erlauben.",
+    recording: `Aufnahme läuft. Mit „Fertig“ senden Sie die Aufnahme zur Transkription an OpenAI. Bei ${maxMegabytes} MB (etwa ${maxMinutes} Minuten) wird sie automatisch gesendet.`,
+    preparing: "Die Aufnahme wird zum Senden vorbereitet…", sending: "Die Aufnahme wird zur Transkription an OpenAI gesendet…",
+    done: "Der Text steht jetzt im Entwurf. Sie können ihn prüfen und bearbeiten, bevor Sie Ihre Frage senden.",
+    discarded: "Aufnahme verworfen.", skipped: "Der Text wurde nicht in den Entwurf übernommen.",
     permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
     unavailable: "Die Frage kann eingetippt werden.", unsupported: "Bitte die Frage in diesem Browser eintippen.",
     interrupted: "Die Aufnahme wurde unterbrochen. Bitte erneut versuchen.", empty: "Es konnte keine Sprache transkribiert werden.",
-    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Das Limit für die Spracheingabe ist erreicht."
+    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Das gemeinsame Gratisguthaben für diesen Zeitraum reicht für diese Aufnahme nicht aus.",
+    rateLimited: "Die Transkription ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.",
+    signIn: "Melden Sie sich erneut an, um zu diktieren.",
+    verify: "Bestätigen Sie Ihre Identität mit CorePass, um zu diktieren.",
+    sessionChanged: "Ihre Anmeldung hat sich geändert. Die Aufnahme wurde nicht in den Entwurf übernommen."
   }
 } as const;
 
@@ -75,6 +97,7 @@ type Recording = {
   phase: "permission" | "recording" | "stopping" | "transcribing";
   chunks: Blob[];
   abort: AbortController;
+  failure?: string;
   stream?: MediaStream;
   recorder?: MediaRecorder;
   timer?: number;
@@ -110,9 +133,10 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     label.textContent = phase === "recording" ? labels.stop : labels.start;
     root!.toggleAttribute("data-recording", phase === "recording");
     discard.hidden = !current;
+    discard.textContent = phase === "transcribing" ? labels.skip : phase === "permission" ? labels.cancel : labels.discard;
     hint.hidden = !!current || !supported || !hooks.getReadyTag();
     let text = message;
-    if (!text && hint.hidden && !question.readOnly) {
+    if (!text && hint.hidden && !question.readOnly && hooks.getSessionTag()) {
       text = supported ? root!.dataset.voiceUnavailable ?? labels.unavailable : labels.unsupported;
     }
     if (text !== status.textContent) status.textContent = text;
@@ -129,7 +153,7 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     take.stream = undefined;
   }
 
-  function finish(text = "") {
+  function finish(text: string = current?.failure ?? "") {
     const take = current;
     current = null;
     message = text;
@@ -171,28 +195,42 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
   async function transcribe(take: Recording) {
     if (current !== take) return;
     if (!panel.open || document.hidden || hooks.getReadyTag() !== take.tag) return finish();
-    take.phase = "transcribing";
-    message = labels.sending;
-    refresh();
     try {
       const wav = await pcmWave(new Blob(take.chunks, { type: take.recorder?.mimeType }));
       take.chunks.length = 0;
       if (current !== take) return;
       if (!await hooks.refreshSession() || hooks.getReadyTag() !== take.tag) {
-        if (current === take) finish(labels.unavailable);
+        if (current === take) finish(labels.error);
         return;
       }
       if (current !== take || !panel.open || document.hidden) return;
+      take.phase = "transcribing";
+      message = labels.sending;
+      refresh();
       const result = await fetch("/api/consultation/transcribe?locale=" + lang, {
         method: "POST", headers: { "Content-Type": "audio/wav", "X-Consultation-Session": take.tag, "X-Consultation-Request": crypto.randomUUID() },
         body: wav, signal: take.abort.signal
       });
       const data = await result.json();
       if (current !== take) return;
+      // Refreshing an expired session can reset the conversation, including this take.
+      // Keep the server's public reason available to that reset before checking the session.
+      if (!result.ok) {
+        switch (data?.state) {
+          case "login_required": take.failure = labels.signIn; break;
+          case "verification_required": take.failure = labels.verify; break;
+          case "session_changed": take.failure = labels.sessionChanged; break;
+          case "limit_reached": take.failure = labels.limit; break;
+          case "rate_limited": take.failure = labels.rateLimited; break;
+          default: take.failure = labels.error;
+        }
+      }
       const checked = await hooks.refreshSession();
       if (current !== take) return;
-      if (!checked || hooks.getSessionTag() !== take.tag || !panel.open || document.hidden) return finish();
-      if (!result.ok) return finish(result.status === 429 ? labels.limit : labels.error);
+      if (take.failure) return finish(take.failure);
+      if (!panel.open || document.hidden) return finish();
+      if (!checked) return finish(labels.error);
+      if (hooks.getSessionTag() !== take.tag) return finish(labels.sessionChanged);
       if (typeof data?.text !== "string" || !data.text.trim()) return finish(labels.empty);
       const separator = question.value && !/\s$/.test(question.value) ? "\n" : "";
       question.value += separator + data.text.trim();
@@ -209,7 +247,7 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     const recorder = take.recorder;
     if (!recorder || recorder.state !== "recording" || !take.stream?.active) return finish(labels.interrupted);
     take.phase = "stopping";
-    message = labels.sending;
+    message = labels.preparing;
     recorder.addEventListener("stop", () => {
       if (current !== take) return;
       if (!take.chunks.length) return finish(labels.empty);
@@ -265,7 +303,12 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     if (!current) void start(tag);
     else if (current.phase === "recording") stop(current);
   });
-  discard.addEventListener("click", () => finish());
+  discard.addEventListener("click", () => {
+    if (!current) return;
+    const feedback = current.phase === "transcribing" ? labels.skipped : current.phase === "permission" ? "" : labels.discarded;
+    finish(feedback);
+    if (panel.open && !button.disabled) button.focus({ preventScroll: true });
+  });
   document.addEventListener("visibilitychange", () => { if (document.hidden && current) finish(); });
   window.addEventListener("pagehide", () => finish());
   panel.addEventListener("close", () => { if (!panel.open) finish(); });

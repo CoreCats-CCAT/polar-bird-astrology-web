@@ -3,11 +3,13 @@ import CinnamonMascot from "./CinnamonMascot.astro";
 import ConsultationResize from "./ConsultationResize.astro";
 import ConsultationVoice from "./ConsultationVoice.astro";
 import { localizedPath, type Lang } from "../lib/i18n";
-import { consultationCopy } from "../lib/consultationCopy";
+import { consultationCopy, japaneseExamplePhrases } from "../lib/consultationCopy";
 import "../styles/consultation.css";
 
 const { lang } = Astro.props as { lang: Lang };
 const copy = consultationCopy[lang];
+const dataPath = localizedPath(lang, "consultation-data");
+const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((text) => [text]);
 ---
 
 <dialog id="consultation-panel" class="consultation-panel" aria-labelledby="consultation-title">
@@ -25,12 +27,28 @@ const copy = consultationCopy[lang];
       <div class="consultation-portrait" data-portrait>
         <div class="consultation-mascot" data-mascot><CinnamonMascot /></div>
       </div>
-      <h3>{copy.welcome}</h3>
-      <p>{copy.intro}</p>
+      <h3>{Array.isArray(copy.welcome)
+        ? copy.welcome.map((phrase) => <span class="consultation-phrase">{phrase}</span>)
+        : copy.welcome}</h3>
+      <p class="consultation-intro">{Array.isArray(copy.intro)
+        ? copy.intro.map((phrase) => <span class="consultation-phrase">{phrase}</span>)
+        : copy.intro}</p>
+      <div class="consultation-signin" data-signin>
+        <p data-signin-status role="status"></p>
+        <p class="consultation-signin-detail" id="consultation-signin-detail">{copy.corepassData}</p>
+        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer">
+          {copy.dataLink}{" "}<span class="consultation-new-tab">{copy.newTab}</span>
+        </a>
+        <a class="consultation-action consultation-signin-action" data-login aria-describedby="consultation-signin-detail" hidden>{copy.login}</a>
+      </div>
       <div class="consultation-suggestions">
-        {copy.suggestions.map((suggestion) => (
-          <button type="button" data-suggestion>
-            <span>{suggestion}</span>
+        <h4 class="consultation-example-heading">{copy.exampleHeading}</h4>
+        <ul class="consultation-example-list" data-example-list>
+          {examples.map((parts) => <li>{parts.map((part) => <span class="consultation-phrase">{part}</span>)}</li>)}
+        </ul>
+        {examples.map((parts) => (
+          <button type="button" data-suggestion hidden disabled>
+            <span>{parts.map((part) => <span class="consultation-phrase">{part}</span>)}</span>
             <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
           </button>
         ))}
@@ -38,23 +56,25 @@ const copy = consultationCopy[lang];
     </div>
     <div class="consultation-thread" data-thread role="log" aria-label={copy.thread} aria-live="polite" aria-relevant="additions"></div>
   </div>
-  <div class="consultation-foot">
+  <div class="consultation-foot" data-foot>
     <div class="consultation-status">
       <p data-status role="status" aria-live="polite"></p>
-      <a class="consultation-action" data-login hidden>{copy.login}</a>
       <button class="consultation-action" type="button" data-retry hidden>{copy.retry}</button>
     </div>
-    <form class="consultation-compose" data-compose autocomplete="off">
-      <textarea rows="2" data-question aria-label={copy.placeholder} aria-describedby="consultation-data-use" placeholder={copy.placeholder} autocomplete="off"></textarea>
+    <form class="consultation-compose" data-compose autocomplete="off" hidden>
+      <p class="consultation-data-use" id="consultation-data-use">
+        <span data-disclosure-text>{copy.dataUse}</span>{" "}
+        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer">
+          {copy.dataLink}{" "}<span class="consultation-new-tab">{copy.newTab}</span>
+        </a>
+      </p>
+      <textarea rows="2" data-question aria-label={copy.placeholder} aria-describedby="consultation-data-use" placeholder={copy.placeholder} autocomplete="off" readonly></textarea>
+      <p class="consultation-keyboard-hint" id="consultation-keyboard-hint" data-keyboard-hint hidden>{copy.keyboardHint}</p>
       <div class="consultation-controls">
         <ConsultationVoice lang={lang} />
-        <button type="submit" data-send aria-label={copy.send} disabled>{copy.sendLabel}</button>
+        <button type="submit" data-send aria-label={copy.send} aria-describedby="consultation-data-use" disabled>{copy.sendLabel}</button>
       </div>
     </form>
-    <p class="consultation-data-use" id="consultation-data-use">
-      <span data-disclosure-text>{copy.dataUse}</span>{" "}
-      <a href={localizedPath(lang, "consultation-data")} target="_blank" rel="noopener noreferrer">{copy.dataLink}<span class="sr-only">{copy.newTab}</span></a>
-    </p>
   </div>
 </dialog>
 
