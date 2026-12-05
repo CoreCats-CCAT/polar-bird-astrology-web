@@ -8,7 +8,7 @@ import "../styles/consultation.css";
 
 const { lang } = Astro.props as { lang: Lang };
 const copy = consultationCopy[lang];
-const dataPath = localizedPath(lang, "consultation-data");
+const dataPath = localizedPath(lang, "consultation-data") + "?from=chat";
 const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((text) => [text]);
 ---
 
@@ -36,8 +36,8 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
       <div class="consultation-signin" data-signin>
         <p data-signin-status role="status"></p>
         <p class="consultation-signin-detail" id="consultation-signin-detail">{copy.corepassData}</p>
-        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer">
-          {copy.dataLink}{" "}<span class="consultation-new-tab">{copy.newTab}</span>
+        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer" aria-description={copy.opensNewTab}>
+          {copy.dataLink}
         </a>
         <a class="consultation-action consultation-signin-action" data-login aria-describedby="consultation-signin-detail" hidden>{copy.login}</a>
       </div>
@@ -64,8 +64,8 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
     <form class="consultation-compose" data-compose autocomplete="off" hidden>
       <p class="consultation-data-use" id="consultation-data-use">
         <span data-disclosure-text>{copy.dataUse}</span>{" "}
-        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer">
-          {copy.dataLink}{" "}<span class="consultation-new-tab">{copy.newTab}</span>
+        <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer" aria-description={copy.opensNewTab}>
+          {copy.dataLink}
         </a>
       </p>
       <textarea rows="2" data-question aria-label={copy.placeholder} aria-describedby="consultation-data-use" placeholder={copy.placeholder} autocomplete="off" readonly></textarea>

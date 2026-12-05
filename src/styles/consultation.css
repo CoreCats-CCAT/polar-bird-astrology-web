@@ -139,8 +139,13 @@
 }
 .consultation-signin p { color: var(--text-primary); font-size: .94rem; line-height: 1.65; margin: 0; }
 .consultation-signin .consultation-signin-detail { color: var(--text-secondary); font-size: .86rem; }
-.consultation-data-link { color: var(--link-color); text-underline-offset: .2em; }
-.consultation-new-tab { display: inline-block; font-size: .93em; }
+.consultation-data-link {
+  color: var(--link-color);
+  display: inline-block;
+  max-inline-size: 100%;
+  text-underline-offset: .2em;
+  text-wrap: balance;
+}
 .consultation-signin .consultation-data-link { font-size: .85rem; }
 .consultation-panel .consultation-signin .consultation-signin-action {
   align-items: center;

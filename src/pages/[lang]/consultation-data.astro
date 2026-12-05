@@ -42,34 +42,36 @@ type Copy = {
   retention: string;
   retentionLabel: string;
   entries: Entry[];
+  training: Entry & { label: string };
 };
 
 const translations = {
   ja: {
-    title: ["AI相談で", "送る情報"],
-    intro: "CorePassでログインすると、このサイトは本人確認の状況を受け取ります。質問を送ると、OpenAIのAIがシナモンの回答を作ります。音声入力では、質問を送る前に録音がOpenAIに届きます。",
-    returnHint: "相談画面から開いた方は、このタブを閉じると元の相談に戻れます。",
-    contents: "このページの項目",
+    title: ["CorePassと", "AI相談の", "プライバシー"],
+    intro: "このサイトは、ログイン時の本人確認にCorePassを使います。質問への回答と録音の文字起こしにはOpenAIを使います。",
+    returnHint: "このタブを閉じると、元の相談に戻れます。",
+    contents: "目次",
     topics: [
       {
-        id: "sign-in", label: "ログイン", title: "CorePassでログインすると",
+        id: "sign-in", label: "CorePassでのログイン", title: "CorePassでログインすると",
         paragraphs: [
-          "AI相談を使うには、本人確認済みのCorePassアカウントが必要です。ログインすると、このサイトはCore IDを一時的に受け取り、身分証の氏名・生年月日・書類番号などのうち、どの項目が確認済みかをCorePassに照会します。返ってくるのは項目名と確認状況です。この照会で、サイトが氏名・生年月日・書類番号の値や身分証の画像を要求したり、受け取ったりすることはありません。",
-          "サイトは、Core IDから作った別の識別子でログインと無料枠の利用を管理します。Core IDや確認状況を回答用の情報としてOpenAIに渡すことも、質問や録音をCorePassに渡すこともありません。",
+          "相談には、本人確認済みのCorePassアカウントが必要です。ログイン時、サイトはCore IDを一時的に受け取り、CorePassに身分証のどの項目が確認済みかを照会します。",
+          "たとえば氏名について、CorePassから返るのは、その項目が確認済みかどうかです。氏名、生年月日、書類番号そのものや身分証の画像は取得しません。",
+          "サイトはCore IDから別の識別子を作り、ログイン状態と無料枠の利用を管理します。OpenAIに送る相談データにCore IDや確認状況は含めません。質問や録音をCorePassに送ることもありません。",
         ],
       },
       {
-        id: "question", label: "質問", title: "質問を送ると",
+        id: "question", label: "質問を送るとき", title: "質問を送ると",
         paragraphs: [
-          "入力中の質問は下書きです。送信すると、サイトは質問と直前の会話（質問・回答を合わせて最大6件）をOpenAIに送ります。シナモンが今開いているページに沿って答えられるよう、表示言語、ページのパス、そのページに合わせて選んだレポートや関連資料も送ります。",
-          "同じ質問でもう一度回答を求めると、元の質問とそのときの会話が再び送られます。新しい回答が届くと、前の回答に置き換わります。回答・再生成・文字起こしの無料枠は、その期間の利用者全員で共有します。",
+          "入力した質問は、送信するまで下書きのままです。送信すると、質問と直前の会話（質問・回答を合わせて最大6件）が、このサイトを通じてOpenAIに届きます。シナモンが今のページに沿って答えられるよう、表示言語、開いているページのパス、そのページに合わせて選んだレポートや資料も送ります。",
+          "同じ質問でもう一度聞くと、元の質問とその時点の会話を再送します。新しい回答が届くと、直前の回答に置き換わります。回答・再生成・文字起こしの無料枠は、その期間の利用者全員で共有します。",
         ],
       },
       {
-        id: "voice", label: "音声入力", title: "声で下書きを作ると",
+        id: "voice", label: "音声で入力するとき", title: "声で下書きを作ると",
         paragraphs: [
           `「音声入力」で録音を始めます。「完了」を押すと、サイトは録音と表示言語をOpenAIに送り、文字起こしを依頼します。${megabytes} MB（約${minutes}分）に達すると、録音を終えて自動で送ります。録音中なら、取り消して送らずに破棄できます。`,
-          "文字になった内容は入力欄の下書きに追加されます。読み返して直し、質問したいときに「送信」を押してください。",
+          "文字起こしの結果は入力欄の下書きに追加されます。内容を確かめて直し、質問するときに「送信」を押してください。",
         ],
       },
     ],
@@ -90,38 +92,42 @@ const translations = {
         "この相談では、回答を後から呼び出すための保存を無効にしています。回答の処理に使う一時キャッシュは最長24時間残る場合があります。OpenAIの標準条件では、不正利用の監視記録に質問や回答が通常最長30日残る場合があります。法律で求められる場合や、被害を防ぐために必要な場合は、これより長く残ることがあります。",
         "録音の文字起こしについて、OpenAIは不正利用の監視記録にも、後で機能を利用するためのデータにも内容を保持しないとしています。文字起こしを質問として送ると、そのテキストには質問と同じ条件が適用されます。",
       ], links: [{ source: "openAiRetention", label: "OpenAIの機能別のデータ保持期間" }] },
-      { title: "OpenAIでの学習への利用", paragraphs: ["この相談では、基盤モデルの改善のために質問や回答をOpenAIに任意提供する設定をオフにしています。これとは別に、OpenAIは一部のAPI利用者が送った内容を、不正利用を検出する仕組みの学習や安全性の評価に使う場合があります。"], links: [{ source: "openAiSharing", label: "OpenAIのデータ共有と安全性評価" }] },
     ],
+    training: {
+      label: "AIの学習", title: "質問や回答はAIの学習に使われるか",
+      paragraphs: ["この相談では、基盤モデルの改善のために質問や回答をOpenAIに任意提供する設定をオフにしています。これとは別に、OpenAIは一部のAPI利用者が送った内容を、不正利用を検出する仕組みの学習や安全性の評価に使う場合があります。"], links: [{ source: "openAiSharing", label: "OpenAIのデータ共有と安全性評価" }]
+    },
   },
   en: {
-    title: ["What the AI chat", "sends"],
-    intro: "At sign-in, this site checks your verification status with CorePass. When you send a question, OpenAI generates Cinnamon’s reply. If you dictate, your recording goes to OpenAI for transcription before you send the question.",
-    returnHint: "Opened this page from a chat? Close this tab to return to it.",
+    title: ["Privacy for CorePass sign-in and AI chat"],
+    intro: "This site checks your verification status with CorePass at sign-in. It uses OpenAI to answer questions and transcribe recordings.",
+    returnHint: "Close this tab to return to your chat.",
     contents: "On this page",
     topics: [
       {
-        id: "sign-in", label: "Sign-in", title: "When you sign in with CorePass",
+        id: "sign-in", label: "CorePass sign-in", title: "When you sign in with CorePass",
         paragraphs: [
-          "To use the chat, you need an ID-verified CorePass account. At sign-in, the site briefly receives your Core ID and asks CorePass which fields on an identity document have been verified, such as your name, date of birth or document number. CorePass returns the field names and their status. Through this check, the site neither requests nor receives your actual name, date of birth, document number or an image of the document.",
-          "The site uses a separate identifier derived from your Core ID to manage sign-in and use of the shared free credit. Your Core ID and verification status are not sent to OpenAI to generate answers. Your questions and recordings are not sent to CorePass.",
+          "The chat is available to people who have verified their identity with CorePass. When you sign in, the site briefly receives your Core ID and uses it to ask CorePass which fields on your ID document have been verified.",
+          "CorePass returns field names, such as name, date of birth and document number, and the status of each field. The site does not ask for or receive the values of those fields or a copy of the document.",
+          "The site derives a separate identifier from your Core ID to manage your sign-in and track use of the shared free credit. It does not send your Core ID or verification status to OpenAI to generate replies. CorePass does not receive your questions or recordings.",
         ],
       },
       {
-        id: "question", label: "Questions", title: "When you send a question",
+        id: "question", label: "Sending a question", title: "When you send a question",
         paragraphs: [
           "What you type stays in your draft until you send it. The site then sends OpenAI your question and up to six preceding messages, counting both questions and replies. To help Cinnamon answer in context, it also sends the display language, the path of the page you’re on, and report excerpts and related sources selected for that page.",
           "If you ask for another reply to the same question, the site sends the original question and the messages that preceded it again. The new reply replaces the previous one. Questions, new replies and transcription all draw on the free credit that readers share for the period.",
         ],
       },
       {
-        id: "voice", label: "Dictation", title: "When you dictate a draft",
+        id: "voice", label: "Dictating a draft", title: "When you dictate a draft",
         paragraphs: [
           `Select Dictate to start recording. Done sends the recording and the display language through this site to OpenAI for transcription. At ${megabytes} MB (about ${minutes} minutes), recording stops and the audio is sent automatically. You can cancel while recording to discard it before it is sent.`,
           "The transcript is added to the text box. Review and edit your draft, then select Send when you’re ready to ask your question.",
         ],
       },
     ],
-    retention: "What stays, where and for how long?",
+    retention: "What is kept, and for how long?",
     retentionLabel: "Retention",
     entries: [
       { title: "Your draft and chat in this tab", paragraphs: ["Closing the panel keeps the conversation on the current page. Leaving or reloading the page, signing out, or letting your sign-in expire clears the draft and chat history."] },
@@ -138,24 +144,28 @@ const translations = {
         "This chat turns off storage for retrieving replies later. OpenAI may keep a temporary cache used to process replies for up to 24 hours. Under OpenAI’s standard terms, questions and replies can appear in abuse-monitoring logs, normally for up to 30 days. OpenAI may retain them longer when required by law or needed to prevent harm.",
         "For transcription, OpenAI lists no retention of content in abuse-monitoring logs or as data stored for later use by the service. If you send the resulting text as a question, the same terms apply as for other questions.",
       ], links: [{ source: "openAiRetention", label: "OpenAI’s retention terms by feature" }] },
-      { title: "Model training at OpenAI", paragraphs: ["For this chat, we have turned off optional sharing of questions and replies to improve OpenAI’s foundation models. Separately, OpenAI may use content from some API users to train systems that detect abuse and to evaluate safety."], links: [{ source: "openAiSharing", label: "OpenAI’s data sharing and safety evaluations" }] },
     ],
+    training: {
+      label: "AI training", title: "Model training at OpenAI",
+      paragraphs: ["For this chat, we have turned off optional sharing of questions and replies to improve OpenAI’s foundation models. Separately, OpenAI may use content from some API users to train systems that detect abuse and to evaluate safety."], links: [{ source: "openAiSharing", label: "OpenAI’s data sharing and safety evaluations" }]
+    },
   },
   de: {
-    title: ["Welche Daten", "der KI-Chat sendet"],
-    intro: "Bei der Anmeldung prüft diese Website über CorePass, ob Ihre Identität bestätigt ist. Wenn Sie eine Frage senden, erstellt OpenAI die Antwort von Cinnamon. Beim Diktieren geht Ihre Aufnahme zur Transkription an OpenAI, bevor Sie die Frage senden.",
-    returnHint: "Sie haben diese Seite aus einem Chat geöffnet? Schließen Sie diesen Tab, um dorthin zurückzukehren.",
+    title: ["Datenschutz bei CorePass-Login und KI-Chat"],
+    intro: "Bei der Anmeldung fragt die Website bei CorePass ab, ob Ihre Identität bestätigt ist. Für Antworten auf Ihre Fragen und die Transkription Ihrer Aufnahmen nutzt sie OpenAI.",
+    returnHint: "Schließen Sie diesen Tab, um zu Ihrem Chat zurückzukehren.",
     contents: "Auf dieser Seite",
     topics: [
       {
-        id: "sign-in", label: "Anmeldung", title: "Bei der Anmeldung mit CorePass",
+        id: "sign-in", label: "Anmeldung mit CorePass", title: "Bei der Anmeldung mit CorePass",
         paragraphs: [
-          "Für den Chat benötigen Sie ein CorePass-Konto mit bestätigter Identität. Bei der Anmeldung erhält die Website kurzzeitig Ihre Core ID. Sie fragt CorePass, welche Angaben auf einem Ausweisdokument geprüft sind, etwa Name, Geburtsdatum oder Dokumentnummer. CorePass meldet die Feldnamen und den jeweiligen Prüfstatus. Ihren Namen, Ihr Geburtsdatum, Ihre Dokumentnummer und ein Bild Ihres Ausweises fordert die Website bei dieser Abfrage nicht an. Diese Daten erhält sie dabei auch nicht.",
-          "Für Ihre Anmeldung und die Nutzung des gemeinsamen Gratisguthabens verwendet die Website eine eigene, aus der Core ID abgeleitete Kennung. Ihre Core ID und der Prüfstatus werden für die Antworten nicht an OpenAI weitergegeben. CorePass erhält keine Fragen oder Aufnahmen aus dem Chat.",
+          "Für den Chat benötigen Sie ein CorePass-Konto mit bestätigter Identität. Bei der Anmeldung erhält die Website kurzzeitig Ihre Core ID. Damit fragt sie bei CorePass ab, welche Angaben auf Ihrem Ausweis bereits geprüft sind.",
+          "CorePass meldet die Bezeichnung der Felder, etwa Name, Geburtsdatum und Dokumentnummer, und den jeweiligen Prüfstatus. Die Website fragt weder die eingetragenen Werte noch ein Bild des Dokuments ab und erhält beides nicht.",
+          "Aus Ihrer Core ID leitet die Website eine eigene Kennung für die Anmeldung und die Nutzung des gemeinsamen Gratisguthabens ab. Zur Beantwortung Ihrer Fragen gibt sie weder Ihre Core ID noch den Prüfstatus an OpenAI weiter. CorePass erhält keine Fragen oder Aufnahmen aus dem Chat.",
         ],
       },
       {
-        id: "question", label: "Fragen", title: "Wenn Sie eine Frage senden",
+        id: "question", label: "Fragen senden", title: "Wenn Sie eine Frage senden",
         paragraphs: [
           "Solange Sie tippen, bleibt Ihre Frage im Entwurf. Beim Senden übermittelt die Website Ihre Frage und bis zu sechs vorherige Nachrichten an OpenAI, Fragen und Antworten zusammengezählt. Damit Cinnamon passend zur geöffneten Seite antworten kann, erhält OpenAI auch die Anzeigesprache, den Pfad der Seite sowie ausgewählte Reportauszüge und weitere Quellen.",
           "Wenn Sie zur selben Frage eine neue Antwort anfordern, sendet die Website die ursprüngliche Frage und die ihr vorausgegangenen Nachrichten erneut. Die neue Antwort ersetzt die vorherige. Für Fragen, neue Antworten und Transkriptionen teilen sich alle Leserinnen und Leser das Gratisguthaben des jeweiligen Zeitraums.",
@@ -186,8 +196,11 @@ const translations = {
         "Für diesen Chat ist die Speicherung zum späteren Abruf von Antworten ausgeschaltet. OpenAI kann Daten für die Verarbeitung von Antworten bis zu 24 Stunden zwischenspeichern. Nach den Standardregeln von OpenAI können Fragen und Antworten in Protokollen zur Missbrauchserkennung stehen, normalerweise bis zu 30 Tage. Wenn es gesetzlich vorgeschrieben oder zum Schutz vor Schäden erforderlich ist, kann OpenAI sie länger aufbewahren.",
         "Für die Transkription gibt OpenAI an, dass Inhalte weder in solchen Protokollen noch für eine spätere Nutzung der Funktion gespeichert werden. Sobald Sie den transkribierten Text als Frage senden, gelten für ihn dieselben Bedingungen wie für andere Fragen.",
       ], links: [{ source: "openAiRetention", label: "Speicherfristen nach Funktion bei OpenAI" }] },
-      { title: "Modelltraining bei OpenAI", paragraphs: ["Für diesen Chat haben wir die freiwillige Freigabe von Fragen und Antworten zur Verbesserung der Basismodelle von OpenAI ausgeschaltet. Unabhängig davon kann OpenAI Inhalte einiger API-Nutzer verwenden, um Systeme zur Missbrauchserkennung zu trainieren und die Sicherheit zu bewerten."], links: [{ source: "openAiSharing", label: "Datenfreigabe und Sicherheitsbewertungen bei OpenAI" }] },
     ],
+    training: {
+      label: "KI-Training", title: "Modelltraining bei OpenAI",
+      paragraphs: ["Für diesen Chat haben wir die freiwillige Freigabe von Fragen und Antworten zur Verbesserung der Basismodelle von OpenAI ausgeschaltet. Unabhängig davon kann OpenAI Inhalte einiger API-Nutzer verwenden, um Systeme zur Missbrauchserkennung zu trainieren und die Sicherheit zu bewerten."], links: [{ source: "openAiSharing", label: "Datenfreigabe und Sicherheitsbewertungen bei OpenAI" }]
+    },
   },
 } satisfies Record<typeof lang, Copy>;
 
@@ -197,71 +210,129 @@ const title = copy.title.join(lang === "ja" ? "" : " ");
 ---
 
 <BaseLayout lang={lang} title={title} description={copy.intro} languagePaths={languagePaths}>
-  <article class="notice">
-    <header>
-      <h1>{lang === "ja" ? copy.title.map((part) => <span>{part}</span>) : title}</h1>
-      <p class="lead" data-policy-intro>{copy.intro}</p>
-      <p class="return">{copy.returnHint}</p>
-    </header>
+  <article class="notice consultation-privacy">
+    <div class="notice-layout">
+      <header class="introduction">
+        <h1>{lang === "ja" ? copy.title.map((phrase) => <span>{phrase}</span>) : title}</h1>
+        <p class="lead" data-policy-intro>{copy.intro}</p>
+        <p class="return" data-chat-return hidden>{copy.returnHint}</p>
+      </header>
 
-    <nav class="contents" aria-label={copy.contents}>
-      {copy.topics.map((topic) => <a href={`#${topic.id}`}>{topic.label}</a>)}
-      <a href="#retention">{copy.retentionLabel}</a>
-    </nav>
+      <nav class="contents" aria-labelledby="contents-heading">
+        <h2 id="contents-heading">{copy.contents}</h2>
+        <ul>
+          {copy.topics.map((topic) => <li><a href={`#${topic.id}`}>{topic.label}</a></li>)}
+          <li><a href="#retention">{copy.retentionLabel}</a></li>
+          <li><a href="#training">{copy.training.label}</a></li>
+        </ul>
+      </nav>
 
-    {copy.topics.map((topic) => (
-      <section id={topic.id} class="topic">
-        <h2>{topic.title}</h2>
-        {topic.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </section>
-    ))}
+      <div class="notice-body">
+        {copy.topics.map((topic) => (
+          <section id={topic.id} class="topic">
+            <h2>{topic.title}</h2>
+            {topic.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        ))}
 
-    <section id="retention" class="topic">
-      <h2>{copy.retention}</h2>
-      {copy.entries.map((entry) => (
-        <div class="entry">
-          <h3>{entry.title}</h3>
-          <div>
-            {entry.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-            {entry.links && (
-              <ul class="references">
-                {entry.links.map((link) => <li><a href={documentation[link.source]}>{link.label}</a></li>)}
-              </ul>
-            )}
-          </div>
-        </div>
-      ))}
-    </section>
+        <section id="retention" class="topic">
+          <h2>{copy.retention}</h2>
+          {copy.entries.map((entry) => (
+            <section class="entry">
+              <h3>{entry.title}</h3>
+              {entry.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {entry.links && (
+                <ul class="references">
+                  {entry.links.map((link) => <li><a href={documentation[link.source]}>{link.label}</a></li>)}
+                </ul>
+              )}
+            </section>
+          ))}
+        </section>
+
+        <section id="training" class="topic">
+          <h2>{copy.training.title}</h2>
+          {copy.training.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <ul class="references">
+            {copy.training.links?.map((link) => <li><a href={documentation[link.source]}>{link.label}</a></li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
   </article>
 </BaseLayout>
 
+<script>
+  if (new URLSearchParams(location.search).get("from") === "chat") {
+    const hint = document.querySelector<HTMLElement>("[data-chat-return]");
+    if (hint) hint.hidden = false;
+    for (const switcher of document.querySelectorAll<HTMLAnchorElement>(".language-nav a")) {
+      const url = new URL(switcher.href);
+      url.searchParams.set("from", "chat");
+      switcher.href = url.href;
+    }
+  }
+</script>
+
 <style>
+  :global(html:has(.consultation-privacy)) { min-width: 0; }
   .notice {
     container-type: inline-size;
     margin-inline: auto;
-    max-width: 46rem;
+    max-width: 64rem;
     overflow-wrap: anywhere;
   }
-  .notice header { padding-block: 1rem 1.35rem; }
+  .notice-layout {
+    display: grid;
+    gap: 1.3rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 44rem;
+  }
+  .introduction { padding-block-start: .65rem; }
   .notice h1, .notice h2, .notice h3 { line-height: 1.3; text-wrap: balance; }
-  .notice h1 { font-size: clamp(1.9rem, 8cqi, 3.25rem); max-width: none; }
-  .notice h1 span { display: inline-block; }
+  .notice h1 { font-size: clamp(1.75rem, 6.1cqi, 3rem); max-width: none; }
+  .notice h1 span { display: inline-block; max-width: 100%; }
   .notice p { line-height: 1.75; }
-  .notice p + p { margin-top: .7rem; }
-  .notice .lead { color: var(--text-primary); font-size: 1.08rem; margin-top: 1rem; }
-  .notice .return { color: var(--text-secondary); font-size: .93rem; margin-top: .8rem; }
-  .contents { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+  .notice p + p { margin-top: .65rem; }
+  .notice .lead { color: var(--text-primary); font-size: 1.06rem; margin-top: .9rem; }
+  .notice .return { color: var(--text-secondary); font-size: .94rem; margin-top: .65rem; }
+  .contents { border-block: 1px solid var(--pb-line); padding-block: .7rem; }
+  .contents h2 { color: var(--text-secondary); font: 650 .95rem/1.5 var(--font-ui); }
+  .contents ul, .references { list-style: none; margin: 0; padding: 0; }
+  .contents ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .15rem; }
   .notice a { color: var(--link-color); text-decoration: underline; text-underline-offset: .2em; }
   .notice a:hover { color: var(--link-hover); }
-  .contents a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-  .topic { border-top: 1px solid var(--pb-line); padding-top: 1.5rem; margin-top: 1.3rem; scroll-margin-top: calc(var(--header-height, 5rem) + .75rem); }
-  .topic h2 { font-size: clamp(1.4rem, 4.5cqi, 1.9rem); margin-bottom: .8rem; }
-  .entry { border-top: var(--line-hair); padding-block: 1.15rem; }
-  .entry h3 { font-family: var(--font-ui); font-size: 1.05rem; margin-bottom: .35rem; }
-  @container (min-width: 41rem) {
-    .entry { align-items: baseline; display: grid; gap: 1.25rem; grid-template-columns: 10.5rem minmax(0, 1fr); }
-    .entry h3 { margin: 0; text-wrap: pretty; }
+  .contents a { display: inline-block; font-size: .98rem; line-height: 1.5; padding-block: .35rem; }
+  .topic { scroll-margin-block-start: .8rem; }
+  .topic + .topic { border-top: 1px solid var(--pb-line); margin-top: 1.75rem; padding-top: 1.5rem; }
+  .topic h2 { font-size: clamp(1.35rem, 3.9cqi, 1.8rem); margin-bottom: .7rem; }
+  .entry + .entry { margin-top: 1.3rem; }
+  .entry h3 { font-family: var(--font-ui); font-size: 1.07rem; margin-bottom: .4rem; }
+  .references { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .55rem; }
+  .references a { font-size: .95rem; }
+  @container (min-width: 54rem) {
+    .notice-layout {
+      align-items: start;
+      column-gap: clamp(2.5rem, 6cqi, 4rem);
+      grid-template-columns: minmax(0, 44rem) minmax(12rem, 1fr);
+      max-width: none;
+      row-gap: 1.8rem;
+    }
+    .introduction, .notice-body { grid-column: 1; }
+    .contents {
+      border-block: 0;
+      border-inline-start: 2px solid var(--pb-line);
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: .95rem;
+      padding: .05rem 0 .15rem 1.15rem;
+      position: sticky;
+      top: calc(var(--header-height, 5.3rem) + 1rem);
+    }
+    .contents ul { display: block; margin-top: .45rem; }
   }
-  .references { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; margin: .55rem 0 0; padding: 0; }
-  .references a { font-size: .94rem; }
+  @media (max-height: 30rem), print {
+    .contents { position: static; }
+  }
 </style>
