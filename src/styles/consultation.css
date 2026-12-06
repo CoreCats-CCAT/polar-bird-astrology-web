@@ -282,6 +282,7 @@
   line-height: 1.65;
   text-wrap: pretty;
 }
+.consultation-status time:lang(ja) { display: inline-block; max-inline-size: 100%; }
 .consultation-status p {
   color: var(--text-secondary);
   font-size: 0.8rem;

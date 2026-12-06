@@ -6,6 +6,7 @@ import { renderConsultationAnswer } from "./consultationAnswer";
 
 type Message = { role: "user" | "assistant"; content: string };
 type QuestionPayload = { question: string; locale: string; pagePath: string; history: Message[] };
+type AllowanceNotice = { text: string; resetDate?: { label: string; iso: string } };
 const sessionStates = ["ready", "login_required", "verification_required", "limit_reached", "account_limit_reached", "unavailable"] as const;
 type SessionState = (typeof sessionStates)[number];
 const isSessionState = (value: unknown): value is SessionState =>
@@ -61,7 +62,7 @@ function setupConsultation() {
   let expiryTimer = 0;
   let allowanceTimer = 0;
   let accountResetAt: number | undefined;
-  let allowanceNotice = "";
+  let allowanceNotice: AllowanceNotice | undefined;
   let declinedAction: "send" | "regenerate" | undefined;
   let sessionRequest: AbortController | undefined;
   let pendingSession: Promise<boolean> | undefined;
@@ -136,15 +137,15 @@ function setupConsultation() {
     if (value === "speaking") speechTimer = window.setTimeout(() => setBird("idle"), 2400);
   }
 
-  function withResetDate(template: string, resetAt: number | undefined) {
+  function withResetDate(template: string, resetAt: number | undefined): AllowanceNotice {
     if (typeof resetAt !== "number" || !Number.isSafeInteger(resetAt) || resetAt <= 0 || resetAt > 253402300799) {
-      return copy.unavailable;
+      return { text: copy.unavailable };
     }
     const day = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric", timeZone: "Asia/Tokyo" })
       .format(resetAt * 1000);
     const date = lang === "ja" ? day + "0時（日本時間）"
       : lang === "de" ? day + " um 0 Uhr japanischer Zeit" : day + " at midnight Japan time";
-    return template.replace("{date}", date);
+    return { text: template.replace("{date}", date), resetDate: { label: date, iso: new Date(resetAt * 1000).toISOString() } };
   }
 
   function showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string) {
@@ -158,11 +159,11 @@ function setupConsultation() {
       state = reason;
       accountResetAt = resetAt;
       voiceAvailable = false;
-      allowanceNotice = "";
+      allowanceNotice = undefined;
     } else if (reason === "account_request_too_large") {
       allowanceNotice = withResetDate(accountMessage, resetAt);
     } else if (reason === "limit_reached") {
-      allowanceNotice = sharedMessage;
+      allowanceNotice = { text: sharedMessage };
     } else {
       return false;
     }
@@ -173,7 +174,7 @@ function setupConsultation() {
 
   function sync() {
     if (voice.busy) {
-      allowanceNotice = "";
+      allowanceNotice = undefined;
       declinedAction = undefined;
     }
     const draft = question.value.trim();
@@ -201,12 +202,23 @@ function setupConsultation() {
     retry.hidden = canReconnect || !(canRecheck || state === "unavailable" || state === "signed_in_unavailable");
     retry.textContent = canRecheck ? copy.recheck : copy.retry;
     const serviceStatus = canReconnect ? copy.loginUnavailable : state === "ready" ? "" : copy[state];
-    const quotaMessage = state === "account_limit_reached" ? withResetDate(copy.account_limit_reached, accountResetAt)
-      : state === "limit_reached" ? copy.limit_reached : state === "ready" ? allowanceNotice : "";
+    const quota: AllowanceNotice | undefined = state === "account_limit_reached" ? withResetDate(copy.account_limit_reached, accountResetAt)
+      : state === "limit_reached" ? { text: copy.limit_reached } : state === "ready" ? allowanceNotice : undefined;
+    const quotaMessage = quota?.text ?? "";
     const message = notice || quotaMessage || (tooLong ? copy.tooLong : serviceStatus);
     const footMessage = showSignIn ? "" : message;
     const signInMessage = showSignIn ? message : "";
-    if (status.textContent !== footMessage) status.textContent = footMessage;
+    if (status.textContent !== footMessage) {
+      if (quota?.resetDate && footMessage === quota.text) {
+        const time = document.createElement("time");
+        time.dateTime = quota.resetDate.iso;
+        time.textContent = quota.resetDate.label;
+        const [before, after] = footMessage.split(quota.resetDate.label);
+        status.replaceChildren(before, time, after);
+      } else {
+        status.textContent = footMessage;
+      }
+    }
     quotaSpeaker.hidden = !quotaMessage || footMessage !== quotaMessage;
     signInStatus.classList.toggle("consultation-verification", state === "verification_required" && signInMessage === copy.verification_required);
     if (signInMessageText.textContent !== signInMessage) signInMessageText.textContent = signInMessage;
@@ -225,7 +237,7 @@ function setupConsultation() {
     portrait.append(mascot);
     welcome.hidden = false;
     notice = message;
-    allowanceNotice = "";
+    allowanceNotice = undefined;
     declinedAction = undefined;
     setBird("idle");
     sync();
@@ -288,7 +300,7 @@ function setupConsultation() {
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
       if (accountResetAt !== result.accountResetAt || state !== result.state) {
-        allowanceNotice = "";
+        allowanceNotice = undefined;
         declinedAction = undefined;
         if (!busy && (result.state === "limit_reached" || result.state === "account_limit_reached")) notice = "";
       }
@@ -387,7 +399,7 @@ function setupConsultation() {
 
   retry.addEventListener("click", () => {
     declinedAction = undefined;
-    allowanceNotice = "";
+    allowanceNotice = undefined;
     void readSession();
   });
   suggestions.forEach((button, index) => {
@@ -399,7 +411,7 @@ function setupConsultation() {
     });
   });
   question.addEventListener("input", () => {
-    allowanceNotice = "";
+    allowanceNotice = undefined;
     declinedAction = undefined;
     sync();
   });
@@ -420,7 +432,7 @@ function setupConsultation() {
     const current: Message = { role: "user", content: payload.question };
     const userRow = target ? null : addMessage(current);
     busy = true;
-    allowanceNotice = "";
+    allowanceNotice = undefined;
     declinedAction = undefined;
     notice = target ? copy.regenerating : copy.thinking;
     if (!target) question.value = "";
