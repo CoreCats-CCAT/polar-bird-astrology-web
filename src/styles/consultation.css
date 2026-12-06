@@ -275,11 +275,6 @@
   display: grid;
   gap: .45rem;
 }
-.consultation-keyboard-hint {
-  color: var(--text-secondary);
-  font: 400 .76rem/1.5 var(--font-ui);
-  margin: 0;
-}
 .consultation-compose textarea {
   background: var(--surface-page);
   border: 1px solid var(--pb-line);
@@ -348,7 +343,6 @@
   .consultation-panel::backdrop { background: var(--surface-reading); }
   .consultation-welcome { padding-top: 1.5rem; }
   .consultation-head { padding-top: max(0.5rem, env(safe-area-inset-top)); }
-  .consultation-keyboard-hint { display: none; }
 }
 @media (max-height: 680px) {
   .consultation-welcome {

@@ -34,7 +34,7 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
         ? copy.intro.map((phrase) => <span class="consultation-phrase">{phrase}</span>)
         : copy.intro}</p>
       <div class="consultation-signin" data-signin>
-        <p id="consultation-signin-status" data-signin-status role="status"></p>
+        <p id="consultation-signin-status" data-signin-status tabindex="-1" role="status"></p>
         <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer" aria-description={copy.opensNewTab}>
           {copy.dataLink}
         </a>
@@ -68,7 +68,6 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
         </a>
       </p>
       <textarea rows="2" data-question aria-label={copy.placeholder} aria-describedby="consultation-data-use" placeholder={copy.placeholder} autocomplete="off" readonly></textarea>
-      <p class="consultation-keyboard-hint" id="consultation-keyboard-hint" data-keyboard-hint hidden>{copy.keyboardHint}</p>
       <div class="consultation-controls">
         <ConsultationVoice lang={lang} />
         <button type="submit" data-send aria-label={copy.send} aria-describedby="consultation-data-use" disabled>{copy.sendLabel}</button>

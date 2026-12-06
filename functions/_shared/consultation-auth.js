@@ -55,6 +55,12 @@ function safePath(input, origin) {
   return url.pathname + url.hash;
 }
 
+function consultationReturn(input, origin, interrupted = false) {
+  const url = new URL(safePath(input, origin), origin);
+  url.searchParams.set('consultation', interrupted ? 'interrupted' : 'return');
+  return url.pathname + url.search + url.hash;
+}
+
 export function authResponse(state, status = 200, details = {}) {
   return Response.json({ state, ...details }, { status, headers });
 }
@@ -273,7 +279,7 @@ async function createSession(request, env, result, returnTo) {
     ? [db.prepare('DELETE FROM consultation_sessions WHERE token_hash = ?').bind(previous), replacement]
     : [replacement];
   await db.batch(statements);
-  const response = redirect(safePath(returnTo, env.CONSULTATION_ORIGIN));
+  const response = redirect(consultationReturn(returnTo, env.CONSULTATION_ORIGIN));
   setCookie(response, sessionCookie, token, expiry - now());
   setCookie(response, flowCookie, '', 0);
   return response;
@@ -286,8 +292,8 @@ export async function finishLogin({ request, env }) {
   try {
     if (!await consumeFlow(env, flow)) return authResponse('login_required', 400);
     const params = new URL(request.url).searchParams;
-    if (params.get('error') === 'access_denied') {
-      const response = redirect(safePath(flow.returnTo, env.CONSULTATION_ORIGIN));
+    if (params.getAll('error').length === 1 && params.get('error') === 'access_denied' && !params.has('code')) {
+      const response = redirect(consultationReturn(flow.returnTo, env.CONSULTATION_ORIGIN, true));
       setCookie(response, flowCookie, '', 0);
       return response;
     }

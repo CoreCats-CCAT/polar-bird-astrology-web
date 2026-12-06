@@ -7,7 +7,7 @@ const copy = voiceCopy[lang];
 ---
 <div class="consultation-voice" data-voice data-lang={lang}>
   <div class="voice-controls">
-    <button type="button" data-voice-record aria-describedby="consultation-voice-guidance consultation-voice-status" disabled>
+    <button type="button" data-voice-record aria-describedby="consultation-voice-status" disabled>
       <svg class="voice-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/>
       </svg>
@@ -23,7 +23,6 @@ const copy = voiceCopy[lang];
     <button type="button" class="voice-cancel" data-voice-cancel hidden>{copy.discard}</button>
   </div>
   <span id="consultation-voice-status" class="voice-status" role="status" aria-live="polite" aria-atomic="true"></span>
-  <span id="consultation-voice-guidance" class="voice-guidance" data-voice-guidance hidden>{copy.hint}</span>
 </div>
 
 <style>
@@ -46,7 +45,7 @@ const copy = voiceCopy[lang];
   .voice-controls .voice-wave { color: var(--pb-teal); height: 1.1rem; width: 2.5rem; }
   .voice-duration { color: var(--text-primary); font-size: .82rem; font-variant-numeric: tabular-nums; }
   .voice-controls .voice-cancel { color: var(--text-muted); font-weight: 400; text-decoration: underline; }
-  .voice-status, .voice-guidance { color: var(--text-secondary); display: block; font-size: .8rem; grid-column: 1 / -1; line-height: 1.6; overflow-wrap: anywhere; text-wrap: pretty; }
-  .voice-status:lang(ja), .voice-guidance:lang(ja) { word-break: auto-phrase; text-wrap: balance; }
+  .voice-status { color: var(--text-secondary); display: block; font-size: .8rem; grid-column: 1 / -1; line-height: 1.6; overflow-wrap: anywhere; text-wrap: pretty; }
+  .voice-status:lang(ja) { word-break: auto-phrase; text-wrap: balance; }
   .voice-status:empty { display: none; }
 </style>

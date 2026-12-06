@@ -204,7 +204,7 @@ test('verified login, one-time callback, private quota identity and revocable sa
   assert.match(rejected.headers.get('content-type'), /^text\/html\b/);
   assert.equal(rejected.headers.get('location'), null);
   assert.deepEqual(rejected.headers.getSetCookie(), []);
-  assert.equal(accepted.headers.get('location'), '/en/#consultation');
+  assert.equal(accepted.headers.get('location'), '/en/?consultation=return#consultation');
   assert.match(accepted.headers.get('cache-control'), /no-store/);
   const clientCookie = cookieFrom(accepted, '__Host-pb_consult_session=');
   const sessionRequest = makeRequest('/api/consultation/session', clientCookie);
@@ -263,7 +263,7 @@ test('status, OIDC validation, outage handling and safe callback return', async 
       child.mock.method(console, 'warn', (...args) => logs.push(args));
       const calls = mockProvider(child, env, flow, options);
       const response = await callback({ request: flow.request, env });
-      assert.equal(response.headers.get('location'), '/ja/');
+      assert.equal(response.headers.get('location'), '/ja/?consultation=return');
       const req = makeRequest('/api/consultation/session', cookieFrom(response, '__Host-pb_consult_session='));
       const current = await getConsultationSession(req, env);
       assert.equal(current.state, state);
@@ -310,7 +310,7 @@ test('a missing session table fails closed and reports the migration issue witho
   assert.ok(!JSON.stringify(logs).includes(token));
 });
 
-test('callback requires the browser-bound state and cancellation returns to the original page', async t => {
+test('callback requires the browser-bound state and an interruption keeps the original session', async t => {
   const env = environment();
   const flow = await start(env);
   const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
@@ -318,13 +318,33 @@ test('callback requires the browser-bound state and cancellation returns to the 
     new Request(flow.request.url),
     makeRequest('/api/consultation/callback?state=wrong&code=sample', flow.cookie)
   ]) assert.equal((await callback({ request, env })).status, 400);
-  const cancelled = makeRequest('/api/consultation/callback?error=access_denied&state=' + flow.url.searchParams.get('state'), flow.cookie);
+  const existingToken = 's'.repeat(43);
+  const tokenHash = base64url.encode(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(existingToken))));
+  env.CONSULTATION_DB.sqlite.prepare('INSERT INTO consultation_sessions VALUES (?, ?, ?, ?)')
+    .run(tokenHash, 'ready', 'a'.repeat(43), Math.floor(Date.now() / 1000) + 600);
+  const existingCookie = '__Host-pb_consult_session=' + existingToken;
+  const cancelled = makeRequest('/api/consultation/callback?error=access_denied&state=' + flow.url.searchParams.get('state'),
+    flow.cookie + '; ' + existingCookie);
   const response = await callback({ request: cancelled, env });
-  assert.equal(response.headers.get('location'), '/en/#consultation');
+  assert.equal(response.headers.get('location'), '/en/?consultation=interrupted#consultation');
+  assert.equal(cookieFrom(response, '__Host-pb_consult_session='), undefined);
+  const previous = makeRequest('/api/consultation/session', existingCookie);
+  assert.equal((await getConsultationSession(previous, env)).state, 'ready');
   const replay = await callback({ request: flow.request, env });
   assert.equal(replay.status, 400);
   assert.deepEqual(await replay.json(), { state: 'login_required' });
   assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('service failures offer browser recovery and keep unavailable for JSON clients', async () => {
+  const env = { ...environment(), CONSULTATION_DB: undefined };
+  const browser = await callback({ request: makeRequest('/api/consultation/callback', '', { headers: browserHeaders }), env });
+  assert.equal(browser.status, 503);
+  assert.match(browser.headers.get('content-type'), /^text\/html\b/);
+  assert.match(await browser.text(), /CorePassのログインを完了できませんでした/);
+  const json = await callback({ request: makeRequest('/api/consultation/callback'), env });
+  assert.equal(json.status, 503);
+  assert.deepEqual(await json.json(), { state: 'unavailable' });
 });
 
 test('browser recovery offers localized home links after a lost or expired login', async t => {

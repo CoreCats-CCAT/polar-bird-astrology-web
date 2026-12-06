@@ -28,7 +28,6 @@ function setupConsultation() {
   const question = panel.querySelector<HTMLTextAreaElement>("[data-question]")!;
   const form = panel.querySelector<HTMLFormElement>("[data-compose]")!;
   const send = panel.querySelector<HTMLButtonElement>("[data-send]")!;
-  const keyboardHint = panel.querySelector<HTMLElement>("[data-keyboard-hint]")!;
   const foot = panel.querySelector<HTMLElement>("[data-foot]")!;
   const status = panel.querySelector<HTMLElement>("[data-status]")!;
   const signIn = panel.querySelector<HTMLElement>("[data-signin]")!;
@@ -135,7 +134,6 @@ function setupConsultation() {
     const canAsk = verified && !busy && !voice.busy && state === "ready";
     const showExampleControls = state === "ready" && verified && !question.value;
     const showSignIn = state === "login_required" || state === "verification_required" || canReconnect;
-    const showKeyboardHint = !mobile.matches && state === "ready";
     send.disabled = !canAsk || tooLong || !draft;
     regenerate.disabled = !canAsk;
     exampleList.hidden = showExampleControls;
@@ -145,19 +143,17 @@ function setupConsultation() {
     }
     question.readOnly = busy || !verified;
     form.hidden = !verified;
-    keyboardHint.hidden = !showKeyboardHint;
-    question.setAttribute("aria-describedby", showKeyboardHint
-      ? "consultation-keyboard-hint consultation-data-use"
-      : "consultation-data-use");
     question.setAttribute("aria-invalid", String(tooLong));
     signIn.hidden = verified && !showSignIn;
     login.hidden = !showSignIn;
+    login.textContent = state === "verification_required" ? copy.loginAgain : copy.login;
     foot.hidden = showSignIn;
     logout.hidden = !signedIn && !canReconnect;
     logout.disabled = busy || state === "checking";
     retry.hidden = canReconnect || !["unavailable", "signed_in_unavailable", "limit_reached"].includes(state);
     retry.textContent = state === "limit_reached" ? copy.recheck : copy.retry;
-    const message = notice || (tooLong ? copy.tooLong : state === "ready" ? "" : copy[state]);
+    const serviceStatus = canReconnect ? copy.loginUnavailable : state === "ready" ? "" : copy[state];
+    const message = notice || (tooLong ? copy.tooLong : serviceStatus);
     const footMessage = showSignIn ? "" : message;
     const signInMessage = showSignIn ? message : "";
     if (status.textContent !== footMessage) status.textContent = footMessage;
@@ -214,6 +210,7 @@ function setupConsultation() {
     sessionRequest?.abort();
     const controller = new AbortController();
     sessionRequest = controller;
+    if (notice === copy.loginInterrupted) notice = "";
     if (showChecking && !busy) {
       state = "checking";
       notice = "";
@@ -282,7 +279,7 @@ function setupConsultation() {
     fitPanelScroll();
     if (focus) title.focus({ preventScroll: true });
     rememberOpen(true);
-    void readSession();
+    return readSession();
   }
 
   function closePanel() {
@@ -331,14 +328,6 @@ function setupConsultation() {
     });
   });
   question.addEventListener("input", sync);
-  let compositionEndedAt = -Infinity;
-  question.addEventListener("compositionend", (event) => { compositionEndedAt = event.timeStamp; });
-  question.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.timeStamp - compositionEndedAt > 30 && !mobile.matches && !send.disabled) {
-      event.preventDefault();
-      form.requestSubmit();
-    }
-  });
 
   function makePayload(content: string): QuestionPayload {
     const previous = history.slice(-6);
@@ -484,13 +473,44 @@ function setupConsultation() {
     } catch { /* Keep the document's own state if storage is unavailable. */ }
     if (panel.open) void readSession();
   });
+  const pageUrl = new URL(window.location.href);
+  const loginReturn = pageUrl.searchParams.get("consultation");
+  const returned = loginReturn === "return" || loginReturn === "interrupted";
+  let startedHere = false;
+  let previouslyOpen = false;
   try {
     if (sessionStorage.getItem(loginKey) === "1") {
       sessionStorage.removeItem(loginKey);
-      authChannel?.postMessage("login");
+      startedHere = true;
     }
-    if (sessionStorage.getItem(openKey) === "1") openPanel(false);
+    previouslyOpen = sessionStorage.getItem(openKey) === "1";
   } catch { /* The reader can still open the panel manually. */ }
+  if (loginReturn === "return" || (startedHere && !returned)) authChannel?.postMessage("login");
+  if (returned) {
+    pageUrl.searchParams.delete("consultation");
+    try { window.history.replaceState(window.history.state, "", pageUrl); } catch { /* The panel can still reopen. */ }
+    void openPanel().then((checked) => {
+      // The URL can reopen the panel, but only /session determines eligibility
+      // and whether the site confirmed an unverified identity document.
+      if (!checked || !panel.open) return;
+      if (loginReturn === "interrupted" && state === "login_required" && !notice) {
+        notice = copy.loginInterrupted;
+        sync();
+      }
+      if (state === "verification_required") {
+        signInStatus.focus({ preventScroll: true });
+        fitPanelScroll();
+        const viewport = chatScroller();
+        const bounds = viewport.getBoundingClientRect();
+        const headerInset = viewport === panel ? panelHead.offsetHeight : 0;
+        const reasonInset = signInStatus.getBoundingClientRect().top - bounds.top - headerInset - 8;
+        const actionOverflow = login.getBoundingClientRect().bottom - bounds.bottom + 8;
+        viewport.scrollTop += Math.min(reasonInset, Math.max(0, actionOverflow));
+      }
+    });
+  } else if (previouslyOpen) {
+    void openPanel(false);
+  }
 }
 
 setupConsultation();

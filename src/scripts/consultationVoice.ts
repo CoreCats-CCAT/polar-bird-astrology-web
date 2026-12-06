@@ -1,20 +1,18 @@
 import { isLang } from "../lib/i18n";
-import { audioSampleRate, maxAudioSeconds, maxAudioWavBytes } from "../lib/consultation-limits.mjs";
+import { audioSampleRate, maxAudioSeconds } from "../lib/consultation-limits.mjs";
 
 const maxMinutes = Math.floor(maxAudioSeconds / 60);
-const maxMegabytes = maxAudioWavBytes / 1_000_000;
 
 export const voiceCopy = {
   ja: {
     start: "音声入力", stop: "完了", cancel: "中止", discard: "録音を破棄", skip: "下書きに追加しない",
-    hint: `「完了」で録音をOpenAIに送ります。${maxMegabytes} MB（約${maxMinutes}分）で自動送信します。文字起こしは下書きになり、編集してから質問を送れます。`,
     waiting: "録音するにはマイクの使用を許可してください。",
-    recording: `録音中。「完了」で音声をOpenAIに送って文字起こしします。${maxMegabytes} MB（約${maxMinutes}分）で自動送信します。`,
+    recording: `録音中。「完了」を押すか約${maxMinutes}分経つと、録音をOpenAIに送って文字にします。`,
     preparing: "録音の送信を準備しています…", sending: "録音を送信し、OpenAIで文字起こししています…",
     done: "下書きに追加しました。内容を確認・編集してから質問を送れます。",
     discarded: "録音を破棄しました。", skipped: "文字起こしを下書きに追加せずに終了しました。",
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
-    unavailable: "現在は文字で入力できます。", unsupported: "このブラウザでは文字で入力してください。",
+    unavailable: "現在、音声入力は利用できません。", unsupported: "このブラウザは音声入力に対応していません。",
     interrupted: "録音が中断されました。もう一度お試しください。", empty: "音声から文字を読み取れませんでした。",
     error: "文字起こしができませんでした。", limit: "サイト共通の無料枠が足りず、この録音を文字起こしできません。",
     rateLimited: "文字起こしが混み合っています。少し待ってからお試しください。",
@@ -24,14 +22,13 @@ export const voiceCopy = {
   },
   en: {
     start: "Dictate", stop: "Done", cancel: "Cancel", discard: "Discard recording", skip: "Skip adding to draft",
-    hint: `Done sends the recording to OpenAI. At ${maxMegabytes} MB (about ${maxMinutes} minutes), it is sent automatically. You can edit the transcript in your draft before sending your question.`,
     waiting: "Allow microphone access to start.",
-    recording: `Recording. Done sends the audio to OpenAI for transcription. At ${maxMegabytes} MB (about ${maxMinutes} minutes), it is sent automatically.`,
+    recording: `Recording. Your audio goes to OpenAI for transcription when you select Done, or automatically after about ${maxMinutes} minutes.`,
     preparing: "Preparing the recording…", sending: "Sending the recording to OpenAI for transcription…",
     done: "Transcript added to your draft. Review or edit it before sending your question.",
     discarded: "Recording discarded.", skipped: "The transcript was left out of your draft.",
     permission: "Check your browser’s microphone settings and try again.",
-    unavailable: "You can type your question.", unsupported: "Please type your question in this browser.",
+    unavailable: "Dictation is currently unavailable.", unsupported: "This browser doesn’t support dictation.",
     interrupted: "Recording was interrupted. Please try again.", empty: "No speech could be transcribed.",
     error: "The audio could not be transcribed.", limit: "The site’s shared free credit won’t cover transcription of this recording.",
     rateLimited: "Transcription is busy. Please try again in a moment.",
@@ -41,14 +38,13 @@ export const voiceCopy = {
   },
   de: {
     start: "Diktieren", stop: "Fertig", cancel: "Abbrechen", discard: "Aufnahme verwerfen", skip: "Text nicht übernehmen",
-    hint: `Mit „Fertig“ senden Sie die Aufnahme an OpenAI. Bei ${maxMegabytes} MB (etwa ${maxMinutes} Minuten) wird sie automatisch gesendet. Den Text können Sie im Entwurf bearbeiten, bevor Sie Ihre Frage senden.`,
     waiting: "Bitte den Mikrofonzugriff erlauben.",
-    recording: `Aufnahme läuft. Mit „Fertig“ senden Sie die Aufnahme zur Transkription an OpenAI. Bei ${maxMegabytes} MB (etwa ${maxMinutes} Minuten) wird sie automatisch gesendet.`,
+    recording: `Aufnahme läuft. Mit „Fertig“ senden Sie die Aufnahme zur Transkription an OpenAI. Nach etwa ${maxMinutes} Minuten wird sie automatisch gesendet.`,
     preparing: "Die Aufnahme wird zum Senden vorbereitet…", sending: "Die Aufnahme wird zur Transkription an OpenAI gesendet…",
     done: "Der Text steht jetzt im Entwurf. Sie können ihn prüfen und bearbeiten, bevor Sie Ihre Frage senden.",
     discarded: "Aufnahme verworfen.", skipped: "Der Text wurde nicht in den Entwurf übernommen.",
     permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
-    unavailable: "Die Frage kann eingetippt werden.", unsupported: "Bitte die Frage in diesem Browser eintippen.",
+    unavailable: "Die Diktierfunktion ist derzeit nicht verfügbar.", unsupported: "Dieser Browser unterstützt die Diktierfunktion nicht.",
     interrupted: "Die Aufnahme wurde unterbrochen. Bitte erneut versuchen.", empty: "Es konnte keine Sprache transkribiert werden.",
     error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Das gemeinsame Gratisguthaben der Website reicht nicht für die Transkription dieser Aufnahme.",
     rateLimited: "Die Transkription ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.",
@@ -117,8 +113,6 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
   const discard = root.querySelector<HTMLButtonElement>("[data-voice-cancel]")!;
   const wave = root.querySelector<SVGPolylineElement>("[data-voice-wave]")!;
   const duration = root.querySelector<HTMLElement>("[data-voice-duration]")!;
-  const hint = root.querySelector<HTMLElement>("[data-voice-guidance]")!;
-  if (root.dataset.voiceHint) hint.textContent = root.dataset.voiceHint;
   const status = root.querySelector<HTMLElement>(".voice-status")!;
   const supported = !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder === "function" &&
     typeof OfflineAudioContext === "function";
@@ -134,10 +128,10 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     root!.toggleAttribute("data-recording", phase === "recording");
     discard.hidden = !current;
     discard.textContent = phase === "transcribing" ? labels.skip : phase === "permission" ? labels.cancel : labels.discard;
-    hint.hidden = !!current || !supported || !hooks.getReadyTag();
     let text = message;
-    if (!text && hint.hidden && !question.readOnly && hooks.getSessionTag()) {
-      text = supported ? root!.dataset.voiceUnavailable ?? labels.unavailable : labels.unsupported;
+    if (!text && !current && !question.readOnly && hooks.getSessionTag()) {
+      if (!supported) text = labels.unsupported;
+      else if (!hooks.getReadyTag()) text = labels.unavailable;
     }
     if (text !== status.textContent) status.textContent = text;
   }

@@ -76,7 +76,7 @@ function recoveryPage(request) {
 
 export async function onRequestGet(context) {
   const response = await finishLogin(context);
-  if (response.status !== 400 || !wantsHtml(context.request)) return response;
+  if (![400, 503].includes(response.status) || !wantsHtml(context.request)) return response;
 
   const headers = new Headers(response.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
