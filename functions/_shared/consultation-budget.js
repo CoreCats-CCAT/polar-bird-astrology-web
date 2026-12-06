@@ -1,10 +1,12 @@
 import { errorCategory } from './consultation-ai.js';
 import { audioSampleRate, maxAudioSeconds, solMaxInputTokens } from '../../src/lib/consultation-limits.mjs';
 
-// Global Standard text pricing. The rate card must match the operator's grant.
+// Global Standard prices in nano-USD per token. The card must match the operator's grant.
 export const modelRates = new Map([
-  ['gpt-6-luna', { card: 'standard-0.10-0.125-0.50', maxInputRate: 0.125, outputRate: 0.5, inputCeiling: 1_050_000 }],
-  ['gpt-6.2-sol', { card: 'standard-2.00-2.50-10.00', maxInputRate: 2.5, outputRate: 10, inputCeiling: solMaxInputTokens }],
+  ['gpt-6-luna', { card: 'standard-0.10-0.125-0.50', inputRate: 100, cacheReadRate: 10,
+    cacheWriteRate: 125, outputRate: 500, inputCeiling: 1_050_000 }],
+  ['gpt-6.2-sol', { card: 'standard-2.00-2.50-10.00', inputRate: 2000, cacheReadRate: 100,
+    cacheWriteRate: 2500, outputRate: 10000, inputCeiling: solMaxInputTokens }],
 ]);
 
 const outputLimit = 32768; // Includes hidden reasoning and the visible answer.
@@ -15,12 +17,27 @@ export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
 const audioMinuteCost = 4500;
 const encoder = new TextEncoder();
 
-// USD per million tokens equals micro-USD per token. Charge all input at
-// the highest applicable 30-minute cache rate, without assuming a cache hit.
-function textCost(rates, input, output) {
+function textCost(rates, input, output, { cached = 0, written = 0 } = {}) {
   const longContext = input > 272000;
-  return Math.ceil(input * rates.maxInputRate * (longContext ? 2 : 1) +
-    output * rates.outputRate * (longContext ? 1.5 : 1));
+  const inputCost = (input - cached - written) * rates.inputRate + cached * rates.cacheReadRate +
+    written * rates.cacheWriteRate;
+  const outputCost = output * rates.outputRate;
+  return Math.ceil((inputCost * (longContext ? 2 : 1) + outputCost * (longContext ? 1.5 : 1)) / 1000);
+}
+
+function cacheUsage(usage) {
+  const details = usage.input_tokens_details;
+  if (details === undefined) return {}; // The current explicit prompt has no cache breakpoint.
+  if (!details || typeof details !== 'object' || Array.isArray(details)) return null;
+  const { cached_tokens: cached = 0, cache_write_tokens: written = 0, cache_write_tokens_details: lifetimes } = details;
+  if (![cached, written].every(value => Number.isSafeInteger(value) && value >= 0) ||
+      cached + written > usage.input_tokens) return null;
+  if (lifetimes === undefined) return written === 0 ? { cached } : null;
+  // Consultation requests allow at most 30-minute writes. An unknown or longer
+  // lifetime cannot be reconciled with the price reserved before dispatch.
+  if (!lifetimes || Object.keys(lifetimes).length !== 2 ||
+      lifetimes.ttl_30m_tokens !== written || lifetimes.ttl_12h_tokens !== 0) return null;
+  return { cached, written };
 }
 
 function minimumOperation(textMinimum, voiceEnabled) {
@@ -149,8 +166,9 @@ async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
   if (audio && grant.audio_rate_card !== audioRateCard) return { state: 'unavailable' };
   // A valid request cannot be billed for input beyond the model's input window.
   const boundedInput = Math.min(inputTokens, rates.inputCeiling);
+  // Before usage is confirmed, cover the maximum 30-minute cache-write rate.
   const cost = audio ? Math.ceil(audioSamples / (audioSampleRate * 60)) * audioMinuteCost :
-    textCost(rates, boundedInput, outputLimit);
+    textCost(rates, boundedInput, outputLimit, { written: boundedInput });
   const sharedRemaining = grant.budget_microusd - grant.reserved_microusd;
   const textMinimum = textCost(rates, 0, outputLimit);
   const voiceAvailable = grant.audio_rate_card === audioRateCard && sharedRemaining >= audioMinuteCost;
@@ -267,7 +285,8 @@ async function reservationDenial(db, { grant, cost, textMinimum }, keys, account
 }
 
 export async function settleAnswer(env, reservation, result) {
-  if (result.model !== reservation.model || result.serviceTier !== 'default') {
+  const rates = modelRates.get(reservation.model);
+  if (!rates || result.model !== reservation.model || result.serviceTier !== 'default') {
     console.warn('consultation-api', { stage: 'settlement', reason: 'unconfirmed_model_or_tier' });
     return;
   }
@@ -279,7 +298,12 @@ export async function settleAnswer(env, reservation, result) {
     console.warn('consultation-api', { stage: 'settlement', reason: 'unconfirmed_usage' });
     return;
   }
-  const cost = textCost(modelRates.get(reservation.model), input, output);
+  const cache = cacheUsage(result.usage);
+  if (!cache) {
+    console.warn('consultation-api', { stage: 'settlement', reason: 'unconfirmed_cache_usage' });
+    return;
+  }
+  const cost = textCost(rates, input, output, cache);
   if (cost >= reservation.cost) return;
   const key = [reservation.id, reservation.requestKey, reservation.grantStart, reservation.cost];
   const matches = 'rowid = ? AND request_key = ? AND grant_start = ? AND cost_microusd = ?';

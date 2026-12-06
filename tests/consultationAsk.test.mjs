@@ -92,8 +92,9 @@ function fixture(t) {
     return provider.mock.calls.reduce((total, { arguments: [url, init] }) => {
       if (url.endsWith('/audio/transcriptions')) return total +
         4500 * Math.ceil((init.body.get('file').size - 44) / (32000 * 60));
-      const { instructions, input, model, max_output_tokens } = JSON.parse(init.body);
-      const tokens = Math.min(922000, Buffer.byteLength(JSON.stringify({ instructions, input })) + 8192 + 32 * input.length);
+      const { instructions, input, tools, parallel_tool_calls, tool_choice, model, max_output_tokens } = JSON.parse(init.body);
+      const bytes = Buffer.byteLength(JSON.stringify({ instructions, input, tools, parallel_tool_calls, tool_choice }));
+      const tokens = Math.min(model === 'gpt-6.2-sol' ? 922000 : 1_050_000, bytes + 8192 + 32 * input.length);
       const inputRate = model === 'gpt-6.2-sol' ? 2.5 : 0.125;
       const outputRate = model === 'gpt-6.2-sol' ? 10 : 0.5;
       return total + Math.ceil(tokens * inputRate * (tokens > 272000 ? 2 : 1) +
@@ -251,9 +252,10 @@ test('approved input reaches standard Responses only after a funded reservation'
   assert.equal(payload.reasoning.effort, 'high');
   assert.equal(payload.store, false);
   assert.equal(payload.service_tier, 'default');
-  assert.equal(payload.tools, undefined);
-  assert.doesNotMatch(payload.instructions, /Synthetic natal interpretation/);
-  assert.match(payload.input[0].content, /Synthetic natal interpretation/);
+  assert.deepEqual(payload.tools.map(tool => tool.name), ['read_published_reports']);
+  assert.equal(payload.parallel_tool_calls, false);
+  assert.doesNotMatch(init.body, /Synthetic natal interpretation|Synthetic published introduction/);
+  assert.match(payload.input[0].content, /Synthetic published report/);
   assert.equal(JSON.parse(payload.input[1].content.split('\n')[1]).currentPageReport, null);
   assert.deepEqual(payload.input.slice(2), [{ role: 'assistant', content: body.history[0].content.trim() }, { role: 'user', content: body.question }]);
   for (const value of [key, token, subject]) assert.ok(!init.body.includes(value));
@@ -263,23 +265,95 @@ test('approved input reaches standard Responses only after a funded reservation'
   }
 });
 
-test('regeneration at the same report URL uses the updated published release', async t => {
+function readCall(reportId, view, sectionIds = [], number = 1) {
+  return {
+    type: 'function_call', name: 'read_published_reports', call_id: 'call_read_' + number,
+    arguments: JSON.stringify({ requests: [{ reportId, view, sectionIds }], coreBackground: false }),
+  };
+}
+
+function toolResponse(call) {
+  return Response.json({
+    model: 'gpt-6-luna', status: 'completed', service_tier: 'default',
+    usage: { input_tokens: 1000, output_tokens: 100, total_tokens: 1100 },
+    output: [{ type: 'reasoning', id: 'rs_fixture', encrypted_content: 'opaque-continuation', summary: [],
+      created_by: 'fixture-output-provenance' }, call],
+  });
+}
+
+test('an ambiguous request can ask for clarification without fetching any report text or supplement', async t => {
   const f = fixture(t);
   f.grant();
-  const body = { ...message, pagePath: f.pack.reports[0].url + '/' };
+  const another = { ...f.pack.reports[0], slug: 'steve-jobs-solar', title: 'Synthetic annual report',
+    url: '/en/sample-reports/steve-jobs-solar', reportType: 'solar-return' };
+  f.pack.reports.push(another);
+  const readKV = t.mock.fn();
+  Object.assign(f.env, { CONSULTATION_READINGS: { get: readKV } });
+  const clarify = 'Would you like to read the natal or the annual report?';
+  f.provider.mock.mockImplementationOnce(async (_url, init) => {
+    assert.doesNotMatch(init.body, /Synthetic natal interpretation|Synthetic published introduction/);
+    assert.match(init.body, /Synthetic annual report/);
+    return Response.json({ status: 'completed', output: [
+      { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: clarify }] },
+    ] });
+  });
+  assert.deepEqual(await (await f.ask({ ...message, question: 'Explain that report.' })).json(), { answer: clarify });
+  assert.equal(f.provider.mock.callCount(), 1);
+  assert.equal(readKV.mock.callCount(), 0);
+});
+
+test('specific passages are read on demand and regeneration uses the current text at the same URL', async t => {
+  const f = fixture(t);
+  f.grant();
+  const report = f.pack.reports[0];
+  report.sections.push({ id: 'heading-other', level: 2, heading: 'Another topic', body: 'Unrelated chapter body.' });
+  const body = { ...message, pagePath: report.url + '/', sectionId: 'heading-example' };
+  const requestPassage = () => toolResponse(readCall(report.slug, 'sections', [body.sectionId]));
+  f.provider.mock.mockImplementationOnce(requestPassage);
   assert.deepEqual(await (await f.ask(body)).json(), { answer: 'Synthetic answer.' });
-  f.pack.reports[0].sections[0].body = 'Updated natal interpretation from the new release.';
+  report.sections[0].body = 'Updated natal interpretation from the new release.';
   const headers = { 'X-Consultation-Regeneration': crypto.randomUUID() };
+  f.provider.mock.mockImplementationOnce(requestPassage);
   assert.deepEqual(await (await f.ask(body, headers)).json(), { answer: 'Synthetic answer.' });
 
-  const [before, after] = f.provider.mock.calls.map(call => JSON.parse(call.arguments[1].body));
-  assert.match(before.input[0].content, /Synthetic natal interpretation/);
-  assert.match(after.input[0].content, /Updated natal interpretation/);
-  assert.doesNotMatch(after.input[0].content, /Synthetic natal interpretation/);
-  for (const payload of [before, after]) {
-    assert.equal(JSON.parse(payload.input[1].content.split('\n')[1]).currentPageReport, f.pack.reports[0].url);
-    assert.deepEqual(payload.input.at(-1), { role: 'user', content: body.question });
+  const [first, before, regenerate, after] = f.provider.mock.calls.map(call => JSON.parse(call.arguments[1].body));
+  for (const initial of [first, regenerate]) {
+    assert.doesNotMatch(JSON.stringify(initial), /natal interpretation|Unrelated chapter body/);
+    const location = JSON.parse(initial.input[1].content.split('\n')[1]);
+    assert.equal(location.currentPageReport, report.url);
+    assert.equal(location.currentSection.id, body.sectionId);
+    assert.deepEqual(initial.input.at(-1), { role: 'user', content: body.question });
   }
+  assert.match(before.input.at(-1).output, /Synthetic natal interpretation/);
+  assert.match(after.input.at(-1).output, /Updated natal interpretation/);
+  assert.doesNotMatch(after.input.at(-1).output, /Synthetic natal interpretation/);
+  for (const withPassage of [before, after]) {
+    assert.doesNotMatch(JSON.stringify(withPassage), /Unrelated chapter body|fixture-output-provenance/);
+    assert.equal(withPassage.input.at(-1).call_id, 'call_read_1');
+    assert.ok(withPassage.input.some(item => item.encrypted_content === 'opaque-continuation'));
+  }
+  assert.equal((await f.ask(body, headers)).status, 429);
+  assert.equal(f.provider.mock.callCount(), 4);
+});
+
+test('each model turn must be funded and attempted reads cannot continue indefinitely', async t => {
+  const f = fixture(t);
+  f.grant();
+  const outline = () => toolResponse(readCall(f.pack.reports[0].slug, 'outline'));
+  f.provider.mock.mockImplementation(outline);
+  const result = await (await f.ask()).json();
+  assert.deepEqual(result, { state: 'error' });
+  assert.equal(f.provider.mock.callCount(), 3);
+  assert.equal(JSON.parse(f.provider.mock.calls[2].arguments[1].body).tool_choice, 'none');
+  assert.match(JSON.stringify(f.warn.mock.calls.map(c => c.arguments)), /invalid_read_call/);
+  // All three responses returned confirmed usage, including the unusable final call.
+  assert.equal(f.reserved(), 3 * 150);
+  f.provider.mock.mockImplementationOnce(() => {
+    f.db.exec('UPDATE consultation_grants SET budget_microusd = 0');
+    return outline();
+  });
+  assert.deepEqual(await (await f.ask({ ...message, question: 'Another reading?' })).json(), { state: 'limit_reached' });
+  assert.equal(f.provider.mock.callCount(), 4);
 });
 
 test('completed, verified usage returns only the unused charge without returning usage to the client', async t => {
@@ -291,8 +365,9 @@ test('completed, verified usage returns only the unused charge without returning
     output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Settled answer.' }] }],
   }));
   assert.deepEqual(await (await f.ask()).json(), { answer: 'Settled answer.' });
-  assert.equal(f.reserved(), 4500);
-  assert.equal(f.db.prepare('SELECT cost_microusd FROM consultation_reservations').get().cost_microusd, 4500);
+  assert.equal(f.reserved(), 4000);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 4000);
+  assert.equal(f.db.prepare('SELECT cost_microusd FROM consultation_reservations').get().cost_microusd, 4000);
   assert.equal((await f.ask()).status, 429);
   assert.equal(f.provider.mock.callCount(), 1);
 });
@@ -310,8 +385,35 @@ test('ceiling, long-context tariff, uncertain usage and repeated settlements pre
     assert.equal(f.reserved(), reserve.cost);
   }
   await Promise.all([settleAnswer(f.env, reserve, valid), settleAnswer(f.env, reserve, valid)]);
-  assert.equal(f.reserved(), 272001 * 5 + 12000 * 15);
+  assert.equal(f.reserved(), 272001 * 4 + 12000 * 15);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, f.reserved());
   assert.equal(f.provider.mock.callCount(), 0);
+});
+
+test('itemized cache usage charges each input token once and uncertain cache usage keeps both reservations', async t => {
+  const f = fixture(t);
+  f.grant({ budget: 5_000_000, model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
+  const reservation = await reserveConsultation(f.env, subject, message, { inputTokens: 300_000 });
+  assert.equal(reservation.state, 'ready');
+  const details = { cached_tokens: 100_000, cache_write_tokens: 100_000,
+    cache_write_tokens_details: { ttl_30m_tokens: 100_000, ttl_12h_tokens: 0 } };
+  const result = { model: reservation.model, serviceTier: 'default',
+    usage: { input_tokens: 272_001, output_tokens: 12_000, total_tokens: 284_001, input_tokens_details: details } };
+  for (const malformed of [{ ...details, cached_tokens: 200_000 }, { ...details, cached_tokens: -1 },
+    { ...details, cache_write_tokens_details: { ttl_30m_tokens: 40_000, ttl_12h_tokens: 60_000 } },
+    { ...details, cache_write_tokens_details: { ttl_30m_tokens: 50_000, ttl_12h_tokens: 0 } },
+    { ...details, cache_write_tokens_details: undefined }]) {
+    await settleAnswer(f.env, reservation, { ...result, usage: { ...result.usage, input_tokens_details: malformed } });
+    assert.equal(f.reserved(), reservation.cost);
+    assert.equal(monthlyAccounts(f)[0].reserved_microusd, reservation.cost);
+    assert.deepEqual(f.warn.mock.calls.at(-1).arguments,
+      ['consultation-api', { stage: 'settlement', reason: 'unconfirmed_cache_usage' }]);
+  }
+  await Promise.all([settleAnswer(f.env, reservation, result), settleAnswer(f.env, reservation, result)]);
+  const expected = 72_001 * 4 + 100_000 * 0.2 + 100_000 * 5 + 12_000 * 15;
+  assert.equal(f.reserved(), expected);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, expected);
+  assert.equal(f.db.prepare('SELECT cost_microusd FROM consultation_reservations').get().cost_microusd, expected);
 });
 
 test('an intentional repeat can reuse the same question or recording while each operation stays idempotent', async t => {
@@ -333,7 +435,7 @@ test('an intentional repeat can reuse the same question or recording while each 
     assert.equal((await send(headers)).status, 429);
     assert.equal((await send({ 'X-Consultation-Request': crypto.randomUUID() })).status, 200);
   }
-  assert.equal(f.reserved(), 2 * 200 + 2 * 4500);
+  assert.equal(f.reserved(), 2 * 180 + 2 * 4500);
   assert.equal(f.provider.mock.callCount(), 4);
 });
 
@@ -577,7 +679,7 @@ test('fixed grants use the real deadline and booked monthly calls can finish on 
     { answer: 'Boundary answer.' });
   assert.equal(timeout.mock.calls.at(-1).arguments[0], 600000);
   const periods = grantPeriods(f);
-  assert.equal(periods.find(row => row[0] === seconds(firstMonth))[3], 200);
+  assert.equal(periods.find(row => row[0] === seconds(firstMonth))[3], 190);
   assert.equal(periods.find(row => row[0] === seconds(secondMonth))[3], 0);
   assert.equal(f.provider.mock.callCount(), 2);
 });
@@ -722,14 +824,14 @@ test('UTC rollover is independent of the shared period and late settlement refun
   });
   assert.deepEqual(await (await f.ask(message, first)).json(), { answer: 'Boundary answer.' });
   assert.equal(monthlyAccounts(f)[0].reset_at, seconds(firstReset));
-  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 200);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 190);
   assert.deepEqual(await (await f.ask(message, first)).json(), { state: 'rate_limited' });
   const second = { 'X-Consultation-Regeneration': crypto.randomUUID() };
   assert.ok((await (await f.ask(message, second)).json()).answer);
   const months = monthlyAccounts(f);
   assert.deepEqual(months.map(row => row.reset_at), [seconds(firstReset), nextReset]);
   assert.notEqual(months[0].account_key, months[1].account_key);
-  assert.equal(months[0].reserved_microusd, 200);
+  assert.equal(months[0].reserved_microusd, 190);
   assert.equal(f.reserved(), months[0].reserved_microusd + months[1].reserved_microusd);
   assert.equal(f.db.prepare('SELECT COUNT(DISTINCT grant_start) AS count FROM consultation_reservations').get().count, 1);
   assert.equal(f.provider.mock.callCount(), 2);

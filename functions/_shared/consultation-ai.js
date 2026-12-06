@@ -83,16 +83,32 @@ export async function generateAnswer(reservation, env, prompt) {
   });
   if (result.state) return result;
   const { body, id } = result;
-  const answer = Array.isArray(body?.output) ? body.output
+  const billing = { usage: body?.usage, model: body?.model, serviceTier: body?.service_tier };
+  const output = Array.isArray(body?.output) ? body.output : [];
+  const calls = output.filter(item => item?.type === 'function_call');
+  if (body?.status === 'completed' && calls.length) {
+    const [call] = calls;
+    if (prompt.tool_choice === 'none' || calls.length !== 1 || !call.call_id ||
+        typeof call.call_id !== 'string' || typeof call.name !== 'string' || typeof call.arguments !== 'string' ||
+        !output.every(item => ['reasoning', 'message', 'function_call'].includes(item?.type))) {
+      console.warn('consultation-api', { stage: 'provider_output', id, reason: 'invalid_read_call' });
+      return { ...billing, state: 'error' };
+    }
+    // Replay stateless reasoning and the matching call in this request only.
+    // The API's output provenance field is not part of a response input item.
+    const continuation = output.map(({ created_by, ...item }) => item);
+    return { ...billing, call, continuation };
+  }
+  const answer = output
     .filter(item => item?.type === 'message' && item.role === 'assistant' && Array.isArray(item.content))
     .flatMap(item => item.content)
     .map(part => part?.type === 'output_text' ? part.text : part?.type === 'refusal' ? part.refusal : '')
-    .filter(text => typeof text === 'string' && text.trim()).join('\n').trim() : '';
+    .filter(text => typeof text === 'string' && text.trim()).join('\n').trim();
   if (body?.status !== 'completed' || !answer) {
     const reason = body?.incomplete_details?.reason;
     console.warn('consultation-api', { stage: 'provider_output', id,
       reason: ['max_output_tokens', 'content_filter'].includes(reason) ? reason : 'missing_completed_answer' });
-    return { state: 'error' };
+    return { ...billing, state: 'error' };
   }
-  return { answer, usage: body.usage, model: body.model, serviceTier: body.service_tier };
+  return { ...billing, answer };
 }

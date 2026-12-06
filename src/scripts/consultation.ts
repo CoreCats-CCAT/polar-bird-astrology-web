@@ -5,7 +5,7 @@ import { setupConsultationVoice } from "./consultationVoice";
 import { renderConsultationAnswer } from "./consultationAnswer";
 
 type Message = { role: "user" | "assistant"; content: string };
-type QuestionPayload = { question: string; locale: string; pagePath: string; history: Message[] };
+type QuestionPayload = { question: string; locale: string; pagePath: string; sectionId?: string; history: Message[] };
 type AllowanceNotice = { text: string; resetDate?: { label: string; iso: string } };
 const sessionStates = ["ready", "login_required", "verification_required", "limit_reached", "account_limit_reached", "unavailable"] as const;
 type SessionState = (typeof sessionStates)[number];
@@ -82,6 +82,12 @@ function setupConsultation() {
   });
 
   const header = document.querySelector<HTMLElement>(".site-header")!;
+  const reportHeadings = Array.from(document.querySelectorAll<HTMLElement>(
+    ".report-reader #report-body > :is(h2, h3)[id^='heading-']"
+  )).filter(heading => /^heading-[\p{Letter}\p{Number}-]+$/u.test(heading.id));
+  let readingSection: string | undefined;
+  let readingBesidePanel = false;
+  let awaitingInitialAnchor = false;
   const panelHead = panel.querySelector<HTMLElement>(".consultation-head")!;
   const root = document.documentElement;
   new ResizeObserver(() => {
@@ -127,7 +133,34 @@ function setupConsultation() {
     panel!.style.setProperty("--chat-view-height", `${viewport.height}px`);
     panel!.style.setProperty("--chat-view-top", `${viewport.offsetTop}px`);
   }
-  window.addEventListener("scroll", fitViewport, { passive: true });
+  function visibleReportSection(anchorOnly = false) {
+    if (!reportHeadings.length) return;
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    const middle = (top + window.innerHeight) / 2;
+    const visibleAbove = (heading: HTMLElement, bottom: number) => {
+      const bounds = heading.getBoundingClientRect();
+      return bounds.height > 0 && bounds.bottom > top && bounds.top < bottom;
+    };
+    const anchor = reportHeadings.find(heading => heading.matches(":target"));
+    if (anchor && visibleAbove(anchor, window.innerHeight)) return anchor.id;
+    if (!anchorOnly) return reportHeadings.find(heading => visibleAbove(heading, middle))?.id;
+  }
+
+  // Opening the desktop drawer reflows the report. Keep the pre-open reading
+  // position until the reader interacts with the page beside the drawer.
+  if (reportHeadings.length) {
+    const resumeReading = (event: Event) => {
+      if (panel.open && !mobile.matches && event.target instanceof Node &&
+          !panel.contains(event.target) && !trigger.contains(event.target)) readingBesidePanel = true;
+    };
+    for (const type of ["pointerdown", "wheel", "keydown"]) {
+      document.addEventListener(type, resumeReading, { passive: true });
+    }
+  }
+  window.addEventListener("scroll", () => {
+    fitViewport();
+    if (readingBesidePanel && panel.open && !mobile.matches) readingSection = visibleReportSection();
+  }, { passive: true });
   window.visualViewport?.addEventListener("resize", fitViewport);
   window.visualViewport?.addEventListener("scroll", fitViewport);
 
@@ -350,6 +383,10 @@ function setupConsultation() {
   }
 
   function openPanel(focus = true) {
+    readingSection = visibleReportSection();
+    readingBesidePanel = false;
+    // The browser may scroll to a deep link after restoring the drawer.
+    awaitingInitialAnchor = !focus && !readingSection && !!location.hash && document.readyState !== "complete";
     if (mobile.matches) panel!.showModal();
     else panel!.show();
     root.dataset.chatOpen = "true";
@@ -418,7 +455,12 @@ function setupConsultation() {
 
   function makePayload(content: string): QuestionPayload {
     const previous = history.slice(-6);
-    const payload = { question: content, locale: lang, pagePath: location.pathname, history: previous };
+    if (awaitingInitialAnchor) {
+      readingSection ??= visibleReportSection(true);
+      awaitingInitialAnchor = false;
+    }
+    const sectionId = readingBesidePanel && !mobile.matches ? visibleReportSection() : readingSection;
+    const payload = { question: content, locale: lang, pagePath: location.pathname, sectionId, history: previous };
     while (previous.length && encoder.encode(JSON.stringify(payload)).length > maxRequestBytes) previous.splice(0, 2);
     return payload;
   }
