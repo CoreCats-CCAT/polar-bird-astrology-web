@@ -87,7 +87,7 @@ function setupConsultation() {
   )).filter(heading => /^heading-[\p{Letter}\p{Number}-]+$/u.test(heading.id));
   let readingSection: string | undefined;
   let explicitHeading = reportHeadingForHash(location.hash);
-  let readerScrollFrom: number | undefined;
+  let readerScrolling = false;
   const panelHead = panel.querySelector<HTMLElement>(".consultation-head")!;
   const root = document.documentElement;
   new ResizeObserver(() => {
@@ -157,7 +157,7 @@ function setupConsultation() {
     const selectAnchor = (hash: string) => {
       explicitHeading = reportHeadingForHash(hash);
       readingSection = undefined;
-      readerScrollFrom = undefined;
+      readerScrolling = false;
     };
     window.addEventListener("hashchange", () => selectAnchor(location.hash));
     // Selecting the same anchor again doesn't fire hashchange.
@@ -171,7 +171,7 @@ function setupConsultation() {
     // window. Only a reader scrolling the page can supersede an explicit chapter.
     const startPageScroll = (event: Event) => {
       if (panel.open && (mobile.matches || (event.target instanceof Node && panel.contains(event.target)))) return;
-      readerScrollFrom ??= window.scrollY;
+      readerScrolling = true;
     };
     document.addEventListener("wheel", event => {
       if (event.deltaY && !event.ctrlKey) startPageScroll(event);
@@ -181,14 +181,14 @@ function setupConsultation() {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) startPageScroll(event);
     });
     document.addEventListener("pointerdown", event => {
-      readerScrollFrom = undefined;
+      readerScrolling = false;
       if (event.button === 1 || event.clientX >= root.clientWidth) startPageScroll(event);
     });
-    window.addEventListener("scrollend", () => { readerScrollFrom = undefined; });
+    window.addEventListener("scrollend", () => { readerScrolling = false; });
   }
   window.addEventListener("scroll", () => {
     fitViewport();
-    if (readerScrollFrom === undefined || readerScrollFrom === window.scrollY || (panel.open && mobile.matches)) return;
+    if (!readerScrolling || (panel.open && mobile.matches)) return;
     const top = Math.max(0, header.getBoundingClientRect().bottom);
     if (explicitHeading && !visibleAbove(explicitHeading, top, window.innerHeight)) explicitHeading = undefined;
     readingSection = visibleReportSection();
@@ -416,7 +416,7 @@ function setupConsultation() {
 
   function openPanel(focus = true) {
     readingSection = visibleReportSection();
-    readerScrollFrom = undefined;
+    readerScrolling = false;
     if (mobile.matches) panel!.showModal();
     else panel!.show();
     root.dataset.chatOpen = "true";
@@ -429,7 +429,7 @@ function setupConsultation() {
   }
 
   function closePanel() {
-    readerScrollFrom = undefined;
+    readerScrolling = false;
     voice.cancel();
     panel!.close();
     delete root.dataset.chatOpen;
