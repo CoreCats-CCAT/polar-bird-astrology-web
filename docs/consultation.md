@@ -18,7 +18,7 @@ Bind a D1 database as `CONSULTATION_DB`. Pages Functions read the published repo
 
 Verify the application domain and use the client type shown at registration in the [CorePass Dashboard](https://dashboard.corepass.net/). For a public client, the server sends the client ID and the PKCE verifier at code exchange. The authorization request sends `COREPASS_AUDIENCE`. The signed ID token must name `COREPASS_CLIENT_ID` as its sole audience (`aud`), either as a string or as a one-element array. If the token includes an authorized party (`azp`), it must also match `COREPASS_CLIENT_ID`.
 
-Register `/api/consultation/callback` on the website origin as the OAuth redirect URI. The server requests the `openid` scope and uses the CoreID from the signed login token to check for a verified name, date of birth or document number on an ID card, passport, residence permit or driver license. CorePass returns the names of the fields and their verification status. The server processes the CoreID in memory and stores a keyed pseudonym for the session and usage limit. Signing out revokes that session. [CorePass login](https://docs.corepass.net/corepass-connector/authentication/) · [Identity-document fields](https://docs.corepass.net/corepass-connector/kyc/fields/#identity-documents)
+Register `/api/consultation/callback` on the website origin as the OAuth redirect URI. The server requests the `openid` scope and uses the CoreID from the signed login token to check for a verified name, date of birth or document number on an ID card, passport, residence permit or driver license. CorePass returns the names of the fields and their verification status. After a successful verification, the site stores a keyed pseudonym in the session and records the Core ID in that account’s monthly usage row. Signing out revokes the session. [CorePass login](https://docs.corepass.net/corepass-connector/authentication/) · [Identity-document fields](https://docs.corepass.net/corepass-connector/kyc/fields/#identity-documents)
 
 ## Supply reading material
 
@@ -88,11 +88,23 @@ Set `enabled = 0` on the settings row to stop creating new periods. To stop an a
 
 Each verified CorePass account also has a monthly allowance for questions, regenerated answers and dictation together. It renews at 00:00 UTC on the first day of every month, independently of the shared allowance's `anchor_at`. Apply migration `0005_consultation_account_monthly_limit.sql` before deploying the Functions. Account totals start with bookings made by the updated Functions. Existing receipts still count towards the shared allowance.
 
-The site checks both allowances when reserving funds. Confirmed savings on an answer are credited back to the same account month and shared period in which it was booked. The account identifier used for the monthly total changes every month. Once a month has ended for more than two days, the next account booking removes its totals. Make future changes to the account ceiling effective at the start of a UTC calendar month.
+The site checks both allowances when reserving funds. Confirmed savings on an answer are credited back to the same account month and shared period in which it was booked. The keyed pseudonym used for the monthly total changes every month. Once a month has ended for more than two days, the next account booking removes its totals. Make future changes to the account ceiling effective at the start of a UTC calendar month.
 
 Each model call, including a call that selects reading material, first reserves its maximum charge in a single atomic D1 write. Concurrent requests share the same ceiling. A reservation belongs to the period in which the call starts, up to its exclusive end. GPT-6.2 Sol uses High reasoning and allows up to 32,768 tokens for reasoning and output per call. When OpenAI confirms usage, the site charges the applicable rate for each input and output category and returns the difference to both allowances. With the current explicit cache mode and no breakpoints, ordinary input uses the standard input rate. A lost response or unconfirmed usage retains the reservation. [Prompt caching and reported usage](https://developers.openai.com/api/docs/guides/prompt-caching)
 
 To revise an active allocation, update only `budget_microusd` in its existing row, selected by `starts_at`. This field is a **total ceiling**. For example, with USD 12 already reserved and USD 50 verified for additional requests, set the total to 62,000,000 microdollars, subject to the period ceiling and this environment's share. When verifying additional funds, deduct outstanding commitments and provider charges that may still be missing from the displayed balance. If usage is changing during reconciliation, set the budget to zero to pause new reservations while checking those amounts. Keep the reservation rows and `reserved_microusd` intact, including when stopping the period early by setting its budget to zero.
+
+## Export monthly usage privately
+
+Apply `0006_consultation_account_core_id.sql` to the target D1 database before deploying the updated Functions. A verified sign-in creates a row for that UTC month, including for readers who spend nothing. Repeat sign-ins keep the same row and balance. Accounts that neither sign in nor use the service during a month are outside that month’s count. Older entries keep their amounts. Their Core ID is blank unless the account can be identified again in the same month.
+
+Use an installation of Wrangler with read access to the intended database. On the first day of each UTC month, once requests from the previous month have settled, export that month to an existing private directory outside Git and any published site:
+
+```sh
+node scripts/export-consultation-usage.mjs --database DATABASE_NAME --output-dir /absolute/private/directory --wrangler /path/to/wrangler/bin/wrangler.js
+```
+
+The CSV has one row per account with the UTC month, Core ID and USD amount booked against the account’s allowance. Unconfirmed requests retain their reservation. No conversation content is exported. A saved monthly file remains available after D1 removes its rows. Running the command again preserves the existing file. To see the current month in progress, pass `--month YYYY-MM` with the current UTC month. The resulting filename includes the snapshot time.
 
 ## Voice input and regeneration
 

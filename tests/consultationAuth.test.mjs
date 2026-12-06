@@ -18,13 +18,17 @@ const browserHeaders = {
   'Sec-Fetch-Mode': 'navigate',
   'Sec-Fetch-Dest': 'document'
 };
-const schema = await readFile(new URL('../migrations/0001_consultation_auth.sql', import.meta.url), 'utf8');
+const schema = (await Promise.all(['0001_consultation_auth.sql', '0002_consultation_budget.sql',
+  '0003_consultation_voice.sql', '0004_consultation_monthly_renewal.sql', '0005_consultation_account_monthly_limit.sql']
+  .map(filename => readFile(new URL('../migrations/' + filename, import.meta.url), 'utf8')))).join('\n');
+const coreIdSchema = await readFile(new URL('../migrations/0006_consultation_account_core_id.sql', import.meta.url), 'utf8');
 const signingKey = await generateKeyPair('RS256');
 const publicJwk = { ...await exportJWK(signingKey.publicKey), kid: 'fixture', alg: 'RS256', use: 'sig' };
 
-function database() {
+function database(withCoreId = true) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(schema);
+  if (withCoreId) sqlite.exec(coreIdSchema);
   return {
     sqlite,
     prepare(sql) {
@@ -220,12 +224,71 @@ test('verified login, one-time callback, private quota identity and revocable sa
   const stored = env.CONSULTATION_DB.sqlite.prepare('SELECT * FROM consultation_sessions').get();
   assert.ok(stored.expires_at <= Math.floor(Date.now() / 1000) + 1800);
   assert.ok(!JSON.stringify(stored).includes(coreId));
-  assert.ok(!clientCookie.includes(identity.subject));
+  assert.ok(!clientCookie.includes(identity.subject) && !clientCookie.includes(coreId));
+  const account = env.CONSULTATION_DB.sqlite.prepare('SELECT * FROM consultation_account_months').get();
+  assert.equal(account.core_id, coreId);
+  assert.equal(account.reserved_microusd, 0);
+  assert.equal(account.reset_at % 86400, 0);
   const post = source => makeRequest('/api/consultation/logout', clientCookie, { method: 'POST', headers: { Origin: source } });
   assert.equal((await logout({ request: post('https://other.example'), env })).status, 403);
   assert.equal((await getConsultationSession(sessionRequest, env)).state, 'ready');
   assert.equal((await logout({ request: post(origin), env })).status, 200);
   assert.equal((await getConsultationSession(sessionRequest, env)).state, 'login_required');
+});
+
+test('a verified re-login fills the existing monthly row without changing the balance', async t => {
+  const env = environment();
+  t.after(() => env.CONSULTATION_DB.sqlite.close());
+  const db = env.CONSULTATION_DB.sqlite;
+  const first = await start(env);
+  mockProvider(t, env, first, { claims: { sub: 'coreid:' + coreId.toUpperCase() } });
+  const response = await callback({ request: first.request, env });
+  assert.equal(response.status, 303);
+  assert.ok(!JSON.stringify([...response.headers]).includes(coreId));
+  const row = db.prepare('SELECT * FROM consultation_account_months').get();
+  assert.equal(row.core_id, coreId);
+  db.prepare('UPDATE consultation_account_months SET core_id = NULL, reserved_microusd = 1234').run();
+
+  const second = await start(env);
+  mockProvider(t, env, second);
+  const clientCookie = cookieFrom(response, '__Host-pb_consult_session=');
+  const request = new Request(second.request, { headers: { Cookie: `${second.cookie}; ${clientCookie}` } });
+  assert.equal((await callback({ request, env })).status, 303);
+  assert.deepEqual(db.prepare('SELECT * FROM consultation_account_months').all().map(item => ({ ...item })),
+    [{ ...row, reserved_microusd: 1234 }]);
+  assert.equal(db.prepare('SELECT count(*) AS count FROM consultation_sessions').get().count, 1);
+});
+
+test('the migration retains earlier anonymous monthly rows and rejects malformed identifiers', () => {
+  const { sqlite } = database(false);
+  try {
+    sqlite.exec("INSERT INTO consultation_account_months VALUES (1893456000, 'fixture-old-key', 2500)");
+    sqlite.exec(coreIdSchema);
+    assert.deepEqual({ ...sqlite.prepare('SELECT * FROM consultation_account_months').get() },
+      { reset_at: 1893456000, account_key: 'fixture-old-key', reserved_microusd: 2500, core_id: null });
+    assert.throws(() => sqlite.prepare('UPDATE consultation_account_months SET core_id = ?').run(coreId.toUpperCase()), /CHECK constraint/);
+  } finally {
+    sqlite.close();
+  }
+});
+
+test('a monthly account write failure rolls back the new session without exposing the Core ID', async t => {
+  const env = environment();
+  t.after(() => env.CONSULTATION_DB.sqlite.close());
+  const flow = await start(env);
+  mockProvider(t, env, flow);
+  const logs = t.mock.method(console, 'warn', () => {});
+  env.CONSULTATION_DB.sqlite.exec(`
+    CREATE TRIGGER fail_account_write BEFORE INSERT ON consultation_account_months
+    BEGIN SELECT RAISE(ABORT, 'SQLITE_CONSTRAINT ${coreId}'); END;
+  `);
+  const response = await callback({ request: flow.request, env });
+  assert.equal(response.status, 503);
+  assert.ok(!JSON.stringify([...response.headers]).includes(coreId));
+  assert.deepEqual(await response.json(), { state: 'unavailable' });
+  assert.equal(env.CONSULTATION_DB.sqlite.prepare('SELECT count(*) AS count FROM consultation_sessions').get().count, 0);
+  assert.deepEqual(logs.mock.calls.at(-1).arguments,
+    ['consultation_auth', { stage: 'session_write', reason: 'SQLITE_CONSTRAINT', type: 'Error' }]);
 });
 
 test('a single client audience in an array with a matching authorized party can sign in', async t => {

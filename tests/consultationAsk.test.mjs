@@ -6,7 +6,7 @@ import test from 'node:test';
 import { onRequest } from '../functions/api/consultation/ask.js';
 import { onRequest as transcribe } from '../functions/api/consultation/transcribe.js';
 import { onRequestGet as getSession } from '../functions/api/consultation/session.js';
-import { getConsultationAvailability, reserveConsultation, settleAnswer } from '../functions/_shared/consultation-budget.js';
+import { getConsultationAvailability, prepareConsultationLoginMonth, reserveConsultation, settleAnswer } from '../functions/_shared/consultation-budget.js';
 import { audioSampleRate, maxAudioSeconds, maxQuestionBytes, maxRequestBytes, maxAudioWavBytes } from '../src/lib/consultation-limits.mjs';
 
 const origin = 'https://consultation.example';
@@ -22,7 +22,8 @@ function fixture(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
   for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql',
-    '0004_consultation_monthly_renewal.sql', '0005_consultation_account_monthly_limit.sql']) {
+    '0004_consultation_monthly_renewal.sql', '0005_consultation_account_monthly_limit.sql',
+    '0006_consultation_account_core_id.sql']) {
     db.exec(readFileSync(new URL('../migrations/' + filename, import.meta.url), 'utf8'));
   }
   const now = Math.floor(Date.now() / 1000);
@@ -47,13 +48,14 @@ function fixture(t) {
     CONSULTATION_DB: {
       prepare: sql => ({ bind: (...args) => ({
         first: async () => db.prepare(sql).get(...args) ?? null,
-        run: () => db.prepare(sql).run(...args),
+        run: () => ({ results: db.prepare(sql).all(...args) }),
       }) }),
       async batch(statements) {
         db.exec('BEGIN');
         try {
-          statements.forEach(stmt => stmt.run());
+          const results = statements.map(stmt => stmt.run());
           db.exec('COMMIT');
+          return results;
         } catch (error) {
           db.exec('ROLLBACK');
           throw error;
@@ -859,6 +861,63 @@ test('the first reservation at UTC midnight uses the new account month even if i
   assert.equal(months[0].reset_at, seconds('2032-03-01T00:00:00Z'));
   assert.equal(f.db.prepare('SELECT grant_start FROM consultation_reservations').get().grant_start, sharedStart);
   assert.equal(f.provider.mock.callCount(), 1);
+});
+
+test('a verified account is carried forward only by a funded operation and its old identified row expires', async t => {
+  const f = fixture(t);
+  const advance = controlClock(t, f, '2032-01-31T23:59:59Z');
+  const coreId = 'ab'.repeat(22);
+  const oldReset = seconds('2032-02-01T00:00:00Z');
+  const newReset = seconds('2032-03-01T00:00:00Z');
+  f.grant({ start: seconds('2032-01-20T00:00:00Z'), end: seconds('2032-02-15T00:00:00Z') });
+  f.enableVoice();
+  const login = await prepareConsultationLoginMonth(f.env, subject, coreId);
+  await login.run();
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 0);
+  f.provider.mock.mockImplementation(async url => url.endsWith('/transcriptions') ?
+    Response.json({ text: 'Synthetic transcription.' }) : Response.json({
+      model: 'gpt-6-luna', status: 'completed', service_tier: 'default',
+      usage: { input_tokens: 400, output_tokens: 300, total_tokens: 700 },
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Synthetic answer.' }] }],
+    }));
+  const oldDelivery = { 'X-Consultation-Request': crypto.randomUUID() };
+  assert.ok((await (await f.ask(message, oldDelivery)).json()).answer);
+
+  advance('2032-02-01T00:00:00Z');
+  assert.equal((await sessionStatus(f)).accountResetAt, newReset);
+  assert.deepEqual(await (await f.ask(message, oldDelivery)).json(), { state: 'rate_limited' });
+  assert.deepEqual(monthlyAccounts(f).map(({ reset_at, core_id, reserved_microusd }) => [reset_at, core_id, reserved_microusd]),
+    [[oldReset, coreId, 190]]);
+
+  const [answer, audio] = await Promise.all([
+    f.ask(message, { 'X-Consultation-Request': crypto.randomUUID() }), f.voice(syntheticWav()),
+  ]);
+  assert.deepEqual(await answer.json(), { answer: 'Synthetic answer.' });
+  assert.deepEqual(await audio.json(), { text: 'Synthetic transcription.' });
+  assert.deepEqual(monthlyAccounts(f).map(({ reset_at, core_id, reserved_microusd }) => [reset_at, core_id, reserved_microusd]),
+    [[oldReset, coreId, 190], [newReset, coreId, 4690]]);
+  assert.equal(f.reserved(), 4880);
+  for (const { arguments: [url, request] } of f.provider.mock.calls) {
+    if (url.endsWith('/transcriptions')) {
+      assert.deepEqual([...request.body.keys()], ['file', 'model', 'languages[]']);
+      assert.equal(request.body.get('model'), 'gpt-transcribe');
+      assert.equal(request.body.get('languages[]'), 'en');
+      assert.deepEqual(Buffer.from(await request.body.get('file').arrayBuffer()), syntheticWav());
+    } else {
+      assert.ok(!request.body.includes(coreId));
+    }
+  }
+  assert.ok(!JSON.stringify(f.db.prepare('SELECT * FROM consultation_reservations').all()).includes(coreId));
+
+  const anotherAccount = 'z'.repeat(43);
+  advance('2032-02-03T00:00:00Z');
+  assert.equal((await reserveConsultation(f.env, anotherAccount, { intent: 'at-cutoff' }, { inputTokens: 1000 })).state, 'ready');
+  assert.ok(monthlyAccounts(f).some(item => item.reset_at === oldReset && item.core_id === coreId));
+  advance('2032-02-03T00:00:01Z');
+  assert.equal((await reserveConsultation(f.env, anotherAccount, { intent: 'after-cutoff' }, { inputTokens: 1000 })).state, 'ready');
+  const identified = monthlyAccounts(f).filter(item => item.core_id === coreId);
+  assert.equal(identified.length, 1);
+  assert.equal(identified[0].reset_at, newReset);
 });
 
 test('legacy receipts only count toward the shared grant, and receipt cleanup cannot reset the active account month', async t => {

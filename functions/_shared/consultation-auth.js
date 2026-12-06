@@ -1,4 +1,5 @@
 import { base64url, createRemoteJWKSet, customFetch, EncryptJWT, jwtDecrypt, jwtVerify } from 'jose';
+import { prepareConsultationLoginMonth } from './consultation-budget.js';
 
 const provider = 'https://auth.corepass.net';
 const callbackPath = '/api/consultation/callback';
@@ -278,6 +279,7 @@ async function createSession(request, env, result, returnTo) {
   const statements = previous
     ? [db.prepare('DELETE FROM consultation_sessions WHERE token_hash = ?').bind(previous), replacement]
     : [replacement];
+  if (result.state === 'ready') statements.push(await prepareConsultationLoginMonth(env, result.subject, result.coreId));
   await db.batch(statements);
   const response = redirect(consultationReturn(returnTo, env.CONSULTATION_ORIGIN));
   setCookie(response, sessionCookie, token, expiry - now());
@@ -305,7 +307,7 @@ export async function finishLogin({ request, env }) {
       }
       const { coreId, expires } = await authenticate(env, params.get('code'), flow);
       result = await isDocumentVerified(coreId, env)
-        ? { state: 'ready', subject: await pseudonym(coreId, env), expires }
+        ? { state: 'ready', subject: await pseudonym(coreId, env), coreId, expires }
         : { state: 'verification_required', expires };
     } catch (error) {
       diagnostic('identity_token', error);

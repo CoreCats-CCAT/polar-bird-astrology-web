@@ -12,7 +12,8 @@ export const modelRates = new Map([
 const outputLimit = 32768; // Includes hidden reasoning and the visible answer.
 export const cycleCeilingMicrousd = 200_000_000;
 const accountCeilingMicrousd = 10_000_000;
-const accountResetSql = "unixepoch(unixepoch(), 'unixepoch', 'start of month', '+1 month')";
+const accountMonthStartSql = "unixepoch(unixepoch(), 'unixepoch', 'start of month')";
+const accountResetSql = `unixepoch(${accountMonthStartSql}, 'unixepoch', '+1 month')`;
 export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
 const audioMinuteCost = 4500;
 const encoder = new TextEncoder();
@@ -58,13 +59,30 @@ async function receiptKeys(secret, subject, payload, audio) {
   return { actor: hex(actor), request: hex(request) };
 }
 
-async function accountWindow(db, secret, subject) {
-  const { reset_at: resetAt } = await db.prepare(`SELECT ${accountResetSql} AS reset_at`).bind().first();
-  if (!Number.isSafeInteger(resetAt)) throw new RangeError('Missing consultation account month boundary');
+async function accountKeyForMonth(secret, subject, resetAt) {
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const message = encoder.encode(`consultation/account-month/v1:${resetAt}:${subject}`);
-  const accountKey = hex(await crypto.subtle.sign('HMAC', key, message));
-  return { resetAt, accountKey };
+  return hex(await crypto.subtle.sign('HMAC', key, message));
+}
+
+async function accountWindow(db, secret, subject) {
+  const { reset_at: resetAt, previous_reset_at: previousResetAt } = await db.prepare(`
+    SELECT ${accountResetSql} AS reset_at,
+      CASE WHEN unixepoch() <= ${accountMonthStartSql} + 2 * 86400 THEN ${accountMonthStartSql} END AS previous_reset_at
+  `).bind().first();
+  if (!Number.isSafeInteger(resetAt)) throw new RangeError('Missing consultation account month boundary');
+  return { resetAt, previousResetAt, accountKey: await accountKeyForMonth(secret, subject, resetAt) };
+}
+
+export async function prepareConsultationLoginMonth(env, subject, coreId) {
+  const db = env.CONSULTATION_DB;
+  const { resetAt, accountKey } = await accountWindow(db, env.CONSULTATION_AUTH_SECRET, subject);
+  return db.prepare(`
+    INSERT INTO consultation_account_months (reset_at, account_key, reserved_microusd, core_id)
+    VALUES (?, ?, 0, ?)
+    ON CONFLICT (reset_at, account_key) DO UPDATE SET core_id = excluded.core_id
+    WHERE consultation_account_months.core_id IS NULL
+  `).bind(resetAt, accountKey, coreId);
 }
 
 function monthlyPeriod(anchorSeconds, nowSeconds) {
@@ -209,6 +227,16 @@ export async function reserveConsultation(env, subject, payload, units) {
   const keys = await receiptKeys(secret, subject, payload, audio);
   const attempt = async current => {
     const account = await accountWindow(db, secret, subject);
+    if (account.previousResetAt !== null) {
+      const previousKey = await accountKeyForMonth(secret, subject, account.previousResetAt);
+      // A verified session can remain active after midnight. The previous login
+      // committed its monthly row before issuing the session cookie.
+      const prior = await db.prepare(`
+        SELECT 1 AS identified FROM consultation_account_months
+        WHERE reset_at = ? AND account_key = ? AND core_id IS NOT NULL
+      `).bind(account.previousResetAt, previousKey).first();
+      if (prior) account.previousKey = previousKey;
+    }
     return await reserveFromGrant(db, current, keys, audio, account) ??
       await reservationDenial(db, current, keys, account, audio);
   };
@@ -224,7 +252,7 @@ export async function reserveConsultation(env, subject, payload, units) {
 async function reserveFromGrant(db, { grant, cost, boundedInput }, keys, audio, account) {
   // One SQLite write (including the charge trigger) serializes all allocators.
   // Recheck every billing assumption at the point of commitment.
-  const reserved = await db.prepare(`
+  const charge = db.prepare(`
     INSERT INTO consultation_reservations
       (grant_start, created_at, subject_key, request_key, cost_microusd, account_reset_at, account_key)
     SELECT starts_at, unixepoch(), ?, ?, ?, ?, ? FROM consultation_grants
@@ -243,7 +271,21 @@ async function reserveFromGrant(db, { grant, cost, boundedInput }, keys, audio, 
     grant.model, grant.rate_card, grant.organization_id, grant.project_id, Number(audio), audioRateCard,
     cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
     account.resetAt, account.resetAt, account.accountKey, accountCeilingMicrousd - cost,
-    keys.actor, keys.request).first();
+    keys.actor, keys.request);
+  let reserved;
+  if (account.previousKey) {
+    // The current row exists only after a successful reservation or verified login.
+    // Copy inside the reservation transaction without returning the Core ID to JS.
+    const [inserted] = await db.batch([charge, db.prepare(`
+      UPDATE consultation_account_months AS current SET core_id = previous.core_id
+      FROM consultation_account_months AS previous
+      WHERE current.reset_at = ? AND current.account_key = ? AND current.core_id IS NULL
+        AND previous.reset_at = ? AND previous.account_key = ? AND previous.core_id IS NOT NULL
+    `).bind(account.resetAt, account.accountKey, account.previousResetAt, account.previousKey)]);
+    reserved = inserted.results[0];
+  } else {
+    reserved = await charge.first();
+  }
   if (reserved?.cost_microusd !== cost) return null;
   return { state: 'ready', model: audio ? 'gpt-transcribe' : grant.model, outputLimit,
     grantStart: grant.starts_at, id: reserved.id, requestKey: keys.request, cost,
