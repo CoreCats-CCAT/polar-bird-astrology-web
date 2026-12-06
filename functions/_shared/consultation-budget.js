@@ -8,7 +8,6 @@ export const modelRates = new Map([
 ]);
 
 const outputLimit = 32768; // Includes hidden reasoning and the visible answer.
-const expiryMarginSeconds = 300;
 export const cycleCeilingMicrousd = 200_000_000;
 export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
 const audioMinuteCost = 4500;
@@ -36,16 +35,80 @@ async function receiptKeys(secret, subject, payload, audio) {
   return { actor: hex(actor), request: hex(request) };
 }
 
+function monthlyPeriod(anchorSeconds, nowSeconds) {
+  const anchor = new Date(anchorSeconds * 1000);
+  const now = new Date(nowSeconds * 1000);
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth();
+  function boundary(monthOfYear) {
+    const lastDay = new Date(Date.UTC(year, monthOfYear + 1, 0)).getUTCDate();
+    const day = Math.min(anchor.getUTCDate(), lastDay);
+    return Date.UTC(year, monthOfYear, day, anchor.getUTCHours(), anchor.getUTCMinutes(), anchor.getUTCSeconds()) / 1000;
+  }
+  const current = boundary(month);
+  return current <= nowSeconds ? [current, boundary(month + 1)] : [boundary(month - 1), current];
+}
+
+async function createCurrentMonthlyGrant(db) {
+  const renewal = await db.prepare(`
+    SELECT starts_at, anchor_at, template_grant_start, unixepoch() AS observed_at
+    FROM consultation_monthly_renewal
+    WHERE singleton = 1 AND enabled = 1 AND starts_at <= unixepoch()
+  `).bind().first();
+  if (!renewal) return;
+
+  const [periodStart, expiresAt] = monthlyPeriod(renewal.anchor_at, renewal.observed_at);
+  const startsAt = Math.max(periodStart, renewal.starts_at);
+  // Recheck the active rule and non-overlap in the same write that inserts the period.
+  // SQLite serializes concurrent writers; only the current period is considered.
+  await db.prepare(`
+    INSERT INTO consultation_grants
+      (starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card,
+       budget_microusd, daily_limit, renews_monthly)
+    SELECT ?, ?, template.organization_id, template.project_id, template.model, template.rate_card,
+      template.audio_rate_card,
+      CASE WHEN renewal.starts_at = ?
+        THEN min(template.budget_microusd, coalesce(renewal.first_budget_microusd, template.budget_microusd))
+        ELSE template.budget_microusd END,
+      template.daily_limit, 1
+    FROM consultation_monthly_renewal AS renewal
+    JOIN consultation_grants AS template ON template.starts_at = renewal.template_grant_start
+    WHERE renewal.singleton = 1 AND renewal.enabled = 1 AND renewal.starts_at = ?
+      AND renewal.anchor_at = ? AND renewal.template_grant_start = ? AND template.renews_monthly = 0
+      AND ? <= unixepoch() AND ? > unixepoch()
+      AND NOT EXISTS (SELECT 1 FROM consultation_grants WHERE starts_at < ? AND expires_at > ?)
+  `).bind(startsAt, expiresAt, startsAt, renewal.starts_at, renewal.anchor_at, renewal.template_grant_start,
+    startsAt, expiresAt, expiresAt, startsAt).run();
+  return expiresAt;
+}
+
+async function activeGrant(db) {
+  const query = db.prepare(`
+    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card,
+      budget_microusd, reserved_microusd, renews_monthly
+    FROM consultation_grants WHERE starts_at <= unixepoch() AND expires_at > unixepoch()
+  `).bind();
+  const current = await query.first();
+  if (current) return current;
+  const expiry = await createCurrentMonthlyGrant(db);
+  if (expiry === undefined) return null;
+  const created = await query.first();
+  if (created) return created;
+  const elapsed = await db.prepare('SELECT unixepoch() >= ? AS passed').bind(expiry).first();
+  if (!elapsed?.passed) return null;
+  // A boundary can pass between reading the calendar and committing the grant.
+  // Try the period that is current now, without filling the elapsed one.
+  await createCurrentMonthlyGrant(db);
+  return query.first();
+}
+
 async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
   const db = env.CONSULTATION_DB;
   if (!db || typeof env.OPENAI_API_KEY !== 'string' || !env.OPENAI_API_KEY.trim()) {
     console.warn('consultation-api', { stage: 'provider_configuration' });
     return { state: 'unavailable' };
   }
-  const grant = await db.prepare(`
-    SELECT starts_at, expires_at, organization_id, project_id, model, rate_card, audio_rate_card, budget_microusd, reserved_microusd
-    FROM consultation_grants WHERE starts_at <= unixepoch() AND expires_at > unixepoch() + ?
-  `).bind(expiryMarginSeconds).first();
+  const grant = await activeGrant(db);
   if (!grant) {
     console.warn('consultation-api', { stage: 'budget', reason: 'no_current_grant' });
     return { state: 'unavailable' };
@@ -93,15 +156,29 @@ export async function reserveConsultation(env, subject, payload, units) {
   const audio = units.audioSamples !== undefined;
   const funding = await loadFundedGrant(env, units);
   if (funding.state !== 'ready') return { state: funding.state };
-  const { grant, cost } = funding;
   const db = env.CONSULTATION_DB;
   const keys = await receiptKeys(env.CONSULTATION_AUTH_SECRET, subject, payload, audio);
+  const reserved = await reserveFromGrant(db, funding, keys, audio);
+  if (reserved) return reserved;
+
+  const current = await loadFundedGrant(env, units);
+  if (current.state !== 'ready') return { state: current.state };
+  // If the deadline elapsed before the insert, try the new period once. The
+  // same delivery key still makes an earlier reservation visible to the write.
+  if (current.grant.starts_at !== funding.grant.starts_at) {
+    const next = await reserveFromGrant(db, current, keys, audio);
+    if (next) return next;
+  }
+  return { state: 'rate_limited' };
+}
+
+async function reserveFromGrant(db, { grant, cost, boundedInput }, keys, audio) {
   // One SQLite write (including the charge trigger) serializes all allocators.
   // Recheck every billing assumption at the point of commitment.
   const reserved = await db.prepare(`
     INSERT INTO consultation_reservations (grant_start, created_at, subject_key, request_key, cost_microusd)
     SELECT starts_at, unixepoch(), ?, ?, ? FROM consultation_grants
-    WHERE starts_at = ? AND starts_at <= unixepoch() AND expires_at > unixepoch() + ?
+    WHERE starts_at = ? AND starts_at <= unixepoch() AND expires_at > unixepoch()
       AND model = ? AND rate_card = ? AND organization_id = ? AND project_id = ?
       AND (? = 0 OR audio_rate_card = ?)
       AND budget_microusd BETWEEN 0 AND ? AND reserved_microusd BETWEEN 0 AND ?
@@ -109,19 +186,16 @@ export async function reserveConsultation(env, subject, payload, units) {
       AND NOT EXISTS (SELECT 1 FROM consultation_reservations
            WHERE subject_key = ? AND request_key = ? AND created_at >= unixepoch() - 86400)
     RETURNING rowid AS id, cost_microusd
-  `).bind(keys.actor, keys.request, cost, grant.starts_at, expiryMarginSeconds,
+  `).bind(keys.actor, keys.request, cost, grant.starts_at,
     grant.model, grant.rate_card, grant.organization_id, grant.project_id, Number(audio), audioRateCard,
     cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
     keys.actor, keys.request).first();
-  if (reserved?.cost_microusd !== cost) {
-    const current = await loadFundedGrant(env, units);
-    return { state: current.state === 'ready' ? 'rate_limited' : current.state };
-  }
+  if (reserved?.cost_microusd !== cost) return null;
   return { state: 'ready', model: audio ? 'gpt-transcribe' : grant.model, outputLimit,
     grantStart: grant.starts_at, id: reserved.id, requestKey: keys.request, cost,
-    inputTokens: audio ? undefined : funding.boundedInput,
+    inputTokens: audio ? undefined : boundedInput,
     organization: grant.organization_id, project: grant.project_id, expiresAt: grant.expires_at,
-    dispatchBefore: grant.expires_at - expiryMarginSeconds };
+    renewsMonthly: grant.renews_monthly === 1 };
 }
 
 export async function settleAnswer(env, reservation, result) {

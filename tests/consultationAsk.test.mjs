@@ -21,7 +21,8 @@ const message = { question: 'What stands out in the public reading?', locale: 'e
 function fixture(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
-  for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql']) {
+  for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql',
+    '0004_consultation_monthly_renewal.sql']) {
     db.exec(readFileSync(new URL('../migrations/' + filename, import.meta.url), 'utf8'));
   }
   const now = Math.floor(Date.now() / 1000);
@@ -100,6 +101,33 @@ function fixture(t) {
     }, 0);
   }
   return { ask, grant, reserved, env, db, provider, warn, pack, now, voice, enableVoice, maximumCharges };
+}
+
+const seconds = utc => Date.parse(utc) / 1000;
+
+function controlClock(t, fixture, utc) {
+  let time;
+  fixture.db.function('unixepoch', () => time);
+  t.mock.method(Date, 'now', () => time * 1000);
+  function advance(nextUtc) {
+    time = seconds(nextUtc);
+    fixture.db.prepare('UPDATE consultation_sessions SET expires_at = ?').run(time + 3600);
+  }
+  advance(utc);
+  return advance;
+}
+
+function setRenewal(fixture, { startsAt, anchorAt, templateStart, firstBudget = null, enabled = 1 }) {
+  fixture.db.prepare(`INSERT INTO consultation_monthly_renewal
+    (singleton, enabled, starts_at, anchor_at, template_grant_start, first_budget_microusd)
+    VALUES (1, ?, ?, ?, ?, ?)`).run(enabled, seconds(startsAt), seconds(anchorAt), seconds(templateStart), firstBudget);
+}
+
+function grantPeriods(fixture) {
+  return fixture.db.prepare(`SELECT starts_at, expires_at, budget_microusd, reserved_microusd, renews_monthly
+    FROM consultation_grants ORDER BY starts_at`).all().map(row => [
+    row.starts_at, row.expires_at, row.budget_microusd, row.reserved_microusd, row.renews_monthly,
+  ]);
 }
 
 function syntheticWav(samples = 16000) {
@@ -354,13 +382,11 @@ test('retries remain blocked while subsequent questions use available credit', a
   assert.equal(f.provider.mock.callCount(), 4);
 });
 
-test('unconfirmed, expired, near expiry, future and mismatched grants fail closed', async t => {
+test('unconfirmed, expired, future and mismatched grants fail closed', async t => {
   const f = fixture(t);
   const check = async () => assert.deepEqual(await (await f.ask()).json(), { state: 'unavailable' });
   await check();
   f.grant({ start: f.now - 7200, end: f.now - 600 });
-  await check();
-  f.grant({ start: f.now - 500, end: f.now + 120 });
   await check();
   f.grant({ start: f.now + 121, end: f.now + 5000 });
   await check();
@@ -370,6 +396,178 @@ test('unconfirmed, expired, near expiry, future and mismatched grants fail close
   await check();
   assert.equal(f.provider.mock.callCount(), 0);
   assert.equal(f.reserved(), 0);
+});
+
+test('explicit monthly renewal bridges a fixed grant and keeps the UTC anchor through leap month and skipped periods', async t => {
+  const f = fixture(t);
+  const templateStart = '2032-01-01T00:00:00Z';
+  const startsAt = '2032-01-16T00:00:00Z';
+  const anchorAt = '2032-01-31T12:34:56Z';
+  const advance = controlClock(t, f, '2032-01-15T23:59:59Z');
+  f.grant({ start: seconds(templateStart), end: seconds(startsAt), budget: 200_000_000 });
+  f.enableVoice();
+  const availability = () => getConsultationAvailability(f.env);
+  assert.deepEqual(await availability(), { state: 'ready', voiceAvailable: true });
+  advance(startsAt);
+  assert.deepEqual(await availability(), { state: 'unavailable' });
+  setRenewal(f, { startsAt, anchorAt, templateStart, firstBudget: 12_000_000, enabled: 0 });
+  assert.deepEqual(await availability(), { state: 'unavailable' });
+  assert.equal(grantPeriods(f).length, 1);
+
+  f.db.exec('UPDATE consultation_monthly_renewal SET enabled = 1');
+  const available = await Promise.all([availability(), availability(), availability()]);
+  assert.ok(available.every(result => result.state === 'ready' && result.voiceAvailable));
+  const fixed = [seconds(templateStart), seconds(startsAt), 200_000_000, 0, 0];
+  const bridge = [seconds(startsAt), seconds(anchorAt), 12_000_000, 0, 1];
+  assert.deepEqual(grantPeriods(f), [fixed, bridge]);
+
+  advance(anchorAt);
+  assert.deepEqual(await availability(), { state: 'ready', voiceAvailable: true });
+  const leapBoundary = '2032-02-29T12:34:56Z';
+  const marchBoundary = '2032-03-31T12:34:56Z';
+  advance(leapBoundary);
+  assert.equal((await availability()).state, 'ready');
+  advance('2032-06-01T00:00:00Z');
+  assert.equal((await availability()).state, 'ready');
+  const full = (start, end) => [seconds(start), seconds(end), 200_000_000, 0, 1];
+  const june = full('2032-05-31T12:34:56Z', '2032-06-30T12:34:56Z');
+  assert.deepEqual(grantPeriods(f), [fixed, bridge, full(anchorAt, leapBoundary), full(leapBoundary, marchBoundary), june]);
+
+  f.db.exec(`UPDATE consultation_monthly_renewal SET enabled = 0;
+    UPDATE consultation_grants SET budget_microusd = 0 WHERE renews_monthly = 1 AND expires_at > unixepoch();`);
+  assert.deepEqual(await availability(), { state: 'limit_reached' });
+  advance('2032-06-30T12:34:56Z');
+  assert.deepEqual(await availability(), { state: 'unavailable' });
+  assert.equal(grantPeriods(f).length, 5);
+  assert.equal(f.provider.mock.callCount(), 0);
+});
+
+test('monthly creation preserves a fixed overlap and never tops up that period', async t => {
+  const f = fixture(t);
+  const templateStart = '2033-01-01T00:00:00Z';
+  const startsAt = '2033-01-15T00:00:00Z';
+  const anchorAt = '2033-02-01T00:00:00Z';
+  const fixedStart = '2033-01-20T00:00:00Z';
+  const fixedEnd = '2033-01-21T00:00:00Z';
+  const advance = controlClock(t, f, startsAt);
+  f.grant({ start: seconds(templateStart), end: seconds(startsAt) });
+  f.grant({ start: seconds(fixedStart), end: seconds(fixedEnd), budget: 2_000_000 });
+  setRenewal(f, { startsAt, anchorAt, templateStart });
+  const availability = () => getConsultationAvailability(f.env);
+  assert.deepEqual(await availability(), { state: 'unavailable' });
+  advance(fixedStart);
+  assert.deepEqual(await availability(), { state: 'ready' });
+  advance(fixedEnd);
+  assert.deepEqual(await availability(), { state: 'unavailable' });
+  assert.equal(grantPeriods(f).length, 2);
+  advance(anchorAt);
+  assert.deepEqual(await availability(), { state: 'ready' });
+  assert.deepEqual(grantPeriods(f).at(-1),
+    [seconds(anchorAt), seconds('2033-03-01T00:00:00Z'), 1_000_000, 0, 1]);
+});
+
+test('a monthly period that expires before creation is skipped while the first question uses the new period', async t => {
+  const f = fixture(t);
+  const templateStart = '2032-01-01T00:00:00Z';
+  const startsAt = '2032-01-15T00:00:00Z';
+  const boundary = '2032-01-31T00:00:00Z';
+  const advance = controlClock(t, f, '2032-01-30T23:59:59Z');
+  f.grant({ start: seconds(templateStart), end: seconds(startsAt) });
+  setRenewal(f, { startsAt, anchorAt: boundary, templateStart, firstBudget: 0 });
+  const binding = f.env.CONSULTATION_DB;
+  let writes = 0;
+  f.env.CONSULTATION_DB = { ...binding, prepare(sql) {
+    const query = binding.prepare(sql);
+    if (!sql.includes('INSERT INTO consultation_grants')) return query;
+    return { bind: (...args) => ({ run: () => {
+      if (++writes === 1) advance(boundary);
+      return query.bind(...args).run();
+    } }) };
+  } };
+  assert.ok((await (await f.ask()).json()).answer);
+  assert.equal(writes, 2);
+  assert.deepEqual(grantPeriods(f).map(period => period[0]), [seconds(templateStart), seconds(boundary)]);
+  assert.equal(f.provider.mock.callCount(), 1);
+});
+
+test('a reservation crossing the grant lookup boundary retries once, with deduplication across periods', async t => {
+  const f = fixture(t);
+  const templateStart = '2032-01-01T00:00:00Z';
+  const boundary = '2032-01-31T00:00:00Z';
+  const advance = controlClock(t, f, '2032-01-30T23:59:59Z');
+  f.grant({ start: seconds(templateStart), end: seconds(boundary) });
+  setRenewal(f, { startsAt: boundary, anchorAt: boundary, templateStart });
+  const oldDelivery = { 'X-Consultation-Request': crypto.randomUUID() };
+  assert.ok((await (await f.ask(message, oldDelivery)).json()).answer);
+
+  const binding = f.env.CONSULTATION_DB;
+  let crossed = false;
+  f.env.CONSULTATION_DB = { ...binding, prepare(sql) {
+    const query = binding.prepare(sql);
+    if (!sql.includes('INSERT INTO consultation_reservations')) return query;
+    return { bind: (...args) => ({ first: async () => {
+      if (!crossed) {
+        crossed = true;
+        advance(boundary);
+      }
+      return query.bind(...args).first();
+    } }) };
+  } };
+  const newDelivery = { 'X-Consultation-Request': crypto.randomUUID() };
+  assert.ok((await (await f.ask(message, newDelivery)).json()).answer);
+  assert.deepEqual(await (await f.ask(message, oldDelivery)).json(), { state: 'rate_limited' });
+  const charges = f.db.prepare('SELECT grant_start FROM consultation_reservations ORDER BY rowid').all();
+  assert.deepEqual(charges.map(row => row.grant_start), [seconds(templateStart), seconds(boundary)]);
+  assert.equal(f.provider.mock.callCount(), 2);
+});
+
+test('fixed grants use the real deadline and booked monthly calls can finish on the old reservation across midnight', async t => {
+  const f = fixture(t);
+  const templateStart = '2032-01-01T00:00:00Z';
+  const firstMonth = '2032-01-31T00:00:00Z';
+  const secondMonth = '2032-02-29T00:00:00Z';
+  const advance = controlClock(t, f, '2032-01-30T23:59:59Z');
+  f.grant({ start: seconds(templateStart), end: seconds(firstMonth) });
+  setRenewal(f, { startsAt: firstMonth, anchorAt: firstMonth, templateStart });
+  const timeout = t.mock.method(AbortSignal, 'timeout', () => new AbortController().signal);
+  assert.ok((await (await f.ask()).json()).answer);
+  assert.equal(timeout.mock.calls.at(-1).arguments[0], 1000);
+
+  const binding = f.env.CONSULTATION_DB;
+  let crossAfterBooking = firstMonth;
+  f.env.CONSULTATION_DB = { ...binding, prepare(sql) {
+    const query = binding.prepare(sql);
+    if (!sql.includes('INSERT INTO consultation_reservations')) return query;
+    return { bind: (...args) => ({ first: async () => {
+      const reserved = await query.bind(...args).first();
+      if (reserved && crossAfterBooking) {
+        advance(crossAfterBooking);
+        crossAfterBooking = null;
+      }
+      return reserved;
+    } }) };
+  } };
+  const fixed = await f.ask({ ...message, question: 'Fixed after its boundary' });
+  assert.deepEqual(await fixed.json(), { state: 'unavailable' });
+  assert.equal(f.provider.mock.callCount(), 1);
+
+  advance('2032-02-28T23:59:59Z');
+  crossAfterBooking = secondMonth;
+  f.provider.mock.mockImplementationOnce(async () => {
+    assert.equal((await getConsultationAvailability(f.env)).state, 'ready');
+    return Response.json({
+      status: 'completed', model: 'gpt-6-luna', service_tier: 'default',
+      usage: { input_tokens: 400, output_tokens: 300, total_tokens: 700 },
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Boundary answer.' }] }],
+    });
+  });
+  assert.deepEqual(await (await f.ask({ ...message, question: 'Monthly at its boundary' })).json(),
+    { answer: 'Boundary answer.' });
+  assert.equal(timeout.mock.calls.at(-1).arguments[0], 600000);
+  const periods = grantPeriods(f);
+  assert.equal(periods.find(row => row[0] === seconds(firstMonth))[3], 200);
+  assert.equal(periods.find(row => row[0] === seconds(secondMonth))[3], 0);
+  assert.equal(f.provider.mock.callCount(), 2);
 });
 
 test('the $200 cycle ceiling applies at entry and before any provider request', async t => {

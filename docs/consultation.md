@@ -28,11 +28,15 @@ The JSON is a public static asset. Include only material approved for the websit
 
 Keep optional, verified supplementary material in KV. For example, a dated official source can support a factual statement about Core Blockchain. The published report text comes from the static asset even when KV is available. The server sends the selected material, question and recent conversation to OpenAI for answering, using `store: false`. The site keeps chat text in page memory. Reloading, navigating away or signing out clears it. [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
 
-## Allocate a billing period
+## Set the consultation budget
 
-Verify the linked organization's eligible free promotional credit, remaining amount, and actual period start and expiry. Use only the unspent free portion. Exclude purchased balances and automatic recharge. Identify funds committed to other uses and confirm the selected model's current pricing. Each new period needs its own verification and registration. [Subscription API credit](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) · [OpenAI spend limits](https://developers.openai.com/api/docs/guides/spend-limits) · [Model pricing](https://developers.openai.com/api/docs/pricing/)
+The site shares one spending allowance across readers, up to USD 200 per period for answers, regenerated answers and dictation together. Before enabling it, check the actual grant amount, remaining free credit and expiry in the linked organization's **Billing → Credit grants**. Confirm the project key is valid for that organization, automatic recharge is off, and the model rates match the site's rate card. [Subscription API credit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) · [Model pricing](https://developers.openai.com/api/docs/pricing/)
 
-Prepare a private UTF-8 JSON file outside the repository. These example values illustrate the format.
+OpenAI applies eligible free credit first. Once it expires or is exhausted, requests can use an existing purchased balance. On prepaid billing with automatic recharge off, OpenAI stops accepting requests when all usable credit is gone, subject to a processing delay. The site's allowance limits what the site reserves. OpenAI determines the actual credit available when it processes a request. [Prepaid billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing)
+
+### Register a single grant
+
+Use a fixed grant for a one-time allocation or as the starting point for monthly renewal. Prepare a private UTF-8 JSON file outside the repository. These example values illustrate the format.
 
 ```json
 {
@@ -58,7 +62,29 @@ When staging and production draw from the same organization, divide the USD 200 
 
 Review the generated SQL and execute it once against the intended environment's migrated D1 database. Read back the stored dates, scope, rates, budget and reserved amount. A plain insert lets the database reject duplicate and overlapping periods, including concurrent attempts. If a retry reports an overlap, inspect the existing row before acting. The end time is exclusive. The database supports periods up to 31 days. Readers share the period allocation. Questions, regenerated answers and dictation have no per-person daily quota.
 
-Each provider call reserves its maximum charge in D1 first. Answers on GPT-6.2 Sol use High reasoning and allow up to 32,768 tokens for reasoning and the reply together. When OpenAI confirms the model, service tier and token counts, the site releases the unused reservation at the applicable upper-bound token rates. A lost or unconfirmed response retains the full reservation. New requests close five minutes before expiry.
+### Enable monthly renewal
+
+Opt in only if the operator accepts possible use of an existing purchased balance. While the subscription remains eligible, the organization stays linked and the benefit continues, OpenAI grants credit automatically on renewal. Unused promotional credit expires at the end of its billing cycle. Opening the next site allowance does not establish how much OpenAI actually granted.
+
+For the fixed-grant example above, suppose the next subscription cycle begins at its expiry, February 1 at 00:00 UTC. After applying migration `0004_consultation_monthly_renewal.sql`, run this statement once in the intended environment:
+
+```sql
+INSERT INTO consultation_monthly_renewal
+  (singleton, enabled, starts_at, anchor_at, template_grant_start, first_budget_microusd)
+SELECT 1, 1, expires_at, expires_at, starts_at, NULL
+FROM consultation_grants
+WHERE starts_at = unixepoch('2026-01-01T00:00:00Z');
+```
+
+Read back the settings row. Its `starts_at` sets when renewal may begin. Use the subscription renewal timestamp for `anchor_at` when it is available. If Billing shows a date only, choose and record a UTC boundary for the site's monthly spending counter. That boundary resets the local allowance and keeps the service open across periods. OpenAI applies its own credit expiry. Shorter months use their last day, then the schedule returns to its original day. For a partial first period, `first_budget_microusd` can lower its ceiling. With `NULL`, the template ceiling applies.
+
+The existing grant runs until its expiry. The next availability check or request opens the current period using the template's ceiling (USD 155.49 in the example), organization, project, model and rate cards. Normal renewals require no operator registration. Review the settings if the billing schedule, benefit, project or prices change. Keep any staging and production allowances within their agreed shares.
+
+Set `enabled = 0` on the settings row to stop creating new periods. To stop an already open period, also set that period's `budget_microusd = 0`. With renewal unconfigured, a fixed grant ends at its recorded expiry.
+
+### Reservations and adjustments
+
+Each provider call first reserves its maximum charge in a single atomic D1 write against the current allowance. Concurrent requests share the same ceiling. New reservations can use the period up to its exclusive end, including the final five minutes. A request dispatched against a monthly allowance stays charged to that period across renewal. Answers on GPT-6.2 Sol use High reasoning and allow up to 32,768 tokens for reasoning and the reply together. When OpenAI confirms the model, service tier and token counts, the site releases the unused reservation at the applicable upper-bound token rates. A lost or unconfirmed response retains the full reservation.
 
 To revise an active allocation, update only `budget_microusd` in its existing row, selected by `starts_at`. This field is a **total ceiling**. For example, with USD 12 already reserved and USD 50 verified for additional requests, set the total to 62,000,000 microdollars, subject to the period ceiling and this environment's share. When verifying additional funds, deduct outstanding commitments and provider charges that may still be missing from the displayed balance. If usage is changing during reconciliation, set the budget to zero to pause new reservations while checking those amounts. Keep the reservation rows and `reserved_microusd` intact, including when stopping the period early by setting its budget to zero.
 

@@ -25,9 +25,9 @@ function responseId(response) {
 }
 
 async function providerJson(reservation, env, endpoint, payload) {
-  const now = Date.now();
-  if (now >= reservation.dispatchBefore * 1000) return { state: 'unavailable' };
-  const timeout = Math.min(providerDeadlineMs, reservation.expiresAt * 1000 - now);
+  const remaining = reservation.expiresAt * 1000 - Date.now();
+  if (!reservation.renewsMonthly && remaining <= 0) return { state: 'unavailable' };
+  const timeout = reservation.renewsMonthly ? providerDeadlineMs : Math.min(providerDeadlineMs, remaining);
   const multipart = payload instanceof FormData;
   const headers = { Authorization: `Bearer ${env.OPENAI_API_KEY}`,
     'OpenAI-Organization': reservation.organization, 'OpenAI-Project': reservation.project };
