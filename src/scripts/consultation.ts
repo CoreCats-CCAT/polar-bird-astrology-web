@@ -86,8 +86,8 @@ function setupConsultation() {
     ".report-reader #report-body > :is(h2, h3)[id^='heading-']"
   )).filter(heading => /^heading-[\p{Letter}\p{Number}-]+$/u.test(heading.id));
   let readingSection: string | undefined;
-  let readingBesidePanel = false;
-  let awaitingInitialAnchor = false;
+  let explicitHeading = reportHeadingForHash(location.hash);
+  let readerScrollFrom: number | undefined;
   const panelHead = panel.querySelector<HTMLElement>(".consultation-head")!;
   const root = document.documentElement;
   new ResizeObserver(() => {
@@ -133,33 +133,65 @@ function setupConsultation() {
     panel!.style.setProperty("--chat-view-height", `${viewport.height}px`);
     panel!.style.setProperty("--chat-view-top", `${viewport.offsetTop}px`);
   }
-  function visibleReportSection(anchorOnly = false) {
+  function reportHeadingForHash(hash: string) {
+    if (!hash.startsWith("#heading-")) return;
+    try {
+      const id = decodeURIComponent(hash.slice(1));
+      return reportHeadings.find(heading => heading.id === id);
+    } catch { return; }
+  }
+
+  function visibleAbove(heading: HTMLElement, top: number, bottom: number) {
+    const bounds = heading.getBoundingClientRect();
+    return bounds.height > 0 && bounds.bottom > top && bounds.top < bottom;
+  }
+
+  function visibleReportSection() {
     if (!reportHeadings.length) return;
     const top = Math.max(0, header.getBoundingClientRect().bottom);
     const middle = (top + window.innerHeight) / 2;
-    const visibleAbove = (heading: HTMLElement, bottom: number) => {
-      const bounds = heading.getBoundingClientRect();
-      return bounds.height > 0 && bounds.bottom > top && bounds.top < bottom;
-    };
-    const anchor = reportHeadings.find(heading => heading.matches(":target"));
-    if (anchor && visibleAbove(anchor, window.innerHeight)) return anchor.id;
-    if (!anchorOnly) return reportHeadings.find(heading => visibleAbove(heading, middle))?.id;
+    return reportHeadings.find(heading => visibleAbove(heading, top, middle))?.id;
   }
 
-  // Opening the desktop drawer reflows the report. Keep the pre-open reading
-  // position until the reader interacts with the page beside the drawer.
   if (reportHeadings.length) {
-    const resumeReading = (event: Event) => {
-      if (panel.open && !mobile.matches && event.target instanceof Node &&
-          !panel.contains(event.target) && !trigger.contains(event.target)) readingBesidePanel = true;
+    const selectAnchor = (hash: string) => {
+      explicitHeading = reportHeadingForHash(hash);
+      readingSection = undefined;
+      readerScrollFrom = undefined;
     };
-    for (const type of ["pointerdown", "wheel", "keydown"]) {
-      document.addEventListener(type, resumeReading, { passive: true });
-    }
+    window.addEventListener("hashchange", () => selectAnchor(location.hash));
+    // Selecting the same anchor again doesn't fire hashchange.
+    document.addEventListener("click", event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href^='#']") : null;
+      if (link && !panel.contains(link)) selectAnchor(link.hash);
+    });
+
+    // Focus, drawer reflow and initial fragment navigation also scroll the
+    // window. Only a reader scrolling the page can supersede an explicit chapter.
+    const startPageScroll = (event: Event) => {
+      if (panel.open && (mobile.matches || (event.target instanceof Node && panel.contains(event.target)))) return;
+      readerScrollFrom ??= window.scrollY;
+    };
+    document.addEventListener("wheel", event => {
+      if (event.deltaY && !event.ctrlKey) startPageScroll(event);
+    }, { passive: true });
+    document.addEventListener("touchmove", startPageScroll, { passive: true });
+    document.addEventListener("keydown", event => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) startPageScroll(event);
+    });
+    document.addEventListener("pointerdown", event => {
+      readerScrollFrom = undefined;
+      if (event.button === 1 || event.clientX >= root.clientWidth) startPageScroll(event);
+    });
+    window.addEventListener("scrollend", () => { readerScrollFrom = undefined; });
   }
   window.addEventListener("scroll", () => {
     fitViewport();
-    if (readingBesidePanel && panel.open && !mobile.matches) readingSection = visibleReportSection();
+    if (readerScrollFrom === undefined || readerScrollFrom === window.scrollY || (panel.open && mobile.matches)) return;
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    if (explicitHeading && !visibleAbove(explicitHeading, top, window.innerHeight)) explicitHeading = undefined;
+    readingSection = visibleReportSection();
   }, { passive: true });
   window.visualViewport?.addEventListener("resize", fitViewport);
   window.visualViewport?.addEventListener("scroll", fitViewport);
@@ -384,9 +416,7 @@ function setupConsultation() {
 
   function openPanel(focus = true) {
     readingSection = visibleReportSection();
-    readingBesidePanel = false;
-    // The browser may scroll to a deep link after restoring the drawer.
-    awaitingInitialAnchor = !focus && !readingSection && !!location.hash && document.readyState !== "complete";
+    readerScrollFrom = undefined;
     if (mobile.matches) panel!.showModal();
     else panel!.show();
     root.dataset.chatOpen = "true";
@@ -399,6 +429,7 @@ function setupConsultation() {
   }
 
   function closePanel() {
+    readerScrollFrom = undefined;
     voice.cancel();
     panel!.close();
     delete root.dataset.chatOpen;
@@ -455,11 +486,7 @@ function setupConsultation() {
 
   function makePayload(content: string): QuestionPayload {
     const previous = history.slice(-6);
-    if (awaitingInitialAnchor) {
-      readingSection ??= visibleReportSection(true);
-      awaitingInitialAnchor = false;
-    }
-    const sectionId = readingBesidePanel && !mobile.matches ? visibleReportSection() : readingSection;
+    const sectionId = explicitHeading?.id ?? readingSection;
     const payload = { question: content, locale: lang, pagePath: location.pathname, sectionId, history: previous };
     while (previous.length && encoder.encode(JSON.stringify(payload)).length > maxRequestBytes) previous.splice(0, 2);
     return payload;
