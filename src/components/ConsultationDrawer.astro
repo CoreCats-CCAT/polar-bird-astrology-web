@@ -34,7 +34,12 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
         ? copy.intro.map((phrase) => <span class="consultation-phrase">{phrase}</span>)
         : copy.intro}</p>
       <div class="consultation-signin" data-signin>
-        <p id="consultation-signin-status" data-signin-status tabindex="-1" role="status"></p>
+        <p id="consultation-signin-status" data-signin-status tabindex="-1" role="status">
+          <span data-signin-message></span>
+          <span class="consultation-verification-instructions">
+            {copy.verificationInstructions.map((line) => <span>{line}</span>)}
+          </span>
+        </p>
         <a class="consultation-data-link" href={dataPath} target="_blank" rel="noopener noreferrer" aria-description={copy.opensNewTab}>
           {copy.dataLink}
         </a>

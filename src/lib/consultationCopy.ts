@@ -28,8 +28,11 @@ export const consultationCopy = {
     checking: "接続を確認しています…",
     thinking: "シナモンが星まわりを読んでいます…",
     login_required: "CorePassで身分証の確認がお済みなら、そのまま相談できます。",
-    verification_required: "ログインできました。このアカウントで相談するには、CorePassアプリで身分証の確認が必要です。",
-    loginAgain: "もう一度ログイン",
+    verification_required: "相談には身分証の確認が必要です",
+    verificationInstructions: [
+      "CorePassアプリで確認を済ませてからログインしてください。",
+      "確認済みの別のアカウントも使えます。"
+    ],
     loginInterrupted: "CorePassでのログインが完了しませんでした。身分証の確認が済んだアカウントで、もう一度ログインしてください。",
     loginUnavailable: "CorePassのログイン結果を確認できませんでした。もう一度ログインしてください。",
     sessionEnded: "ログインが終了しました。質問するには、もう一度ログインしてください。",
@@ -72,8 +75,11 @@ export const consultationCopy = {
     checking: "Checking the connection…",
     thinking: "Cinnamon is reading the chart…",
     login_required: "If you’ve already verified your ID in CorePass, just sign in to chat.",
-    verification_required: "You’re signed in. To chat with this account, verify your ID in the CorePass app.",
-    loginAgain: "Sign in again",
+    verification_required: "You need a verified ID to chat",
+    verificationInstructions: [
+      "Verify your ID in the CorePass app, then sign in.",
+      "You can also use another account with a verified ID."
+    ],
     loginInterrupted: "CorePass sign-in didn’t finish. Try again with a CorePass account where you’ve verified your ID.",
     loginUnavailable: "We couldn’t confirm your CorePass sign-in. Please sign in again.",
     sessionEnded: "Your session ended. Sign in again to ask a question.",
@@ -116,8 +122,11 @@ export const consultationCopy = {
     checking: "Verbindung wird geprüft…",
     thinking: "Cinnamon liest das Horoskop…",
     login_required: "Wenn Ihr Ausweis in CorePass bereits bestätigt ist, können Sie sich direkt zum Chat anmelden.",
-    verification_required: "Sie sind angemeldet. Um mit diesem Konto zu chatten, lassen Sie Ihren Ausweis in der CorePass-App prüfen.",
-    loginAgain: "Erneut anmelden",
+    verification_required: "Für den Chat muss Ihr Ausweis bestätigt sein",
+    verificationInstructions: [
+      "Lassen Sie Ihren Ausweis in der CorePass-App prüfen und melden Sie sich dann an.",
+      "Sie können auch ein anderes Konto nutzen, für das Ihr Ausweis bereits bestätigt ist."
+    ],
     loginInterrupted: "Die Anmeldung bei CorePass wurde unterbrochen. Melden Sie sich mit einem CorePass-Konto an, für das Ihr Ausweis bestätigt ist.",
     loginUnavailable: "Ihre Anmeldung bei CorePass konnte nicht bestätigt werden. Bitte melden Sie sich erneut an.",
     sessionEnded: "Ihre Sitzung ist beendet. Melden Sie sich erneut an, um eine Frage zu stellen.",

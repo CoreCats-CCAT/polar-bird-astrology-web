@@ -32,6 +32,7 @@ function setupConsultation() {
   const status = panel.querySelector<HTMLElement>("[data-status]")!;
   const signIn = panel.querySelector<HTMLElement>("[data-signin]")!;
   const signInStatus = panel.querySelector<HTMLElement>("[data-signin-status]")!;
+  const signInMessageText = panel.querySelector<HTMLElement>("[data-signin-message]")!;
   const login = panel.querySelector<HTMLAnchorElement>("[data-login]")!;
   const logout = panel.querySelector<HTMLButtonElement>("[data-logout]")!;
   const retry = panel.querySelector<HTMLButtonElement>("[data-retry]")!;
@@ -146,7 +147,6 @@ function setupConsultation() {
     question.setAttribute("aria-invalid", String(tooLong));
     signIn.hidden = verified && !showSignIn;
     login.hidden = !showSignIn;
-    login.textContent = state === "verification_required" ? copy.loginAgain : copy.login;
     foot.hidden = showSignIn;
     logout.hidden = !signedIn && !canReconnect;
     logout.disabled = busy || state === "checking";
@@ -157,7 +157,8 @@ function setupConsultation() {
     const footMessage = showSignIn ? "" : message;
     const signInMessage = showSignIn ? message : "";
     if (status.textContent !== footMessage) status.textContent = footMessage;
-    if (signInStatus.textContent !== signInMessage) signInStatus.textContent = signInMessage;
+    signInStatus.classList.toggle("consultation-verification", state === "verification_required" && signInMessage === copy.verification_required);
+    if (signInMessageText.textContent !== signInMessage) signInMessageText.textContent = signInMessage;
     voice.sync();
   }
 

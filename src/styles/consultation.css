@@ -138,6 +138,29 @@
   width: 100%;
 }
 .consultation-signin p { color: var(--text-primary); font-size: .94rem; line-height: 1.65; margin: 0; }
+.consultation-verification-instructions { display: none; }
+.consultation-signin .consultation-verification {
+  background: color-mix(in srgb, var(--pb-teal) 8%, var(--surface-reading));
+  border-inline-start: 3px solid var(--pb-teal);
+  border-radius: 0 .32rem .32rem 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: .75rem .9rem .78rem;
+}
+.consultation-verification [data-signin-message] {
+  display: block;
+  font: 700 1rem/1.5 var(--font-body);
+  text-wrap: balance;
+}
+.consultation-verification .consultation-verification-instructions {
+  display: block;
+  margin-block-start: .27rem;
+}
+.consultation-verification-instructions > span { display: block; text-wrap: pretty; }
+.consultation-verification:focus-visible {
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--pb-teal);
+}
 .consultation-data-link {
   color: var(--link-color);
   display: inline-block;
