@@ -2,7 +2,8 @@ import { getConsultationSession } from './consultation-auth.js';
 
 const statuses = {
   invalid_request: 400, input_too_long: 413, login_required: 401, verification_required: 403,
-  limit_reached: 429, rate_limited: 429, unavailable: 503, error: 502, session_changed: 409,
+  limit_reached: 429, account_limit_reached: 429, account_request_too_large: 429, rate_limited: 429,
+  unavailable: 503, error: 502, session_changed: 409,
 };
 
 export function validOperationId(id) {

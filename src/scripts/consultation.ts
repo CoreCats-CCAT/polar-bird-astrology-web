@@ -6,7 +6,7 @@ import { renderConsultationAnswer } from "./consultationAnswer";
 
 type Message = { role: "user" | "assistant"; content: string };
 type QuestionPayload = { question: string; locale: string; pagePath: string; history: Message[] };
-const sessionStates = ["ready", "login_required", "verification_required", "limit_reached", "unavailable"] as const;
+const sessionStates = ["ready", "login_required", "verification_required", "limit_reached", "account_limit_reached", "unavailable"] as const;
 type SessionState = (typeof sessionStates)[number];
 const isSessionState = (value: unknown): value is SessionState =>
   sessionStates.some((state) => state === value);
@@ -30,6 +30,7 @@ function setupConsultation() {
   const send = panel.querySelector<HTMLButtonElement>("[data-send]")!;
   const foot = panel.querySelector<HTMLElement>("[data-foot]")!;
   const status = panel.querySelector<HTMLElement>("[data-status]")!;
+  const quotaSpeaker = panel.querySelector<HTMLElement>("[data-quota-speaker]")!;
   const signIn = panel.querySelector<HTMLElement>("[data-signin]")!;
   const signInStatus = panel.querySelector<HTMLElement>("[data-signin-status]")!;
   const signInMessageText = panel.querySelector<HTMLElement>("[data-signin-message]")!;
@@ -58,6 +59,10 @@ function setupConsultation() {
   let canReconnect = false;
   let sessionTag: string | null = null;
   let expiryTimer = 0;
+  let allowanceTimer = 0;
+  let accountResetAt: number | undefined;
+  let allowanceNotice = "";
+  let declinedAction: "send" | "regenerate" | undefined;
   let sessionRequest: AbortController | undefined;
   let pendingSession: Promise<boolean> | undefined;
   let notice = "";
@@ -70,6 +75,8 @@ function setupConsultation() {
     getReadyTag: () => panel.open && voiceAvailable && !busy && state === "ready" ? sessionTag : null,
     getSessionTag: () => sessionTag,
     refreshSession: () => readSession(false, true),
+    showVoiceAvailability: () => state === "ready",
+    showAllowanceFailure,
     onChange: sync,
   });
 
@@ -129,14 +136,53 @@ function setupConsultation() {
     if (value === "speaking") speechTimer = window.setTimeout(() => setBird("idle"), 2400);
   }
 
+  function withResetDate(template: string, resetAt: number | undefined) {
+    if (typeof resetAt !== "number" || !Number.isSafeInteger(resetAt) || resetAt <= 0 || resetAt > 253402300799) {
+      return copy.unavailable;
+    }
+    const day = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric", timeZone: "Asia/Tokyo" })
+      .format(resetAt * 1000);
+    const date = lang === "ja" ? day + "0時（日本時間）"
+      : lang === "de" ? day + " um 0 Uhr japanischer Zeit" : day + " at midnight Japan time";
+    return template.replace("{date}", date);
+  }
+
+  function showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string) {
+    // A reply from the previous month can arrive after a session refresh saw the new allowance.
+    if ((reason === "account_limit_reached" || reason === "account_request_too_large") &&
+        resetAt && accountResetAt && resetAt < accountResetAt) {
+      declinedAction = undefined;
+      return false;
+    }
+    if (reason === "account_limit_reached") {
+      state = reason;
+      accountResetAt = resetAt;
+      voiceAvailable = false;
+      allowanceNotice = "";
+    } else if (reason === "account_request_too_large") {
+      allowanceNotice = withResetDate(accountMessage, resetAt);
+    } else if (reason === "limit_reached") {
+      allowanceNotice = sharedMessage;
+    } else {
+      return false;
+    }
+    notice = "";
+    sync();
+    return true;
+  }
+
   function sync() {
+    if (voice.busy) {
+      allowanceNotice = "";
+      declinedAction = undefined;
+    }
     const draft = question.value.trim();
     const tooLong = draft.length > maxQuestionBytes / 3 && encoder.encode(draft).length > maxQuestionBytes;
     const canAsk = verified && !busy && !voice.busy && state === "ready";
     const showExampleControls = state === "ready" && verified && !question.value;
     const showSignIn = state === "login_required" || state === "verification_required" || canReconnect;
-    send.disabled = !canAsk || tooLong || !draft;
-    regenerate.disabled = !canAsk;
+    send.disabled = !canAsk || tooLong || !draft || declinedAction === "send";
+    regenerate.disabled = !canAsk || declinedAction === "regenerate";
     exampleList.hidden = showExampleControls;
     for (const button of suggestions) {
       button.hidden = !showExampleControls;
@@ -150,13 +196,18 @@ function setupConsultation() {
     foot.hidden = showSignIn;
     logout.hidden = !signedIn && !canReconnect;
     logout.disabled = busy || state === "checking";
-    retry.hidden = canReconnect || !["unavailable", "signed_in_unavailable", "limit_reached"].includes(state);
-    retry.textContent = state === "limit_reached" ? copy.recheck : copy.retry;
+    const fullAllowance = state === "limit_reached" || state === "account_limit_reached";
+    const canRecheck = fullAllowance || (state === "ready" && !!allowanceNotice);
+    retry.hidden = canReconnect || !(canRecheck || state === "unavailable" || state === "signed_in_unavailable");
+    retry.textContent = canRecheck ? copy.recheck : copy.retry;
     const serviceStatus = canReconnect ? copy.loginUnavailable : state === "ready" ? "" : copy[state];
-    const message = notice || (tooLong ? copy.tooLong : serviceStatus);
+    const quotaMessage = state === "account_limit_reached" ? withResetDate(copy.account_limit_reached, accountResetAt)
+      : state === "limit_reached" ? copy.limit_reached : state === "ready" ? allowanceNotice : "";
+    const message = notice || quotaMessage || (tooLong ? copy.tooLong : serviceStatus);
     const footMessage = showSignIn ? "" : message;
     const signInMessage = showSignIn ? message : "";
     if (status.textContent !== footMessage) status.textContent = footMessage;
+    quotaSpeaker.hidden = !quotaMessage || footMessage !== quotaMessage;
     signInStatus.classList.toggle("consultation-verification", state === "verification_required" && signInMessage === copy.verification_required);
     if (signInMessageText.textContent !== signInMessage) signInMessageText.textContent = signInMessage;
     voice.sync();
@@ -174,6 +225,8 @@ function setupConsultation() {
     portrait.append(mascot);
     welcome.hidden = false;
     notice = message;
+    allowanceNotice = "";
+    declinedAction = undefined;
     setBird("idle");
     sync();
   }
@@ -234,13 +287,26 @@ function setupConsultation() {
       if (nextTag && sessionTag !== nextTag) notice = "";
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
+      if (accountResetAt !== result.accountResetAt || state !== result.state) {
+        allowanceNotice = "";
+        declinedAction = undefined;
+        if (!busy && (result.state === "limit_reached" || result.state === "account_limit_reached")) notice = "";
+      }
+      accountResetAt = result.accountResetAt;
       state = result.state;
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
       canReconnect = state === "unavailable" && result?.canReconnect === true;
       verified = !!nextTag && signedIn && state !== "verification_required" && !canReconnect;
       if (state === "unavailable" && verified) state = "signed_in_unavailable";
       clearTimeout(expiryTimer);
+      clearTimeout(allowanceTimer);
       if (nextTag && Number.isSafeInteger(result.sessionExpiresAt)) {
+        // A session opened just before midnight can stay open into the new month.
+        if (accountResetAt && accountResetAt * 1000 > Date.now() && accountResetAt < result.sessionExpiresAt) {
+          allowanceTimer = window.setTimeout(() => {
+            if (sessionTag === nextTag && panel!.open) void readSession(false, true);
+          }, accountResetAt * 1000 - Date.now());
+        }
         expiryTimer = window.setTimeout(() => {
           if (sessionTag !== nextTag) return;
           forgetSession(verified ? copy.sessionEnded : "");
@@ -319,7 +385,11 @@ function setupConsultation() {
     sync();
   });
 
-  retry.addEventListener("click", () => void readSession());
+  retry.addEventListener("click", () => {
+    declinedAction = undefined;
+    allowanceNotice = "";
+    void readSession();
+  });
   suggestions.forEach((button, index) => {
     button.addEventListener("click", () => {
       if (button.hidden || button.disabled || question.value) return;
@@ -328,7 +398,11 @@ function setupConsultation() {
       sync();
     });
   });
-  question.addEventListener("input", sync);
+  question.addEventListener("input", () => {
+    allowanceNotice = "";
+    declinedAction = undefined;
+    sync();
+  });
 
   function makePayload(content: string): QuestionPayload {
     const previous = history.slice(-6);
@@ -346,6 +420,8 @@ function setupConsultation() {
     const current: Message = { role: "user", content: payload.question };
     const userRow = target ? null : addMessage(current);
     busy = true;
+    allowanceNotice = "";
+    declinedAction = undefined;
     notice = target ? copy.regenerating : copy.thinking;
     if (!target) question.value = "";
     sync();
@@ -357,6 +433,7 @@ function setupConsultation() {
     }
     const sendingPosition = sendingViewport.scrollTop;
     const controller = new AbortController();
+    let rejectedResetAt: number | undefined;
     request = controller;
     try {
       const headers = new Headers({ "Content-Type": "application/json", "X-Consultation-Session": submissionTag });
@@ -374,7 +451,8 @@ function setupConsultation() {
       }
       if (!response.ok || typeof result?.answer !== "string" || !result.answer.trim()) {
         const reason = result?.state;
-        throw new Error(["input_too_long", "rate_limited", "limit_reached"].includes(reason) ? reason : "error");
+        rejectedResetAt = result?.accountResetAt;
+        throw new Error(["input_too_long", "rate_limited", "limit_reached", "account_limit_reached", "account_request_too_large"].includes(reason) ? reason : "error");
       }
       // The account can change while the provider is answering in another tab.
       let checked = await readSession(false, true);
@@ -405,16 +483,17 @@ function setupConsultation() {
         if (!history.length) resetConversation();
         question.value = draft;
       }
+      setBird("idle");
       if (state === "ready") {
         const reason = error instanceof Error ? error.message : "";
+        if (reason === "account_request_too_large") declinedAction = target ? "regenerate" : "send";
+        if (showAllowanceFailure(reason, rejectedResetAt, copy.accountRequestLimit, copy.requestLimit)) return;
         if (reason === "input_too_long") notice = copy.tooLong;
-        else if (reason === "limit_reached") notice = copy.requestLimit;
         else if (reason === "rate_limited") notice = copy.rate_limited;
         else notice = target ? copy.regenerateError : copy.error;
       } else {
         notice = "";
       }
-      setBird("idle");
     } finally {
       if (request === controller) {
         request = undefined;
@@ -433,6 +512,8 @@ function setupConsultation() {
   function forgetSession(message = "") {
     sessionRequest?.abort();
     clearTimeout(expiryTimer);
+    clearTimeout(allowanceTimer);
+    accountResetAt = undefined;
     sessionTag = null;
     voiceAvailable = false;
     canReconnect = false;

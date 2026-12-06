@@ -22,7 +22,7 @@ function fixture(t) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
   for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql',
-    '0004_consultation_monthly_renewal.sql']) {
+    '0004_consultation_monthly_renewal.sql', '0005_consultation_account_monthly_limit.sql']) {
     db.exec(readFileSync(new URL('../migrations/' + filename, import.meta.url), 'utf8'));
   }
   const now = Math.floor(Date.now() / 1000);
@@ -128,6 +128,18 @@ function grantPeriods(fixture) {
     FROM consultation_grants ORDER BY starts_at`).all().map(row => [
     row.starts_at, row.expires_at, row.budget_microusd, row.reserved_microusd, row.renews_monthly,
   ]);
+}
+
+function monthlyAccounts(fixture) {
+  return fixture.db.prepare('SELECT * FROM consultation_account_months ORDER BY reset_at, account_key').all();
+}
+
+async function sessionStatus(fixture) {
+  const response = await getSession({ env: fixture.env, request: new Request(origin + '/api/consultation/session', {
+    headers: { Cookie: '__Host-pb_consult_session=' + token },
+  }) });
+  assert.equal(response.status, 200);
+  return response.json();
 }
 
 function syntheticWav(samples = 16000) {
@@ -593,6 +605,194 @@ test('the $200 cycle ceiling applies at entry and before any provider request', 
   assert.equal(f.provider.mock.callCount(), 0);
 });
 
+test('simultaneous reservations honor one account cap and preserve the separate shared budget', async t => {
+  const f = fixture(t);
+  controlClock(t, f, '2032-01-15T00:00:00Z');
+  f.grant({ start: seconds('2032-01-01T00:00:00Z'), end: seconds('2032-01-31T00:00:00Z'),
+    model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
+  f.enableVoice();
+  const reserve = (label, inputTokens, account = subject) => reserveConsultation(f.env, account, { label }, { inputTokens });
+  const resetAt = seconds('2032-01-31T15:00:00Z');
+  const intents = ['first', 'second'];
+  const outcomes = await Promise.all(intents.map(intent => reserve(intent, 922000)));
+  assert.equal(outcomes.filter(result => result.state === 'ready').length, 1);
+  assert.deepEqual(outcomes.find(result => result.state !== 'ready'),
+    { state: 'account_request_too_large', accountResetAt: resetAt });
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 5_101_520);
+  assert.equal(f.reserved(), 5_101_520);
+  assert.equal((await reserve('fills remainder', 881392)).state, 'ready');
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 10_000_000);
+  assert.equal(f.reserved(), 10_000_000);
+
+  const endpointStatus = await sessionStatus(f);
+  assert.equal(endpointStatus.state, 'account_limit_reached');
+  assert.equal(endpointStatus.accountResetAt, resetAt);
+  assert.equal(endpointStatus.voiceAvailable, undefined);
+  const answer = await f.ask();
+  const audio = await f.voice(syntheticWav());
+  for (const response of [answer, audio]) {
+    assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), { state: 'account_limit_reached', accountResetAt: resetAt });
+  }
+  // A redelivery uses the existing identity even after the account reaches its ceiling.
+  const delivered = intents[outcomes.findIndex(result => result.state === 'ready')];
+  assert.equal((await reserve(delivered, 922000)).state, 'rate_limited');
+  assert.equal((await reserve('another account', 1000, 'z'.repeat(43))).state, 'ready');
+  assert.equal(monthlyAccounts(f).length, 2);
+  assert.equal(f.provider.mock.callCount(), 0);
+});
+
+test('a remaining audio minute can be used even if there is not enough account credit to reserve an answer', async t => {
+  const f = fixture(t);
+  const advance = controlClock(t, f, '2032-01-03T00:00:00Z');
+  f.grant({ start: seconds('2032-01-01T00:00:00Z'), end: seconds('2032-02-01T00:00:00Z'),
+    model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
+  const reserve = async (label, remainderTokens) => {
+    for (const inputTokens of [922000, remainderTokens]) {
+      const previous = await reserveConsultation(f.env, subject, { label, inputTokens }, { inputTokens });
+      assert.equal(previous.state, 'ready');
+    }
+  };
+  await reserve('one minute remains', 880492);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 9_995_500);
+  const withoutVoice = await sessionStatus(f);
+  assert.equal(withoutVoice.state, 'account_limit_reached');
+  assert.deepEqual(await (await f.ask()).json(), { state: 'account_limit_reached', accountResetAt: withoutVoice.accountResetAt });
+
+  f.enableVoice();
+  const status = await sessionStatus(f);
+  assert.equal(status.state, 'ready');
+  assert.equal(status.voiceAvailable, true);
+  const answer = await f.ask();
+  assert.equal(answer.status, 429);
+  assert.deepEqual(await answer.json(), { state: 'account_request_too_large', accountResetAt: status.accountResetAt });
+  f.provider.mock.mockImplementationOnce(async () => Response.json({ text: 'Synthetic transcription.' }));
+  assert.deepEqual(await (await f.voice(syntheticWav())).json(), { text: 'Synthetic transcription.' });
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 10_000_000);
+  assert.equal(f.reserved(), 10_000_000);
+
+  advance('2032-01-31T15:00:00Z');
+  await reserve('less than a minute remains', 880992);
+  assert.equal(monthlyAccounts(f)[1].reserved_microusd, 9_998_000);
+  const insufficient = await sessionStatus(f);
+  assert.equal(insufficient.state, 'account_limit_reached');
+  for (const response of [await f.ask(), await f.voice(syntheticWav(32000))]) {
+    assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), { state: 'account_limit_reached', accountResetAt: insufficient.accountResetAt });
+  }
+  assert.equal(f.provider.mock.callCount(), 1);
+});
+
+test('shared credit that can fund voice only still enables voice, and answer denial stays shared', async t => {
+  const f = fixture(t);
+  f.grant({ budget: 4500, model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00' });
+  f.enableVoice();
+  const initial = await sessionStatus(f);
+  assert.equal(initial.state, 'ready');
+  assert.equal(initial.voiceAvailable, true);
+  assert.deepEqual(await (await f.ask()).json(), { state: 'limit_reached' });
+  f.provider.mock.mockImplementationOnce(async () => Response.json({ text: 'Synthetic transcription.' }));
+  assert.deepEqual(await (await f.voice(syntheticWav())).json(), { text: 'Synthetic transcription.' });
+  assert.equal((await sessionStatus(f)).state, 'limit_reached');
+});
+
+test('JST rollover is independent of the shared period and late settlement refunds only the original month', async t => {
+  const f = fixture(t);
+  const firstReset = '2032-01-31T15:00:00Z';
+  const nextReset = seconds('2032-02-29T15:00:00Z');
+  const advance = controlClock(t, f, '2032-01-31T14:59:59Z');
+  const sharedStart = seconds('2032-01-20T00:00:00Z');
+  f.grant({ start: sharedStart, end: seconds('2032-02-15T00:00:00Z'), budget: 200_000_000 });
+  assert.equal((await sessionStatus(f)).accountResetAt, seconds(firstReset));
+
+  const first = { 'X-Consultation-Request': crypto.randomUUID() };
+  f.provider.mock.mockImplementationOnce(async () => {
+    advance(firstReset);
+    assert.equal((await sessionStatus(f)).accountResetAt, nextReset);
+    return Response.json({
+      status: 'completed', model: 'gpt-6-luna', service_tier: 'default',
+      usage: { input_tokens: 400, output_tokens: 300, total_tokens: 700 },
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Boundary answer.' }] }],
+    });
+  });
+  assert.deepEqual(await (await f.ask(message, first)).json(), { answer: 'Boundary answer.' });
+  assert.equal(monthlyAccounts(f)[0].reset_at, seconds(firstReset));
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 200);
+  assert.deepEqual(await (await f.ask(message, first)).json(), { state: 'rate_limited' });
+  const second = { 'X-Consultation-Regeneration': crypto.randomUUID() };
+  assert.ok((await (await f.ask(message, second)).json()).answer);
+  const months = monthlyAccounts(f);
+  assert.deepEqual(months.map(row => row.reset_at), [seconds(firstReset), nextReset]);
+  assert.notEqual(months[0].account_key, months[1].account_key);
+  assert.equal(months[0].reserved_microusd, 200);
+  assert.equal(f.reserved(), months[0].reserved_microusd + months[1].reserved_microusd);
+  assert.equal(f.db.prepare('SELECT COUNT(DISTINCT grant_start) AS count FROM consultation_reservations').get().count, 1);
+  assert.equal(f.provider.mock.callCount(), 2);
+});
+
+test('the first reservation at JST midnight uses the new account month even if it read the previous one', async t => {
+  const f = fixture(t);
+  const advance = controlClock(t, f, '2032-01-31T14:59:59Z');
+  const sharedStart = seconds('2032-01-20T00:00:00Z');
+  f.grant({ start: sharedStart, end: seconds('2032-02-15T00:00:00Z') });
+  const binding = f.env.CONSULTATION_DB;
+  let writes = 0;
+  f.env.CONSULTATION_DB = { ...binding, prepare(sql) {
+    const query = binding.prepare(sql);
+    if (!sql.includes('INSERT INTO consultation_reservations')) return query;
+    return { bind: (...args) => ({ first: async () => {
+      if (++writes === 1) advance('2032-01-31T15:00:00Z');
+      return query.bind(...args).first();
+    } }) };
+  } };
+  assert.ok((await (await f.ask()).json()).answer);
+  assert.equal(writes, 2);
+  const months = monthlyAccounts(f);
+  assert.equal(months.length, 1);
+  assert.equal(months[0].reset_at, seconds('2032-02-29T15:00:00Z'));
+  assert.equal(f.db.prepare('SELECT grant_start FROM consultation_reservations').get().grant_start, sharedStart);
+  assert.equal(f.provider.mock.callCount(), 1);
+});
+
+test('legacy receipts only count toward the shared grant, and receipt cleanup cannot reset the active account month', async t => {
+  const f = fixture(t);
+  const start = seconds('2032-01-14T00:00:00Z');
+  const at = '2032-01-15T00:00:00Z';
+  const advance = controlClock(t, f, at);
+  f.grant({ start, end: seconds('2032-02-10T00:00:00Z'), budget: 200_000_000 });
+  f.enableVoice();
+  const oldDelivery = crypto.randomUUID();
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(f.env.CONSULTATION_AUTH_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const hash = async value => Buffer.from(await crypto.subtle.sign('HMAC', key, encoder.encode(value))).toString('hex');
+  const actor = await hash('consultation/quota/' + subject);
+  const request = await hash('consultation/retry/' + subject + '/' + JSON.stringify({ submission: oldDelivery }));
+  f.db.prepare(`INSERT INTO consultation_reservations (grant_start, created_at, subject_key, request_key, cost_microusd)
+    VALUES (?, ?, ?, ?, ?)`).run(start, seconds(at), actor, request, 100_000);
+  assert.equal(f.reserved(), 100_000);
+  assert.equal(monthlyAccounts(f).length, 0);
+  assert.deepEqual(await (await f.ask(message, { 'X-Consultation-Request': oldDelivery })).json(), { state: 'rate_limited' });
+
+  f.provider.mock.mockImplementation(async () => Response.json({ text: 'Synthetic transcription.' }));
+  assert.ok((await (await f.voice(syntheticWav())).json()).text);
+  const first = monthlyAccounts(f)[0];
+  advance('2032-01-18T00:00:00Z');
+  assert.ok((await (await f.voice(syntheticWav(32000))).json()).text);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS count FROM consultation_reservations').get().count, 1);
+  assert.equal(monthlyAccounts(f)[0].account_key, first.account_key);
+  assert.equal(monthlyAccounts(f)[0].reserved_microusd, 9000);
+  assert.equal(f.reserved(), 109_000);
+
+  advance('2032-02-03T00:00:00Z');
+  assert.ok((await (await f.voice(syntheticWav())).json()).text);
+  const months = monthlyAccounts(f);
+  assert.equal(months.length, 1);
+  assert.notEqual(months[0].account_key, first.account_key);
+  assert.equal(months[0].reserved_microusd, 4500);
+  assert.equal(f.reserved(), 113_500);
+});
+
 test('availability reflects missing configuration and mid-cycle reductions without spending', async t => {
   const f = fixture(t);
   const sessionState = async () => (await getSession({ env: f.env, request: new Request(origin + '/api/consultation/session', {
@@ -600,7 +800,11 @@ test('availability reflects missing configuration and mid-cycle reductions witho
   }) })).json();
   assert.deepEqual(await getConsultationAvailability(f.env), { state: 'unavailable' });
   f.grant();
-  assert.deepEqual(await sessionState(), { state: 'ready', signedIn: true, sessionTag, sessionExpiresAt: f.now + 3600 });
+  const initialSession = await sessionState();
+  assert.ok(initialSession.accountResetAt > f.now && initialSession.accountResetAt - f.now <= 31 * 86400);
+  assert.deepEqual(initialSession, {
+    state: 'ready', signedIn: true, sessionTag, sessionExpiresAt: f.now + 3600, accountResetAt: initialSession.accountResetAt,
+  });
   f.enableVoice();
   assert.equal((await sessionState()).voiceAvailable, true);
   assert.equal(Object.hasOwn(await sessionState(), 'voiceDailyLimit'), false);

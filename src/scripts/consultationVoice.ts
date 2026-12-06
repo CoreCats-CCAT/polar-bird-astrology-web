@@ -14,7 +14,8 @@ export const voiceCopy = {
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
     unavailable: "現在、音声入力は利用できません。", unsupported: "このブラウザは音声入力に対応していません。",
     interrupted: "録音が中断されました。もう一度お試しください。", empty: "音声から文字を読み取れませんでした。",
-    error: "文字起こしができませんでした。", limit: "サイト共通の無料枠が足りず、この録音を文字起こしできません。",
+    error: "文字起こしができませんでした。", limit: "この録音を文字にするには、みんなで使う無料相談の枠が足りません。",
+    accountRequestLimit: "この録音を文字にするには、今月の残り枠が足りません。次の更新は{date}です。",
     rateLimited: "文字起こしが混み合っています。少し待ってからお試しください。",
     signIn: "音声入力を使うには、もう一度ログインしてください。",
     verify: "音声入力するには、CorePassで身分証の確認を済ませてから、もう一度ログインしてください。",
@@ -30,7 +31,8 @@ export const voiceCopy = {
     permission: "Check your browser’s microphone settings and try again.",
     unavailable: "Dictation is currently unavailable.", unsupported: "This browser doesn’t support dictation.",
     interrupted: "Recording was interrupted. Please try again.", empty: "No speech could be transcribed.",
-    error: "The audio could not be transcribed.", limit: "The site’s shared free credit won’t cover transcription of this recording.",
+    error: "The audio could not be transcribed.", limit: "There isn’t enough left in our shared free chat allowance for me to transcribe this recording.",
+    accountRequestLimit: "There isn’t enough left in your monthly allowance for me to transcribe this recording. It resets on {date}.",
     rateLimited: "Transcription is busy. Please try again in a moment.",
     signIn: "Please sign in again to use dictation.",
     verify: "To use dictation, verify an ID document in CorePass, then sign in again.",
@@ -46,7 +48,8 @@ export const voiceCopy = {
     permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
     unavailable: "Die Diktierfunktion ist derzeit nicht verfügbar.", unsupported: "Dieser Browser unterstützt die Diktierfunktion nicht.",
     interrupted: "Die Aufnahme wurde unterbrochen. Bitte erneut versuchen.", empty: "Es konnte keine Sprache transkribiert werden.",
-    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Das gemeinsame Gratisguthaben der Website reicht nicht für die Transkription dieser Aufnahme.",
+    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Unser gemeinsames Kontingent für den kostenlosen Chat reicht gerade nicht, um diese Aufnahme in Text umzuwandeln.",
+    accountRequestLimit: "Ihr Monatskontingent reicht nicht mehr, um diese Aufnahme für Sie in Text umzuwandeln. Es wird am {date} erneuert.",
     rateLimited: "Die Transkription ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.",
     signIn: "Melden Sie sich erneut an, um zu diktieren.",
     verify: "Zum Diktieren lassen Sie Ihren Ausweis in CorePass prüfen und melden Sie sich danach erneut an.",
@@ -86,6 +89,8 @@ type VoiceHooks = {
   getReadyTag(): string | null;
   getSessionTag(): string | null;
   refreshSession(): Promise<boolean>;
+  showVoiceAvailability(): boolean;
+  showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string): boolean;
   onChange(): void;
 };
 type Recording = {
@@ -129,7 +134,7 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
     discard.hidden = !current;
     discard.textContent = phase === "transcribing" ? labels.skip : phase === "permission" ? labels.cancel : labels.discard;
     let text = message;
-    if (!text && !current && !question.readOnly && hooks.getSessionTag()) {
+    if (!text && !current && !question.readOnly && hooks.getSessionTag() && hooks.showVoiceAvailability()) {
       if (!supported) text = labels.unsupported;
       else if (!hooks.getReadyTag()) text = labels.unavailable;
     }
@@ -214,7 +219,9 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
           case "login_required": take.failure = labels.signIn; break;
           case "verification_required": take.failure = labels.verify; break;
           case "session_changed": take.failure = labels.sessionChanged; break;
-          case "limit_reached": take.failure = labels.limit; break;
+          case "limit_reached":
+          case "account_limit_reached":
+          case "account_request_too_large": break;
           case "rate_limited": take.failure = labels.rateLimited; break;
           default: take.failure = labels.error;
         }
@@ -225,6 +232,13 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
       if (!panel.open || document.hidden) return finish();
       if (!checked) return finish(labels.error);
       if (hooks.getSessionTag() !== take.tag) return finish(labels.sessionChanged);
+      if (!result.ok) {
+        finish("");
+        if (!hooks.showAllowanceFailure(data.state, data.accountResetAt, labels.accountRequestLimit, labels.limit)) {
+          finish(labels.error);
+        }
+        return;
+      }
       if (typeof data?.text !== "string" || !data.text.trim()) return finish(labels.empty);
       const separator = question.value && !/\s$/.test(question.value) ? "\n" : "";
       question.value += separator + data.text.trim();

@@ -62,6 +62,7 @@ const examples = lang === "ja" ? japaneseExamplePhrases : copy.suggestions.map((
   </div>
   <div class="consultation-foot" data-foot>
     <div class="consultation-status">
+      <strong class="consultation-status-speaker" data-quota-speaker hidden>{copy.assistant}</strong>
       <p data-status role="status" aria-live="polite"></p>
       <button class="consultation-action" type="button" data-retry hidden>{copy.retry}</button>
     </div>

@@ -271,6 +271,17 @@
   gap: 0.1rem 0.55rem;
 }
 .consultation-status:has(p:not(:empty)) { margin-bottom: 0.5rem; }
+.consultation-status-speaker {
+  color: var(--pb-teal);
+  flex-basis: 100%;
+  font-size: .85rem;
+}
+.consultation-status-speaker:not([hidden]) + p {
+  color: var(--text-primary);
+  font-size: .9rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
 .consultation-status p {
   color: var(--text-secondary);
   font-size: 0.8rem;
