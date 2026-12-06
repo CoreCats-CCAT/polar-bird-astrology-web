@@ -612,7 +612,7 @@ test('simultaneous reservations honor one account cap and preserve the separate 
     model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
   f.enableVoice();
   const reserve = (label, inputTokens, account = subject) => reserveConsultation(f.env, account, { label }, { inputTokens });
-  const resetAt = seconds('2032-01-31T15:00:00Z');
+  const resetAt = seconds('2032-02-01T00:00:00Z');
   const intents = ['first', 'second'];
   const outcomes = await Promise.all(intents.map(intent => reserve(intent, 922000)));
   assert.equal(outcomes.filter(result => result.state === 'ready').length, 1);
@@ -645,7 +645,7 @@ test('simultaneous reservations honor one account cap and preserve the separate 
 test('a remaining audio minute can be used even if there is not enough account credit to reserve an answer', async t => {
   const f = fixture(t);
   const advance = controlClock(t, f, '2032-01-03T00:00:00Z');
-  f.grant({ start: seconds('2032-01-01T00:00:00Z'), end: seconds('2032-02-01T00:00:00Z'),
+  f.grant({ start: seconds('2032-01-02T00:00:00Z'), end: seconds('2032-02-02T00:00:00Z'),
     model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
   const reserve = async (label, remainderTokens) => {
     for (const inputTokens of [922000, remainderTokens]) {
@@ -671,7 +671,12 @@ test('a remaining audio minute can be used even if there is not enough account c
   assert.equal(monthlyAccounts(f)[0].reserved_microusd, 10_000_000);
   assert.equal(f.reserved(), 10_000_000);
 
-  advance('2032-01-31T15:00:00Z');
+  advance('2032-01-31T15:00:00Z'); // Midnight in Japan does not replenish the account.
+  const beforeReset = await sessionStatus(f);
+  assert.equal(beforeReset.state, 'account_limit_reached');
+  assert.equal(beforeReset.accountResetAt, seconds('2032-02-01T00:00:00Z'));
+  assert.deepEqual(await (await f.ask()).json(), { state: 'account_limit_reached', accountResetAt: beforeReset.accountResetAt });
+  advance('2032-02-01T00:00:00Z');
   await reserve('less than a minute remains', 880992);
   assert.equal(monthlyAccounts(f)[1].reserved_microusd, 9_998_000);
   const insufficient = await sessionStatus(f);
@@ -696,11 +701,11 @@ test('shared credit that can fund voice only still enables voice, and answer den
   assert.equal((await sessionStatus(f)).state, 'limit_reached');
 });
 
-test('JST rollover is independent of the shared period and late settlement refunds only the original month', async t => {
+test('UTC rollover is independent of the shared period and late settlement refunds only the original month', async t => {
   const f = fixture(t);
-  const firstReset = '2032-01-31T15:00:00Z';
-  const nextReset = seconds('2032-02-29T15:00:00Z');
-  const advance = controlClock(t, f, '2032-01-31T14:59:59Z');
+  const firstReset = '2032-02-01T00:00:00Z';
+  const nextReset = seconds('2032-03-01T00:00:00Z');
+  const advance = controlClock(t, f, '2032-01-31T23:59:59Z');
   const sharedStart = seconds('2032-01-20T00:00:00Z');
   f.grant({ start: sharedStart, end: seconds('2032-02-15T00:00:00Z'), budget: 200_000_000 });
   assert.equal((await sessionStatus(f)).accountResetAt, seconds(firstReset));
@@ -730,9 +735,9 @@ test('JST rollover is independent of the shared period and late settlement refun
   assert.equal(f.provider.mock.callCount(), 2);
 });
 
-test('the first reservation at JST midnight uses the new account month even if it read the previous one', async t => {
+test('the first reservation at UTC midnight uses the new account month even if it read the previous one', async t => {
   const f = fixture(t);
-  const advance = controlClock(t, f, '2032-01-31T14:59:59Z');
+  const advance = controlClock(t, f, '2032-01-31T23:59:59Z');
   const sharedStart = seconds('2032-01-20T00:00:00Z');
   f.grant({ start: sharedStart, end: seconds('2032-02-15T00:00:00Z') });
   const binding = f.env.CONSULTATION_DB;
@@ -741,7 +746,7 @@ test('the first reservation at JST midnight uses the new account month even if i
     const query = binding.prepare(sql);
     if (!sql.includes('INSERT INTO consultation_reservations')) return query;
     return { bind: (...args) => ({ first: async () => {
-      if (++writes === 1) advance('2032-01-31T15:00:00Z');
+      if (++writes === 1) advance('2032-02-01T00:00:00Z');
       return query.bind(...args).first();
     } }) };
   } };
@@ -749,7 +754,7 @@ test('the first reservation at JST midnight uses the new account month even if i
   assert.equal(writes, 2);
   const months = monthlyAccounts(f);
   assert.equal(months.length, 1);
-  assert.equal(months[0].reset_at, seconds('2032-02-29T15:00:00Z'));
+  assert.equal(months[0].reset_at, seconds('2032-03-01T00:00:00Z'));
   assert.equal(f.db.prepare('SELECT grant_start FROM consultation_reservations').get().grant_start, sharedStart);
   assert.equal(f.provider.mock.callCount(), 1);
 });
@@ -786,11 +791,14 @@ test('legacy receipts only count toward the shared grant, and receipt cleanup ca
 
   advance('2032-02-03T00:00:00Z');
   assert.ok((await (await f.voice(syntheticWav())).json()).text);
+  assert.equal(monthlyAccounts(f).length, 2);
+  advance('2032-02-03T00:00:01Z');
+  assert.ok((await (await f.voice(syntheticWav(48000))).json()).text);
   const months = monthlyAccounts(f);
   assert.equal(months.length, 1);
   assert.notEqual(months[0].account_key, first.account_key);
-  assert.equal(months[0].reserved_microusd, 4500);
-  assert.equal(f.reserved(), 113_500);
+  assert.equal(months[0].reserved_microusd, 9000);
+  assert.equal(f.reserved(), 118_000);
 });
 
 test('availability reflects missing configuration and mid-cycle reductions without spending', async t => {

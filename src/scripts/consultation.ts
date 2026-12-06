@@ -141,11 +141,11 @@ function setupConsultation() {
     if (typeof resetAt !== "number" || !Number.isSafeInteger(resetAt) || resetAt <= 0 || resetAt > 253402300799) {
       return { text: copy.unavailable };
     }
-    const day = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric", timeZone: "Asia/Tokyo" })
-      .format(resetAt * 1000);
-    const date = lang === "ja" ? day + "0時（日本時間）"
-      : lang === "de" ? day + " um 0 Uhr japanischer Zeit" : day + " at midnight Japan time";
-    return { text: template.replace("{date}", date), resetDate: { label: date, iso: new Date(resetAt * 1000).toISOString() } };
+    const instant = new Date(resetAt * 1000);
+    const date = new Intl.DateTimeFormat(lang, {
+      month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC",
+    }).format(instant) + " UTC";
+    return { text: template.replace("{date}", date), resetDate: { label: date, iso: instant.toISOString() } };
   }
 
   function showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string) {

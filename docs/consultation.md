@@ -62,7 +62,7 @@ When staging and production draw from the same organization, divide the USD 200 
 
 Review the generated SQL and execute it once against the intended environment's migrated D1 database. Read back the stored dates, scope, rates, budget and reserved amount. A plain insert lets the database reject duplicate and overlapping periods, including concurrent attempts. If a retry reports an overlap, inspect the existing row before acting. The end time is exclusive. The database supports periods up to 31 days. Readers share the period allocation. Questions, regenerated answers and dictation have no per-person daily quota.
 
-### Enable monthly renewal
+### Enable monthly renewal of the shared allowance
 
 Opt in only if the operator accepts possible use of an existing purchased balance. While the subscription remains eligible, the organization stays linked and the benefit continues, OpenAI grants credit automatically on renewal. Unused promotional credit expires at the end of its billing cycle. Opening the next site allowance does not establish how much OpenAI actually granted.
 
@@ -76,7 +76,7 @@ FROM consultation_grants
 WHERE starts_at = unixepoch('2026-01-01T00:00:00Z');
 ```
 
-Read back the settings row. Its `starts_at` sets when renewal may begin. Use the subscription renewal timestamp for `anchor_at` when it is available. If Billing shows a date only, choose and record a UTC boundary for the site's monthly spending counter. That boundary resets the local allowance and keeps the service open across periods. OpenAI applies its own credit expiry. Shorter months use their last day, then the schedule returns to its original day. For a partial first period, `first_budget_microusd` can lower its ceiling. With `NULL`, the template ceiling applies.
+Read back the settings row. Its `starts_at` sets when renewal may begin. Use the subscription renewal timestamp for `anchor_at` when it is available. If Billing shows a date only, choose and record a UTC boundary for the site's shared spending allowance. This setting controls when that allowance renews. OpenAI applies its own credit expiry. Shorter months use their last day, then the schedule returns to its original day. For a partial first period, `first_budget_microusd` can lower its ceiling. With `NULL`, the template ceiling applies.
 
 The existing grant runs until its expiry. The next availability check or request opens the current period using the template's ceiling (USD 155.49 in the example), organization, project, model and rate cards. Normal renewals require no operator registration. Review the settings if the billing schedule, benefit, project or prices change. Keep any staging and production allowances within their agreed shares.
 
@@ -84,9 +84,9 @@ Set `enabled = 0` on the settings row to stop creating new periods. To stop an a
 
 ### Reservations and adjustments
 
-Each verified CorePass account also has a monthly allowance for questions, regenerated answers and dictation together. It renews at midnight in Japan on the first day of the month, independently of the shared allowance. Apply migration `0005_consultation_account_monthly_limit.sql` before deploying the Functions. Account totals start with bookings made by the updated Functions. Existing receipts still count towards the shared allowance.
+Each verified CorePass account also has a monthly allowance for questions, regenerated answers and dictation together. It renews at 00:00 UTC on the first day of every month, independently of the shared allowance's `anchor_at`. Apply migration `0005_consultation_account_monthly_limit.sql` before deploying the Functions. Account totals start with bookings made by the updated Functions. Existing receipts still count towards the shared allowance.
 
-The site checks both allowances when reserving funds. Confirmed savings on an answer are credited back to the same account month and shared period in which it was booked. The account identifier used for the monthly total changes every month. Once a month has ended for more than two days, the next account booking removes its totals. Keep future changes to the account ceiling effective from the start of a Japanese calendar month.
+The site checks both allowances when reserving funds. Confirmed savings on an answer are credited back to the same account month and shared period in which it was booked. The account identifier used for the monthly total changes every month. Once a month has ended for more than two days, the next account booking removes its totals. Make future changes to the account ceiling effective at the start of a UTC calendar month.
 
 Each provider call first reserves its maximum charge in a single atomic D1 write against the current allowance. Concurrent requests share the same ceiling. New reservations can use the period up to its exclusive end, including the final five minutes. A request dispatched against a monthly allowance stays charged to that period across renewal. Answers on GPT-6.2 Sol use High reasoning and allow up to 32,768 tokens for reasoning and the reply together. When OpenAI confirms the model, service tier and token counts, the site releases the unused reservation at the applicable upper-bound token rates. A lost or unconfirmed response retains the full reservation.
 
