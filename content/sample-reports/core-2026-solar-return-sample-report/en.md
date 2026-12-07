@@ -28,7 +28,7 @@ Return Pluto also squares the Midheaven–IC axis, linking your public role with
 
 ### How far a trial can go
 
-Ninth-house Mars in Aries squares twelfth-house Jupiter in Cancer about 0.82° from exact. As soon as a design can be tried, there is momentum to test more of it or invite more people. The square brings that momentum up against the work that happens out of sight. **The useful size of a trial is bounded by the guidance people can prepare, the questions they can answer and the help they can provide to verify results.** A smaller trial still advances your technology when its findings can change a design or clarify an explanation.
+Ninth-house Mars in Aries squares twelfth-house Jupiter in Cancer about 0.815° from exact. As soon as a design can be tried, there is momentum to test more of it or invite more people. The square brings that momentum up against the work that happens out of sight. **The useful size of a trial is bounded by the guidance people can prepare, the questions they can answer and the help they can provide to verify results.** A smaller trial still advances your technology when its findings can change a design or clarify an explanation.
 
 A Mini Trine describes how the trial can shape later work. Ninth-house Neptune in Aries sextiles both sixth-house Pluto in Aquarius and tenth-house Uranus in Gemini, and Pluto trines Uranus. A broad idea gives people something to design and try. What they learn about its behavior and the work it takes to run can then change the design or the description you present publicly. That revised direction gives the next trial a sharper question. The pattern has somewhere to go when the design can be tested and the people making technical and operating decisions can use the results.
 

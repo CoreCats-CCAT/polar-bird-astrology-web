@@ -10,13 +10,13 @@
     "pages": [
       {
         "eyebrow": "December 2026 New Moon",
-        "title": "What turns a possible use into shared work",
-        "intro": "The new moon in Sagittarius brings fresh possibilities into everyday conversations about using Core. With Jupiter in the house of groups and allies, those conversations turn to what people could take on together.",
+        "title": "Who could make a new idea for Core work?",
+        "intro": "The Sagittarius new moon puts the focus on ideas that come up in everyday conversations about Core. Jupiter sits in the part of the chart associated with allies. That takes the question from what Core might make possible to who could make it happen together.",
         "groups": [
           {
             "kind": "note",
-            "title": "The work a change creates",
-            "intro": "Mercury opposite Uranus brings out the gap between what someone can contribute to a proposal and what a change to a shared system would require. Mars points to the extra checks and follow-up that fall to others when the work goes beyond what the proposer can take on.",
+            "title": "One idea can look different from either side",
+            "intro": "Someone proposing a new way to use Core sees what it could let people do. The people who keep the system running also have to consider who already relies on it and what else they would need to take on. That difference is one way to read Mercury opposite Uranus, with Mars at odds with both.",
             "links": [
               {
                 "label": "What a shared change would require",
@@ -27,22 +27,22 @@
           },
           {
             "kind": "converge",
-            "title": "Two ways to read the same change",
+            "title": "Two questions about the same idea",
             "items": [
               {
-                "title": "What the shared system allows",
-                "body": "Pluto points to how far a change can go. The agreements people depend on and the parts of the system involved help set those limits."
+                "title": "What people already rely on",
+                "body": "Pluto puts the emphasis on the parts of the system people depend on. Who can agree to alter the shared system? What do people count on it to keep doing?"
               },
               {
-                "title": "What people can support day to day",
-                "body": "Neptune shows who could use the same change and whose work it would affect. Clearer wording can settle some differences. How a change works in everyday use can take time to learn."
+                "title": "What people can learn by trying it",
+                "body": "Neptune puts the emphasis on what happens day to day. Clearer wording can settle some differences. To find out where people would need help, they would have to try using Core as proposed."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "What people can support shapes participation",
-            "intro": "Where the system allows a change and people can support what users need, a proposal becomes something they can do together. When Core’s guides and replies make that clear, people can see how they might join in.",
+            "title": "When an idea becomes an invitation",
+            "intro": "People can take part when what they want to do fits the rules they share and what others can keep supporting. A guide or reply that makes that clear can help someone see where they could join in.",
             "links": [
               {
                 "label": "What makes a shared use workable",
@@ -59,8 +59,8 @@
       },
       {
         "eyebrow": "Through the Lunar Phases",
-        "title": "From a question to what Core can say publicly",
-        "intro": "Early in the cycle, differences surface in the words people use. As the phases unfold, replies and what happens in practice give those differences clearer meaning.",
+        "title": "From a first idea to what people can stand behind",
+        "intro": "Interest can lead to something people do together. Sometimes it leaves a question about what would make that possible. Each row runs from the phase shown to the next one.",
         "groups": [
           {
             "kind": "phases",
@@ -69,8 +69,8 @@
               {
                 "label": "New Moon\n9 December 2026 at 00:51",
                 "phase": "new_moon",
-                "title": "Wording reveals whose work would change",
-                "body": "A proposed use and an existing guide can use the same words for different steps. The shared question becomes whose work would change under each reading.",
+                "title": "Do the same words mean the same thing?",
+                "body": "A new idea for Core can sound familiar and still point to different steps than an existing guide. If people are picturing different things, the question is what would change for those using Core or keeping it running.",
                 "links": [
                   {
                     "label": "Finding the shared question",
@@ -81,11 +81,11 @@
               {
                 "label": "First Quarter\n17 December 2026 at 05:42",
                 "phase": "first_quarter",
-                "title": "Replies show what people can take on",
-                "body": "Replies show what each person can take on. Where a change is allowed and people have the means to support it in their usual routines, they can check the proposed use together. What’s still missing becomes a question for the full moon.",
+                "title": "Who could help make the idea work?",
+                "body": "If collaborators reply, their answers can show what help they could offer. Trying the idea together depends on what the agreements allow and what people have the means to support. Even without a reply, a question can stay open at the full moon.",
                 "links": [
                   {
-                    "label": "What replies can establish",
+                    "label": "What people could try together",
                     "target_heading": "First quarter — see what the available support permits"
                   }
                 ]
@@ -93,8 +93,8 @@
               {
                 "label": "Full Moon\n24 December 2026 at 01:28",
                 "phase": "full_moon",
-                "title": "Interest and evidence shape the public explanation",
-                "body": "Responses show where interest in using Core fits the work people can support and the direction described in Core’s public materials. If a use works in practice, the conditions that made it possible belong in the explanation.",
+                "title": "What can people say about Core in public?",
+                "body": "Any feedback can show what people want to know about Core. If people have tried the idea and know what worked, they can explain what they found and under what conditions.",
                 "links": [
                   {
                     "label": "What the evidence can support",
@@ -105,8 +105,8 @@
               {
                 "label": "Last Quarter\n30 December 2026 at 18:59",
                 "phase": "last_quarter",
-                "title": "What holds up and what remains open",
-                "body": "As people see which conditions they can maintain, they can tell what belongs in Core’s explanation. Questions raised along the way that still lack an answer become the questions for the next cycle.",
+                "title": "What could people keep doing?",
+                "body": "What people can keep supporting belongs in the public explanation, along with the conditions it depends on. The next cycle can begin with whatever people still need to know.",
                 "links": [
                   {
                     "label": "What holds and what remains open",
