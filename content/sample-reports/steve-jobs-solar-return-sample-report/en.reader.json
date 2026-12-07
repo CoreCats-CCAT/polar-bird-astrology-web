@@ -1,0 +1,893 @@
+{
+  "cover": {
+    "subject": "Steve Jobs",
+    "title": "2006 Solar Return Chart Analysis",
+    "subtitle": "Which ideas to back and what you can promise",
+    "period": "24 February 2006 – 24 February 2007"
+  },
+  "overview": {
+    "title": "The 2006 solar return at a glance",
+    "pages": [
+      {
+        "eyebrow": "The year’s central decision",
+        "title": "From an idea to a public commitment",
+        "intro": "Ask what people would gain from each idea. When the work depends on others, find out what they can take on before deciding where to put your time and resources.",
+        "groups": [
+          {
+            "kind": "callout",
+            "title": "How much can you promise?",
+            "intro": "Early interest can tell you what people hope to gain. You can commit to the proposed scale if it offers the intended benefit, preparations are in place and the people needed have agreed to do the work.",
+            "links": [
+              {
+                "label": "Choosing what to invest in",
+                "target_heading": "Which ideas deserve your time and resources?"
+              },
+              {
+                "label": "Reading a public response",
+                "target_heading": "What a public response tells you"
+              },
+              {
+                "label": "Setting the scope of a promise",
+                "target_heading": "Deciding what you can promise"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "branches",
+            "title": "When delivery at the proposed scale is uncertain",
+            "items": [
+              {
+                "title": "Promise a smaller version",
+                "body": "A smaller version can work if it keeps the essential benefit, preparations are in place and the people needed have agreed to do the work."
+              },
+              {
+                "title": "Hold off on a promise",
+                "body": "If no smaller version meets those conditions yet, find out what needs to be ready and who can take responsibility."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "When collaborators disagree",
+            "intro": "Say what you want to preserve and why. Ask what the other person wants and can take on, then see where you need agreement and what each of you can decide.",
+            "links": [
+              {
+                "label": "Asking what the other person wants",
+                "target_heading": "Finding out what the other person wants"
+              },
+              {
+                "label": "Agreeing on terms for the work",
+                "target_heading": "Finding terms for working together"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      {
+        "eyebrow": "Selected new moon cycles",
+        "title": "Three decisions during the year",
+        "intro": "Each window starts at a new moon and ends just before the next one. Dates are in UTC.",
+        "groups": [
+          {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "Is the proposal ready to put forward?",
+                "body": "Choose what merits your time. Find out who can decide whether the proposal goes ahead and what the people carrying it out can undertake.",
+                "label": "28 February–29 March 2006",
+                "links": [
+                  {
+                    "label": "Putting a proposal forward",
+                    "target_heading": "28 February and the decision to put a proposal forward"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "What can you test together?",
+              "body": "Choose a trial that can show what people would get from the idea. Consider ways to test it with the time and help available, then see who can do each part and in what order.",
+                "label": "27 May–25 June 2006",
+                "links": [
+                  {
+                    "label": "Choosing a joint trial",
+                    "target_heading": "27 May and what you can try together"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "How far can you expand?",
+                "body": "What additional benefit would the time and effort bring? Find out who could take on the added work before committing to a larger scale.",
+                "label": "20 December 2006–19 January 2007",
+                "links": [
+                  {
+                    "label": "Judging the scale of an expansion",
+                    "target_heading": "20 December and how far you can expand"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "period",
+      "label": "Solar return chart: current period",
+      "alt": "Solar return chart: current period",
+      "image": "/reports/core/charts/steve-jobs-solar-return-en-review-current-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-en-review-current-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Solar return chart: current period: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the solar return chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Pisces 5°44′",
+              "-0.000°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Moon",
+              "Capricorn 16°37′",
+              "-5.110°",
+              "House 1",
+              "Sector 12"
+            ],
+            [
+              "Mercury",
+              "Pisces 23°48′",
+              "+1.460°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Venus",
+              "Capricorn 23°36′",
+              "+5.149°",
+              "House 12",
+              "Sector 1"
+            ],
+            [
+              "Mars",
+              "Gemini 3°18′",
+              "+1.796°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Jupiter",
+              "Scorpio 18°45′",
+              "+1.234°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Saturn ℞",
+              "Leo 5°45′",
+              "+0.720°",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Uranus",
+              "Pisces 10°26′",
+              "-0.735°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Neptune",
+              "Aquarius 17°58′",
+              "-0.166°",
+              "House 1",
+              "Sector 1"
+            ],
+            [
+              "Pluto",
+              "Sagittarius 26°27′",
+              "+7.519°",
+              "House 11",
+              "Sector 12"
+            ],
+            [
+              "North Node ℞",
+              "Aries 4°40′",
+              "+0.000°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "South Node ℞",
+              "Libra 4°40′",
+              "-0.000°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "ASC",
+              "Capricorn 17°45′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Scorpio 9°54′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Cancer 17°45′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Taurus 9°54′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: solar return chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Capricorn 17°45′",
+              "4",
+              "Taurus 9°54′",
+              "7",
+              "Cancer 17°45′",
+              "10",
+              "Scorpio 9°54′"
+            ],
+            [
+              "2",
+              "Aquarius 29°17′",
+              "5",
+              "Gemini 3°50′",
+              "8",
+              "Leo 29°17′",
+              "11",
+              "Sagittarius 3°50′"
+            ],
+            [
+              "3",
+              "Aries 9°10′",
+              "6",
+              "Gemini 25°04′",
+              "9",
+              "Libra 9°10′",
+              "12",
+              "Sagittarius 25°04′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: solar return chart\nsolar return chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    },
+    {
+      "key": "comparison",
+      "label": "Natal and solar return charts compared",
+      "alt": "Natal and solar return charts compared",
+      "image": "/reports/core/charts/steve-jobs-solar-return-en-review-comparison-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-en-review-comparison-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal and solar return charts compared: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Current chart house",
+            "Natal house overlay",
+            "Natal wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Pisces 5°44′",
+              "House 2",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Moon",
+              "Capricorn 16°37′",
+              "House 1",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Mercury",
+              "Pisces 23°48′",
+              "House 2",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Venus",
+              "Capricorn 23°36′",
+              "House 12",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Mars",
+              "Gemini 3°18′",
+              "House 4",
+              "House 9",
+              "Sector 9"
+            ],
+            [
+              "Jupiter",
+              "Scorpio 18°45′",
+              "House 10",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Saturn ℞",
+              "Leo 5°45′",
+              "House 7",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "Uranus",
+              "Pisces 10°26′",
+              "House 2",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Neptune",
+              "Aquarius 17°58′",
+              "House 1",
+              "House 5",
+              "Sector 5"
+            ],
+            [
+              "Pluto",
+              "Sagittarius 26°27′",
+              "House 11",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "North Node ℞",
+              "Aries 4°40′",
+              "House 2",
+              "not applicable",
+              "Sector 7"
+            ],
+            [
+              "South Node ℞",
+              "Libra 4°40′",
+              "House 8",
+              "not applicable",
+              "Sector 1"
+            ],
+            [
+              "ASC",
+              "Capricorn 17°45′",
+              "-",
+              "not applicable",
+              "Sector 4"
+            ],
+            [
+              "MC",
+              "Scorpio 9°54′",
+              "-",
+              "not applicable",
+              "Sector 2"
+            ],
+            [
+              "DSC",
+              "Cancer 17°45′",
+              "-",
+              "not applicable",
+              "Sector 10"
+            ],
+            [
+              "IC",
+              "Taurus 9°54′",
+              "-",
+              "not applicable",
+              "Sector 8"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments. Natal house overlays for the lunar nodes and the four angles are outside the scope of the adopted calculation. Natal positions and house cusps appear in the reference chart tables at the end of the report."
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nInner: natal chart / Outer: solar return chart\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    },
+    {
+      "key": "natal",
+      "label": "Natal chart (reference)",
+      "alt": "Natal chart (reference)",
+      "image": "/reports/core/charts/steve-jobs-solar-return-en-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-en-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal chart (reference): positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the natal chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Pisces 5°44′",
+              "+0.000°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Moon",
+              "Aries 7°44′",
+              "+5.047°",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Mercury ℞",
+              "Aquarius 14°21′",
+              "+2.107°",
+              "House 5",
+              "Sector 5"
+            ],
+            [
+              "Venus",
+              "Capricorn 21°10′",
+              "+1.718°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Mars",
+              "Aries 29°05′",
+              "+0.305°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Jupiter ℞",
+              "Cancer 20°30′",
+              "+0.475°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Saturn",
+              "Scorpio 21°09′",
+              "+2.373°",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Uranus ℞",
+              "Cancer 24°08′",
+              "+0.543°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Neptune ℞",
+              "Libra 28°03′",
+              "+1.751°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Pluto ℞",
+              "Leo 25°19′",
+              "+10.544°",
+              "House 11",
+              "Sector 12"
+            ],
+            [
+              "North Node ℞",
+              "Capricorn 3°24′",
+              "+0.000°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "South Node ℞",
+              "Cancer 3°24′",
+              "-0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "ASC",
+              "Virgo 22°17′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Gemini 21°18′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Pisces 22°17′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Sagittarius 21°18′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: natal chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Virgo 22°17′",
+              "4",
+              "Sagittarius 21°18′",
+              "7",
+              "Pisces 22°17′",
+              "10",
+              "Gemini 21°18′"
+            ],
+            [
+              "2",
+              "Libra 18°14′",
+              "5",
+              "Capricorn 24°28′",
+              "8",
+              "Aries 18°14′",
+              "11",
+              "Cancer 24°28′"
+            ],
+            [
+              "3",
+              "Scorpio 18°21′",
+              "6",
+              "Aquarius 25°12′",
+              "9",
+              "Taurus 18°21′",
+              "12",
+              "Leo 25°12′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nnatal chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    }
+  ],
+  "method": {
+    "title": "Report Basis",
+    "rows": [
+      {
+        "label": "Report period (UTC)",
+        "value": "24 February 2006 at 12:21 – 24 February 2007 at 18:03"
+      },
+      {
+        "label": "Natal chart date, time (UTC) and place",
+        "value": "25 February 1955 at 03:15 / San Francisco, California, United States"
+      },
+      {
+        "label": "Solar return chart date, time (UTC) and place",
+        "value": "24 February 2006 at 12:21 / Palo Alto, California, United States"
+      },
+      {
+        "label": "Calculation method",
+        "value": "Geocentric apparent positions in the tropical zodiac. Placidus house assignments account for actual ecliptic latitude. The solar return chart uses its own houses. The comparison and natal charts use natal houses. All charts are oriented to the natal Ascendant. Progressed reference positions use secondary progressions."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

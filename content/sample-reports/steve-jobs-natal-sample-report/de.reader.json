@@ -1,0 +1,429 @@
+{
+  "cover": {
+    "subject": "Steve Jobs",
+    "title": "Analyse des Geburtshoroskops",
+    "subtitle": "Wie Sie Qualität erkennen, vermitteln und bewahren"
+  },
+  "overview": {
+    "title": "Ihr Geburtshoroskop im Überblick",
+    "pages": [
+      {
+        "eyebrow": "Qualität und Reichweite",
+        "title": "Wann andere Ihr Urteil selbst nachvollziehen können",
+        "intro": "Wenn Sie zeigen, worauf es ankommt, und andere dieselbe Stelle selbst prüfen können, haben sie eine Grundlage für ihr eigenes Urteil.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "title": "Qualität aus der Nähe prüfen",
+                "body": "Sie merken, was an Haptik und Ausführung überzeugt.",
+                "label": "Venus"
+              },
+              {
+                "title": "Mehr Menschen erreichen",
+                "body": "Je mehr Menschen etwas nutzen, desto wichtiger wird es, die Qualität zu erhalten.",
+                "label": "Jupiter"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "items": [
+              {
+                "title": "Den Maßstab weitergeben",
+                "body": "Sie benennen das wichtige Merkmal und zeigen, wie es sich prüfen lässt.",
+                "label": "Saturn",
+                "links": [
+                  {
+                    "label": "Vom eigenen Urteil zum Maßstab",
+                    "target_heading": "Woran andere dieselbe Qualität erkennen können"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Die Prüfung zugänglich machen",
+                "body": "Wächst der Kreis, geben klare Beispiele und Prüfschritte auch Einsteigern einen Zugang.",
+                "label": "Wenn mehr Menschen erreicht werden"
+              },
+              {
+                "title": "Die Vermittlung verändern",
+                "body": "Bleibt das Merkmal schwer erkennbar, hilft derselbe Maßstab bei der Wahl eines anderen Weges.",
+                "label": "Wenn die bisherige Form an Grenzen stößt"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Was braucht Ihr Publikum?",
+            "intro": "Prüfen Sie, ob eine andere Ansicht, eine klarere Erklärung oder ein anderer Weg zum Publikum hilft.",
+            "links": [
+              {
+                "label": "Ansicht und Erklärung anpassen",
+                "target_heading": "Was für Ihr Publikum noch sichtbar werden muss"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      {
+        "eyebrow": "Entscheidungen in der Zusammenarbeit",
+        "title": "Wenn ein Wechsel dringlich erscheint",
+        "intro": "Was soll die Änderung bewahren, und welche Aufgaben können Sie gemeinsam dafür übernehmen?",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "title": "Mit gemeinsamen Mitteln rasch handeln",
+                "label": "Mars"
+              },
+              {
+                "title": "Noch abwägen, was zählt",
+                "label": "Neptun"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "items": [
+              {
+                "title": "Die Methode gerät in den Vordergrund",
+                "body": "Treffen beide Bedingungen zusammen, wird ein rascher Wechsel verlockend.",
+                "label": "Uranus",
+                "links": [
+                  {
+                    "label": "Woher der Impuls zum Wechsel kommt",
+                    "target_heading": "Wenn die Methode plötzlich zur dringlichsten Frage wird"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "Wert und Aufgaben klären",
+                "body": "Sagen Sie, was Sie bewahren wollen und welche Aufgaben Sie übernehmen können. Fragen Sie nach der Sicht und den Möglichkeiten der anderen.",
+                "links": [
+                  {
+                    "label": "Über die Aufgaben sprechen",
+                    "target_heading": "Urteil und Aufgaben gemeinsam klären"
+                  }
+                ]
+              },
+              {
+                "title": "Vorschläge am geteilten Ziel prüfen",
+                "body": "Teilen Sie ein Ziel und können beide Seiten erklären, was jeder Vorschlag gemessen daran bewahren würde, fällt die Wahl des nächsten Versuchs leichter.",
+                "links": [
+                  {
+                    "label": "Wann das Ziel bei der Wahl hilft",
+                    "target_heading": "Wann ein gemeinsames Ziel bei der Wahl hilft"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Nach dem Versuch",
+            "intro": "Prüfen Sie, ob das Ergebnis zum Ziel passt. Wenn Sie dasselbe Merkmal vor und nach dem Versuch vergleichen können, sehen Sie, was sich verändert hat.",
+            "links": [
+              {
+                "label": "Das Ergebnis beurteilen",
+                "target_heading": "Wie Sie nach einem Versuch genauer urteilen können"
+              }
+            ],
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop",
+      "alt": "Geburtshoroskop",
+      "image": "/reports/core/charts/steve-jobs-natal-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-natal-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Fische 5°44′",
+              "+0.000°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Mond",
+              "Widder 7°44′",
+              "+5.047°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Merkur ℞",
+              "Wassermann 14°21′",
+              "+2.107°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Venus",
+              "Steinbock 21°10′",
+              "+1.718°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Mars",
+              "Widder 29°05′",
+              "+0.305°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Jupiter ℞",
+              "Krebs 20°30′",
+              "+0.475°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Saturn",
+              "Skorpion 21°09′",
+              "+2.373°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Uranus ℞",
+              "Krebs 24°08′",
+              "+0.543°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Neptun ℞",
+              "Waage 28°03′",
+              "+1.751°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Pluto ℞",
+              "Löwe 25°19′",
+              "+10.544°",
+              "Haus 11",
+              "Sektor 12"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Steinbock 3°24′",
+              "+0.000°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Krebs 3°24′",
+              "-0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "ASC",
+              "Jungfrau 22°17′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Zwillinge 21°18′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Fische 22°17′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Schütze 21°18′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Jungfrau 22°17′",
+              "4",
+              "Schütze 21°18′",
+              "7",
+              "Fische 22°17′",
+              "10",
+              "Zwillinge 21°18′"
+            ],
+            [
+              "2",
+              "Waage 18°14′",
+              "5",
+              "Steinbock 24°28′",
+              "8",
+              "Widder 18°14′",
+              "11",
+              "Krebs 24°28′"
+            ],
+            [
+              "3",
+              "Skorpion 18°21′",
+              "6",
+              "Wassermann 25°12′",
+              "9",
+              "Stier 18°21′",
+              "12",
+              "Löwe 25°12′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Zeitpunkt und Ort des Geburtshoroskops",
+        "value": "25. Februar 1955 um 03:15 Uhr (UTC) / Berechnungsort: San Francisco, Kalifornien, USA"
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

@@ -363,7 +363,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Steve Jobs:\nSolar Return",
       edition: {
         start: "2006-02-24",
-        summary: "Which projects did Jobs put his energy into, and how did he work with others to move them forward? This reading covers the year beginning in February 2006.",
+        summary: "This solar return reading speaks directly to Jobs about the year beginning in February 2006. Which ideas are worth committing time and staff to, and what can he and his collaborators promise to deliver?",
         focus: "Choosing projects and working with collaborators"
       },
       summary:
@@ -377,7 +377,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Steve Jobs:\nNew Moon Cycle",
       edition: {
         start: "2006-12-20",
-        summary: "In the month following the December 2006 new moon, how did Jobs narrow down his ideas, and what did he want to show the public?"
+        summary: "From the December 2006 new moon to the next, the chart highlights what Jobs can demonstrate himself and what work he can sustain. Can the steps be repeated, and do the results help users?"
       },
       summary:
         "This reading follows the lunar phases, looking at emerging themes and what to watch for when making everyday decisions.",
@@ -401,7 +401,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: `${steveJobsJa}の\n太陽回帰`,
       edition: {
         start: "2006-02-24",
-        summary: "2006年2月からの一年、ジョブズがどんな企画に力を注ぎ、協力者とどう仕事を進めたかを読みます。",
+        summary: "2006年2月からの一年を、当時のジョブズ本人に語りかける形で読みます。太陽回帰図から、どの案に時間と人手を注ぐか、協力者とともにどこまでの成果を約束できるかを考えます。",
         focus: "企画の選び方と協力者との仕事"
       },
       summary:
@@ -415,7 +415,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: `${steveJobsJa}の\n新月サイクル`,
       edition: {
         start: "2006-12-20",
-        summary: "2006年12月の新月からの約1か月。ジョブズが構想を絞り、人前で何を示そうとしたかを読みます。"
+        summary: "2006年12月の新月から次の新月まで。新月図から、ジョブズが自分で何を示し、どの仕事を続けられるかを読みます。手順を繰り返せるか、結果が使う人の役に立つかが判断の手掛かりです。"
       },
       summary:
         "新月サイクルから、そのサイクルで動きやすいテーマ、日々の選択、観察点を読みます。",
@@ -439,7 +439,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Steve Jobs:\nSolar Return",
       edition: {
         start: "2006-02-24",
-        summary: "Welchen Projekten widmete sich Steve Jobs zwischen Februar 2006 und Februar 2007? Das Solarhoroskop zeigt, wie er sie gemeinsam mit anderen voranbrachte.",
+        summary: "Der Report deutet das Solarhoroskop für das Jahr ab Februar 2006 und spricht Jobs direkt an. Welche Ideen sind es wert, dass er Zeit investiert und andere um ihre Mitarbeit bittet? Was können sie gemeinsam verbindlich zusagen?",
         focus: "Projektwahl und Zusammenarbeit"
       },
       summary:
@@ -453,7 +453,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Steve Jobs:\nNeumondzyklus",
       edition: {
         start: "2006-12-20",
-        summary: "Wie grenzte Jobs seine Ideen ein, und was wollte er der Öffentlichkeit zeigen? Der Report betrachtet die rund vier Wochen ab dem Neumond im Dezember 2006."
+        summary: "Vom Neumond im Dezember 2006 bis zum nächsten Neumond lenkt das Horoskop Jobs’ Blick darauf, was er selbst vorführen kann. Welche Arbeit kann er fortsetzen? Dafür prüft er, ob sich die Schritte wiederholen lassen und das Ergebnis den Menschen nützt, die es verwenden."
       },
       summary:
         "Der Report zum Neumondzyklus zeigt aktive Themen, tägliche Entscheidungen und Beobachtungspunkte innerhalb des Zyklus.",
@@ -480,7 +480,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Leonardo da Vinci:\nSolar Return",
       edition: {
         start: "1502-04-24",
-        summary: "The solar return chart for the year beginning in April 1502 offers a look at how Leonardo put his observations and ideas to work.",
+        summary: "This solar return reading speaks directly to Leonardo about the year beginning in April 1502. How can drawings and prototypes help him and his collaborators decide who does what and what to commit to?",
         focus: "Observation, prototypes and work with patrons"
       },
       summary:
@@ -494,7 +494,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Leonardo da Vinci:\nNew Moon Cycle",
       edition: {
         start: "1502-08-12",
-        summary: "What caught Leonardo’s eye in the month following the August 1502 new moon, and how did he set about recording it?"
+        summary: "From the August 1502 new moon to the next, the chart highlights how Leonardo can show others what his observations support. What should he test next, and what work can he take on?"
       },
       summary:
         "This reading follows the lunar phases, looking at emerging themes and what to watch for when making everyday decisions.",
@@ -518,7 +518,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: `${leonardoDaVinciJa}の\n太陽回帰`,
       edition: {
         start: "1502-04-24",
-        summary: "1502年4月からの一年、ダ・ヴィンチが観察や着想をどう仕事に生かしたかを読みます。",
+        summary: "1502年4月からの一年を、当時のダ・ヴィンチ本人に語りかける形で読みます。太陽回帰図から、図面や試作で案をどう練り、相手と仕事の分担や約束をどう決めるかを考えます。",
         focus: "観察、試作、依頼主との仕事"
       },
       summary:
@@ -532,7 +532,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: `${leonardoDaVinciJa}の\n新月サイクル`,
       edition: {
         start: "1502-08-12",
-        summary: "1502年8月の新月からの約1か月。ダ・ヴィンチが何に目を留め、それをどう記録に残そうとしたかを読みます。"
+        summary: "1502年8月の新月から次の新月まで。新月図から、ダ・ヴィンチが観察で確かめたことをどう示し、次に何を試し、どの仕事を引き受けるかを読みます。"
       },
       summary:
         "新月サイクルから、そのサイクルで動きやすいテーマ、日々の選択、観察点を読みます。",
@@ -556,7 +556,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Leonardo da Vinci:\nSolar Return",
       edition: {
         start: "1502-04-24",
-        summary: "Wie setzte Leonardo zwischen April 1502 und April 1503 seine Beobachtungen und Einfälle bei der Arbeit um? Dieser Frage geht der Report anhand seines Solarhoroskops nach.",
+        summary: "Der Report deutet Leonardos Solarhoroskop für das Jahr ab April 1502 und spricht ihn direkt an. Wie kann er seine Ideen mit Zeichnungen und ersten Modellen weiterentwickeln? Wie kann er sich die Arbeit mit anderen aufteilen und klären, was er zusagen kann?",
         focus: "Beobachtungen, erste Modelle und die Arbeit mit Auftraggebern"
       },
       summary:
@@ -570,7 +570,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       title: "Leonardo da Vinci:\nNeumondzyklus",
       edition: {
         start: "1502-08-12",
-        summary: "Was fiel Leonardo auf, und wie wollte er seine Beobachtungen festhalten? Der Report betrachtet die rund vier Wochen ab dem Neumond im August 1502."
+        summary: "Vom Neumond im August 1502 bis zum nächsten Neumond zeigt das Horoskop, wie Leonardo anderen vermitteln kann, was seine Beobachtungen belegen. Was soll er als Nächstes ausprobieren und welche Aufgabe kann er übernehmen?"
       },
       summary:
         "Der Report zum Neumondzyklus zeigt aktive Themen, tägliche Entscheidungen und Beobachtungspunkte innerhalb des Zyklus.",

@@ -1,0 +1,905 @@
+{
+  "cover": {
+    "subject": "Leonardo da Vinci",
+    "title": "Analyse des Solarhoroskops 1502/03",
+    "subtitle": "Was Sie im Versuch klären und gemeinsam entscheiden",
+    "period": "24. April 1502 – 25. April 1503"
+  },
+  "overview": {
+    "title": "Das Solarjahr im Überblick",
+    "pages": [
+      {
+        "eyebrow": "Das Solarjahr 1502/03",
+        "title": "Vom Versuch zur gemeinsamen Entscheidung",
+        "intro": "An einer Zeichnung oder einem Probestück können Sie sehen, was sich ändern lässt. Im Gespräch zeigt sich, welche Entscheidungen auch Ihr Gegenüber betreffen.",
+        "groups": [
+          {
+            "kind": "steps",
+            "title": "Prüfen, was einen Unterschied macht",
+            "links": [
+              {
+                "label": "Den Versuch wählen",
+                "target_heading": "Dem Versuch Vorrang geben, der eine Wahl ermöglicht"
+              }
+            ],
+            "items": [
+              {
+                "title": "Festhalten",
+                "body": "Zeichnen oder beschreiben Sie, was Sie gesehen haben oder sich vorstellen."
+              },
+              {
+                "title": "Vergleichen",
+                "body": "Prüfen Sie verschiedene Formen unter gleichen Bedingungen oder dieselbe Form mit verschiedenen Verfahren."
+              },
+              {
+                "title": "Entscheiden",
+                "body": "Prüfen Sie, welche Form die gewünschte Wirkung erzielt und welches Verfahren sich wiederholen lässt. Wählen Sie danach, womit Sie weiterarbeiten."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Wenn jemand eine Änderung wünscht",
+            "intro": "Fragen Sie, welche Änderung gemeint ist. Dieselbe Änderung kann einen Versuch und eine Einigung darüber erfordern, wer was übernimmt und wer am Ende entscheidet.",
+            "links": [
+              {
+                "label": "Den Wunsch klären",
+                "target_heading": "Einen Änderungswunsch klären und umsetzen"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Was sich im Versuch prüfen lässt",
+                "body": "Sagen Sie, wie weit Sie dem Wunsch im Versuch nachkommen können."
+              },
+              {
+                "title": "Was Sie miteinander vereinbaren",
+                "body": "Prüfen Sie vor einer Zusage Ihre Mittel. Vereinbaren Sie, wer was übernimmt und wer das fertige Stück beurteilt.",
+                "links": [
+                  {
+                    "label": "Eine Änderung zusagen",
+                    "target_heading": "Eine Änderung besprechen und bewusst zusagen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Wenn eine Idee Anklang findet",
+            "links": [
+              {
+                "label": "Reaktion und Machbarkeit",
+                "target_heading": "Wie viel sich aus einem guten Gespräch ableiten lässt"
+              }
+            ],
+            "items": [
+              {
+                "body": "Prüfen Sie, wie weit Sie die gewünschte Ausführung am Arbeitsort tatsächlich erreichen können."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eyebrow": "Stationen des Solarjahres",
+        "title": "Drei Neumonde, drei Fragen für die Arbeit",
+        "intro": "Die ausgewählten Zyklen rücken das Gespräch, die Ausführung und den nächsten Arbeitsschritt in den Blick. Die Daten folgen dem rückgerechneten gregorianischen Kalender. Alle Uhrzeiten sind in UTC angegeben.",
+        "groups": [
+          {
+            "kind": "rows",
+            "title": "Vom Neumond bis unmittelbar vor den nächsten Neumond",
+            "items": [
+              {
+                "body": "Ist das gewünschte Ergebnis unklar, fragen Sie nach. Sind Umfang oder Arbeitsteilung offen, prüfen Sie Ihre Möglichkeiten und klären Sie, wer was übernimmt. Drängt es Sie zu antworten, sagen Sie, was Sie schon wissen. Über eine Zusage entscheiden Sie nach der Prüfung.",
+                "label": "14. Juli 1502 um 10:37 Uhr\nbis 12. August 1502 um 23:28 Uhr",
+                "links": [
+                  {
+                    "label": "Antwort und Zusage",
+                    "target_heading": "Juli 1502 – Was Sie gleich beantworten und später zusagen können"
+                  }
+                ]
+              },
+              {
+                "body": "Wenn Sie die Ausführung gemeinsam wählen können, achten Sie darauf, was Ihr Gegenüber am Entwurf aufgreift. Prüfen Sie, mit welchen Mitteln sich die gewünschte Wirkung wiederholen lässt.",
+                "label": "11. Oktober 1502 um 08:25 Uhr\nbis 10. November 1502 um 02:51 Uhr",
+                "links": [
+                  {
+                    "label": "Wirkung und Ausführung",
+                    "target_heading": "Oktober 1502 – Den Reiz des Entwurfs in der Ausführung bewahren"
+                  }
+                ]
+              },
+              {
+                "body": "Lässt der Entwurf mehrere prüfbare Lesarten zu, präzisieren Sie ein Maß oder einen Arbeitsschritt, den jemand für die Ausführung braucht.",
+                "label": "7. Februar 1503 um 01:40 Uhr\nbis 8. März 1503 um 12:58 Uhr",
+                "links": [
+                  {
+                    "label": "Den nächsten Arbeitsschritt vorbereiten",
+                    "target_heading": "Februar 1503 – Einen Entwurf für den nächsten Arbeitsschritt präzisieren"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "period",
+      "label": "Solarhoroskop: aktueller Zeitraum",
+      "alt": "Solarhoroskop: aktueller Zeitraum",
+      "image": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-current-reader.svg",
+      "imageDark": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-current-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Solarhoroskop: aktueller Zeitraum: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Solarhoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 3°38′",
+              "+0.000°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Mond",
+              "Löwe 10°43′",
+              "+5.212°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Merkur",
+              "Stier 22°20′",
+              "+2.257°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Venus",
+              "Zwillinge 16°23′",
+              "+4.363°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Mars",
+              "Krebs 9°54′",
+              "+1.722°",
+              "Haus 7",
+              "Sektor 6"
+            ],
+            [
+              "Jupiter",
+              "Stier 14°26′",
+              "-0.836°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Saturn",
+              "Zwillinge 16°37′",
+              "-1.101°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Uranus",
+              "Fische 7°05′",
+              "-0.745°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Neptun ℞",
+              "Steinbock 21°34′",
+              "+0.523°",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "Pluto ℞",
+              "Skorpion 29°33′",
+              "+12.684°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "aufsteigender Mondknoten",
+              "Stier 0°48′",
+              "+0.000°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "absteigender Mondknoten",
+              "Skorpion 0°48′",
+              "-0.000°",
+              "Haus 9",
+              "Sektor 9"
+            ],
+            [
+              "ASC",
+              "Steinbock 10°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Skorpion 7°55′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Krebs 10°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Stier 7°55′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Solarhoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Steinbock 10°31′",
+              "4",
+              "Stier 7°55′",
+              "7",
+              "Krebs 10°31′",
+              "10",
+              "Skorpion 7°55′"
+            ],
+            [
+              "2",
+              "Wassermann 24°25′",
+              "5",
+              "Zwillinge 0°46′",
+              "8",
+              "Löwe 24°25′",
+              "11",
+              "Schütze 0°46′"
+            ],
+            [
+              "3",
+              "Widder 7°01′",
+              "6",
+              "Zwillinge 20°17′",
+              "9",
+              "Waage 7°01′",
+              "12",
+              "Schütze 20°17′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Solarhoroskop\nSolarhoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "comparison",
+      "label": "Geburtshoroskop und Solarhoroskop im Vergleich",
+      "alt": "Geburtshoroskop und Solarhoroskop im Vergleich",
+      "image": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-comparison-reader.svg",
+      "imageDark": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-comparison-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop und Solarhoroskop im Vergleich: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Haus im aktuellen Horoskop",
+            "Zuordnung zum Geburtshaus",
+            "Sektor im Geburtskreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 3°38′",
+              "Haus 3",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Mond",
+              "Löwe 10°43′",
+              "Haus 7",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Merkur",
+              "Stier 22°20′",
+              "Haus 4",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Venus",
+              "Zwillinge 16°23′",
+              "Haus 5",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Mars",
+              "Krebs 9°54′",
+              "Haus 7",
+              "Haus 8",
+              "Sektor 7"
+            ],
+            [
+              "Jupiter",
+              "Stier 14°26′",
+              "Haus 4",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Saturn",
+              "Zwillinge 16°37′",
+              "Haus 5",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Uranus",
+              "Fische 7°05′",
+              "Haus 2",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Neptun ℞",
+              "Steinbock 21°34′",
+              "Haus 1",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Pluto ℞",
+              "Skorpion 29°33′",
+              "Haus 10",
+              "Haus 12",
+              "Sektor 12"
+            ],
+            [
+              "aufsteigender Mondknoten",
+              "Stier 0°48′",
+              "Haus 3",
+              "nicht anwendbar",
+              "Sektor 5"
+            ],
+            [
+              "absteigender Mondknoten",
+              "Skorpion 0°48′",
+              "Haus 9",
+              "nicht anwendbar",
+              "Sektor 11"
+            ],
+            [
+              "ASC",
+              "Steinbock 10°31′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 2"
+            ],
+            [
+              "MC",
+              "Skorpion 7°55′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 11"
+            ],
+            [
+              "DSC",
+              "Krebs 10°31′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 8"
+            ],
+            [
+              "IC",
+              "Stier 7°55′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 5"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden. Die Zuordnung der Mondknoten und der vier Achsenpunkte zu den Geburtshäusern gehört nicht zum Umfang der gewählten Berechnung. Geburtspositionen und Hausspitzen stehen in den Tabellen zum Referenzhoroskop am Ende des Berichts."
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nInnen: Geburtshoroskop / Außen: Solarhoroskop\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop (Referenz)",
+      "alt": "Geburtshoroskop (Referenz)",
+      "image": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/leonardo-da-vinci-solar-return-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop (Referenz): Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 3°38′",
+              "+0.000°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Mond",
+              "Fische 3°02′",
+              "+4.222°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Merkur",
+              "Widder 9°16′",
+              "-2.358°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Venus",
+              "Stier 24°24′",
+              "+0.336°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Mars",
+              "Wassermann 15°42′",
+              "-1.550°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Jupiter",
+              "Fische 1°25′",
+              "-0.893°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Saturn ℞",
+              "Waage 14°09′",
+              "+2.782°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Uranus",
+              "Krebs 22°08′",
+              "+0.530°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Neptun ℞",
+              "Waage 0°12′",
+              "+1.543°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Pluto",
+              "Löwe 5°05′",
+              "+7.100°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Steinbock 6°55′",
+              "+0.000°",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Krebs 6°55′",
+              "-0.000°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "ASC",
+              "Schütze 6°39′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Jungfrau 26°40′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Zwillinge 6°39′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Fische 26°40′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Schütze 6°39′",
+              "4",
+              "Fische 26°40′",
+              "7",
+              "Zwillinge 6°39′",
+              "10",
+              "Jungfrau 26°40′"
+            ],
+            [
+              "2",
+              "Steinbock 9°57′",
+              "5",
+              "Widder 25°37′",
+              "8",
+              "Krebs 9°57′",
+              "11",
+              "Waage 25°37′"
+            ],
+            [
+              "3",
+              "Wassermann 19°33′",
+              "6",
+              "Stier 17°54′",
+              "9",
+              "Löwe 19°33′",
+              "12",
+              "Skorpion 17°54′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Berichtszeitraum",
+        "value": "24. April 1502 um 23:29 Uhr – 25. April 1503 um 05:26 Uhr"
+      },
+      {
+        "label": "Zeitpunkt und Ort des Geburtshoroskops",
+        "value": "23. April 1452 um 20:56 Uhr / Vinci, Italien"
+      },
+      {
+        "label": "Zeitpunkt und Ort des Solarhoroskops",
+        "value": "24. April 1502 um 23:29 Uhr / Florenz, Italien"
+      },
+      {
+        "label": "Kalender und Zeitangaben",
+        "value": "Die Daten folgen dem rückgerechneten gregorianischen Kalender. Die Uhrzeiten sind in koordinierter Weltzeit (UTC) angegeben."
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite. Das Horoskop des aktuellen Zeitraums zeigt dessen eigene Häuser; das Vergleichs- und das Geburtshoroskop zeigen die Geburtshäuser. Alle Abbildungen sind am Geburts-ASC ausgerichtet. Die progressiven Referenzpositionen beruhen auf Sekundärprogressionen."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

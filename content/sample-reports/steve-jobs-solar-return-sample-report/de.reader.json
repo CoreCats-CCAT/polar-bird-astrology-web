@@ -1,0 +1,901 @@
+{
+  "cover": {
+    "subject": "Steve Jobs",
+    "title": "Analyse des Solarhoroskops 2006/07",
+    "subtitle": "Welche Idee Ihre Zeit verdient und wie viel Sie zusagen können",
+    "period": "24. Februar 2006 – 24. Februar 2007"
+  },
+  "overview": {
+    "title": "Das Solarjahr im Überblick",
+    "pages": [
+      {
+        "eyebrow": "Solarjahr 2006/07",
+        "title": "Vom Entwurf zur öffentlichen Zusage",
+        "intro": "Sie können den Wert einer Idee früh erkennen. Welche Form sie annimmt, hängt auch davon ab, welche Arbeit Sie und andere übernehmen können.",
+        "groups": [
+          {
+            "kind": "steps",
+            "items": [
+              {
+                "title": "Den Entwurf wählen",
+                "body": "Was soll für die Menschen, die das Ergebnis nutzen, möglich werden? Daran können Sie messen, welchem Entwurf Sie Zeit geben.",
+                "links": [
+                  {
+                    "label": "Die Jahresfrage",
+                    "target_heading": "Welcher Entwurf Ihre Zeit verdient"
+                  }
+                ]
+              },
+              {
+                "title": "Die Umsetzung prüfen",
+                "body": "Hören Sie darauf, was andere von der Idee erwarten. Fragen Sie die Beteiligten, was sie bereits anbieten können.",
+                "links": [
+                  {
+                    "label": "Resonanz und Vorbereitung",
+                    "target_heading": "Was auf eine Vorstellung tatsächlich folgen kann"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Wie viel Sie zusagen können",
+            "intro": "Sie können den geplanten Umfang zusagen, wenn das Vorhaben den beabsichtigten Nutzen bietet, die Vorbereitungen getroffen sind und die Beteiligten zugesagt haben, die nötigen Aufgaben zu übernehmen.",
+            "links": [
+              {
+                "label": "Der Maßstab für eine Zusage",
+                "target_heading": "Wie viel Sie zusagen können"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "branches",
+            "title": "Wenn die Umsetzung im geplanten Umfang noch ungewiss ist",
+            "items": [
+              {
+                "title": "Eine kleinere Fassung zusagen",
+                "body": "Eine kleinere Fassung kommt infrage, wenn sie den wesentlichen Nutzen erhält, alles Nötige vorbereitet ist und die Beteiligten zugesagt haben, die Arbeit zu übernehmen."
+              },
+              {
+                "title": "Die Zusage zurückstellen",
+                "body": "Wenn sich auch dafür keine tragfähige Fassung abzeichnet, klären Sie zuerst, was noch fehlt und wer die Arbeit übernehmen kann."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Bei unterschiedlichen Ansichten",
+            "intro": "Sagen Sie, was Ihnen an der Idee wichtig ist. Fragen Sie, was Ihr Gegenüber möchte und übernehmen kann. Dann können Sie klären, was Sie gemeinsam entscheiden müssen und was jede Seite selbst entscheiden kann.",
+            "links": [
+              {
+                "label": "Bedingungen der Zusammenarbeit",
+                "target_heading": "Wie Sie bei verschiedenen Ansichten zusammenarbeiten können"
+              },
+              {
+                "label": "Beim Gegenüber nachfragen",
+                "target_heading": "Was Ihr Gegenüber selbst sagt"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      {
+        "eyebrow": "Ausgewählte Neumondzyklen",
+        "title": "Drei Entscheidungen im Jahreslauf",
+        "intro": "Jeder Zeitraum beginnt mit einem Neumond und endet unmittelbar vor dem nächsten. Die Daten sind in UTC angegeben.",
+        "groups": [
+          {
+            "kind": "rows",
+            "shows_clock_time": false,
+            "items": [
+              {
+                "title": "Einen Vorschlag nach außen tragen",
+                "body": "Wer kann entscheiden, ob Sie den Vorschlag weiterverfolgen? Wer kann die Arbeit übernehmen und was muss dafür vorbereitet sein?",
+                "label": "28. Februar –\n29. März 2006",
+                "links": [
+                  {
+                    "label": "Der Vorschlag im Bericht",
+                    "target_heading": "Ab 28. Februar | Wer über einen Vorschlag entscheidet"
+                  }
+                ]
+              },
+              {
+                "title": "Einen Entwurf gemeinsam erproben",
+                "body": "Welcher Versuch zeigt, was der Entwurf leistet? Klären Sie, wer welche Arbeit übernehmen kann und in welcher Reihenfolge Sie vorgehen.",
+                "label": "27. Mai –\n25. Juni 2006",
+                "links": [
+                  {
+                    "label": "Die Erprobung im Bericht",
+                    "target_heading": "Ab 27. Mai | Was Sie gemeinsam erproben können"
+                  }
+                ]
+              },
+              {
+                "title": "Eine Ausweitung abwägen",
+                "body": "Was wollen Sie mit zusätzlichen Mitteln ermöglichen? Welche Verantwortung können die Beteiligten für ein größeres Angebot übernehmen?",
+                "label": "20. Dezember 2006 –\n19. Januar 2007",
+                "links": [
+                  {
+                    "label": "Die Ausweitung im Bericht",
+                    "target_heading": "Ab 20. Dezember | Wie weit sich ein Vorhaben ausweiten lässt"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "period",
+      "label": "Solarhoroskop: aktueller Zeitraum",
+      "alt": "Solarhoroskop: aktueller Zeitraum",
+      "image": "/reports/core/charts/steve-jobs-solar-return-de-review-current-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-de-review-current-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Solarhoroskop: aktueller Zeitraum: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Solarhoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Fische 5°44′",
+              "-0.000°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Mond",
+              "Steinbock 16°37′",
+              "-5.110°",
+              "Haus 1",
+              "Sektor 12"
+            ],
+            [
+              "Merkur",
+              "Fische 23°48′",
+              "+1.460°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Venus",
+              "Steinbock 23°36′",
+              "+5.149°",
+              "Haus 12",
+              "Sektor 1"
+            ],
+            [
+              "Mars",
+              "Zwillinge 3°18′",
+              "+1.796°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Jupiter",
+              "Skorpion 18°45′",
+              "+1.234°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Saturn ℞",
+              "Löwe 5°45′",
+              "+0.720°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Uranus",
+              "Fische 10°26′",
+              "-0.735°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Neptun",
+              "Wassermann 17°58′",
+              "-0.166°",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "Pluto",
+              "Schütze 26°27′",
+              "+7.519°",
+              "Haus 11",
+              "Sektor 12"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Widder 4°40′",
+              "+0.000°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Waage 4°40′",
+              "-0.000°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "ASC",
+              "Steinbock 17°45′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Skorpion 9°54′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Krebs 17°45′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Stier 9°54′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Solarhoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Steinbock 17°45′",
+              "4",
+              "Stier 9°54′",
+              "7",
+              "Krebs 17°45′",
+              "10",
+              "Skorpion 9°54′"
+            ],
+            [
+              "2",
+              "Wassermann 29°17′",
+              "5",
+              "Zwillinge 3°50′",
+              "8",
+              "Löwe 29°17′",
+              "11",
+              "Schütze 3°50′"
+            ],
+            [
+              "3",
+              "Widder 9°10′",
+              "6",
+              "Zwillinge 25°04′",
+              "9",
+              "Waage 9°10′",
+              "12",
+              "Schütze 25°04′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Solarhoroskop\nSolarhoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "comparison",
+      "label": "Geburtshoroskop und Solarhoroskop im Vergleich",
+      "alt": "Geburtshoroskop und Solarhoroskop im Vergleich",
+      "image": "/reports/core/charts/steve-jobs-solar-return-de-review-comparison-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-de-review-comparison-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop und Solarhoroskop im Vergleich: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Haus im aktuellen Horoskop",
+            "Zuordnung zum Geburtshaus",
+            "Sektor im Geburtskreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Fische 5°44′",
+              "Haus 2",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Mond",
+              "Steinbock 16°37′",
+              "Haus 1",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Merkur",
+              "Fische 23°48′",
+              "Haus 2",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Venus",
+              "Steinbock 23°36′",
+              "Haus 12",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Mars",
+              "Zwillinge 3°18′",
+              "Haus 4",
+              "Haus 9",
+              "Sektor 9"
+            ],
+            [
+              "Jupiter",
+              "Skorpion 18°45′",
+              "Haus 10",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Saturn ℞",
+              "Löwe 5°45′",
+              "Haus 7",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "Uranus",
+              "Fische 10°26′",
+              "Haus 2",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Neptun",
+              "Wassermann 17°58′",
+              "Haus 1",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Pluto",
+              "Schütze 26°27′",
+              "Haus 11",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Widder 4°40′",
+              "Haus 2",
+              "nicht anwendbar",
+              "Sektor 7"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Waage 4°40′",
+              "Haus 8",
+              "nicht anwendbar",
+              "Sektor 1"
+            ],
+            [
+              "ASC",
+              "Steinbock 17°45′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 4"
+            ],
+            [
+              "MC",
+              "Skorpion 9°54′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 2"
+            ],
+            [
+              "DSC",
+              "Krebs 17°45′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 10"
+            ],
+            [
+              "IC",
+              "Stier 9°54′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 8"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden. Die Zuordnung der Mondknoten und der vier Achsenpunkte zu den Geburtshäusern gehört nicht zum Umfang der gewählten Berechnung. Geburtspositionen und Hausspitzen stehen in den Tabellen zum Referenzhoroskop am Ende des Berichts."
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nInnen: Geburtshoroskop / Außen: Solarhoroskop\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop (Referenz)",
+      "alt": "Geburtshoroskop (Referenz)",
+      "image": "/reports/core/charts/steve-jobs-solar-return-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-solar-return-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop (Referenz): Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Fische 5°44′",
+              "+0.000°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Mond",
+              "Widder 7°44′",
+              "+5.047°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Merkur ℞",
+              "Wassermann 14°21′",
+              "+2.107°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Venus",
+              "Steinbock 21°10′",
+              "+1.718°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Mars",
+              "Widder 29°05′",
+              "+0.305°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Jupiter ℞",
+              "Krebs 20°30′",
+              "+0.475°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Saturn",
+              "Skorpion 21°09′",
+              "+2.373°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Uranus ℞",
+              "Krebs 24°08′",
+              "+0.543°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Neptun ℞",
+              "Waage 28°03′",
+              "+1.751°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Pluto ℞",
+              "Löwe 25°19′",
+              "+10.544°",
+              "Haus 11",
+              "Sektor 12"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Steinbock 3°24′",
+              "+0.000°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Krebs 3°24′",
+              "-0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "ASC",
+              "Jungfrau 22°17′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Zwillinge 21°18′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Fische 22°17′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Schütze 21°18′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Jungfrau 22°17′",
+              "4",
+              "Schütze 21°18′",
+              "7",
+              "Fische 22°17′",
+              "10",
+              "Zwillinge 21°18′"
+            ],
+            [
+              "2",
+              "Waage 18°14′",
+              "5",
+              "Steinbock 24°28′",
+              "8",
+              "Widder 18°14′",
+              "11",
+              "Krebs 24°28′"
+            ],
+            [
+              "3",
+              "Skorpion 18°21′",
+              "6",
+              "Wassermann 25°12′",
+              "9",
+              "Stier 18°21′",
+              "12",
+              "Löwe 25°12′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Berichtszeitraum (UTC)",
+        "value": "24. Februar 2006 um 12:21 Uhr – 24. Februar 2007 um 18:03 Uhr"
+      },
+      {
+        "label": "Zeitpunkt (UTC) und Ort des Geburtshoroskops",
+        "value": "25. Februar 1955 um 03:15 Uhr / San Francisco, Kalifornien, USA"
+      },
+      {
+        "label": "Zeitpunkt (UTC) und Ort des Solarhoroskops",
+        "value": "24. Februar 2006 um 12:21 Uhr / Palo Alto, Kalifornien, USA"
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite. Das Solarhoroskop zeigt seine eigenen Häuser. Die Vergleichsgrafik und das Geburtshoroskop zeigen die Geburtshäuser. Alle Abbildungen sind am Geburtsaszendenten ausgerichtet. Die progressiven Referenzpositionen beruhen auf Sekundärprogressionen."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

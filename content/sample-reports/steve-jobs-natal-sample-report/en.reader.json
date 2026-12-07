@@ -1,0 +1,417 @@
+{
+  "cover": {
+    "subject": "Steve Jobs",
+    "title": "Natal Chart Analysis",
+    "subtitle": "How you judge quality, share it and decide what to change"
+  },
+  "overview": {
+    "title": "Your Birth Chart at a Glance",
+    "pages": [
+      {
+        "eyebrow": "Quality and reach",
+        "title": "Make your judgment useful to others",
+        "intro": "Start with the quality you can feel or see up close. Give someone else a way to recognize it for themselves.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "label": "Venus",
+                "title": "Notice what makes it good",
+                "body": "You judge fit, feel and finish by examining something up close."
+              },
+              {
+                "label": "Jupiter",
+                "title": "Let more people benefit",
+                "body": "As the work reaches more people, its quality has to hold up."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Saturn gives you a way to connect them",
+            "intro": "Name what you find in the object. Turn that judgment into an explanation or a way for someone else to check the quality.",
+            "links": [
+              {
+                "label": "How you find a standard others can use",
+                "target_heading": "A standard other people can use"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "cards",
+            "title": "Two ways to use the same standard",
+            "items": [
+              {
+                "title": "More people are using the work",
+                "body": "Give them a way to check the fit, feel or finish that matters."
+              },
+              {
+                "title": "The way it reaches people obscures its quality",
+                "body": "Use what you want to keep to judge how much to change."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Let the person see the difference",
+            "intro": "Offer a version to try or set two examples side by side.",
+            "links": [
+              {
+                "label": "Making room for someone else's view",
+                "target_heading": "Making a difference visible to someone who missed the process"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      {
+        "eyebrow": "Collaboration and change",
+        "title": "What to weigh when you want to change course",
+        "intro": "With shared resources at stake, you may feel ready to switch methods while the value you want to preserve is still unclear.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "label": "Mars",
+                "title": "You want to move quickly",
+                "body": "You're eager to put shared resources to use."
+              },
+              {
+                "label": "Neptune",
+                "title": "You're still weighing what matters",
+                "body": "The value that should guide the work is hard to name."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Uranus can hasten a switch",
+            "intro": "This is when it's worth naming what you want to preserve and hearing what others value and can take on.",
+            "links": [
+              {
+                "label": "Where the pressure to change comes from",
+                "target_heading": "When the impulse to switch methods gathers force"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "cards",
+            "title": "Weighing a change together",
+            "items": [
+              {
+                "title": "You're unsure what to protect",
+                "body": "Consider what matters to you as you hear how the others see the proposal."
+              },
+              {
+                "title": "You genuinely share an aim",
+                "body": "Compare options in light of that aim. Tell each other what you think each option would preserve.",
+                "links": [
+                  {
+                    "label": "Choosing what to try",
+                    "target_heading": "Choosing what to try when the aim is shared"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "After a trial",
+            "intro": "Ask whether the outcome meets the aim. Compare the same feature before and after to see what changed, if you can.",
+            "links": [
+              {
+                "label": "What a trial can tell you",
+                "target_heading": "What a trial can tell you"
+              }
+            ],
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "natal",
+      "label": "Natal chart",
+      "alt": "Natal chart",
+      "image": "/reports/core/charts/steve-jobs-natal-en-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/steve-jobs-natal-en-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal chart: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the natal chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Pisces 5°44′",
+              "+0.000°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Moon",
+              "Aries 7°44′",
+              "+5.047°",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Mercury ℞",
+              "Aquarius 14°21′",
+              "+2.107°",
+              "House 5",
+              "Sector 5"
+            ],
+            [
+              "Venus",
+              "Capricorn 21°10′",
+              "+1.718°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Mars",
+              "Aries 29°05′",
+              "+0.305°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Jupiter ℞",
+              "Cancer 20°30′",
+              "+0.475°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Saturn",
+              "Scorpio 21°09′",
+              "+2.373°",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Uranus ℞",
+              "Cancer 24°08′",
+              "+0.543°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Neptune ℞",
+              "Libra 28°03′",
+              "+1.751°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Pluto ℞",
+              "Leo 25°19′",
+              "+10.544°",
+              "House 11",
+              "Sector 12"
+            ],
+            [
+              "North Node ℞",
+              "Capricorn 3°24′",
+              "+0.000°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "South Node ℞",
+              "Cancer 3°24′",
+              "-0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "ASC",
+              "Virgo 22°17′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Gemini 21°18′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Pisces 22°17′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Sagittarius 21°18′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: natal chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Virgo 22°17′",
+              "4",
+              "Sagittarius 21°18′",
+              "7",
+              "Pisces 22°17′",
+              "10",
+              "Gemini 21°18′"
+            ],
+            [
+              "2",
+              "Libra 18°14′",
+              "5",
+              "Capricorn 24°28′",
+              "8",
+              "Aries 18°14′",
+              "11",
+              "Cancer 24°28′"
+            ],
+            [
+              "3",
+              "Scorpio 18°21′",
+              "6",
+              "Aquarius 25°12′",
+              "9",
+              "Taurus 18°21′",
+              "12",
+              "Leo 25°12′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nnatal chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    }
+  ],
+  "method": {
+    "title": "Report Basis",
+    "rows": [
+      {
+        "label": "Natal chart date, time and place",
+        "value": "25 February 1955 at 03:15 UTC / Calculation location: San Francisco, California, United States"
+      },
+      {
+        "label": "Calculation method",
+        "value": "Geocentric apparent positions in the tropical zodiac. Placidus house assignments include actual ecliptic latitude."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

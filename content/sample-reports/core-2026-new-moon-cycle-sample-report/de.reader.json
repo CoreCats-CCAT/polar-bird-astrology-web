@@ -1,0 +1,928 @@
+{
+  "cover": {
+    "subject": "Core Blockchain",
+    "title": "Analyse des Neumondzyklus",
+    "subtitle": "Die Themen dieses Neumondzyklus",
+    "period": "9. Dezember 2026 – 7. Januar 2027"
+  },
+  "overview": {
+    "title": "Neumondzyklus im Überblick",
+    "pages": [
+      {
+        "eyebrow": "Core Blockchain",
+        "title": "Vom Anwendungsbeispiel zur Mitarbeit",
+        "intro": "An einem konkreten Beispiel können Interessierte erkennen, wie sie Core Blockchain nutzen oder daran mitarbeiten können. Wer eine Erklärung liest, kann nach einer offenen Voraussetzung fragen. Wer sie schreibt, kann die Antwort im Beispiel zeigen.",
+        "groups": [
+          {
+            "kind": "steps",
+            "title": "Eine Änderung am Ausnahmefall prüfen",
+            "items": [
+              {
+                "title": "Bedarf und Unterstützung klären",
+                "body": "Wenn ein Vorschlag einen gemeinsam genutzten Teil des Systems betrifft, können die Nutzenden an einem möglichen Ausnahmefall erklären, was sie brauchen. Die für den Betrieb Zuständigen können sagen, welche Prüfungen sie übernehmen und welche Unterstützung sie leisten können.",
+                "links": [
+                  {
+                    "label": "Ein Beispiel wählen",
+                    "target_heading": "An einem Beispiel eine Frage zur Mitarbeit finden"
+                  }
+                ]
+              },
+              {
+                "title": "Beitrag und Aufwand vergleichen",
+                "body": "Wer die Änderung vorschlägt, kann den eigenen Beitrag an Mitteln und Arbeit benennen. Der Vergleich mit den nötigen Aufgaben zeigt, wer weitere Arbeiten übernehmen könnte und wessen Abläufe sich ändern.",
+                "links": [
+                  {
+                    "label": "Arbeit und Zuständigkeiten",
+                    "target_heading": "Was eine Änderung für die Mitarbeit anderer bedeutet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Wann kommt ein Versuch infrage?",
+            "intro": "Die entscheidungsbefugte Person muss den Umfang genehmigt haben. Die für den Betrieb Zuständigen müssen den Bedarf der Nutzenden decken, die nötigen Mittel tatsächlich sichern, die erforderlichen Schritte ausführen und die Mitarbeit der dafür benötigten Personen sicherstellen können.",
+            "items": []
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Nutzung und Umsetzung sind möglich",
+                "body": "Die Beteiligten können den Teil der Änderung erproben, für den beides bestätigt ist.",
+                "links": [
+                  {
+                    "label": "Den Ausnahmefall prüfen",
+                    "target_heading": "Eine gemeinsame Änderung an einem Ausnahmefall prüfen"
+                  }
+                ]
+              },
+              {
+                "title": "Eine Voraussetzung braucht Klärung",
+                "body": "Fehlt eine Voraussetzung oder ist sie noch ungeklärt, lässt sich der Versuch eingrenzen oder zurückstellen. Die Beteiligten halten fest, welche Frage sie als Nächstes klären wollen."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Was eine Einladung sagen kann",
+            "intro": "Bei Ausnahmen lässt sich klären, was die Vereinbarungen zulassen und was im Betrieb machbar ist. Die Einladung kann zeigen, welche Vorschläge das Projekt annimmt oder noch prüft, welche Fragen es beantworten kann und wobei es helfen kann.",
+            "links": [
+              {
+                "label": "Bedingungen der Mitarbeit",
+                "target_heading": "Welche Bedingungen in eine Einladung zur Mitarbeit gehören"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      {
+        "eyebrow": "Core Blockchain",
+        "title": "Von der ersten Frage zur Übergabe",
+        "intro": "Das Beispiel einer fiktiven, gemeinsam genutzten Testumgebung führt von der ersten Frage zum vereinfachten Anmeldeverfahren bis zur Übergabe.",
+        "groups": [
+          {
+            "kind": "phases",
+            "title": "Mondphasen",
+            "intro": "Die UTC-Zeiten zeigen, wann die vier Abschnitte beginnen.",
+            "items": [
+              {
+                "title": "Eine Frage auswählen",
+                "body": "Eine Person möchte wissen, ob sie sich anmelden und die Umgebung noch am selben Tag nutzen kann. Die Frage zeigt, was ein einfacheres Verfahren für die Anmeldestelle bedeuten könnte.",
+                "label": "Neumond\n9. Dezember 2026 um 00:51 Uhr",
+                "phase": "new_moon",
+                "links": [
+                  {
+                    "label": "Erklärungen vergleichen",
+                    "target_heading": "Vom Neumond zum ersten Viertel eine gemeinsame Frage finden"
+                  }
+                ]
+              },
+              {
+                "title": "Einen Versuch eingrenzen",
+                "body": "Der Versuch ist genehmigt, die üblichen Abläufe sind möglich und die Unterstützung steht fest. Das Team kann nur einen Platz sichern und erprobt den Zugang am Tag der Anmeldung mit einer Person.",
+                "label": "Erstes Viertel\n17. Dezember 2026 um 05:42 Uhr",
+                "phase": "first_quarter",
+                "links": [
+                  {
+                    "label": "Umfang und Aufgaben klären",
+                    "target_heading": "Vom ersten Viertel zum Vollmond einen begrenzten Vorschlag prüfen"
+                  }
+                ]
+              },
+              {
+                "title": "Rückmeldungen und Ergebnisse prüfen",
+                "body": "Eine Person erhielt über den üblichen Ablauf am Tag der Anmeldung Zugang. Offen bleibt, ob mehrere Anfragen am selben Tag bearbeitet werden könnten.",
+                "label": "Vollmond\n24. Dezember 2026 um 01:28 Uhr",
+                "phase": "full_moon",
+                "links": [
+                  {
+                    "label": "Rückmeldungen und Folgen prüfen",
+                    "target_heading": "Vom Vollmond zum letzten Viertel Reaktionen und Ergebnisse auswerten"
+                  }
+                ]
+              },
+              {
+                "title": "Die Übergabe vorbereiten",
+                "body": "Die Bedingungen festhalten, unter denen eine Person am selben Tag Zugang bekam. Für die Übergabe die nächste Frage an die Betriebsverantwortlichen notieren. Wann lassen sich weitere Plätze sichern?",
+                "label": "Letztes Viertel\n30. Dezember 2026 um 18:59 Uhr",
+                "phase": "last_quarter",
+                "links": [
+                  {
+                    "label": "Schritte für die Übergabe",
+                    "target_heading": "Vom letzten Viertel zum nächsten Neumond die nächsten Schritte übergeben"
+                  }
+                ]
+              }
+            ],
+            "shows_clock_time": true
+          },
+          {
+            "kind": "phase_end",
+            "title": "Nächster Neumond",
+            "intro": "7. Januar 2027 um 20:24 Uhr (UTC)",
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "comparison",
+      "label": "Geburtshoroskop und Neumondhoroskop im Vergleich",
+      "alt": "Geburtshoroskop und Neumondhoroskop im Vergleich",
+      "image": "/reports/core/charts/core-new-moon-de-review-comparison-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-de-review-comparison-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop und Neumondhoroskop im Vergleich: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Haus im aktuellen Horoskop",
+            "Zuordnung zum Geburtshaus",
+            "Sektor im Geburtskreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Schütze 16°56′",
+              "Haus 3",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Mond",
+              "Schütze 16°56′",
+              "Haus 3",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Merkur",
+              "Schütze 4°04′",
+              "Haus 2",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Venus",
+              "Skorpion 3°12′",
+              "Haus 1",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Mars",
+              "Jungfrau 4°42′",
+              "Haus 11",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "Jupiter",
+              "Löwe 26°59′",
+              "Haus 11",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "Saturn ℞",
+              "Widder 7°56′",
+              "Haus 6",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Uranus ℞",
+              "Zwillinge 3°07′",
+              "Haus 8",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Neptun ℞",
+              "Widder 1°37′",
+              "Haus 6",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Pluto",
+              "Wassermann 3°44′",
+              "Haus 4",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Wassermann 22°48′",
+              "Haus 5",
+              "nicht anwendbar",
+              "Sektor 6"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Löwe 22°48′",
+              "Haus 11",
+              "nicht anwendbar",
+              "Sektor 12"
+            ],
+            [
+              "ASC",
+              "Waage 13°06′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 3"
+            ],
+            [
+              "MC",
+              "Krebs 16°28′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 11"
+            ],
+            [
+              "DSC",
+              "Widder 13°06′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 9"
+            ],
+            [
+              "IC",
+              "Steinbock 16°28′",
+              "-",
+              "nicht anwendbar",
+              "Sektor 5"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden. Die Zuordnung der Mondknoten und der vier Achsenpunkte zu den Geburtshäusern gehört nicht zum Umfang der gewählten Berechnung. Geburtspositionen und Hausspitzen stehen in den Tabellen zum Referenzhoroskop am Ende des Berichts."
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nInnen: Geburtshoroskop / Außen: Neumondhoroskop\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "period",
+      "label": "Neumondhoroskop: aktueller Zeitraum",
+      "alt": "Neumondhoroskop: aktueller Zeitraum",
+      "image": "/reports/core/charts/core-new-moon-de-review-current-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-de-review-current-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Neumondhoroskop: aktueller Zeitraum: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Neumondhoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Schütze 16°56′",
+              "-0.000°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Mond",
+              "Schütze 16°56′",
+              "-4.596°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Merkur",
+              "Schütze 4°04′",
+              "+0.590°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Venus",
+              "Skorpion 3°12′",
+              "+2.351°",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "Mars",
+              "Jungfrau 4°42′",
+              "+2.538°",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "Jupiter",
+              "Löwe 26°59′",
+              "+0.836°",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "Saturn ℞",
+              "Widder 7°56′",
+              "-2.554°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Uranus ℞",
+              "Zwillinge 3°07′",
+              "-0.146°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Neptun ℞",
+              "Widder 1°37′",
+              "-1.393°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Pluto",
+              "Wassermann 3°44′",
+              "-4.254°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Wassermann 22°48′",
+              "+0.000°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Löwe 22°48′",
+              "-0.000°",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "ASC",
+              "Waage 13°06′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Krebs 16°28′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Widder 13°06′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Steinbock 16°28′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Neumondhoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Waage 13°06′",
+              "4",
+              "Steinbock 16°28′",
+              "7",
+              "Widder 13°06′",
+              "10",
+              "Krebs 16°28′"
+            ],
+            [
+              "2",
+              "Skorpion 9°03′",
+              "5",
+              "Wassermann 21°03′",
+              "8",
+              "Stier 9°03′",
+              "11",
+              "Löwe 21°03′"
+            ],
+            [
+              "3",
+              "Schütze 10°31′",
+              "6",
+              "Fische 20°00′",
+              "9",
+              "Zwillinge 10°31′",
+              "12",
+              "Jungfrau 20°00′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Neumondhoroskop\nNeumondhoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    },
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop (Referenz)",
+      "alt": "Geburtshoroskop (Referenz)",
+      "image": "/reports/core/charts/core-new-moon-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop (Referenz): Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 15°53′",
+              "+0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Mond",
+              "Krebs 17°29′",
+              "+4.335°",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "Merkur",
+              "Zwillinge 4°09′",
+              "+2.361°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Venus",
+              "Widder 4°18′",
+              "-1.543°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Mars",
+              "Fische 16°06′",
+              "-1.579°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Jupiter",
+              "Fische 29°06′",
+              "-1.085°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Saturn",
+              "Wassermann 24°32′",
+              "-1.037°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Uranus",
+              "Stier 14°51′",
+              "-0.360°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Neptun",
+              "Fische 24°42′",
+              "-1.141°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Pluto ℞",
+              "Steinbock 28°35′",
+              "-1.979°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "aufsteigender Mondknoten",
+              "Stier 22°31′",
+              "+0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "absteigender Mondknoten",
+              "Skorpion 22°31′",
+              "-0.000°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "ASC",
+              "Löwe 23°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Stier 12°32′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Wassermann 23°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Skorpion 12°32′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Löwe 23°31′",
+              "4",
+              "Skorpion 12°32′",
+              "7",
+              "Wassermann 23°31′",
+              "10",
+              "Stier 12°32′"
+            ],
+            [
+              "2",
+              "Jungfrau 13°37′",
+              "5",
+              "Schütze 20°24′",
+              "8",
+              "Fische 13°37′",
+              "11",
+              "Zwillinge 20°24′"
+            ],
+            [
+              "3",
+              "Waage 9°27′",
+              "6",
+              "Steinbock 25°09′",
+              "9",
+              "Widder 9°27′",
+              "12",
+              "Krebs 25°09′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Zeitraum (UTC)",
+        "value": "2026-12-09T00:51:51.105595529Z – 2027-01-07T20:24:23.227160275Z"
+      },
+      {
+        "label": "Berichtszeitraum",
+        "value": "9. Dezember 2026 um 00:51 Uhr – 7. Januar 2027 um 20:24 Uhr (UTC)"
+      },
+      {
+        "label": "Zeitpunkt und Ort des Geburtshoroskops",
+        "value": "6. Mai 2022 um 10:34 Uhr (UTC) / Bratislava, Slowakei"
+      },
+      {
+        "label": "Zeitpunkt und Ort des Solarhoroskops",
+        "value": "6. Mai 2026 um 09:58 Uhr (UTC) / Bratislava, Slowakei"
+      },
+      {
+        "label": "Zeitpunkt und Ort des Neumondhoroskops",
+        "value": "9. Dezember 2026 um 00:51 Uhr (UTC) / Bratislava, Slowakei"
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite. Das Horoskop des aktuellen Zeitraums zeigt dessen eigene Häuser; das Vergleichs- und das Geburtshoroskop zeigen die Geburtshäuser. Alle Abbildungen sind am Geburts-ASC ausgerichtet. Die progressiven Referenzpositionen beruhen auf Sekundärprogressionen."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

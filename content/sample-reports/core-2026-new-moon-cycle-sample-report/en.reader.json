@@ -1,0 +1,933 @@
+{
+  "cover": {
+    "subject": "Core Blockchain",
+    "title": "New Moon Cycle Analysis",
+    "subtitle": "The themes of this new moon cycle",
+    "period": "9 December 2026 – 7 January 2027"
+  },
+  "overview": {
+    "title": "Core Blockchain New Moon Cycle at a Glance",
+    "pages": [
+      {
+        "eyebrow": "Core Blockchain New Moon Report",
+        "title": "What can people take on together?",
+        "intro": "Start with one example of using Core Blockchain or working together on it. Show who could do what and what they would need. If you are reading a proposal, turn one unclear point into a question.",
+        "groups": [
+          {
+            "kind": "steps",
+            "title": "If the proposal changes a shared system",
+            "links": [
+              {
+                "label": "Work and responsibilities",
+                "target_heading": "Who does the work when shared systems change?"
+              }
+            ],
+            "items": [
+              {
+                "title": "Compare the work",
+                "body": "Match what the proposer can supply or do against what the change requires. Ask who can take on any extra work and whose routine would change."
+              },
+              {
+                "title": "Check who can approve it",
+                "body": "Ask the people with authority how far the change can go. Identify the systems, procedures and people it depends on."
+              },
+              {
+                "title": "Walk through an exception",
+                "body": "Review the same case with the people explaining the change and those doing the work. Check what users would need and who could handle the exception."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "What part can you try?",
+            "items": [
+              {
+                "body": "Start a trial only within the scope approved by the people with authority. Check that the people running the trial can meet users’ needs, secure the necessary resources, follow the required procedures and get the cooperation they need."
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Outline a small trial",
+                "body": "Once the conditions are confirmed, the people involved can choose what they can try. Those proposing the change can show what the trial would cover and how the project could support it.",
+                "label": "The conditions are met"
+              },
+              {
+                "title": "Ask one question",
+                "body": "Narrow the trial or put it on hold. Record one question that could help you decide what can be tried.",
+                "label": "A condition is unmet or unconfirmed",
+                "links": [
+                  {
+                    "label": "Choosing what to try",
+                    "target_heading": "Find a part of a shared change that people can try"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "When inviting collaborators",
+            "links": [
+              {
+                "label": "Setting the terms",
+                "target_heading": "Setting the terms of an invitation to collaborate"
+              }
+            ],
+            "items": [
+              {
+                "body": "Say what kinds of proposals you welcome and how you can follow up. Before offering to handle an exception, check that the shared rules allow it and that people can handle it using their usual procedures."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eyebrow": "Core Blockchain New Moon Report",
+        "title": "When to take the next step",
+        "intro": "Follow a proposal to simplify applications for a fictional shared testing environment, from the first question to the handoff.",
+        "groups": [
+          {
+            "kind": "phases",
+            "title": "Moon phases",
+            "items": [
+              {
+                "title": "Clarify one question",
+                "body": "A prospective participant asks whether applying and getting access on the same day would be possible. This helps the team see what a simpler application might mean for the people handling it.",
+                "label": "New Moon\n9 December 2026 at 00:51",
+                "phase": "new_moon",
+                "links": [
+                  {
+                    "label": "Terms and workload",
+                    "target_heading": "New moon to first quarter — one question to start with"
+                  }
+                ]
+              },
+              {
+                "title": "Find what people can try",
+                "body": "The trial has approval and the usual procedures and support are in place. Only one slot is available, so the team tries with one person who needs same-day access.",
+                "label": "First Quarter\n17 December 2026 at 05:42",
+                "phase": "first_quarter",
+                "links": [
+                  {
+                    "label": "Trial scope",
+                    "target_heading": "First quarter to full moon — a small trial proposal ready to share"
+                  }
+                ]
+              },
+              {
+                "title": "Review replies and results",
+                "body": "One person got same-day access through the usual process. How the team would handle several requests on the same day remains open.",
+                "label": "Full Moon\n24 December 2026 at 01:28",
+                "phase": "full_moon",
+                "links": [
+                  {
+                    "label": "Checking discrepancies",
+                    "target_heading": "Full moon to last quarter — what replies and results can show"
+                  }
+                ]
+              },
+              {
+                "title": "Prepare the handoff",
+                "body": "Record the conditions that allowed one person to get same-day access. Pass on the next question for the people running the environment. When can they secure more slots?",
+                "label": "Last Quarter\n30 December 2026 at 18:59",
+                "phase": "last_quarter",
+                "links": [
+                  {
+                    "label": "Handoff record",
+                    "target_heading": "Last quarter to the next new moon — confirmed findings and open questions"
+                  }
+                ]
+              }
+            ],
+            "shows_clock_time": true
+          },
+          {
+            "kind": "phase_end",
+            "title": "Next New Moon",
+            "intro": "7 January 2027 at 20:24",
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "comparison",
+      "label": "Natal and new moon charts compared",
+      "alt": "Natal and new moon charts compared",
+      "image": "/reports/core/charts/core-new-moon-en-review-comparison-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-en-review-comparison-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal and new moon charts compared: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Current chart house",
+            "Natal house overlay",
+            "Natal wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Sagittarius 16°56′",
+              "House 3",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Moon",
+              "Sagittarius 16°56′",
+              "House 3",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Mercury",
+              "Sagittarius 4°04′",
+              "House 2",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "Venus",
+              "Scorpio 3°12′",
+              "House 1",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Mars",
+              "Virgo 4°42′",
+              "House 11",
+              "House 1",
+              "Sector 1"
+            ],
+            [
+              "Jupiter",
+              "Leo 26°59′",
+              "House 11",
+              "House 1",
+              "Sector 1"
+            ],
+            [
+              "Saturn ℞",
+              "Aries 7°56′",
+              "House 6",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Uranus ℞",
+              "Gemini 3°07′",
+              "House 8",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Neptune ℞",
+              "Aries 1°37′",
+              "House 6",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Pluto",
+              "Aquarius 3°44′",
+              "House 4",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "North Node ℞",
+              "Aquarius 22°48′",
+              "House 5",
+              "not applicable",
+              "Sector 6"
+            ],
+            [
+              "South Node ℞",
+              "Leo 22°48′",
+              "House 11",
+              "not applicable",
+              "Sector 12"
+            ],
+            [
+              "ASC",
+              "Libra 13°06′",
+              "-",
+              "not applicable",
+              "Sector 3"
+            ],
+            [
+              "MC",
+              "Cancer 16°28′",
+              "-",
+              "not applicable",
+              "Sector 11"
+            ],
+            [
+              "DSC",
+              "Aries 13°06′",
+              "-",
+              "not applicable",
+              "Sector 9"
+            ],
+            [
+              "IC",
+              "Capricorn 16°28′",
+              "-",
+              "not applicable",
+              "Sector 5"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments. Natal house overlays for the lunar nodes and the four angles are outside the scope of the adopted calculation. Natal positions and house cusps appear in the reference chart tables at the end of the report."
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nInner: natal chart / Outer: new moon chart\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    },
+    {
+      "key": "period",
+      "label": "New moon chart: current period",
+      "alt": "New moon chart: current period",
+      "image": "/reports/core/charts/core-new-moon-en-review-current-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-en-review-current-reader-dark.svg",
+      "tables": [
+        {
+          "label": "New moon chart: current period: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the new moon chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Sagittarius 16°56′",
+              "-0.000°",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Moon",
+              "Sagittarius 16°56′",
+              "-4.596°",
+              "House 3",
+              "Sector 3"
+            ],
+            [
+              "Mercury",
+              "Sagittarius 4°04′",
+              "+0.590°",
+              "House 2",
+              "Sector 2"
+            ],
+            [
+              "Venus",
+              "Scorpio 3°12′",
+              "+2.351°",
+              "House 1",
+              "Sector 1"
+            ],
+            [
+              "Mars",
+              "Virgo 4°42′",
+              "+2.538°",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "Jupiter",
+              "Leo 26°59′",
+              "+0.836°",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "Saturn ℞",
+              "Aries 7°56′",
+              "-2.554°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Uranus ℞",
+              "Gemini 3°07′",
+              "-0.146°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Neptune ℞",
+              "Aries 1°37′",
+              "-1.393°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "Pluto",
+              "Aquarius 3°44′",
+              "-4.254°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "North Node ℞",
+              "Aquarius 22°48′",
+              "+0.000°",
+              "House 5",
+              "Sector 5"
+            ],
+            [
+              "South Node ℞",
+              "Leo 22°48′",
+              "-0.000°",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "ASC",
+              "Libra 13°06′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Cancer 16°28′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Aries 13°06′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Capricorn 16°28′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: new moon chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Libra 13°06′",
+              "4",
+              "Capricorn 16°28′",
+              "7",
+              "Aries 13°06′",
+              "10",
+              "Cancer 16°28′"
+            ],
+            [
+              "2",
+              "Scorpio 9°03′",
+              "5",
+              "Aquarius 21°03′",
+              "8",
+              "Taurus 9°03′",
+              "11",
+              "Leo 21°03′"
+            ],
+            [
+              "3",
+              "Sagittarius 10°31′",
+              "6",
+              "Pisces 20°00′",
+              "9",
+              "Gemini 10°31′",
+              "12",
+              "Virgo 20°00′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: new moon chart\nnew moon chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    },
+    {
+      "key": "natal",
+      "label": "Natal chart (reference)",
+      "alt": "Natal chart (reference)",
+      "image": "/reports/core/charts/core-new-moon-en-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/core-new-moon-en-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal chart (reference): positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the natal chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Taurus 15°53′",
+              "+0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Moon",
+              "Cancer 17°29′",
+              "+4.335°",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "Mercury",
+              "Gemini 4°09′",
+              "+2.361°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Venus",
+              "Aries 4°18′",
+              "-1.543°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Mars",
+              "Pisces 16°06′",
+              "-1.579°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Jupiter",
+              "Pisces 29°06′",
+              "-1.085°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Saturn",
+              "Aquarius 24°32′",
+              "-1.037°",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Uranus",
+              "Taurus 14°51′",
+              "-0.360°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Neptune",
+              "Pisces 24°42′",
+              "-1.141°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Pluto ℞",
+              "Capricorn 28°35′",
+              "-1.979°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "North Node",
+              "Taurus 22°31′",
+              "+0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "South Node",
+              "Scorpio 22°31′",
+              "-0.000°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "ASC",
+              "Leo 23°31′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Taurus 12°32′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Aquarius 23°31′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Scorpio 12°32′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: natal chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Leo 23°31′",
+              "4",
+              "Scorpio 12°32′",
+              "7",
+              "Aquarius 23°31′",
+              "10",
+              "Taurus 12°32′"
+            ],
+            [
+              "2",
+              "Virgo 13°37′",
+              "5",
+              "Sagittarius 20°24′",
+              "8",
+              "Pisces 13°37′",
+              "11",
+              "Gemini 20°24′"
+            ],
+            [
+              "3",
+              "Libra 9°27′",
+              "6",
+              "Capricorn 25°09′",
+              "9",
+              "Aries 9°27′",
+              "12",
+              "Cancer 25°09′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nnatal chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    }
+  ],
+  "method": {
+    "title": "Report Basis",
+    "rows": [
+      {
+        "label": "Period (UTC)",
+        "value": "2026-12-09T00:51:51.105595529Z – 2027-01-07T20:24:23.227160275Z"
+      },
+      {
+        "label": "Report period",
+        "value": "9 December 2026 at 00:51 – 7 January 2027 at 20:24 (UTC)"
+      },
+      {
+        "label": "Natal chart date, time and place",
+        "value": "6 May 2022 at 10:34 (UTC) / Bratislava, Slovakia"
+      },
+      {
+        "label": "Solar return chart date, time and place",
+        "value": "6 May 2026 at 09:58 (UTC) / Bratislava, Slovakia"
+      },
+      {
+        "label": "New moon chart date, time and place",
+        "value": "9 December 2026 at 00:51 (UTC) / Bratislava, Slovakia"
+      },
+      {
+        "label": "Calculation method",
+        "value": "Geocentric apparent positions in the tropical zodiac. Placidus house assignments include actual ecliptic latitude. The current-period chart uses its own houses; the comparison and natal charts use natal houses. All charts are oriented to the natal ASC. Progressed reference positions use secondary progressions."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

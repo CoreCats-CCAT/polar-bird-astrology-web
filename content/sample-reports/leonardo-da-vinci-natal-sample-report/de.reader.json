@@ -1,0 +1,447 @@
+{
+  "cover": {
+    "subject": "Leonardo da Vinci",
+    "title": "Analyse des Geburtshoroskops",
+    "subtitle": "Wie Sie Ihren Ideen Gestalt geben und sie erproben"
+  },
+  "overview": {
+    "title": "Ihr Horoskop im Überblick",
+    "pages": [
+      {
+        "eyebrow": "Gestalten und Untersuchen",
+        "title": "Wie Beobachtungen Ihre Arbeit verändern",
+        "intro": "Sie geben einer Idee eine greifbare Form. Was Sie unterwegs wahrnehmen, kann Ihnen zeigen, wo sich daran etwas ändern lässt.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+              "title": "Mond und Jupiter · Fragen entdecken",
+                "body": "Was Sie sehen oder hören, kann Sie an etwas anderes erinnern. Gibt es einen vergleichbaren Zug, kann daraus eine Frage entstehen.",
+                "links": [
+                  {
+                    "label": "Von der Beobachtung zur Frage",
+                    "target_heading": "Wann eine Beobachtung zur Frage wird"
+                  }
+                ]
+              },
+              {
+              "title": "Sonne und Venus · Form entwickeln",
+                "body": "Wenn Sie Material und Vorgehen selbst erproben können, merken Sie bei der Arbeit, welche Fassung Ihrer Vorstellung entspricht.",
+                "links": [
+                  {
+                    "label": "Eine Idee am Material entwickeln",
+                    "target_heading": "Wie eine Idee unter Ihren Händen Gestalt annimmt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Beobachtung und Ausarbeitung vergleichen",
+            "intro": "Lässt sich ein beobachtetes Merkmal mit der entstehenden Form vergleichen, kann es Ihnen zeigen, wo eine Änderung weiterhilft.",
+            "items": []
+          },
+          {
+            "kind": "cards",
+            "title": "Wenn die Abweichung bleibt",
+            "intro": "Sie können die gewachsene Form oder die bisherige Richtung bewahren wollen und zugleich die Grundlage Ihrer Arbeit prüfen.",
+            "links": [
+              {
+                "label": "Die Spannung beim Gestalten und Untersuchen",
+                "target_heading": "Wenn eine Abweichung trotz Änderungen bleibt"
+              }
+            ],
+            "items": [
+              {
+                "title": "Beim Gestalten",
+                "body": "Ein beobachtetes Merkmal fehlt trotz Überarbeitung weiterhin in der Form."
+              },
+              {
+                "title": "Beim Untersuchen",
+              "body": "Erwartung und Beobachtung weichen weiterhin voneinander ab, nachdem Sie den Vergleich anders angelegt haben."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Die passende Änderung finden",
+            "links": [
+              {
+                "label": "Wie weit die Änderung reicht",
+                "target_heading": "Wie weit eine Änderung reichen sollte"
+              }
+            ],
+            "items": [
+              {
+                "body": "Fragen Sie sich, was Sie bewahren möchten und ob der Unterschied an der Ausarbeitung, am Vorgehen oder an Ihrer Annahme liegt."
+              }
+            ]
+          }
+        ]
+      },
+      {
+      "eyebrow": "Ergebnisse für andere",
+        "title": "Was andere prüfen und am Werk erkennen können",
+        "intro": "Sie können zeigen, wie Sie zu einem Ergebnis gekommen sind, und mit Material und Form vermitteln, worauf es Ihnen ankommt.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+              "title": "Mars · Mittel erproben",
+                "body": "Sie können die verfügbaren Werkzeuge und Fertigkeiten auf neue Weise einsetzen."
+              },
+              {
+              "title": "Saturn · Maßstäbe kennen",
+                "body": "Sie wissen, woran die Beteiligten beurteilen, ob das Vorgehen für die Aufgabe taugt."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Aus einer erprobten Lösung wird ein Verfahren",
+            "intro": "Wenn beides zusammenkommt, können Sie Ihr Vorgehen so ausarbeiten, dass auch andere die Schritte nachvollziehen und erproben können.",
+            "links": [
+            {
+              "label": "Was andere selbst prüfen können",
+              "target_heading": "Was andere an Ihrer Arbeit prüfen können"
+            },
+              {
+                "label": "Ihre Stärke in neuen Aufgaben",
+                "target_heading": "Was Sie in eine neue Arbeit mitnehmen können"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "steps",
+            "title": "Mit Auswahl und Gestaltung etwas vermitteln",
+            "links": [
+              {
+                "label": "Auswahl und Gestaltung Ihrer Arbeit",
+                "target_heading": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln"
+              }
+            ],
+            "items": [
+              {
+                "title": "Ihre Absicht klären",
+                "body": "Überlegen Sie, worauf es Ihnen bei diesem Ergebnis ankommt."
+              },
+              {
+                "title": "Passende Beispiele gestalten",
+                "body": "Wählen Sie Beispiele, die Ihre Absicht vermitteln. Mit Material und Anordnung können Sie die entscheidenden Einzelheiten hervorheben."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Wenn andere beteiligt sind",
+            "items": [
+              {
+                "title": "Sie geben ein Ergebnis weiter",
+                "body": "Was kann Ihr Gegenüber am Vorgehen oder am Ergebnis selbst prüfen?",
+                "links": [
+                  {
+                    "label": "Ergebnisse verständlich weitergeben",
+                    "target_heading": "Was Sie weitergeben und was Sie damit zeigen möchten"
+                  }
+                ]
+              },
+              {
+                "title": "Sie arbeiten zusammen",
+              "body": "Welche Frage möchten Sie gemeinsam klären und wer entscheidet worüber?",
+                "links": [
+                  {
+                    "label": "Gemeinsame Entscheidungen klären",
+                    "target_heading": "Was Sie miteinander klären und worüber Sie entscheiden"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop",
+      "alt": "Geburtshoroskop",
+      "image": "/reports/core/charts/leonardo-da-vinci-natal-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/leonardo-da-vinci-natal-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 3°38′",
+              "+0.000°",
+              "Haus 5",
+              "Sektor 5"
+            ],
+            [
+              "Mond",
+              "Fische 3°02′",
+              "+4.222°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Merkur",
+              "Widder 9°16′",
+              "-2.358°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "Venus",
+              "Stier 24°24′",
+              "+0.336°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "Mars",
+              "Wassermann 15°42′",
+              "-1.550°",
+              "Haus 2",
+              "Sektor 2"
+            ],
+            [
+              "Jupiter",
+              "Fische 1°25′",
+              "-0.893°",
+              "Haus 3",
+              "Sektor 3"
+            ],
+            [
+              "Saturn ℞",
+              "Waage 14°09′",
+              "+2.782°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Uranus",
+              "Krebs 22°08′",
+              "+0.530°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Neptun ℞",
+              "Waage 0°12′",
+              "+1.543°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Pluto",
+              "Löwe 5°05′",
+              "+7.100°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "aufsteigender Mondknoten ℞",
+              "Steinbock 6°55′",
+              "+0.000°",
+              "Haus 1",
+              "Sektor 1"
+            ],
+            [
+              "absteigender Mondknoten ℞",
+              "Krebs 6°55′",
+              "-0.000°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "ASC",
+              "Schütze 6°39′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Jungfrau 26°40′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Zwillinge 6°39′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Fische 26°40′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Schütze 6°39′",
+              "4",
+              "Fische 26°40′",
+              "7",
+              "Zwillinge 6°39′",
+              "10",
+              "Jungfrau 26°40′"
+            ],
+            [
+              "2",
+              "Steinbock 9°57′",
+              "5",
+              "Widder 25°37′",
+              "8",
+              "Krebs 9°57′",
+              "11",
+              "Waage 25°37′"
+            ],
+            [
+              "3",
+              "Wassermann 19°33′",
+              "6",
+              "Stier 17°54′",
+              "9",
+              "Löwe 19°33′",
+              "12",
+              "Skorpion 17°54′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Zeitpunkt und Ort des Geburtshoroskops",
+        "value": "23. April 1452 (rückwirkend nach gregorianischem Kalender), 20:56 Uhr (in UTC umgerechnet) / Vinci, Italien"
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

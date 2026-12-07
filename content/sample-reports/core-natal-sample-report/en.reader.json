@@ -1,0 +1,427 @@
+{
+  "cover": {
+    "subject": "Core Blockchain",
+    "title": "Natal Chart Analysis",
+    "subtitle": "The patterns of the natal chart"
+  },
+  "overview": {
+    "title": "Keeping a system useful over time",
+    "pages": [
+      {
+        "eyebrow": "The natal chart",
+        "title": "Building to last, changing what gets in the way",
+        "intro": "The chart takes the timestamp of the first block on the XCB mainnet (block 0) as the network’s “birth.” The Sun and Uranus together in Taurus suggest that keeping a system useful can call for changing its design.",
+        "groups": [
+          {
+            "kind": "converge",
+            "links": [
+              {
+                "label": "Building for lasting use",
+                "target_heading": "Building for lasting use and revising the design"
+              }
+            ],
+            "items": [
+              {
+                "title": "Build for lasting use",
+                "body": "The Taurus Sun points to making something people can use over time.",
+                "label": "Sun in Taurus"
+              },
+              {
+                "title": "Revisit the design",
+                "body": "Uranus points to revising the design when it gets in the way of a valued use.",
+                "label": "Uranus with the Sun"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "items": [
+              {
+                "title": "Turn participant feedback into work people can share",
+                "body": "What do participants want to keep using? Where is it getting harder to use? Their answers help people who share responsibility identify work they can take on together."
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "links": [
+              {
+                "label": "How the two responses work",
+                "target_heading": "How participants’ feedback becomes shared work"
+              }
+            ],
+            "items": [
+              {
+                "title": "Put a policy into practice",
+                "body": "What participants want to keep can inform a public policy. That policy can take shape in a routine people rely on."
+              },
+              {
+                "title": "Change the part that causes difficulty",
+                "body": "Reports of difficulty can help people identify the part of the design to review and the work they can share."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "links": [
+              {
+                "label": "How the results become visible",
+                "target_heading": "What the public can see of maintenance and redesign"
+              }
+            ],
+            "items": [
+              {
+                "title": "What can people outside Core Blockchain see?",
+                "body": "If a public description says a record lookup still works after an update, try the lookup with the stated version and under the stated conditions, or check whether published test results cover that use."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eyebrow": "Applying the chart",
+        "title": "Who can take on the work?",
+        "intro": "Pick a use people want to keep. Where does the current design get in the way, and would the proposal change that step? Check what work is needed and who could do it.",
+        "groups": [
+          {
+            "kind": "callout",
+            "links": [
+              {
+                "label": "What to look for in a proposal",
+                "target_heading": "What a proposed change is meant to preserve"
+              },
+              {
+                "label": "How to explain the terms",
+                "target_heading": "Explaining what people can take on"
+              }
+            ],
+            "items": [
+              {
+                "title": "Give people enough detail to choose a role",
+                "body": "Before responsibilities are settled, those explaining a proposal can say which resources can be shared, on what terms, and what each open role would require. If the agreement also concerns Core Blockchain’s public work, a public explanation of the roles and who would do what can show readers how people would work together."
+              }
+            ]
+          },
+          {
+            "kind": "cards",
+            "title": "What does the work require?",
+            "links": [
+              {
+                "label": "Daily operations and lasting cooperation",
+                "target_heading": "Revisiting who does what as the system changes"
+              }
+            ],
+            "items": [
+              {
+                "title": "To restore daily use",
+                "body": "Check which environment the people doing the work can use and who has the time to help."
+              },
+              {
+                "title": "To keep working together after the change",
+                "body": "As the system changes, check whether the original agreement covers the extra work and what each side can still take on."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "links": [
+              {
+                "label": "How to assess a collaboration",
+                "target_heading": "Which work and commitments make collaboration possible"
+              }
+            ],
+            "items": [
+              {
+                "title": "Ask a prospective partner",
+                "body": "Ask which versions and conditions they can test and what they could do if a problem emerges after release. Compare their answers with what you can take on. If you hand over work, share what was checked, what remains open, and whom to contact about problems."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "natal",
+      "label": "Natal chart",
+      "alt": "Natal chart",
+      "image": "/reports/core/charts/core-natal-en-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/core-natal-en-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Natal chart: positions and house assignments",
+          "columns": [
+            "Body or chart point",
+            "Ecliptic longitude",
+            "Ecliptic latitude",
+            "House in the natal chart",
+            "Wheel sector"
+          ],
+          "rows": [
+            [
+              "Sun",
+              "Taurus 15°53′",
+              "+0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Moon",
+              "Cancer 17°29′",
+              "+4.335°",
+              "House 11",
+              "Sector 11"
+            ],
+            [
+              "Mercury",
+              "Gemini 4°09′",
+              "+2.361°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Venus",
+              "Aries 4°18′",
+              "-1.543°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Mars",
+              "Pisces 16°06′",
+              "-1.579°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Jupiter",
+              "Pisces 29°06′",
+              "-1.085°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Saturn",
+              "Aquarius 24°32′",
+              "-1.037°",
+              "House 7",
+              "Sector 7"
+            ],
+            [
+              "Uranus",
+              "Taurus 14°51′",
+              "-0.360°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "Neptune",
+              "Pisces 24°42′",
+              "-1.141°",
+              "House 8",
+              "Sector 8"
+            ],
+            [
+              "Pluto ℞",
+              "Capricorn 28°35′",
+              "-1.979°",
+              "House 6",
+              "Sector 6"
+            ],
+            [
+              "North Node",
+              "Taurus 22°31′",
+              "+0.000°",
+              "House 10",
+              "Sector 10"
+            ],
+            [
+              "South Node",
+              "Scorpio 22°31′",
+              "-0.000°",
+              "House 4",
+              "Sector 4"
+            ],
+            [
+              "ASC",
+              "Leo 23°31′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "MC",
+              "Taurus 12°32′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "DSC",
+              "Aquarius 23°31′",
+              "-",
+              "-",
+              "cusp"
+            ],
+            [
+              "IC",
+              "Scorpio 12°32′",
+              "-",
+              "-",
+              "cusp"
+            ]
+          ],
+          "note": "House assignments and natal house overlays are calculated using Placidus with actual ecliptic latitude. Wheel sectors show the divisions visible from ecliptic longitude and may differ from house assignments. ℞ indicates retrograde motion. Contacts to angles are distinct from house assignments."
+        },
+        {
+          "label": "House cusps: natal chart",
+          "columns": [
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude",
+            "House",
+            "Ecliptic longitude"
+          ],
+          "rows": [
+            [
+              "1",
+              "Leo 23°31′",
+              "4",
+              "Scorpio 12°32′",
+              "7",
+              "Aquarius 23°31′",
+              "10",
+              "Taurus 12°32′"
+            ],
+            [
+              "2",
+              "Virgo 13°37′",
+              "5",
+              "Sagittarius 20°24′",
+              "8",
+              "Pisces 13°37′",
+              "11",
+              "Gemini 20°24′"
+            ],
+            [
+              "3",
+              "Libra 9°27′",
+              "6",
+              "Capricorn 25°09′",
+              "9",
+              "Aries 9°27′",
+              "12",
+              "Cancer 25°09′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sun"
+            },
+            {
+              "mark": "☽",
+              "label": "Moon"
+            },
+            {
+              "mark": "☿",
+              "label": "Mercury"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptune"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "North Node"
+            },
+            {
+              "mark": "☋",
+              "label": "South Node"
+            },
+            {
+              "mark": "Asc",
+              "label": "Ascendant"
+            },
+            {
+              "mark": "MC",
+              "label": "Midheaven"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Descendant"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Teal: harmonious aspects / Gold: conjunction / Red: tense or adjusting aspects (dashed: quincunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Orientation: natal ASC on the left / Houses: natal chart\nnatal chart: bodies, four angles and internal relationships\nPoints and lines use actual ecliptic longitude. House assignments are in the following table."
+    }
+  ],
+  "method": {
+    "title": "Report Basis",
+    "rows": [
+      {
+        "label": "Event timestamp",
+        "value": "XCB mainnet block 0, 6 May 2022 at 10:34:53 UTC"
+      },
+      {
+        "label": "Calculation location",
+        "value": "Bratislava, Slovakia"
+      },
+      {
+        "label": "Calculation method",
+        "value": "Geocentric apparent positions in the tropical zodiac. Placidus house assignments include actual ecliptic latitude."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}

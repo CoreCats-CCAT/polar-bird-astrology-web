@@ -1,0 +1,454 @@
+{
+  "cover": {
+    "subject": "Core Blockchain",
+    "title": "Analyse des Geburtshoroskops",
+    "subtitle": "Die Grundmuster des Geburtshoroskops"
+  },
+  "overview": {
+    "title": "Bewährte Nutzung und gezielte Änderungen",
+    "pages": [
+      {
+        "eyebrow": "Das Geburtshoroskop",
+        "title": "Bewährte Nutzung erhalten",
+        "intro": "Als „Geburt“ dient der Zeitstempel des ersten Blocks im XCB-Mainnet (Block 0). Die Konjunktion von Sonne und Uranus im Stier zeigt, warum eine bewährte Anwendung eine Änderung am Aufbau erforderlich machen kann.",
+        "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "title": "Für den dauerhaften Gebrauch bauen",
+                "body": "Die Sonne im Stier steht für Strukturen, die sich auf Dauer nutzen lassen.",
+                "label": "Sonne"
+              },
+              {
+                "title": "Den Aufbau gezielt ändern",
+                "body": "Uranus steht für die Überarbeitung an der Stelle, an der der Aufbau die Nutzung erschwert.",
+                "label": "Uranus"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Von der Rückmeldung zur gemeinsamen Aufgabe",
+            "links": [
+              {
+                "label": "Rückmeldungen und gemeinsame Arbeit",
+                "target_heading": "Wie Rückmeldungen in gemeinsame Arbeit einfließen"
+              }
+            ],
+            "items": [
+              {
+                "body": "Wer das System nutzt, kann sagen, was sich bewährt hat und in welchen Situationen Schwierigkeiten auftreten. Daraus ergeben sich Aufgaben, die sich gemeinsam angehen lassen."
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Das Ziel im Alltag umsetzen",
+                "body": "Der Erhalt einer bewährten Anwendung kann zum öffentlichen Ziel werden. Wenn die Beteiligten die nötigen Schritte in ihre Abläufe aufnehmen, kann die Anwendung im Alltag erhalten bleiben.",
+                "label": "Wenn Abläufe die Nutzung sichern können",
+                "links": [
+                  {
+                    "label": "Abläufe und Zuständigkeiten",
+                    "target_heading": "Eine Änderung im Alltag verankern"
+                  }
+                ]
+              },
+              {
+                "title": "An der betroffenen Stelle ansetzen",
+                "body": "Die Rückmeldung hilft, die Stelle zu finden. Arbeiten die Beteiligten dort zusammen und setzen sie die nötigen Mittel ein, kann die Änderung die Nutzung erleichtern.",
+                "label": "Wenn der Aufbau die Nutzung erschwert"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Änderung und Ergebnis prüfen",
+            "items": [
+              {
+                "body": "Gleichen Sie den Vorschlag mit der Nutzung ab, die Teilnehmende erhalten möchten. Wo der Aufbau sie erschwert, prüfen Sie, ob der Vorschlag an den beobachteten Schwierigkeiten ansetzt.",
+                "links": [
+                  {
+                    "label": "Einen Vorschlag an der Nutzung messen",
+                    "target_heading": "Einen Änderungsvorschlag an der Nutzung messen"
+                  }
+                ]
+              },
+              {
+                "body": "Soll der Abruf von Einträgen nach einem Update weiter möglich sein, können Sie ihn mit der angegebenen Version unter den beschriebenen Bedingungen selbst versuchen. Oder Sie sehen in veröffentlichten Testergebnissen nach, ob dieser Fall geprüft wurde.",
+                "links": [
+                  {
+                    "label": "Öffentlich sichtbare Ergebnisse",
+                    "target_heading": "Was von Erhalt und Erneuerung öffentlich sichtbar wird"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eyebrow": "Die gemeinsame Arbeit",
+        "title": "Aufgaben und Zusagen klären",
+        "intro": "Eine Rückmeldung kann zeigen, wo eine bewährte Anwendung im Alltag auf Schwierigkeiten stößt. Wer kann die nötige Arbeit übernehmen und welche Mittel stehen dafür bereit?",
+        "groups": [
+          {
+            "kind": "cards",
+            "items": [
+              {
+                "title": "Den Betrieb stabilisieren",
+                "body": "Klären Sie, wer die Zeit für die Aufgabe hat und wer die nötige Arbeitsumgebung bereitstellen kann.",
+                "label": "Bei Problemen im laufenden Betrieb",
+                "links": [
+                  {
+                    "label": "Grundlagen des laufenden Betriebs",
+                    "target_heading": "Was den laufenden Betrieb trägt"
+                  }
+                ]
+              },
+              {
+                "title": "Verlässliche Absprachen treffen",
+                "body": "Klären Sie, welche Versionen und Bedingungen beide Seiten prüfen können und wer nach der Veröffentlichung auf Probleme reagieren könnte. Prüfen Sie bei späteren Änderungen, wie weit die Zusagen noch reichen.",
+                "label": "Bei einer gemeinsamen Änderung",
+                "links": [
+                  {
+                    "label": "Gemeinsame Änderungen",
+                    "target_heading": "Welche Änderungen gemeinsam möglich werden"
+                  },
+                  {
+                    "label": "Längerfristige Zusammenarbeit",
+                    "target_heading": "Was eine längerfristige Zusammenarbeit trägt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Vor der Verteilung der Aufgaben",
+            "links": [
+              {
+                "label": "Bedingungen eines Vorschlags erklären",
+                "target_heading": "Bedingungen erklären, bevor Aufgaben verteilt werden"
+              }
+            ],
+            "items": [
+              {
+                "body": "Betrifft ein Vorschlag gemeinsame Ressourcen und Arbeit, können diejenigen, die ihn erläutern, auf die Fragen der Beteiligten eingehen. Sie können zeigen, wer welche Mittel unter welchen Bedingungen nutzen kann und was jede Rolle an Arbeit und Belastung mit sich bringt. So können die Beteiligten einschätzen, was sie übernehmen können."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Eine Vereinbarung prüfen",
+            "items": [
+              {
+                "body": "Betrifft eine Vereinbarung auch die öffentliche Tätigkeit und kennen Sie sowohl das Gespräch unter den Beteiligten als auch die öffentliche Erklärung, können Sie beide vergleichen. Nennen beide dieselben Nutzungsbedingungen? Stimmen die Angaben dazu überein, wer welche Aufgaben und Lasten in welchem Umfang übernehmen kann?",
+                "links": [
+                  {
+                    "label": "Vereinbarung und öffentliche Erklärung",
+                    "target_heading": "Dieselbe Vereinbarung im Gespräch und in der Öffentlichkeit"
+                  }
+                ]
+              },
+              {
+                "body": "Gleichen Sie die Zusagen der anderen Seite mit Ihren Möglichkeiten ab. Halten Sie für die Übergabe fest, was geprüft wurde, was offen ist und wer bei Problemen ansprechbar ist.",
+                "links": [
+                  {
+                    "label": "Eine mögliche Zusammenarbeit einschätzen",
+                    "target_heading": "Eine mögliche Zusammenarbeit an Aufgaben und Zusagen prüfen"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "key": "natal",
+      "label": "Geburtshoroskop",
+      "alt": "Geburtshoroskop",
+      "image": "/reports/core/charts/core-natal-de-review-natal-reader.svg",
+      "imageDark": "/reports/core/charts/core-natal-de-review-natal-reader-dark.svg",
+      "tables": [
+        {
+          "label": "Geburtshoroskop: Positionen und Hauszuordnung",
+          "columns": [
+            "Himmelskörper oder Horoskoppunkt",
+            "Ekliptikale Länge",
+            "Ekliptikale Breite",
+            "Hauszuordnung: Geburtshoroskop",
+            "Sektor im Horoskopkreis"
+          ],
+          "rows": [
+            [
+              "Sonne",
+              "Stier 15°53′",
+              "+0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Mond",
+              "Krebs 17°29′",
+              "+4.335°",
+              "Haus 11",
+              "Sektor 11"
+            ],
+            [
+              "Merkur",
+              "Zwillinge 4°09′",
+              "+2.361°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Venus",
+              "Widder 4°18′",
+              "-1.543°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Mars",
+              "Fische 16°06′",
+              "-1.579°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Jupiter",
+              "Fische 29°06′",
+              "-1.085°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Saturn",
+              "Wassermann 24°32′",
+              "-1.037°",
+              "Haus 7",
+              "Sektor 7"
+            ],
+            [
+              "Uranus",
+              "Stier 14°51′",
+              "-0.360°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "Neptun",
+              "Fische 24°42′",
+              "-1.141°",
+              "Haus 8",
+              "Sektor 8"
+            ],
+            [
+              "Pluto ℞",
+              "Steinbock 28°35′",
+              "-1.979°",
+              "Haus 6",
+              "Sektor 6"
+            ],
+            [
+              "aufsteigender Mondknoten",
+              "Stier 22°31′",
+              "+0.000°",
+              "Haus 10",
+              "Sektor 10"
+            ],
+            [
+              "absteigender Mondknoten",
+              "Skorpion 22°31′",
+              "-0.000°",
+              "Haus 4",
+              "Sektor 4"
+            ],
+            [
+              "ASC",
+              "Löwe 23°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "MC",
+              "Stier 12°32′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "DSC",
+              "Wassermann 23°31′",
+              "-",
+              "-",
+              "Hausspitze"
+            ],
+            [
+              "IC",
+              "Skorpion 12°32′",
+              "-",
+              "-",
+              "Hausspitze"
+            ]
+          ],
+          "note": "Hauszuordnung und Zuordnung zu den Geburtshäusern sind nach Placidus unter Berücksichtigung der tatsächlichen ekliptikalen Breite berechnet. Die Sektoren des Horoskopkreises entsprechen der sichtbaren Einteilung nach ekliptikaler Länge und können von der Hauszuordnung abweichen. ℞ kennzeichnet Rückläufigkeit. Kontakte zu den Achsen sind von der Hauszuordnung zu unterscheiden."
+        },
+        {
+          "label": "Hausspitzen: Geburtshoroskop",
+          "columns": [
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge",
+            "Haus",
+            "Ekliptikale Länge"
+          ],
+          "rows": [
+            [
+              "1",
+              "Löwe 23°31′",
+              "4",
+              "Skorpion 12°32′",
+              "7",
+              "Wassermann 23°31′",
+              "10",
+              "Stier 12°32′"
+            ],
+            [
+              "2",
+              "Jungfrau 13°37′",
+              "5",
+              "Schütze 20°24′",
+              "8",
+              "Fische 13°37′",
+              "11",
+              "Zwillinge 20°24′"
+            ],
+            [
+              "3",
+              "Waage 9°27′",
+              "6",
+              "Steinbock 25°09′",
+              "9",
+              "Widder 9°27′",
+              "12",
+              "Krebs 25°09′"
+            ]
+          ]
+        }
+      ],
+      "legend": [
+        {
+          "label": "",
+          "items": [
+            {
+              "mark": "☉",
+              "label": "Sonne"
+            },
+            {
+              "mark": "☽",
+              "label": "Mond"
+            },
+            {
+              "mark": "☿",
+              "label": "Merkur"
+            },
+            {
+              "mark": "♀",
+              "label": "Venus"
+            },
+            {
+              "mark": "♂",
+              "label": "Mars"
+            },
+            {
+              "mark": "♃",
+              "label": "Jupiter"
+            },
+            {
+              "mark": "♄",
+              "label": "Saturn"
+            },
+            {
+              "mark": "♅",
+              "label": "Uranus"
+            },
+            {
+              "mark": "♆",
+              "label": "Neptun"
+            },
+            {
+              "mark": "♇",
+              "label": "Pluto"
+            },
+            {
+              "mark": "☊",
+              "label": "aufsteigender Mondknoten"
+            },
+            {
+              "mark": "☋",
+              "label": "absteigender Mondknoten"
+            },
+            {
+              "mark": "Asc",
+              "label": "Aszendent"
+            },
+            {
+              "mark": "MC",
+              "label": "MC"
+            },
+            {
+              "mark": "Dsc",
+              "label": "Deszendent"
+            },
+            {
+              "mark": "IC",
+              "label": "IC"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "items": [
+            {
+              "label": "Blaugrün: harmonische Aspekte / Gold: Konjunktion / Rot: Spannungs- und Anpassungsaspekte (gestrichelt: Quinkunx)"
+            }
+          ]
+        }
+      ],
+      "dimensions": {
+        "width": 840,
+        "height": 1188
+      },
+      "note": "Ausrichtung: Geburts-ASC links / Häuser: Geburtshoroskop\nGeburtshoroskop: Himmelskörper, vier Achsenpunkte und interne Beziehungen\nPunkte und Linien zeigen die tatsächliche ekliptikale Länge. Die Hauszuordnung steht in der folgenden Tabelle."
+    }
+  ],
+  "method": {
+    "title": "Berechnungsgrundlagen",
+    "rows": [
+      {
+        "label": "Zeitpunkt des Ereignisses",
+        "value": "Block 0 im XCB-Mainnet am 6. Mai 2022 um 10:34:53 UTC"
+      },
+      {
+        "label": "Berechnungsort",
+        "value": "Bratislava, Slowakei"
+      },
+      {
+        "label": "Berechnungsmethode",
+        "value": "Geozentrische scheinbare Positionen im tropischen Tierkreis. Die Hauszuordnung nach Placidus berücksichtigt die tatsächliche ekliptikale Breite."
+      }
+    ]
+  },
+  "zoneLabel": "UTC"
+}
