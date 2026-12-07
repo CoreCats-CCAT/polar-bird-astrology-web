@@ -10,58 +10,58 @@
     "pages": [
       {
         "eyebrow": "Das Solarjahr 1502/03",
-        "title": "Vom Versuch zur gemeinsamen Entscheidung",
-        "intro": "An einer Zeichnung oder einem Probestück können Sie sehen, was sich ändern lässt. Im Gespräch zeigt sich, welche Entscheidungen auch Ihr Gegenüber betreffen.",
+        "title": "Was Versuch und Gespräch klären",
+        "intro": "Aus einer Beobachtung oder Vorstellung wird dieses Jahr ein Entwurf, den Sie erproben und mit anderen besprechen können.",
         "groups": [
           {
             "kind": "steps",
-            "title": "Prüfen, was einen Unterschied macht",
+            "title": "Den Versuch nach der offenen Frage wählen",
             "links": [
               {
-                "label": "Den Versuch wählen",
+                "label": "Den passenden Versuch wählen",
                 "target_heading": "Dem Versuch Vorrang geben, der eine Wahl ermöglicht"
               }
             ],
             "items": [
               {
-                "title": "Festhalten",
-                "body": "Zeichnen oder beschreiben Sie, was Sie gesehen haben oder sich vorstellen."
+                "title": "Den Entwurf festhalten",
+                "body": "Zeichnen oder beschreiben Sie, was Sie beobachtet haben oder sich vorstellen."
               },
               {
-                "title": "Vergleichen",
-                "body": "Prüfen Sie verschiedene Formen unter gleichen Bedingungen oder dieselbe Form mit verschiedenen Verfahren."
+                "title": "Den Unterschied prüfen",
+                "body": "Vergleichen Sie Formen unter gleichen Bedingungen oder stellen Sie dieselbe Form auf zwei Wegen her."
               },
               {
-                "title": "Entscheiden",
-                "body": "Prüfen Sie, welche Form die gewünschte Wirkung erzielt und welches Verfahren sich wiederholen lässt. Wählen Sie danach, womit Sie weiterarbeiten."
+                "title": "Die Ausführung wählen",
+                "body": "Prüfen Sie, welche Form die gewünschte Wirkung erzielt und welches Verfahren sich wiederholen lässt."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Wenn jemand eine Änderung wünscht",
-            "intro": "Fragen Sie, welche Änderung gemeint ist. Dieselbe Änderung kann einen Versuch und eine Einigung darüber erfordern, wer was übernimmt und wer am Ende entscheidet.",
-            "links": [
-              {
-                "label": "Den Wunsch klären",
-                "target_heading": "Einen Änderungswunsch klären und umsetzen"
-              }
-            ],
+            "title": "Wenn sich der Entwurf ändern soll",
+            "intro": "Ob Ihr Gegenüber eine Änderung wünscht oder Sie sie vorschlagen, klären Sie, woran Sie den Erfolg erkennen. Müssen Sie die Änderung erproben und betrifft sie den Zweck oder die Arbeitsteilung, brauchen Sie auch eine Einigung.",
             "items": []
           },
           {
             "kind": "branches",
             "items": [
               {
-                "title": "Was sich im Versuch prüfen lässt",
-                "body": "Sagen Sie, wie weit Sie dem Wunsch im Versuch nachkommen können."
-              },
-              {
-                "title": "Was Sie miteinander vereinbaren",
-                "body": "Prüfen Sie vor einer Zusage Ihre Mittel. Vereinbaren Sie, wer was übernimmt und wer das fertige Stück beurteilt.",
+                "title": "Am Probestück prüfen",
+                "body": "Prüfen Sie am Probestück, ob die Änderung die gewünschte Wirkung hat. Ändert sich der Zweck, prüfen Sie gemeinsam, ob das Stück sich dafür eignet.",
                 "links": [
                   {
-                    "label": "Eine Änderung zusagen",
+                    "label": "Die Änderung am Stück beurteilen",
+                    "target_heading": "Einen Änderungswunsch klären und umsetzen"
+                  }
+                ]
+              },
+              {
+                "title": "Sich über den Auftrag einigen",
+                "body": "Prüfen Sie Ihre Zeit und Mittel. Einigen Sie sich vor einer Zusage über Umfang und Aufgaben und darüber, wer das fertige Stück beurteilt.",
+                "links": [
+                  {
+                    "label": "Den Umfang der Zusage wählen",
                     "target_heading": "Eine Änderung besprechen und bewusst zusagen"
                   }
                 ]
@@ -70,56 +70,74 @@
           },
           {
             "kind": "note",
-            "title": "Wenn eine Idee Anklang findet",
+            "title": "Wann brauchen Sie die Zeit?",
+            "intro": "Beschleunigt ein Werkzeug die Vorbereitung, sehen Sie auf Ihre laufenden Aufträge. Können Sie die gewonnene Zeit dann nutzen, wenn das Stück fertig werden soll?",
             "links": [
               {
-                "label": "Reaktion und Machbarkeit",
-                "target_heading": "Wie viel sich aus einem guten Gespräch ableiten lässt"
+                "label": "Den Auftragsumfang abschätzen",
+                "target_heading": "Welchen Auftragsumfang Sie bewältigen können"
               }
             ],
-            "items": [
-              {
-                "body": "Prüfen Sie, wie weit Sie die gewünschte Ausführung am Arbeitsort tatsächlich erreichen können."
-              }
-            ]
+            "items": []
           }
         ]
       },
       {
         "eyebrow": "Stationen des Solarjahres",
-        "title": "Drei Neumonde, drei Fragen für die Arbeit",
-        "intro": "Die ausgewählten Zyklen rücken das Gespräch, die Ausführung und den nächsten Arbeitsschritt in den Blick. Die Daten folgen dem rückgerechneten gregorianischen Kalender. Alle Uhrzeiten sind in UTC angegeben.",
+        "title": "Was die nächste Entscheidung braucht",
+        "intro": "Gespräche und Probestücke helfen Ihnen, den nächsten Schritt zu wählen. In drei Neumondzyklen stehen verschiedene Entscheidungen im Vordergrund.",
         "groups": [
           {
-            "kind": "rows",
-            "title": "Vom Neumond bis unmittelbar vor den nächsten Neumond",
+            "kind": "converge",
             "items": [
               {
-                "body": "Ist das gewünschte Ergebnis unklar, fragen Sie nach. Sind Umfang oder Arbeitsteilung offen, prüfen Sie Ihre Möglichkeiten und klären Sie, wer was übernimmt. Drängt es Sie zu antworten, sagen Sie, was Sie schon wissen. Über eine Zusage entscheiden Sie nach der Prüfung.",
+                "title": "Rückmeldung im Gespräch",
+                "body": "Was schätzt Ihr Gegenüber am Entwurf, und welches Ergebnis erwartet es?"
+              },
+              {
+                "title": "Ergebnis am Probestück",
+                "body": "Was bewirkt die Änderung, und was lässt sich mit den vorhandenen Mitteln umsetzen?"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Woran Ihre Entscheidung hängt",
+            "intro": "Für eine Zusage klären Sie Ziel und Aufgaben. Wählen Sie die Ausführung gemeinsam, prüfen Sie die gewünschte Wirkung am Stück. Für den nächsten Versuch halten Sie das entscheidende Detail fest.",
+            "items": []
+          },
+          {
+            "kind": "rows",
+            "title": "Drei Neumondzyklen",
+            "intro": "Vom Neumond bis unmittelbar vor den nächsten. Die Daten folgen dem rückgerechneten gregorianischen Kalender.",
+            "shows_clock_time": true,
+            "items": [
+              {
                 "label": "14. Juli 1502 um 10:37 Uhr\nbis 12. August 1502 um 23:28 Uhr",
+                "body": "Ist das Ergebnis unklar, gleichen Sie Ihre Vorstellungen ab. Sind Umfang oder Aufgaben offen, prüfen Sie Ihre Möglichkeiten und klären die Aufteilung. Auch wenn Sie sich über das Ergebnis einig sind, kann eine hastige Antwort das Gespräch belasten. Sagen Sie, was feststeht. Klären Sie offene Punkte, bevor Sie entscheiden, ob Sie zusagen.",
                 "links": [
                   {
-                    "label": "Antwort und Zusage",
+                    "label": "Antwort und Zusage trennen",
                     "target_heading": "Juli 1502 – Was Sie gleich beantworten und später zusagen können"
                   }
                 ]
               },
               {
-                "body": "Wenn Sie die Ausführung gemeinsam wählen können, achten Sie darauf, was Ihr Gegenüber am Entwurf aufgreift. Prüfen Sie, mit welchen Mitteln sich die gewünschte Wirkung wiederholen lässt.",
                 "label": "11. Oktober 1502 um 08:25 Uhr\nbis 10. November 1502 um 02:51 Uhr",
+                "body": "Können Sie die Ausführung gemeinsam wählen, greifen Sie auf, worauf Ihr Gegenüber reagiert. Prüfen Sie, welche Werkzeuge oder Schritte die Wirkung bewahren. Nehmen Sie diese Wirkung als Maßstab für das fertige Stück.",
                 "links": [
                   {
-                    "label": "Wirkung und Ausführung",
+                    "label": "Die Wirkung als Maßstab für das fertige Stück",
                     "target_heading": "Oktober 1502 – Den Reiz des Entwurfs in der Ausführung bewahren"
                   }
                 ]
               },
               {
-                "body": "Lässt der Entwurf mehrere prüfbare Lesarten zu, präzisieren Sie ein Maß oder einen Arbeitsschritt, den jemand für die Ausführung braucht.",
                 "label": "7. Februar 1503 um 01:40 Uhr\nbis 8. März 1503 um 12:58 Uhr",
+                "body": "Lässt sich der Entwurf verschieden lesen und der Unterschied prüfen, präzisieren Sie ein Detail. Geben Sie an, von wo aus gemessen wird oder welcher Arbeitsschritt zuerst kommt.",
                 "links": [
                   {
-                    "label": "Den nächsten Arbeitsschritt vorbereiten",
+                    "label": "Den Entwurf für den nächsten Versuch präzisieren",
                     "target_heading": "Februar 1503 – Einen Entwurf für den nächsten Arbeitsschritt präzisieren"
                   }
                 ]

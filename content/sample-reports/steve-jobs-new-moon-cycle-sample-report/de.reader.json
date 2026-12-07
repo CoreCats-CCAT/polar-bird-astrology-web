@@ -10,15 +10,15 @@
     "pages": [
       {
         "eyebrow": "Die Richtung dieses Zyklus",
-        "title": "Was Sie zeigen und wie Sie es vorbereiten",
-        "intro": "Sie können aus mehreren Möglichkeiten den Kurs wählen, den Sie persönlich vertreten wollen. Prüfen Sie, was die tägliche Arbeit und die Zusammenarbeit dafür leisten können.",
+        "title": "Was können Sie von Ihrer Idee schon zeigen?",
+        "intro": "Wählen Sie die Richtung, die Sie selbst vertreten wollen. Entscheiden Sie anhand Ihrer Versuche, was Sie zeigen können, und prüfen Sie, welche Arbeit sich im Alltag weiterführen lässt.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Einen Maßstab für die Kurswahl finden",
+            "title": "Mit einer konkreten Anwendung beginnen",
             "items": [
               {
-                "body": "Entscheiden Sie, was Sie in der nächsten Etappe prüfen und weiterbearbeiten können. Halten Sie weitere Möglichkeiten für später fest."
+                "body": "Was möchte jemand in dieser Situation tun? Wählen Sie einen Schritt, den Sie mit der verfügbaren Zeit und Unterstützung selbst ausprobieren können. Achten Sie darauf, welches Ergebnis sichtbar wird."
               }
             ],
             "links": [
@@ -34,15 +34,12 @@
           },
           {
             "kind": "branches",
+            "title": "Was Ihr Gegenüber selbst prüfen kann",
             "items": [
               {
-                "title": "Einen Unterschied zeigen",
-                "body": "Wählen Sie einen geänderten Schritt. Kann jemand ihn selbst ausprobieren, sehen Sie, wie weit die Person kommt.",
+                "title": "Ein Schritt mit sichtbarem Ergebnis",
+                "body": "Wenn sich eine Vorführung anbietet, zeigen Sie den Einstieg, die erprobte Handlung und das Ergebnis, das Ihr Gegenüber dabei beobachten kann.",
                 "links": [
-                  {
-                    "label": "Eine Änderung sichtbar machen",
-                    "target_heading": "Eine Änderung an einem Schritt sichtbar machen"
-                  },
                   {
                     "label": "Die Vorführung vorbereiten",
                     "target_heading": "In der Vorbereitung erproben, was Sie zeigen wollen"
@@ -50,8 +47,26 @@
                 ]
               },
               {
-                "title": "Gemeinsame Arbeit vorbereiten",
-                "body": "Klären Sie, wer über die Änderung mitentscheidet und wer sie im Alltag weiterführen kann.",
+                "title": "Eine Anwendung, die Sie noch erproben wollen",
+                "body": "Beschreiben Sie, wobei die Idee später helfen könnte. Fragen Sie sich, was Sie im Versuch beobachten müssten, um diese Anwendung zeigen zu können."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Was eine Änderung im Alltag braucht",
+            "items": [
+              {
+                "body": "Kann jemand einen geänderten Schritt ausprobieren, achten Sie darauf, wie weit die Person allein kommt. Hat sie beide Abläufe angewandt, fragen Sie, bei welchem Schritt sie einen Unterschied bemerkt hat.",
+                "links": [
+                  {
+                    "label": "Eine Änderung sichtbar machen",
+                    "target_heading": "Eine Änderung an einem Schritt sichtbar machen"
+                  }
+                ]
+              },
+              {
+                "body": "Klären Sie, wer über die Änderung mitentscheidet. Fragen Sie die Person, die den Ablauf weiterführen würde, was sie übernehmen kann und was sie dafür braucht. Bleibt das offen, grenzen Sie die Änderung ein oder stellen Sie die Entscheidung zurück.",
                 "links": [
                   {
                     "label": "Das Jahresthema einordnen",
@@ -64,22 +79,13 @@
                 ]
               }
             ]
-          },
-          {
-            "kind": "note",
-            "title": "Wann sich ein Vergleich lohnt",
-            "items": [
-              {
-                "body": "Fragen Sie nach einem Unterschied, wenn die Person den neuen Ablauf erprobt und den alten schon einmal angewandt oder beide im selben Versuch verglichen hat."
-              }
-            ]
           }
         ]
       },
       {
         "eyebrow": "Vom 20. Dezember bis zum 19. Januar",
-        "title": "Wann Sie vorbereiten, erproben und abwägen",
-        "intro": "Die Mondphasen teilen den Zyklus in vier Abschnitte. Die Aspekte der laufenden Himmelskörper zum Geburtshoroskop zeigen, was Sie jeweils prüfen können. Alle Zeiten in UTC.",
+        "title": "Vom ersten Versuch zur Entscheidung",
+        "intro": "In vier Abschnitten klären Sie, was Sie zeigen und später weiterführen können. Die Aspekte der laufenden Himmelskörper zu Ihrem Geburtshoroskop geben Hinweise für die jeweilige Prüfung. Alle Zeiten in UTC.",
         "groups": [
           {
             "kind": "phases",
@@ -89,8 +95,8 @@
               {
                 "phase": "new_moon",
                 "label": "Neumond\n20. Dezember 2006 um 14:00 Uhr",
-                "title": "Die Vorbereitung klären",
-                "body": "Merkur an Ihrem IC (22. Dezember) lenkt den Blick auf die Voraussetzungen für Ihre Erklärung. Halten Sie fest, was bereits geklärt ist.",
+                "title": "Die Grundlage für Ihre Erklärung legen",
+                "body": "Merkur erreicht am 22. Dezember das IC Ihres Geburtshoroskops. Halten Sie fest, was Sie schon erklären können und was Sie in der Vorbereitung noch prüfen müssen.",
                 "links": [
                   {
                     "label": "Die Voraussetzungen klären",
@@ -102,7 +108,7 @@
                 "phase": "first_quarter",
                 "label": "Erstes Viertel\n27. Dezember 2006 um 14:47 Uhr",
                 "title": "Ablauf und Erklärung erproben",
-                "body": "Merkurs Sextil zu Ihrer Sonne am 31. Dezember hilft, den Ablauf zu erklären. Kann ihn jemand selbst erproben, achten Sie darauf, wie weit die Person kommt.",
+                "body": "Das Sextil von Merkur zu Ihrer Geburtssonne am 31. Dezember hilft, Handlung und Ergebnis zu beschreiben. Wenn jemand beim Ausprobieren stockt, fragen Sie, welchen nächsten Schritt die Person erwartet hat.",
                 "links": [
                   {
                     "label": "Ablauf und Erklärung prüfen",
@@ -113,8 +119,8 @@
               {
                 "phase": "full_moon",
                 "label": "Vollmond\n3. Januar 2007 um 13:57 Uhr",
-                "title": "Ausblick und Vorführbares abgleichen",
-                "body": "Mars an Ihrem IC (4. Januar) lenkt den Blick auf die Vorbereitung. Merkurs Opposition zu Jupiter (9. Januar) regt an, den Ausblick mit dem abzugleichen, was Sie zeigen können.",
+                "title": "Den Umfang einer Vorführung bestimmen",
+                "body": "Mars an Ihrem Geburts-IC am 4. Januar lenkt den Blick auf Arbeitsort und Ablauf. Am 9. Januar steht Merkur Ihrem Geburtsjupiter gegenüber. Gleichen Sie ab, welche Möglichkeiten Sie beschreiben und was Sie dabei konkret zeigen können.",
                 "links": [
                   {
                     "label": "Den Ausblick abgleichen",
@@ -125,8 +131,8 @@
               {
                 "phase": "last_quarter",
                 "label": "Letztes Viertel\n11. Januar 2007 um 12:44 Uhr",
-                "title": "Ablauf und Nutzen getrennt prüfen",
-                "body": "Das Trigon von Mars zu Ihrem Geburtsmars (15. Januar) lenkt den Blick darauf, ob sich der Ablauf wiederholen lässt. Das Quadrat der Sonne zu Neptun (18. Januar) wirft die Frage nach dem erhofften Nutzen auf.",
+                "title": "Lässt es sich wiederholen? Hilft es?",
+                "body": "Am 15. Januar steht Mars im Trigon zu Ihrem Geburtsmars. Wenn möglich, wiederholen Sie den Ablauf selbst und prüfen Sie, welche Bedingungen das erfordert.\nAm 18. Januar steht die Sonne im Quadrat zu Ihrem Geburtsneptun. Falls sich die Funktion wie vorgesehen erproben lässt, beobachten Sie, ob sie den erhofften Nutzen bringt.",
                 "links": [
                   {
                     "label": "Den Zyklus auswerten",
@@ -140,8 +146,14 @@
             "kind": "phase_end",
             "title": "Nächster Neumond",
             "intro": "19. Januar 2007 um 04:00 Uhr. Hier endet der betrachtete Zyklus.",
+            "items": []
+          },
+          {
+            "kind": "note",
+            "title": "Eine Frage für den nächsten Versuch",
             "items": [
               {
+                "body": "Halten Sie fest, welche Schritte sich unter welchen Bedingungen wiederholen lassen. Steht der Versuch mit der vorgesehenen Anwendung aus, bleibt der Nutzen offen. Wählen Sie für den nächsten Versuch eine Handlung mit derselben Funktion und ein Ergebnis, das Ihre Entscheidung beeinflussen würde.",
                 "links": [
                   {
                     "label": "Eine Frage für den nächsten Versuch wählen",

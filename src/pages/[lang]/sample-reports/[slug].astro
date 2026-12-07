@@ -6,6 +6,7 @@ import ReportChartAtlas from "../../../components/ReportChartAtlas.astro";
 import { getReaderPresentation } from "../../../lib/reportPresentation";
 import "../../../styles/report-reader.css";
 import { chartLegendGroups, sampleSubjects, uiCopy } from "../../../data/site";
+import { consultationCopy } from "../../../lib/consultationCopy";
 import {
   getLatestSampleReportBySubjectAndReportType,
   getSampleReport,
@@ -71,6 +72,27 @@ const hasAtlas = Boolean(reader?.charts?.length);
 const coverPeriod = reader?.cover?.period ?? sampleReport.period;
 const periodZone = reader?.cover?.period && reader.zoneLabel && !coverPeriod?.includes(reader.zoneLabel)
   ? reader.zoneLabel : undefined;
+const coverSubject = reader?.cover?.subject ?? activeSubject.label;
+const readerPerspective = {
+  ja: {
+    addressee: (name: string) => `この鑑定で「あなた」と呼びかける相手は、${name}です。`,
+    person: "本人の当時の仕事や人生の出来事に照らして、読みを深めたいときはシナモンに相談できます。",
+    core: "この鑑定を読んで、ご自身とコアブロックチェーンとの関わりについてシナモンに相談できます。",
+    consult: "シナモンに相談する"
+  },
+  en: {
+    addressee: (name: string) => `In this report, “you” refers to ${name}.`,
+    person: "Ask Cinnamon to explore the reading in light of the person’s work and life events at the time.",
+    core: "Ask Cinnamon how the themes in this report relate to your own involvement with Core Blockchain.",
+    consult: "Ask Cinnamon"
+  },
+  de: {
+    addressee: (name: string) => `Mit „Sie“ ist in diesem Bericht ${name} gemeint.`,
+    person: "Fragen Sie Cinnamon, wenn Sie die Deutung im Licht seiner damaligen Arbeit und wichtiger Ereignisse in seinem Leben vertiefen möchten.",
+    core: "Fragen Sie Cinnamon, was die Themen dieses Berichts mit Ihrem eigenen Bezug zu Core Blockchain zu tun haben.",
+    consult: "Cinnamon fragen"
+  }
+}[lang];
 ---
 
 <BaseLayout lang={lang} title={sampleReport.title} description={sampleReport.summary} languagePaths={languagePaths}>
@@ -80,8 +102,18 @@ const periodZone = reader?.cover?.period && reader.zoneLabel && !coverPeriod?.in
         <p class="reader-imprint" lang="en">Polar Bird Astrology</p>
         <h1>{reader?.cover?.title ?? sampleReport.eyebrow}</h1>
         {reader?.cover?.subtitle && <p class="reader-subtitle">{reader.cover.subtitle}</p>}
-        <p class="reader-subject">{reader?.cover?.subject ?? activeSubject.label}</p>
+        <p class="reader-subject">{coverSubject}</p>
         {coverPeriod && <p class="reader-period">{coverPeriod}{periodZone && ` (${periodZone})`}</p>}
+        <aside class="reader-perspective">
+          <p class="reader-addressee">{readerPerspective.addressee(coverSubject)}</p>
+          <div class="reader-consultation" data-consultation-entry hidden>
+            <p>{sampleReport.subject === "core" ? readerPerspective.core : readerPerspective.person}</p>
+            <button type="button" data-consultation-open aria-controls="consultation-panel" aria-haspopup="dialog" aria-expanded="false" aria-describedby="reader-consultation-access">
+              {readerPerspective.consult}<span aria-hidden="true"> →</span>
+            </button>
+            <p id="reader-consultation-access" class="reader-consultation-access">{consultationCopy[lang].login_required}</p>
+          </div>
+        </aside>
         <div class="reader-cover-links">
           {reader ? <a href="#report-overview">{reader.overview.title}<span aria-hidden="true"> →</span></a>
             : <a href="#report-body">{readerLabels.read}<span aria-hidden="true"> →</span></a>}
@@ -91,7 +123,7 @@ const periodZone = reader?.cover?.period && reader.zoneLabel && !coverPeriod?.in
       </div>
     </header>
 
-    {reader ? <ReportReaderOverview overview={reader.overview} zoneLabel={reader.zoneLabel} headings={sampleReport.tableOfContents} />
+    {reader ? <ReportReaderOverview lang={lang} overview={reader.overview} zoneLabel={reader.zoneLabel} headings={sampleReport.tableOfContents} />
       : <p class="reader-abstract">{sampleReport.summary}</p>}
 
     {chapters.length > 0 && (

@@ -5,146 +5,134 @@
     "subtitle": "How you give ideas form and put them to the test"
   },
   "overview": {
-    "title": "Your birth chart at a glance",
+    "title": "From what you notice to what you share",
     "pages": [
       {
         "eyebrow": "Making and inquiry",
-        "title": "From noticing a detail to revising your work",
-        "intro": "A detail you notice can open a question. Giving the idea a form lets you see what it does and where it needs further work.",
+        "title": "Let the observation guide how far you revise",
+        "intro": "A detail that catches your eye can change what you are making. As you compare the two, you can see whether a change to the finish will do or whether you need to look again at how you understood the subject.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "Follow what you notice",
-                "body": "With the Moon and Jupiter, something you see or hear can remind you of another subject and give you a new question to pursue.",
-                "links": [
-                  {
-                    "label": "Observation and form",
-                    "target_heading": "Let what you notice inform what you make"
-                  }
-                ]
+                "label": "Moon and Jupiter",
+                "title": "A detail gives you a question",
+                "body": "Something you see or hear reminds you of another subject. A feature you can compare gives you something to investigate."
               },
               {
-                "title": "Shape what you can handle",
-                "body": "The Sun and Venus in Taurus point to what you learn by handling a material and refining its form.",
-                "links": [
-                  {
-                    "label": "Working with what you make",
-                    "target_heading": "Give an idea a form you can handle"
-                  }
-                ]
+                "label": "Sun and Venus",
+                "title": "The idea takes shape as you work",
+                "body": "When you can choose how you work with a material, each adjustment lets you see or feel the difference it makes."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Compare what you noticed with the work in progress",
-            "intro": "If you can set the two alongside each other, the observed feature can guide a change to the work.",
+            "title": "Set what you noticed beside the work in progress",
+            "intro": "The Moon’s sextile to the Sun links your observation with what you make. When an adjustment to the finish can bring out the feature, you can keep the parts of the form that already work.",
+            "links": [
+              {
+                "label": "How observation informs what you make",
+                "target_heading": "Let what you notice inform what you make"
+              }
+            ],
             "items": []
           },
           {
             "kind": "cards",
-            "title": "When the mismatch remains",
-            "links": [
-              {
-                "label": "A pattern in making and inquiry",
-                "target_heading": "Notice when the mismatch remains after an adjustment"
-              }
-            ],
+            "title": "When an adjustment leaves the mismatch in place",
+            "intro": "The Sun–Pluto square describes the pull to keep what you have developed as well as the urge to question what it is based on.",
             "items": [
               {
                 "title": "Making something",
-                "body": "If the feature still fails to come through after you change the finish, ask which parts of the form you want to keep and whether your starting assumption still holds."
+                "body": "The feature still fails to come through after a change to the finish. Which parts of the form would you keep, and what did you assume about the way the subject works?"
               },
               {
                 "title": "Testing an idea",
-                "body": "If a change in how you compare the result with your expectation still leaves a gap, consider what course to keep and which assumption shaped the expectation."
+                "body": "You change how you compare the result with your expectation and the two still differ. Which parts of the inquiry would you keep, and what led you to expect that result?"
               }
-            ]
-          },
-          {
-            "kind": "note",
-            "intro": "Name what you want to keep and what calls for revision. You may need to revisit the finish, the method or the assumption.",
+            ],
             "links": [
+              {
+                "label": "The same tension in making and inquiry",
+                "target_heading": "Notice when the mismatch remains after an adjustment"
+              },
               {
                 "label": "Decide how far to revise",
                 "target_heading": "Decide how far to revise"
               }
-            ],
-            "items": []
+            ]
           }
         ]
       },
       {
-        "eyebrow": "Work you share",
-        "title": "Work others can check and understand",
-        "intro": "Show others how you arrived at a finding, and use the form of the work to help them see what you want to convey.",
+        "eyebrow": "Work and collaboration",
+        "title": "Give others a way to test what you tried",
+        "intro": "When you share your work, others can see how you reached the result and what you wanted them to notice. The steps you show and the form you choose each help them make sense of it.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "Adapt your skills and tools",
-                "body": "Mars points to what you can try when you have room to adapt the tools and skills at hand."
+                "label": "Mars",
+                "title": "Room to adapt the tools and skills at hand",
+                "body": "You can try a way of answering a question you have framed for yourself."
               },
               {
-                "title": "Know the shared standards",
-                "body": "Saturn points to the standards you need to know if other people are to use or assess your work."
+                "label": "Saturn",
+                "title": "A clear sense of the standards others share",
+                "body": "You know what the people doing the work use to judge the method and the result."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Leave a procedure others can follow",
-            "intro": "When you have room to try your own approach and know the shared standards, you can show the steps so others can follow them or check what you found.",
+            "title": "Show what you checked and in what order",
+            "intro": "When both conditions are in place, you can turn a method you have tried into a set of steps someone else can follow and check against the same standards.",
             "links": [
               {
-                "label": "Work other people can check",
+                "label": "Present work others can check",
                 "target_heading": "Present work others can check"
               },
               {
-                "label": "A skill that travels",
+                "label": "Adapt the method to new work",
                 "target_heading": "Carry a skill across different kinds of work"
               }
             ],
             "items": []
           },
           {
-            "kind": "note",
-            "intro": "If several examples are worth showing, choose those that convey your intention. Use the material and arrangement to bring out the details you want others to see.",
+            "kind": "steps",
+            "title": "Give the work a form that conveys your intention",
+            "items": [
+              {
+                "title": "Choose an example that shows what matters",
+                "body": "When several examples could fit, pick one that brings out the feature you want someone to notice."
+              },
+              {
+                "title": "Use the material and arrangement to make it visible",
+                "body": "To show a slight difference in shape, you could choose a material that gives clean edges and put the two forms side by side."
+              }
+            ],
             "links": [
               {
-                "label": "Choose what to show and how",
+                "label": "Choose what to show and how to show it",
                 "target_heading": "Choose what to show and how to show it"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "If you are working together, agree on the question and who decides",
+            "intro": "Name what you want to find out together. Then say what each of you will decide separately and which decisions you will make together.",
+            "links": [
+              {
+                "label": "Agree on what to explore and who decides",
+                "target_heading": "Agree on the question and who will decide what"
               }
             ],
             "items": []
-          },
-          {
-            "kind": "cards",
-            "items": [
-              {
-                "title": "What can someone check for themselves?",
-                "body": "When you share the work, give the other person a step they can follow or a finding they can examine.",
-                "links": [
-                  {
-                    "label": "What to show",
-                    "target_heading": "Show what someone else can check"
-                  }
-                ]
-              },
-              {
-                "title": "What do you need to decide together?",
-                "body": "When you are both involved, agree on the question and where each person’s judgement enters the work.",
-                "links": [
-                  {
-                    "label": "What to decide",
-                    "target_heading": "Agree on the question and who will decide what"
-                  }
-                ]
-              }
-            ]
           }
         ]
       }

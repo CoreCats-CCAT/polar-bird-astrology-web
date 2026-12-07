@@ -10,15 +10,15 @@
     "pages": [
       {
         "eyebrow": "Solarjahr 2006/07",
-        "title": "Vom Entwurf zur öffentlichen Zusage",
-        "intro": "Sie können den Wert einer Idee früh erkennen. Welche Form sie annimmt, hängt auch davon ab, welche Arbeit Sie und andere übernehmen können.",
+        "title": "Was Sie öffentlich zusagen können",
+        "intro": "Sie können den Wert einer Idee erkennen, bevor ihre Form feststeht. Ob sie Gestalt annimmt, hängt dieses Jahr davon ab, wofür Sie Ihre Mittel einsetzen und welche Arbeit andere übernehmen können.",
         "groups": [
           {
             "kind": "steps",
             "items": [
               {
-                "title": "Den Entwurf wählen",
-                "body": "Was soll für die Menschen, die das Ergebnis nutzen, möglich werden? Daran können Sie messen, welchem Entwurf Sie Zeit geben.",
+                "title": "Wählen, wofür Sie Zeit einsetzen",
+                "body": "Wenn mehrere Entwürfe um dieselbe Arbeitszeit konkurrieren, fragen Sie bei jedem, was die Menschen später damit tun können. Das gibt Ihnen einen Maßstab für die Wahl.",
                 "links": [
                   {
                     "label": "Die Jahresfrage",
@@ -27,22 +27,20 @@
                 ]
               },
               {
-                "title": "Die Umsetzung prüfen",
-                "body": "Hören Sie darauf, was andere von der Idee erwarten. Fragen Sie die Beteiligten, was sie bereits anbieten können.",
-                "links": [
-                  {
-                    "label": "Resonanz und Vorbereitung",
-                    "target_heading": "Was auf eine Vorstellung tatsächlich folgen kann"
-                  }
-                ]
+                "title": "Die Umsetzung abstimmen",
+                "body": "Fragen Sie die Beteiligten, welche Arbeit sie unter welchen Bedingungen übernehmen können. Mit einer anderen Arbeitsteilung oder einem neuen Verfahren lässt sich der Kern der Idee womöglich bewahren."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Wie viel Sie zusagen können",
-            "intro": "Sie können den geplanten Umfang zusagen, wenn das Vorhaben den beabsichtigten Nutzen bietet, die Vorbereitungen getroffen sind und die Beteiligten zugesagt haben, die nötigen Aufgaben zu übernehmen.",
+            "title": "Wann der geplante Umfang möglich ist",
+            "intro": "An der frühen Resonanz erkennen Sie, was Menschen von der Idee erwarten. Den geplanten Umfang können Sie zusagen, wenn er den beabsichtigten Nutzen bietet, die nötigen Vorbereitungen getroffen sind und die Beteiligten die Aufgaben verbindlich übernehmen.",
             "links": [
+              {
+                "label": "Resonanz und Vorbereitung",
+                "target_heading": "Was auf eine Vorstellung tatsächlich folgen kann"
+              },
               {
                 "label": "Der Maßstab für eine Zusage",
                 "target_heading": "Wie viel Sie zusagen können"
@@ -52,49 +50,64 @@
           },
           {
             "kind": "branches",
-            "title": "Wenn die Umsetzung im geplanten Umfang noch ungewiss ist",
+            "title": "Wenn der geplante Umfang noch ungewiss ist",
             "items": [
               {
                 "title": "Eine kleinere Fassung zusagen",
-                "body": "Eine kleinere Fassung kommt infrage, wenn sie den wesentlichen Nutzen erhält, alles Nötige vorbereitet ist und die Beteiligten zugesagt haben, die Arbeit zu übernehmen."
+                "body": "Vielleicht genügt eine einzige Anwendung, um den wesentlichen Nutzen zu bieten. Sagen Sie diese Fassung zu, wenn sie vorbereitet ist und die Beteiligten die nötigen Aufgaben zugesagt haben."
               },
               {
                 "title": "Die Zusage zurückstellen",
-                "body": "Wenn sich auch dafür keine tragfähige Fassung abzeichnet, klären Sie zuerst, was noch fehlt und wer die Arbeit übernehmen kann."
+                "body": "Bleibt auch eine tragfähige kleinere Fassung offen, warten Sie mit der öffentlichen Zusage. Klären Sie, was noch vorbereitet werden muss und wer die Arbeit übernehmen kann."
               }
             ]
-          },
-          {
-            "kind": "note",
-            "title": "Bei unterschiedlichen Ansichten",
-            "intro": "Sagen Sie, was Ihnen an der Idee wichtig ist. Fragen Sie, was Ihr Gegenüber möchte und übernehmen kann. Dann können Sie klären, was Sie gemeinsam entscheiden müssen und was jede Seite selbst entscheiden kann.",
-            "links": [
-              {
-                "label": "Bedingungen der Zusammenarbeit",
-                "target_heading": "Wie Sie bei verschiedenen Ansichten zusammenarbeiten können"
-              },
-              {
-                "label": "Beim Gegenüber nachfragen",
-                "target_heading": "Was Ihr Gegenüber selbst sagt"
-              }
-            ],
-            "items": []
           }
         ]
       },
       {
         "eyebrow": "Ausgewählte Neumondzyklen",
-        "title": "Drei Entscheidungen im Jahreslauf",
-        "intro": "Jeder Zeitraum beginnt mit einem Neumond und endet unmittelbar vor dem nächsten. Die Daten sind in UTC angegeben.",
+        "title": "Was Sie miteinander klären",
+        "intro": "Wie weit ein Vorhaben gehen kann, hängt auch davon ab, welche Aufgaben die Beteiligten übernehmen können.",
         "groups": [
           {
+            "kind": "callout",
+            "title": "Ihr Gegenüber direkt fragen",
+            "intro": "Sagen Sie, was Sie an der Idee bewahren wollen und warum. Fragen Sie, was Ihr Gegenüber möchte und welche Arbeit es übernehmen kann.",
+            "links": [
+              {
+                "label": "Beim Gegenüber nachfragen",
+                "target_heading": "Was Ihr Gegenüber selbst sagt"
+              },
+              {
+                "label": "Bedingungen der Zusammenarbeit",
+                "target_heading": "Wie Sie bei verschiedenen Ansichten zusammenarbeiten können"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Gemeinsam entscheiden",
+                "body": "Einigen Sie sich darauf, was Sie erreichen wollen und wer welche Aufgabe übernimmt."
+              },
+              {
+                "title": "Selbst entscheiden",
+                "body": "Klären Sie, welche Entscheidungen über die Ausführung jede Seite selbst treffen kann."
+              }
+            ]
+          },
+          {
             "kind": "rows",
+            "title": "Drei Zeitfenster im Solarjahr",
+            "intro": "Je nach Vorhaben brauchen Sie andere Absprachen. Die Zeitfenster reichen von einem Neumond bis unmittelbar vor den nächsten (UTC).",
             "shows_clock_time": false,
             "items": [
               {
-                "title": "Einen Vorschlag nach außen tragen",
-                "body": "Wer kann entscheiden, ob Sie den Vorschlag weiterverfolgen? Wer kann die Arbeit übernehmen und was muss dafür vorbereitet sein?",
                 "label": "28. Februar –\n29. März 2006",
+                "title": "Den Vorschlag vorlegen",
+                "body": "Zeigen Sie den beabsichtigten Nutzen und den Plan für die Umsetzung. Klären Sie, wer über den Vorschlag entscheidet und wer welche Arbeit zuerst übernehmen kann.",
                 "links": [
                   {
                     "label": "Der Vorschlag im Bericht",
@@ -103,9 +116,9 @@
                 ]
               },
               {
-                "title": "Einen Entwurf gemeinsam erproben",
-                "body": "Welcher Versuch zeigt, was der Entwurf leistet? Klären Sie, wer welche Arbeit übernehmen kann und in welcher Reihenfolge Sie vorgehen.",
                 "label": "27. Mai –\n25. Juni 2006",
+                "title": "Einen gemeinsamen Versuch auswählen",
+                "body": "Wählen Sie einen Versuch, der den Nutzen eines Entwurfs zeigt. Klären Sie, wer in der verfügbaren Zeit welche Aufgabe übernehmen kann und in welcher Reihenfolge.",
                 "links": [
                   {
                     "label": "Die Erprobung im Bericht",
@@ -114,9 +127,9 @@
                 ]
               },
               {
-                "title": "Eine Ausweitung abwägen",
-                "body": "Was wollen Sie mit zusätzlichen Mitteln ermöglichen? Welche Verantwortung können die Beteiligten für ein größeres Angebot übernehmen?",
                 "label": "20. Dezember 2006 –\n19. Januar 2007",
+                "title": "Den Umfang einer Ausweitung bestimmen",
+                "body": "Benennen Sie, was mehr Zeit, Geld oder Mitarbeit ermöglichen soll. Klären Sie, wer für welche zusätzliche Aufgabe einstehen kann. Daran messen Sie den Umfang.",
                 "links": [
                   {
                     "label": "Die Ausweitung im Bericht",

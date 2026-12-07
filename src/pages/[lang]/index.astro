@@ -25,16 +25,16 @@ const overview = reader?.overview.pages[0];
 const start = report?.readingPeriod?.start.slice(0, 10) ?? report?.periodStart;
 const focus = start === "2026-12-09" ? {
   ja: {
-    title: "コアブロックチェーンで何ができる？",
-    intro: "「使ってみたい」「何か手伝いたい」と思った人に、コミュニティはどう応えられるでしょうか。12月の射手座の新月から、使い方を伝え、協力のきっかけをつくる人たちのやり取りを読みます。"
+    title: "使い方の実例が、協力のきっかけになるとき",
+    intro: "12月の射手座の新月を起点に、コアブロックチェーン（Core Blockchain）の構想が、どんな使い方や協力につながりやすいかを読みます。質問や試した結果を通じて、次に取り組める作業が見えてくる流れを、月の満ち欠けに沿ってたどります。"
   },
   en: {
-    title: "What can you do with Core Blockchain?",
-    intro: "How can the community respond when someone says, ‘I’d like to try it’ or ‘I’d like to help’? In this reading of December’s new moon in Sagittarius, we look at how community members show newcomers how to use Core Blockchain and help them get involved."
+    title: "When practical examples spark collaboration",
+    intro: "Starting with December’s new moon in Sagittarius, this reading explores how Core Blockchain’s ideas could lead to concrete uses and opportunities to work together. It follows the phases of the Moon as questions and trial results help clarify what work can come next."
   },
   de: {
-    title: "Was kann man mit Core Blockchain machen?",
-    intro: "Wie kann die Community reagieren, wenn jemand Core Blockchain ausprobieren oder selbst mithelfen möchte? Im Dezember steht der Neumond im Zeichen des Schützen. Wir schauen, wie Mitglieder der Community anderen zeigen, wie Core Blockchain funktioniert, und wie aus diesen Gesprächen eine Zusammenarbeit entstehen kann."
+    title: "Wenn Anwendungsbeispiele zur Zusammenarbeit führen",
+    intro: "Der Dezemberneumond im Schützen rückt die Frage in den Vordergrund, welche Anwendungen und Formen der Zusammenarbeit sich aus den Ideen von Core Blockchain ergeben können. Der Report verfolgt entlang der Mondphasen, wie Fragen und erste Versuche klären, woran als Nächstes gearbeitet werden kann."
   }
 }[lang] : overview;
 const reportLink = report && localizedPath(lang, `sample-reports/${report.slug}`);

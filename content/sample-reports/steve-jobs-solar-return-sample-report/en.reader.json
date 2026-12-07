@@ -10,18 +10,33 @@
     "pages": [
       {
         "eyebrow": "The year’s central decision",
-        "title": "From an idea to a public commitment",
-        "intro": "Ask what people would gain from each idea. When the work depends on others, find out what they can take on before deciding where to put your time and resources.",
+        "title": "What can you promise to deliver?",
+        "intro": "This year you may see what makes an idea worth pursuing before you know how to make it real. Where you put your time and resources, and what others can take on, will shape what you can offer.",
         "groups": [
           {
-            "kind": "callout",
-            "title": "How much can you promise?",
-            "intro": "Early interest can tell you what people hope to gain. You can commit to the proposed scale if it offers the intended benefit, preparations are in place and the people needed have agreed to do the work.",
-            "links": [
+            "kind": "steps",
+            "items": [
               {
-                "label": "Choosing what to invest in",
-                "target_heading": "Which ideas deserve your time and resources?"
+                "title": "Say what people would gain",
+                "body": "When several ideas need the same people or time, put the benefit of each into words. Use those answers to choose where to put your effort.",
+                "links": [
+                  {
+                    "label": "Choosing what to invest in",
+                    "target_heading": "Which ideas deserve your time and resources?"
+                  }
+                ]
               },
+              {
+                "title": "Find a workable form",
+                "body": "Ask what work your collaborators can take on and under what conditions. Changing the way you work or divide the tasks may let you keep the part that matters most."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "When the full plan is ready",
+            "intro": "An early response can show you which part people are waiting for. Promise the scope you planned when it delivers the intended benefit, preparations are in place and the people needed have agreed to do the work.",
+            "links": [
               {
                 "label": "Reading a public response",
                 "target_heading": "What a public response tells you"
@@ -35,22 +50,29 @@
           },
           {
             "kind": "branches",
-            "title": "When delivery at the proposed scale is uncertain",
+            "title": "If the original scope is still uncertain",
             "items": [
               {
-                "title": "Promise a smaller version",
-                "body": "A smaller version can work if it keeps the essential benefit, preparations are in place and the people needed have agreed to do the work."
+                "title": "Commit to a smaller version",
+                "body": "A smaller version can keep the essential benefit, for instance by offering the main use on its own. Promise that much if it is ready and the people doing the work have agreed."
               },
               {
                 "title": "Hold off on a promise",
-                "body": "If no smaller version meets those conditions yet, find out what needs to be ready and who can take responsibility."
+                "body": "If a workable smaller version is still unclear, wait before making a public commitment. Find out what needs to be ready and who could take on the work."
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "eyebrow": "Selected new moon cycles",
+        "title": "What to settle before you act",
+        "intro": "How far you can go with an idea depends on what each person is prepared to take on.",
+        "groups": [
           {
-            "kind": "note",
-            "title": "When collaborators disagree",
-            "intro": "Say what you want to preserve and why. Ask what the other person wants and can take on, then see where you need agreement and what each of you can decide.",
+            "kind": "callout",
+            "title": "Ask your collaborator directly",
+            "intro": "Say what you want to preserve and why. Ask what they want and what work they can take on.",
             "links": [
               {
                 "label": "Asking what the other person wants",
@@ -62,53 +84,52 @@
               }
             ],
             "items": []
-          }
-        ]
-      },
-      {
-        "eyebrow": "Selected new moon cycles",
-        "title": "Three decisions during the year",
-        "intro": "Each window starts at a new moon and ends just before the next one. Dates are in UTC.",
-        "groups": [
+          },
           {
-            "kind": "cards",
+            "kind": "branches",
             "items": [
               {
-                "title": "Is the proposal ready to put forward?",
-                "body": "Choose what merits your time. Find out who can decide whether the proposal goes ahead and what the people carrying it out can undertake.",
+                "title": "Decide together",
+                "body": "Agree on what to deliver and who will take responsibility for each part."
+              },
+              {
+                "title": "Decide independently",
+                "body": "Identify the choices about how to do the work that each of you can make on your own."
+              }
+            ]
+          },
+          {
+            "kind": "rows",
+            "title": "Three points in the year",
+            "intro": "What you need to settle depends on the situation. Each window runs from one new moon until just before the next (UTC).",
+            "shows_clock_time": false,
+            "items": [
+              {
                 "label": "28 February–29 March 2006",
+                "title": "Put a proposal forward",
+                "body": "Present the intended benefit and the groundwork it needs. Find out who can approve it and which jobs the people carrying it out can take on first.",
                 "links": [
                   {
                     "label": "Putting a proposal forward",
                     "target_heading": "28 February and the decision to put a proposal forward"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "kind": "cards",
-            "items": [
+              },
               {
-                "title": "What can you test together?",
-              "body": "Choose a trial that can show what people would get from the idea. Consider ways to test it with the time and help available, then see who can do each part and in what order.",
                 "label": "27 May–25 June 2006",
+                "title": "Choose a test you can run together",
+                "body": "Pick a trial that shows a difference people would notice. Agree on who does what and in what order with the time you have.",
                 "links": [
                   {
                     "label": "Choosing a joint trial",
                     "target_heading": "27 May and what you can try together"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "kind": "cards",
-            "items": [
+              },
               {
-                "title": "How far can you expand?",
-                "body": "What additional benefit would the time and effort bring? Find out who could take on the added work before committing to a larger scale.",
-                "label": "20 December 2006–19 January 2007",
+                "label": "20 December 2006–\n19 January 2007",
+                "title": "Decide how far to expand",
+                "body": "Specify what added time or money would make possible. Find out who can take on the extra work and on what terms before you settle the scale.",
                 "links": [
                   {
                     "label": "Judging the scale of an expansion",

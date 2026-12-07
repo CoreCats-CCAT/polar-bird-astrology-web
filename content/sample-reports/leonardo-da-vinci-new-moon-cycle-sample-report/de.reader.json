@@ -9,29 +9,28 @@
     "title": "Ihr Neumondzyklus im Überblick",
     "pages": [
       {
-        "eyebrow": "Was Sie beobachten",
-        "title": "Von der Beobachtung zum Versuch",
-        "intro": "Was ist Ihnen aufgefallen und welche Idee lässt sich mit den verfügbaren Mitteln ausprobieren?",
+        "eyebrow": "Das Thema des Zyklus",
+        "title": "Von einem gemessenen Abstand zum ersten Versuch",
+        "intro": "Eine Skizze kann zeigen, wie Sie auf eine Idee gekommen sind. Ergeben sich daraus mehrere Möglichkeiten, hilft der Vergleich, einen Schritt zu wählen, den Sie mit der verfügbaren Zeit, den nötigen Mitteln und bei Bedarf mit Hilfe erproben können.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Ihr Blick auf ein Detail",
+            "title": "Zeigen Sie, wo Sie gemessen haben",
             "links": [
               {
-                "label": "Die Beobachtung festhalten",
+                "label": "Festhalten, was Ihnen auffiel",
                 "target_heading": "Festhalten, was Ihnen aufgefallen ist"
               }
             ],
             "items": [
               {
-                "body": "Halten Sie in einer Notiz oder Skizze fest, was Sie gesehen oder gehört haben und was daran Ihr Interesse geweckt hat."
+                "body": "Fällt Ihnen etwa der Abstand zwischen zwei Teilen auf, markieren Sie in einer Skizze die beiden Messpunkte. Notieren Sie, was Sie an diesem Abstand interessiert. So können auch andere sehen, wie Sie auf Ihre Idee gekommen sind."
               }
             ]
           },
           {
             "kind": "steps",
-            "title": "Einen Versuch auswählen",
-            "intro": "Diese Fragen helfen Ihnen, mehrere Ideen zu vergleichen.",
+            "title": "Vom Vergleich zur Wahl eines Versuchs",
             "links": [
               {
                 "label": "Vorschläge vergleichen",
@@ -44,46 +43,56 @@
             ],
             "items": [
               {
-                "title": "Woraus ist die Idee entstanden?",
-                "body": "Benennen Sie die Beobachtung, an der Ihr Gedanke ansetzt. So können Sie später erklären, wie Sie darauf gekommen sind."
+                "title": "Die Messpunkte mit einer anderen Skizze vergleichen",
+                "body": "Weicht dort das Maß ab, achten Sie darauf, ob die Teile anders liegen oder die Messung an einem anderen Punkt beginnt. Dann können Sie gezielt nachmessen.",
+                "links": [
+                  {
+                    "label": "Beobachtungen vergleichen",
+                    "target_heading": "Beobachtungen vergleichen und gezielter hinsehen"
+                  }
+                ]
               },
               {
-                "title": "Was wäre bei jedem Vorschlag zu prüfen?",
-                "body": "Vergleichen Sie, was für ein genaues Ergebnis zu prüfen wäre und welche Rolle Sie bei der beruflichen Aufgabe jeweils übernehmen könnten."
+                "title": "Genauigkeit und eigene Rolle abwägen",
+                "body": "Sie könnten dieselbe Messung wiederholen oder an einer anderen Stelle ein weiteres Maß nehmen. Prüfen Sie für beide Wege, wie Sie ein verlässliches Ergebnis erzielen können und welche Aufgabe Sie dabei übernehmen würden."
               },
               {
-                "title": "Was lässt sich erproben?",
-              "body": "Schätzen Sie ab, wie viel Zeit Sie haben und welchen Teil der Arbeit Sie übernehmen können. Wählen Sie den Vorschlag, für den die nötigen Mittel und gegebenenfalls Hilfe tatsächlich bereitstehen."
+                "title": "Mit einem machbaren Schritt beginnen",
+                "body": "Schätzen Sie ab, wie viel Zeit Sie haben und welchen Teil der Arbeit Sie übernehmen können. Prüfen Sie bei gemeinsam genutztem Werkzeug und Material, was Ihnen tatsächlich zur Verfügung steht. Brauchen Sie Hilfe, fragen Sie, wer welche Arbeit übernehmen kann."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Was Ihnen zur Verfügung steht",
+            "title": "Was Sie tun können, während Sie auf eine Antwort warten",
             "links": [
               {
-                "label": "Versuche mit offenen Voraussetzungen",
+                "label": "Ideen mit offenen Voraussetzungen festhalten",
                 "target_heading": "Welche Idee Sie erproben können und welche noch etwas braucht"
               }
             ],
             "items": [
               {
-              "body": "Prüfen Sie, welche Werkzeuge und Materialien Sie mitbenutzen können. Wenn Sie um Hilfe bitten, halten Sie fest, was Sie selbst prüfen können und was auf eine Antwort wartet. Klären Sie nach einer Zusage, ob die Hilfe beim Versuch verfügbar ist."
+                "body": "Einen Schritt, für den alles bereitsteht, können Sie bereits selbst prüfen. Halten Sie fest, worum Sie jemanden gebeten haben, welche Hilfe Ihnen zugesagt wurde und was Sie damit tatsächlich erproben konnten. Notieren Sie bei einem offenen Vorschlag, was noch fehlt."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Wenn sich die Mittel ändern",
+            "title": "Wenn eine Methode die Aufgabenverteilung ändert",
             "links": [
               {
-                "label": "Was Sie gemeinsam entscheiden",
+                "label": "Klären, was Sie gemeinsam entscheiden",
                 "target_heading": "Wenn andere Mittel eine neue Absprache verlangen"
+              },
+              {
+                "label": "Aufgaben und Entscheidungen verteilen",
+                "target_heading": "Wer die Arbeit übernimmt und wer über den Weg entscheidet"
               }
             ],
             "items": [
               {
-                "body": "Eröffnet ein anderes Werkzeug oder Material einen neuen Arbeitsweg, klären Sie, was Sie selbst entscheiden können und was Sie mit Ihrem Gegenüber vereinbaren müssen."
+                "body": "Schlägt Ihnen jemand eine andere Messmethode vor, sprechen Sie darüber, wer misst und wer die Methode auswählt. Ändert sich durch den Vorschlag, wie Ihr Gegenüber arbeitet oder welches Werkzeug es bereitstellt, verständigen Sie sich darüber."
               }
             ]
           }
@@ -91,53 +100,53 @@
       },
       {
         "eyebrow": "Die Mondphasen",
-        "title": "Welche Frage in welcher Phase weiterhilft",
-        "intro": "Jeder Abschnitt reicht bis zur nächsten Mondphase. Die Daten folgen dem proleptischen gregorianischen Kalender. Uhrzeiten sind in UTC angegeben, bei Minutenangaben ohne Sekunden und Sekundenbruchteile.",
+        "title": "Was Sie bis zum nächsten Neumond herausfinden können",
+        "intro": "Wählen Sie eine Beobachtung aus, zeigen Sie, was Sie geprüft haben, und entscheiden Sie anhand des Versuchs, was als Nächstes zu klären ist. Jeder Abschnitt reicht bis zur nächsten Mondphase. Die Daten folgen dem rückwirkend angewandten gregorianischen Kalender. Alle Uhrzeiten sind in UTC, ohne Sekunden und Sekundenbruchteile.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Die vier Abschnitte",
+            "title": "Was Sie in den vier Mondphasen prüfen können",
             "items": [
               {
-              "body": "Halten Sie eine Beobachtung fest, die Ihnen einen nächsten Schritt zeigt. Bei einer Idee für einen Versuch prüfen Sie, womit Sie selbst beginnen können und wo Sie auf eine Antwort warten.",
-              "label": "Neumond\n12. August 1502 um 23:28 Uhr",
+                "body": "Notieren Sie, wo Sie gemessen haben und was Sie daran interessiert hat. Prüfen Sie, welche Zeit und welches Werkzeug Ihnen zur Verfügung stehen und für welchen Schritt Sie noch eine Zusage brauchen.",
+                "label": "Neumond\n12. August 1502 um 23:28 Uhr",
                 "phase": "new_moon",
                 "links": [
                   {
                     "label": "Einen ersten Versuch wählen",
-                  "target_heading": "Neumond bis zum ersten Viertel – Einen Versuch auswählen"
+                    "target_heading": "Neumond bis zum ersten Viertel – Einen Versuch auswählen"
                   }
                 ]
               },
               {
-              "body": "Am 28. August um 00:14 Uhr steht Merkur in exakter Konjunktion mit Ihrem Geburtsneptun. Um 05:22 Uhr folgt der Vollmond. Wenn Sie rund um den Vollmond eine Idee erklären, zeigen Sie, was Sie geprüft haben und was sich gemeinsam erkunden lässt.",
-              "label": "Erstes Viertel\n21. August 1502 um 03:59 Uhr",
+                "body": "Am 28. August um 00:14 Uhr steht Merkur exakt auf Neptun in Ihrem Geburtshoroskop. Um 05:22 Uhr folgt der Vollmond. Wenn Sie um diese Zeit eine Idee vorstellen, zeigen Sie zuerst, wo Sie gemessen haben. Daraus können Sie ableiten, was Sie gemeinsam prüfen könnten.",
+                "label": "Erstes Viertel\n21. August 1502 um 03:59 Uhr",
                 "phase": "first_quarter",
                 "links": [
                   {
-                    "label": "Zeigen, was die Idee stützt",
-                  "target_heading": "Erstes Viertel bis Vollmond – Zeigen, was Ihre Idee stützt"
+                    "label": "Zeigen, was Sie gemessen haben",
+                    "target_heading": "Erstes Viertel bis Vollmond – Zeigen, was Ihre Idee stützt"
                   }
                 ]
               },
               {
-              "body": "Haben Sie jemanden zum Austausch oder eine Unterlage zur Hand, suchen Sie nach einer anderen Erklärung für dieselbe Beobachtung. Mars steht am 29. August um 17:22 Uhr exakt am Geburts-MC. Überdenken Sie in der ersten Hälfte dieses Abschnitts die Rollen und die Reihenfolge der ersten Aufgaben.",
-              "label": "Vollmond\n28. August 1502 um 05:22 Uhr",
+                "body": "Mit einer Skizze können Sie dieselbe Beobachtung anders erklären. Mars steht am 29. August um 17:22 Uhr exakt am MC Ihres Geburtshoroskops. Klären Sie in der ersten Hälfte der Zeit zwischen Vollmond und letztem Viertel, wessen Entscheidung oder Hilfe Sie brauchen und welche Aufgabe Sie zuerst übernehmen können.",
+                "label": "Vollmond\n28. August 1502 um 05:22 Uhr",
                 "phase": "full_moon",
                 "links": [
                   {
-                    "label": "Erklären und entscheiden",
-                  "target_heading": "Vollmond bis zum letzten Viertel – Entscheiden, was Sie übernehmen"
+                    "label": "Entscheiden, was Sie wann übernehmen",
+                    "target_heading": "Vollmond bis zum letzten Viertel – Entscheiden, was Sie übernehmen"
                   }
                 ]
               },
               {
-              "body": "Erproben Sie einen machbaren Schritt. Misslingt er, halten Sie fest, an welcher Stelle er scheitert und was Sie als Nächstes prüfen wollen. Fehlt eine Voraussetzung für den Versuch, notieren Sie sie. Liegt eine andere Erklärung oder eine passende Notiz vor, achten Sie beim Vergleich auf missverständliche Formulierungen.",
-              "label": "Letztes Viertel\n3. September 1502 um 20:29 Uhr",
+                "body": "Wenn Zeit und Werkzeug bereitstehen, messen Sie vom selben Punkt aus erneut. Weichen die Werte ab, prüfen Sie beim nächsten Versuch etwa, wo Sie das Werkzeug ansetzen. Konnten Sie gar nicht messen, notieren Sie, was dafür fehlte. Gleichen Sie die Erklärung, wenn möglich, mit einer anderen Aufzeichnung ab.",
+                "label": "Letztes Viertel\n3. September 1502 um 20:29 Uhr",
                 "phase": "last_quarter",
                 "links": [
                   {
-                    "label": "Erproben und abgleichen",
+                    "label": "Nachmessen und die Erklärung abgleichen",
                   "target_heading": "Letztes Viertel bis zum nächsten Neumond – Erproben und vergleichen"
                   }
                 ]
@@ -148,10 +157,16 @@
           {
             "kind": "phase_end",
             "title": "Nächster Neumond",
-          "intro": "11. September 1502 um 14:52 Uhr",
+            "intro": "11. September 1502 um 14:52 Uhr",
             "items": [
               {
-              "body": "Wählen Sie vor dem nächsten Neumond eine Beobachtung oder offene Frage, die Ihnen bei der nächsten Entscheidung hilft."
+                "body": "Nehmen Sie in den nächsten Zyklus mit, was Ihre nächste Entscheidung verändert: einen Schritt, den Sie prüfen wollen, eine noch fehlende Voraussetzung oder eine Erklärung, die Sie präzisieren möchten.",
+                "links": [
+                  {
+                    "label": "Die nächste Änderung wählen",
+                    "target_heading": "Welche Änderung den nächsten Versuch weiterbringt"
+                  }
+                ]
               }
             ]
           }

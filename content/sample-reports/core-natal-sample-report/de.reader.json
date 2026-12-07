@@ -1,89 +1,71 @@
 {
   "cover": {
     "subject": "Core Blockchain",
-    "title": "Analyse des Geburtshoroskops",
-    "subtitle": "Die Grundmuster des Geburtshoroskops"
+    "title": "Geburtshoroskop",
+    "subtitle": "Was im Gebrauch Bestand hat und wie es sich erneuert"
   },
   "overview": {
-    "title": "Bewährte Nutzung und gezielte Änderungen",
+    "title": "Wie bewährte Nutzung und Erneuerung zusammenwirken",
     "pages": [
       {
         "eyebrow": "Das Geburtshoroskop",
-        "title": "Bewährte Nutzung erhalten",
-        "intro": "Als „Geburt“ dient der Zeitstempel des ersten Blocks im XCB-Mainnet (Block 0). Die Konjunktion von Sonne und Uranus im Stier zeigt, warum eine bewährte Anwendung eine Änderung am Aufbau erforderlich machen kann.",
+        "title": "Bewährte Nutzung gibt der Änderung ihr Ziel",
+        "intro": "Bei Ihnen können Erhalt und Erneuerung in demselben Ergebnis sichtbar werden. Ein Beispiel ist der Abruf von Einträgen, der auch nach einem Update unter den gewohnten Bedingungen möglich bleiben soll.",
         "groups": [
           {
-            "kind": "converge",
+            "kind": "steps",
+            "title": "Vom stockenden Abruf zur gemeinsamen Prüfung",
             "items": [
               {
-                "title": "Für den dauerhaften Gebrauch bauen",
-                "body": "Die Sonne im Stier steht für Strukturen, die sich auf Dauer nutzen lassen.",
-                "label": "Sonne"
+                "label": "Mond",
+                "title": "Die Erfahrung aus der Nutzung",
+                "body": "Die Rückmeldung zeigt, welcher Abruf gebraucht wird und unter welchen Bedingungen er stockt."
               },
               {
-                "title": "Den Aufbau gezielt ändern",
-                "body": "Uranus steht für die Überarbeitung an der Stelle, an der der Aufbau die Nutzung erschwert.",
-                "label": "Uranus"
+                "label": "Mars",
+                "title": "Die Arbeit am konkreten Fall",
+                "body": "Die Beteiligten stellen den Fall nach. Mit der nötigen Umgebung und Zeit können sie die Prüfung und die Arbeit an der Ursache teilen."
+              }
+            ],
+            "links": [
+              {
+                "label": "Was sich im täglichen Gebrauch zeigt",
+                "target_heading": "Was sich erst im täglichen Gebrauch zeigt"
+              },
+              {
+                "label": "Das Trigon von Mond und Mars",
+                "target_heading": "Wie aus Nutzungserfahrung gemeinsame Arbeit wird"
+              }
+            ]
+          },
+          {
+            "kind": "converge",
+            "title": "Was am selben Fall zusammenwirkt",
+            "items": [
+              {
+                "label": "Sonne",
+                "title": "Den vertrauten Abruf erhalten",
+                "body": "Die bewährte Nutzung gibt vor, was nach dem Update im Alltag möglich bleiben soll."
+              },
+              {
+                "label": "Uranus",
+                "title": "Die Ursache im Aufbau beheben",
+                "body": "Liegt die Ursache im Aufbau, zeigt der nachgestellte Fall, an welcher Stelle eine Änderung ansetzen kann."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Von der Rückmeldung zur gemeinsamen Aufgabe",
-            "links": [
+            "title": "Ein Ergebnis zeigt beides",
+            "items": [
               {
-                "label": "Rückmeldungen und gemeinsame Arbeit",
-                "target_heading": "Wie Rückmeldungen in gemeinsame Arbeit einfließen"
+                "body": "Der Abruf gelingt wieder unter den geprüften Bedingungen. An der überarbeiteten Stelle wird sichtbar, wie die Änderung die bewährte Nutzung erhält."
               }
             ],
-            "items": [
+            "links": [
               {
-                "body": "Wer das System nutzt, kann sagen, was sich bewährt hat und in welchen Situationen Schwierigkeiten auftreten. Daraus ergeben sich Aufgaben, die sich gemeinsam angehen lassen."
-              }
-            ]
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Das Ziel im Alltag umsetzen",
-                "body": "Der Erhalt einer bewährten Anwendung kann zum öffentlichen Ziel werden. Wenn die Beteiligten die nötigen Schritte in ihre Abläufe aufnehmen, kann die Anwendung im Alltag erhalten bleiben.",
-                "label": "Wenn Abläufe die Nutzung sichern können",
-                "links": [
-                  {
-                    "label": "Abläufe und Zuständigkeiten",
-                    "target_heading": "Eine Änderung im Alltag verankern"
-                  }
-                ]
-              },
-              {
-                "title": "An der betroffenen Stelle ansetzen",
-                "body": "Die Rückmeldung hilft, die Stelle zu finden. Arbeiten die Beteiligten dort zusammen und setzen sie die nötigen Mittel ein, kann die Änderung die Nutzung erleichtern.",
-                "label": "Wenn der Aufbau die Nutzung erschwert"
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Änderung und Ergebnis prüfen",
-            "items": [
-              {
-                "body": "Gleichen Sie den Vorschlag mit der Nutzung ab, die Teilnehmende erhalten möchten. Wo der Aufbau sie erschwert, prüfen Sie, ob der Vorschlag an den beobachteten Schwierigkeiten ansetzt.",
-                "links": [
-                  {
-                    "label": "Einen Vorschlag an der Nutzung messen",
-                    "target_heading": "Einen Änderungsvorschlag an der Nutzung messen"
-                  }
-                ]
-              },
-              {
-                "body": "Soll der Abruf von Einträgen nach einem Update weiter möglich sein, können Sie ihn mit der angegebenen Version unter den beschriebenen Bedingungen selbst versuchen. Oder Sie sehen in veröffentlichten Testergebnissen nach, ob dieser Fall geprüft wurde.",
-                "links": [
-                  {
-                    "label": "Öffentlich sichtbare Ergebnisse",
-                    "target_heading": "Was von Erhalt und Erneuerung öffentlich sichtbar wird"
-                  }
-                ]
+                "label": "Was ein Update nach außen zeigen kann",
+                "target_heading": "Was ein Update nach außen zeigen kann"
               }
             ]
           }
@@ -91,16 +73,44 @@
       },
       {
         "eyebrow": "Die gemeinsame Arbeit",
-        "title": "Aufgaben und Zusagen klären",
-        "intro": "Eine Rückmeldung kann zeigen, wo eine bewährte Anwendung im Alltag auf Schwierigkeiten stößt. Wer kann die nötige Arbeit übernehmen und welche Mittel stehen dafür bereit?",
+        "title": "Den Abruf auch beim nächsten Update sichern",
+        "intro": "Eine Lösung kann bei Ihnen Teil des laufenden Betriebs werden. Dazu muss sich der Abruf unter bekannten Bedingungen wiederholen lassen, und die Prüfung muss auch nach einem Wechsel möglich bleiben.",
         "groups": [
           {
-            "kind": "cards",
+            "kind": "callout",
+            "title": "Was zeigt die Prüfung unter denselben Bedingungen?",
             "items": [
               {
-                "title": "Den Betrieb stabilisieren",
-                "body": "Klären Sie, wer die Zeit für die Aufgabe hat und wer die nötige Arbeitsumgebung bereitstellen kann.",
-                "label": "Bei Problemen im laufenden Betrieb",
+                "body": "Die betreffende Version, die Umgebung und der Schritt, an dem der Abruf stockt, bilden den Ausgangspunkt."
+              }
+            ],
+            "links": [
+              {
+                "label": "Ablauf oder Aufbau prüfen",
+                "target_heading": "Wann ein neuer Ablauf reicht und wann der Aufbau geprüft wird"
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "Der neue Ablauf reicht aus",
+                "body": "Gelingt der Abruf damit wiederholt, kann der Ablauf in den Betrieb eingehen."
+              },
+              {
+                "title": "Der Abruf stockt weiterhin",
+                "body": "Bleibt er an derselben Stelle hängen, wird auch der Aufbau geprüft. Nach einer Änderung lässt sich der Abruf mit denselben Schritten erneut prüfen."
+              }
+            ]
+          },
+          {
+            "kind": "cards",
+            "title": "Was die nächste Prüfung trägt",
+            "items": [
+              {
+                "title": "Verfügbare Mittel",
+                "body": "Die Bedingungen und Prüfschritte sind festgehalten. Für denselben Fall stehen Umgebung und Zeit wieder zur Verfügung.",
                 "links": [
                   {
                     "label": "Grundlagen des laufenden Betriebs",
@@ -109,58 +119,37 @@
                 ]
               },
               {
-                "title": "Verlässliche Absprachen treffen",
-                "body": "Klären Sie, welche Versionen und Bedingungen beide Seiten prüfen können und wer nach der Veröffentlichung auf Probleme reagieren könnte. Prüfen Sie bei späteren Änderungen, wie weit die Zusagen noch reichen.",
-                "label": "Bei einer gemeinsamen Änderung",
+                "title": "Zusagen für die Übergabe",
+                "body": "Bei gemeinsamer Arbeit ist klar, wer welchen Fall abdeckt und wer bei einem Wechsel offene Prüfungen übernehmen kann.",
                 "links": [
                   {
-                    "label": "Gemeinsame Änderungen",
-                    "target_heading": "Welche Änderungen gemeinsam möglich werden"
-                  },
-                  {
-                    "label": "Längerfristige Zusammenarbeit",
-                    "target_heading": "Was eine längerfristige Zusammenarbeit trägt"
+                    "label": "Welche Zusagen bei einer Übergabe tragen",
+                    "target_heading": "Welche Zusagen bei einer Übergabe tragen"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "kind": "callout",
-            "title": "Vor der Verteilung der Aufgaben",
-            "links": [
-              {
-                "label": "Bedingungen eines Vorschlags erklären",
-                "target_heading": "Bedingungen erklären, bevor Aufgaben verteilt werden"
-              }
-            ],
-            "items": [
-              {
-                "body": "Betrifft ein Vorschlag gemeinsame Ressourcen und Arbeit, können diejenigen, die ihn erläutern, auf die Fragen der Beteiligten eingehen. Sie können zeigen, wer welche Mittel unter welchen Bedingungen nutzen kann und was jede Rolle an Arbeit und Belastung mit sich bringt. So können die Beteiligten einschätzen, was sie übernehmen können."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Eine Vereinbarung prüfen",
+            "title": "Was in das nächste Update eingeht",
             "items": [
               {
-                "body": "Betrifft eine Vereinbarung auch die öffentliche Tätigkeit und kennen Sie sowohl das Gespräch unter den Beteiligten als auch die öffentliche Erklärung, können Sie beide vergleichen. Nennen beide dieselben Nutzungsbedingungen? Stimmen die Angaben dazu überein, wer welche Aufgaben und Lasten in welchem Umfang übernehmen kann?",
-                "links": [
-                  {
-                    "label": "Vereinbarung und öffentliche Erklärung",
-                    "target_heading": "Dieselbe Vereinbarung im Gespräch und in der Öffentlichkeit"
-                  }
-                ]
+                "body": "Die geprüfte Nutzung und die gemeinsamen Prüfschritte stehen wieder als Ausgangspunkt bereit. Die dokumentierten Bedingungen zeigen auch, für welche Fälle sich das Ergebnis öffentlich belegen lässt."
+              }
+            ],
+            "links": [
+              {
+                "label": "Was aus einer Änderung in die nächste eingeht",
+                "target_heading": "Was aus einer Änderung in die nächste eingeht"
               },
               {
-                "body": "Gleichen Sie die Zusagen der anderen Seite mit Ihren Möglichkeiten ab. Halten Sie für die Übergabe fest, was geprüft wurde, was offen ist und wer bei Problemen ansprechbar ist.",
-                "links": [
-                  {
-                    "label": "Eine mögliche Zusammenarbeit einschätzen",
-                    "target_heading": "Eine mögliche Zusammenarbeit an Aufgaben und Zusagen prüfen"
-                  }
-                ]
+                "label": "Wie Bedingungen für die Mitarbeit verständlich werden",
+                "target_heading": "Aus einer Erklärung wird eine Grundlage für die Mitarbeit"
+              },
+              {
+                "label": "Was sich unter anderen Bedingungen weiterführen lässt",
+                "target_heading": "Was sich unter anderen Bedingungen weiterführen lässt"
               }
             ]
           }

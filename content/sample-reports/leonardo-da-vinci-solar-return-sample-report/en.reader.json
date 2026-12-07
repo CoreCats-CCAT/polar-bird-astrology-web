@@ -10,58 +10,58 @@
     "pages": [
       {
         "eyebrow": "1502 Solar Return",
-        "title": "What you can test and what you decide together",
-        "intro": "Give an observation or an idea a form you can try. Take what you learn into the conversation about how the work will go.",
+        "title": "What a trial can settle, and where you need agreement",
+        "intro": "This year a drawing or a trial piece can take what you’ve observed at your bench into a conversation about how the work will go.",
         "groups": [
           {
             "kind": "steps",
-            "title": "From a drawing to a decision",
+            "title": "Design the trial around your next choice",
             "links": [
               {
-                "label": "Choosing a trial",
+                "label": "Choose which trial to do first",
                 "target_heading": "Start with the trial that helps you choose"
               }
             ],
             "items": [
               {
-                "title": "Record the detail",
-                "body": "Draw or describe what you saw or imagined so you can go back to it."
+                "title": "Record what you see",
+                "body": "Draw or describe the feature you noticed or the form you pictured so you can return to it."
               },
               {
-                "title": "Compare what matters",
-                "body": "Vary the shape under similar conditions, or keep the shape and vary the procedure."
+                "title": "Test one difference",
+                "body": "Compare shapes under similar conditions. To compare methods, use each one to make the same shape."
               },
               {
-                "title": "Use the result",
-                "body": "See which form gives the effect you want and which method you can repeat. Use the result to choose."
+                "title": "Choose what works",
+                "body": "See which form gives the effect you want and which method you can use again."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "When someone asks for a change",
-            "intro": "Clarify what they want. The same revision may call for both a trial and agreement on who does the work and who judges the result.",
+            "title": "Whether the change is their idea or yours",
+            "intro": "Get clear about what would change and how you’ll recognise a good result. If you need to try the change and it affects the purpose or who does the work, you need both decisions below.",
             "items": []
           },
           {
             "kind": "branches",
             "items": [
               {
-                "title": "What you can try",
-                "body": "Say how far you can explore the change in a trial.",
+                "title": "Settle what you can by trying it",
+                "body": "Make a trial piece and look for the difference you intended. If the purpose changes, look at the trial together to see whether it suits the new use.",
                 "links": [
                   {
-                    "label": "Discussing a change",
+                    "label": "Check what a change would do",
                     "target_heading": "When someone asks you to change the work"
                   }
                 ]
               },
               {
-                "title": "What you need to agree on",
-                "body": "Before promising the change, check what you can take on and agree on what each person will do and who will have the final say.",
+                "title": "Settle the terms together",
+                "body": "Check the time and materials you can spare. Before committing, agree what the work includes, who does each part and who judges the finish.",
                 "links": [
                   {
-                    "label": "Making a commitment",
+                    "label": "Decide what you can promise",
                     "target_heading": "Answer the request, then decide what you can promise"
                   }
                 ]
@@ -70,12 +70,12 @@
           },
           {
             "kind": "note",
-            "title": "Before you commit",
-            "intro": "An encouraging response shows where the interest lies. Check what you can finish with the means at hand.",
+            "title": "Will you have time when it matters?",
+            "intro": "If a tool saves time in preparation, check your existing commitments to see whether you can use that time when the piece needs finishing.",
             "links": [
               {
-                "label": "Weighing what you can deliver",
-                "target_heading": "Weigh encouragement against what you can deliver"
+                "label": "Work out what you can take on",
+                "target_heading": "Judge how much work you can take on"
               }
             ],
             "items": []
@@ -84,43 +84,60 @@
       },
       {
         "eyebrow": "New moon cycles",
-        "title": "Three choices to watch for",
-        "intro": "These cycles bring out different parts of the year's work. Dates use the Gregorian calendar extended back to this period.",
+        "title": "What your next decision depends on",
+        "intro": "A conversation and a trial tell you different things. Each of these new moon cycles shows how to use what you learn in a different decision.",
         "groups": [
+          {
+            "kind": "converge",
+            "items": [
+              {
+                "title": "What you hear in person",
+                "body": "A specific comment can show what your collaborator notices or expects."
+              },
+              {
+                "title": "What you learn at the bench",
+                "body": "A trial shows what a change can achieve with the means at hand."
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "Check the point that will guide your choice",
+            "intro": "Before a promise, check the intended finish and the division of work. To choose a finish together, test the effect you want to keep. For the next trial, mark the detail you need to test.",
+            "items": []
+          },
           {
             "kind": "rows",
             "title": "From one new moon to the next",
+            "intro": "Dates use the Gregorian calendar extended back to this period.",
             "shows_clock_time": true,
             "items": [
               {
-                "title": "A reply and a promise",
                 "label": "14 Jul 1502, 10:37\n→ 12 Aug 1502, 23:28",
-                "body": "If the finish is unclear, ask what the other person expects. If the scope or roles are open, check what you can take on and discuss who does what. If pressed to reply, answer what you know and check what you can do before deciding what to promise.",
+                "body": "If the finish is unclear, compare what you each picture. If the scope or roles are open, check what you can take on and discuss who does what. Even if you agree on the result, when you feel pressed to reply, answer what you know. Check what you can manage before deciding what you can promise.",
                 "links": [
                   {
-                    "label": "The July cycle",
+                    "label": "Separate your reply from a promise",
                     "target_heading": "July 1502 · What you can answer now"
                   }
                 ]
               },
               {
-                "title": "A quality to keep",
                 "label": "11 Oct 1502, 08:25\n→ 10 Nov 1502, 02:51",
-                "body": "If you can choose the finish together, notice what the other person responds to. Keep the quality you value and see which tools or steps you can change to achieve it again.",
+                "body": "If you can choose the finish together, start with the feature your collaborator responds to. Try tools or steps that can reproduce it. Use that effect to judge whether the piece is ready.",
                 "links": [
                   {
-                    "label": "The October cycle",
+                    "label": "Use the effect you want to keep to judge the finish",
                     "target_heading": "October 1502 · What to keep and how to make it"
                   }
                 ]
               },
               {
-                "title": "A detail for the next step",
                 "label": "7 Feb 1503, 01:40\n→ 8 Mar 1503, 12:58",
-                "body": "If one drawing or direction allows two readings and the difference can be tested, spell out the dimension or step you need to carry the idea into the work.",
+                "body": "If a drawing can be read two ways and you can test the difference, mark a detail the next person needs. Show where to measure from or say which step comes first.",
                 "links": [
                   {
-                    "label": "The February cycle",
+                    "label": "Put one detail for the next trial on paper",
                     "target_heading": "February 1503 · Put the next step on paper"
                   }
                 ]

@@ -5,111 +5,98 @@
     "subtitle": "Wie Sie Ihren Ideen Gestalt geben und sie erproben"
   },
   "overview": {
-    "title": "Ihr Horoskop im Überblick",
+    "title": "Von der Beobachtung zum Werk für andere",
     "pages": [
       {
         "eyebrow": "Gestalten und Untersuchen",
-        "title": "Wie Beobachtungen Ihre Arbeit verändern",
-        "intro": "Sie geben einer Idee eine greifbare Form. Was Sie unterwegs wahrnehmen, kann Ihnen zeigen, wo sich daran etwas ändern lässt.",
+        "title": "Wie weit die Überarbeitung reichen kann",
+        "intro": "Wenn Sie ein beobachtetes Merkmal mit der entstehenden Form vergleichen, sehen Sie, ob eine Änderung an der Ausarbeitung genügt oder eine Annahme über den Gegenstand zur Frage wird.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-              "title": "Mond und Jupiter · Fragen entdecken",
-                "body": "Was Sie sehen oder hören, kann Sie an etwas anderes erinnern. Gibt es einen vergleichbaren Zug, kann daraus eine Frage entstehen.",
-                "links": [
-                  {
-                    "label": "Von der Beobachtung zur Frage",
-                    "target_heading": "Wann eine Beobachtung zur Frage wird"
-                  }
-                ]
+                "label": "Mond und Jupiter",
+                "title": "Aus einem Eindruck wird eine Frage",
+                "body": "Was Sie sehen oder hören, erinnert Sie womöglich an etwas anderes. Ein vergleichbares Merkmal gibt Ihnen einen Anhaltspunkt, dem Sie nachgehen können."
               },
               {
-              "title": "Sonne und Venus · Form entwickeln",
-                "body": "Wenn Sie Material und Vorgehen selbst erproben können, merken Sie bei der Arbeit, welche Fassung Ihrer Vorstellung entspricht.",
-                "links": [
-                  {
-                    "label": "Eine Idee am Material entwickeln",
-                    "target_heading": "Wie eine Idee unter Ihren Händen Gestalt annimmt"
-                  }
-                ]
+                "label": "Sonne und Venus",
+                "title": "Beim Arbeiten entwickelt sich die Form",
+                "body": "Wenn Sie selbst über Material und Handgriffe entscheiden, können Sie nach jeder Änderung sehen oder fühlen, wie die Form wirkt."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Beobachtung und Ausarbeitung vergleichen",
-            "intro": "Lässt sich ein beobachtetes Merkmal mit der entstehenden Form vergleichen, kann es Ihnen zeigen, wo eine Änderung weiterhilft.",
+            "title": "Das Beobachtete mit der entstehenden Form vergleichen",
+            "intro": "Das Sextil von Mond und Sonne verbindet Ihre Beobachtung mit dem, was Sie gestalten. Lässt sich das Merkmal bei der Ausarbeitung deutlicher zeigen, können Sie zugleich bewahren, was an der Form schon stimmig ist.",
+            "links": [
+              {
+                "label": "Wie Beobachtungen in Ihre Arbeit eingehen",
+                "target_heading": "Wann eine Beobachtung zur Frage wird"
+              }
+            ],
             "items": []
           },
           {
             "kind": "cards",
-            "title": "Wenn die Abweichung bleibt",
-            "intro": "Sie können die gewachsene Form oder die bisherige Richtung bewahren wollen und zugleich die Grundlage Ihrer Arbeit prüfen.",
+            "title": "Wenn die Abweichung trotz einer Änderung bleibt",
+            "intro": "Das Quadrat von Sonne und Pluto beschreibt zwei Impulse, die dann zusammenkommen können. Sie möchten das Gewachsene bewahren und können zugleich seine Grundlage hinterfragen.",
+            "items": [
+              {
+                "title": "Beim Gestalten fehlt ein Merkmal",
+                "body": "Auch nach der Überarbeitung ist das beobachtete Merkmal in der Form kaum zu erkennen. Was an der Form soll bleiben, und von welcher Vorstellung über den Gegenstand sind Sie ausgegangen?"
+              },
+              {
+                "title": "Beim Untersuchen weicht das Ergebnis ab",
+                "body": "Auch nach einem Wechsel des Vergleichsverfahrens weicht das Beobachtete weiter von Ihrer Erwartung ab. Wie weit trägt die bisherige Untersuchung, und welche Annahme lag der Erwartung zugrunde?"
+              }
+            ],
             "links": [
               {
                 "label": "Die Spannung beim Gestalten und Untersuchen",
                 "target_heading": "Wenn eine Abweichung trotz Änderungen bleibt"
-              }
-            ],
-            "items": [
-              {
-                "title": "Beim Gestalten",
-                "body": "Ein beobachtetes Merkmal fehlt trotz Überarbeitung weiterhin in der Form."
               },
               {
-                "title": "Beim Untersuchen",
-              "body": "Erwartung und Beobachtung weichen weiterhin voneinander ab, nachdem Sie den Vergleich anders angelegt haben."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Die passende Änderung finden",
-            "links": [
-              {
-                "label": "Wie weit die Änderung reicht",
+                "label": "Wie weit Sie etwas ändern können",
                 "target_heading": "Wie weit eine Änderung reichen sollte"
-              }
-            ],
-            "items": [
-              {
-                "body": "Fragen Sie sich, was Sie bewahren möchten und ob der Unterschied an der Ausarbeitung, am Vorgehen oder an Ihrer Annahme liegt."
               }
             ]
           }
         ]
       },
       {
-      "eyebrow": "Ergebnisse für andere",
-        "title": "Was andere prüfen und am Werk erkennen können",
-        "intro": "Sie können zeigen, wie Sie zu einem Ergebnis gekommen sind, und mit Material und Form vermitteln, worauf es Ihnen ankommt.",
+        "eyebrow": "Arbeit für andere und Zusammenarbeit",
+        "title": "Wie andere Ihre erprobte Lösung nutzen können",
+        "intro": "An den Schritten können andere nachvollziehen, wie Ihr Ergebnis zustande kam. An der Gestalt des Werks können sie erkennen, worauf es Ihnen dabei ankommt.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-              "title": "Mars · Mittel erproben",
-                "body": "Sie können die verfügbaren Werkzeuge und Fertigkeiten auf neue Weise einsetzen."
+                "label": "Mars",
+                "title": "Spielraum für den Einsatz Ihrer Mittel",
+                "body": "Mit den Werkzeugen und Fertigkeiten, die Sie haben, können Sie ausprobieren, wie sich Ihre eigene Frage untersuchen lässt."
               },
               {
-              "title": "Saturn · Maßstäbe kennen",
-                "body": "Sie wissen, woran die Beteiligten beurteilen, ob das Vorgehen für die Aufgabe taugt."
+                "label": "Saturn",
+                "title": "Klarheit über die gemeinsamen Maßstäbe",
+                "body": "Sie wissen, woran die Beteiligten beurteilen, ob das Vorgehen und das Ergebnis für die Aufgabe taugen."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Aus einer erprobten Lösung wird ein Verfahren",
-            "intro": "Wenn beides zusammenkommt, können Sie Ihr Vorgehen so ausarbeiten, dass auch andere die Schritte nachvollziehen und erproben können.",
+            "title": "Zeigen, was Sie in welcher Reihenfolge geprüft haben",
+            "intro": "Wenn beides zusammenkommt, können Sie aus einem Versuch ein Vorgehen entwickeln, das andere nachvollziehen, an denselben Maßstäben prüfen und selbst erproben können.",
             "links": [
-            {
-              "label": "Was andere selbst prüfen können",
-              "target_heading": "Was andere an Ihrer Arbeit prüfen können"
-            },
               {
-                "label": "Ihre Stärke in neuen Aufgaben",
+                "label": "Was andere an Ihrer Arbeit prüfen können",
+                "target_heading": "Was andere an Ihrer Arbeit prüfen können"
+              },
+              {
+                "label": "Was sich auf neue Aufgaben übertragen lässt",
                 "target_heading": "Was Sie in eine neue Arbeit mitnehmen können"
               }
             ],
@@ -117,49 +104,35 @@
           },
           {
             "kind": "steps",
-            "title": "Mit Auswahl und Gestaltung etwas vermitteln",
-            "links": [
-              {
-                "label": "Auswahl und Gestaltung Ihrer Arbeit",
-                "target_heading": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln"
-              }
-            ],
+            "title": "Mit Auswahl und Gestaltung Ihre Absicht zeigen",
             "items": [
               {
-                "title": "Ihre Absicht klären",
-                "body": "Überlegen Sie, worauf es Ihnen bei diesem Ergebnis ankommt."
+                "title": "Ein Beispiel wählen, das den entscheidenden Zug zeigt",
+                "body": "Kommen mehrere Beispiele infrage, wählen Sie eines, an dem Ihr Gegenüber erkennen kann, worauf Sie aufmerksam machen möchten."
               },
               {
-                "title": "Passende Beispiele gestalten",
-                "body": "Wählen Sie Beispiele, die Ihre Absicht vermitteln. Mit Material und Anordnung können Sie die entscheidenden Einzelheiten hervorheben."
+                "title": "Den Unterschied sichtbar machen",
+                "body": "Soll ein kleiner Formunterschied erkennbar werden, können Sie ein Material wählen, das die Konturen klar hervortreten lässt, und die beiden Formen nebeneinander zeigen."
+              }
+            ],
+            "links": [
+              {
+                "label": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln",
+                "target_heading": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln"
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Wenn andere beteiligt sind",
-            "items": [
+            "title": "In der Zusammenarbeit die Frage und die Entscheidungen klären",
+            "intro": "Sprechen Sie darüber, was Sie gemeinsam herausfinden möchten. Klären Sie dann miteinander, wer welche Entscheidung trifft und wo Sie beide mitentscheiden.",
+            "links": [
               {
-                "title": "Sie geben ein Ergebnis weiter",
-                "body": "Was kann Ihr Gegenüber am Vorgehen oder am Ergebnis selbst prüfen?",
-                "links": [
-                  {
-                    "label": "Ergebnisse verständlich weitergeben",
-                    "target_heading": "Was Sie weitergeben und was Sie damit zeigen möchten"
-                  }
-                ]
-              },
-              {
-                "title": "Sie arbeiten zusammen",
-              "body": "Welche Frage möchten Sie gemeinsam klären und wer entscheidet worüber?",
-                "links": [
-                  {
-                    "label": "Gemeinsame Entscheidungen klären",
-                    "target_heading": "Was Sie miteinander klären und worüber Sie entscheiden"
-                  }
-                ]
+                "label": "Gemeinsame Fragen und Entscheidungen",
+                "target_heading": "Was Sie miteinander klären und worüber Sie entscheiden"
               }
-            ]
+            ],
+            "items": []
           }
         ]
       }

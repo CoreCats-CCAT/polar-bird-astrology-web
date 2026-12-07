@@ -2,74 +2,69 @@
   "cover": {
     "subject": "Core Blockchain",
     "title": "2026 Solar Return Chart Analysis",
-    "subtitle": "The themes of the year",
+    "subtitle": "What you can keep delivering as your technology changes",
     "period": "6 May 2026 – 6 May 2027"
   },
   "overview": {
-    "title": "The Solar Return Year at a Glance",
+    "title": "What You Can Keep Delivering",
     "pages": [
       {
         "eyebrow": "Core Blockchain · 2026 Solar Return",
-        "title": "What can Core Blockchain promise?",
-        "intro": "When the technology changes, what can Core Blockchain promise publicly? Check how the feature works in everyday use and who can sustain the work of running and supporting it. The findings can shape the next design and how it is explained in public.",
+        "title": "What supports your public promise?",
+        "intro": "A change to your technology becomes something people can rely on when it works under known conditions and the daily work that keeps it available can be sustained.",
         "groups": [
           {
+            "kind": "converge",
+            "title": "What you can show in public",
+            "items": [
+              {
+                "title": "Feature specification",
+                "body": "Which behavior has been observed? State the conditions in which the feature worked, including any steps someone had to do by hand."
+              },
+              {
+                "title": "Operating policy",
+                "body": "What recurring work keeps the policy in effect? The current procedures, the people available and the work they can cover set its reach."
+              }
+            ]
+          },
+          {
             "kind": "callout",
-            "title": "Publish commitments that operations can support",
-            "intro": "If you publish both a specification and an operating policy, use what you learned about feature behavior and operating capacity to set the scope of the commitment. Lead with what you can deliver at publication.",
+            "title": "What people can count on from you",
+            "intro": "When both are published, the promise needs both kinds of evidence. A manual intervention can be part of a trial result. Routine delivery depends on that step being covered every time.",
             "links": [
               {
-                "label": "What to promise at publication",
-                "target_heading": "Lead with what can be promised at publication"
+                "label": "What belongs in a public commitment",
+                "target_heading": "What belongs in a public commitment"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Feature specification",
-                "body": "Check whether the feature behaves in everyday use as the draft specification describes."
-              },
-              {
-                "title": "Operating policy",
-                "body": "Identify the work needed to keep the policy in effect. Check with operations staff who can do each task under current procedures and how much work each can handle."
-              }
-            ]
-          },
-          {
             "kind": "steps",
-            "title": "Use a trial to shape the next technical decision",
-            "links": [
-              {
-                "label": "Joint design review",
-                "target_heading": "Where developers and operations staff review a design"
-              }
-            ],
+            "title": "How one trial informs the next",
             "items": [
               {
-                "title": "Set the goal",
-                "body": "Developers and operations staff decide what they need to learn and choose a trial size that can yield usable results."
+                "title": "Name the decision",
+                "body": "A specification needs evidence about the conditions it describes. A design choice needs results that can be compared."
               },
               {
-                "title": "Test the design",
-                "body": "Developers bring a testable design. Operations staff report how closely the feature matched the specification and which tasks strained the team."
+                "title": "Observe the design at work",
+                "body": "Record what happened and what people had to do to make it happen."
               },
               {
                 "title": "Use the findings",
-                "body": "Apply what the trial shows to the next design or public explanation. The updated technical direction can guide what the team tries next."
+                "body": "Update the design or public explanation. What still needs to be known gives the next trial its question."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "When to widen a trial",
-            "intro": "Expand once the team knows how to use the results in the design or public explanation and who can handle the extra preparation, answer questions and help participants verify their results.",
+            "title": "When a trial can grow",
+            "intro": "A wider trial makes sense when its results have a clear use and the extra instructions, replies and help with verification can be covered.",
             "links": [
               {
-                "label": "Trial scope and expansion",
-                "target_heading": "Setting a trial's initial scope and deciding when to expand"
+                "label": "Choosing the size of a trial",
+                "target_heading": "When a trial can grow"
               }
             ],
             "items": []
@@ -78,59 +73,65 @@
       },
       {
         "eyebrow": "Core Blockchain · 2026 Solar Return",
-        "title": "Three new moon cycles to watch",
-        "intro": "See how the year's focus on what can be delivered in practice applies to a technical change, a public policy and a possible collaboration.",
+        "title": "What three new moons bring into focus",
+        "intro": "Each of the three periods starts at the new moon shown and runs until just before the following one.",
         "groups": [
           {
-            "kind": "rows",
-            "title": "Cycle start times (UTC)",
+            "kind": "callout",
+            "title": "When a technical change is ready to discuss",
+            "items": []
+          },
+          {
+            "kind": "branches",
             "items": [
               {
-                "title": "Make the case for a technical change",
-                "body": "Say what would change and why. Include results if operations staff can use them to assess the change. Readers can check whether the explanation includes findings that would help operations staff evaluate the proposal.",
-                "label": "11 September 2026\nat 03:26",
-                "links": [
-                  {
-                    "label": "September's technical change",
-                    "target_heading": "September 2026 new moon and the case for a technical change"
-                  }
-                ]
+                "title": "Assess the change",
+                "body": "With its purpose and tested conditions in view, others can judge what a change would mean for their own use or operations."
               },
               {
-                "title": "Check the work behind a public policy",
-                "body": "When presenting a policy or explaining what Core Blockchain can provide, ask operations staff and collaborators what needs doing each day, who can do it, how much work they can sustain and where it may strain them over time.",
-                "label": "9 November 2026\nat 07:02",
-                "links": [
-                  {
-                    "label": "November's public policy",
-                    "target_heading": "November 2026 new moon and the work behind a public policy"
-                  }
-                ]
-              },
-              {
-                "title": "Agree on what each partner can take on",
-                "body": "If a joint effort is under consideration, both sides can say what they expect, discuss who can do the daily work and specify how much support each side can offer. That gives them a basis for deciding what to take on together.",
-                "label": "6 February 2027\nat 15:56",
-                "links": [
-                  {
-                    "label": "February's collaboration",
-                    "target_heading": "February 2027 new moon and the terms of collaboration"
-                  }
-                ]
+                "title": "Take on ongoing work",
+                "body": "How much you can promise depends on who can cover the recurring work. In a joint effort, that includes the help each side can offer."
               }
             ]
           },
           {
-            "kind": "note",
-            "title": "How far to take part in a trial",
-            "intro": "If a prototype is available, you could start with one feature that helps answer your question and that you can test on your own. If another task depends on help or a response you cannot get, you could leave it out. If someone can respond to your feedback, tell them what you got working and where you got stuck. Hosts can use the feedback to clarify steps and criteria. They can weigh participants' results against the guidance and support they can provide when deciding how far to widen the trial.",
-            "links": [
+            "kind": "rows",
+            "title": "New moon cycles",
+            "items": [
               {
-                "label": "Choosing how far to take part",
-                "target_heading": "Choose how far to take part"
+                "title": "Evidence for a technical change",
+                "body": "Trial results can support an explanation by showing what the change means in practice. Untested conditions point to the next question.",
+                "label": "11 September 2026\n03:26\nUntil 10 October",
+                "links": [
+                  {
+                    "label": "The September cycle",
+                    "target_heading": "September 2026 · The case for a technical change"
+                  }
+                ]
+              },
+              {
+                "title": "Capacity behind a public policy",
+                "body": "If the scope of an offer is public, the recurring tasks and the people who can cover them show how much of the offer can last.",
+                "label": "9 November 2026\n07:02\nUntil 9 December",
+                "links": [
+                  {
+                    "label": "The November cycle",
+                    "target_heading": "November 2026 · The work behind a public commitment"
+                  }
+                ]
+              },
+              {
+                "title": "Scope for a joint effort",
+                "body": "If a joint effort is being considered, what each side expects takes shape in the day-to-day work and support it can offer.",
+                "label": "6 February 2027\n15:56\nUntil 8 March",
+                "links": [
+                  {
+                    "label": "The February cycle",
+                    "target_heading": "February 2027 · What partners can take on together"
+                  }
+                ]
               }
-            ],
-            "items": []
+            ]
           }
         ]
       }

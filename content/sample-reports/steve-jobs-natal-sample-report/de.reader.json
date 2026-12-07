@@ -5,67 +5,69 @@
     "subtitle": "Wie Sie Qualität erkennen, vermitteln und bewahren"
   },
   "overview": {
-    "title": "Ihr Geburtshoroskop im Überblick",
+    "title": "Urteilskraft und Zusammenarbeit im Geburtshoroskop",
     "pages": [
       {
-        "eyebrow": "Qualität und Reichweite",
-        "title": "Wann andere Ihr Urteil selbst nachvollziehen können",
-        "intro": "Wenn Sie zeigen, worauf es ankommt, und andere dieselbe Stelle selbst prüfen können, haben sie eine Grundlage für ihr eigenes Urteil.",
+        "eyebrow": "Ihr Sinn für Qualität",
+        "title": "Wie andere Ihr Urteil selbst prüfen können",
+        "intro": "Ob etwas gut in der Hand liegt, merken Sie oft schon beim ersten Ausprobieren. Sie können anderen zeigen, an welcher Stelle sie sich selbst ein Urteil bilden können.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "Qualität aus der Nähe prüfen",
-                "body": "Sie merken, was an Haptik und Ausführung überzeugt.",
-                "label": "Venus"
+                "label": "Venus",
+                "title": "Aus der Nähe sehen, was überzeugt",
+                "body": "Sie merken, ob etwas sauber verarbeitet ist, wie die Teile sitzen und wie sich etwas bewegen lässt."
               },
               {
-                "title": "Mehr Menschen erreichen",
-                "body": "Je mehr Menschen etwas nutzen, desto wichtiger wird es, die Qualität zu erhalten.",
-                "label": "Jupiter"
+                "label": "Jupiter",
+                "title": "Mehr Menschen einen Zugang geben",
+                "body": "Wenn mehr Menschen etwas benutzen, soll die Qualität, die Sie anfangs erkannt haben, auch für sie erfahrbar bleiben."
               }
             ]
           },
           {
             "kind": "callout",
+            "title": "Mit Saturn wird das Urteil nachvollziehbar",
+            "intro": "Wenn sich etwas gut greifen lässt, können Sie zum Beispiel zeigen, wo die Finger Halt finden und bei welcher Bewegung es darauf ankommt. So kann jemand dieselbe Stelle selbst ausprobieren.",
+            "links": [
+              {
+                "label": "Vom eigenen Urteil zum Prüfschritt",
+                "target_heading": "Woran andere dieselbe Qualität erkennen können"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "branches",
             "items": [
               {
-                "title": "Den Maßstab weitergeben",
-                "body": "Sie benennen das wichtige Merkmal und zeigen, wie es sich prüfen lässt.",
-                "label": "Saturn",
+                "label": "Der Kreis der Nutzer wächst",
+                "title": "Den Einstieg erleichtern",
+                "body": "Ein Beispiel und eine klare Abfolge der Schritte helfen auch Menschen, die das Stück zum ersten Mal in der Hand halten."
+              },
+              {
+                "label": "Das Merkmal ist kaum zugänglich",
+                "title": "Eine andere Art der Vermittlung wählen",
+                "body": "Zeigt sich der Vorteil erst im Gebrauch, suchen Sie einen Weg, auf dem die Menschen das Stück selbst ausprobieren können.",
                 "links": [
                   {
-                    "label": "Vom eigenen Urteil zum Maßstab",
-                    "target_heading": "Woran andere dieselbe Qualität erkennen können"
+                    "label": "Was bei der Änderung erhalten bleiben soll",
+                    "target_heading": "Was Sie bewahren, gibt der Veränderung eine Richtung"
                   }
                 ]
               }
             ]
           },
           {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Die Prüfung zugänglich machen",
-                "body": "Wächst der Kreis, geben klare Beispiele und Prüfschritte auch Einsteigern einen Zugang.",
-                "label": "Wenn mehr Menschen erreicht werden"
-              },
-              {
-                "title": "Die Vermittlung verändern",
-                "body": "Bleibt das Merkmal schwer erkennbar, hilft derselbe Maßstab bei der Wahl eines anderen Weges.",
-                "label": "Wenn die bisherige Form an Grenzen stößt"
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "Was braucht Ihr Publikum?",
-            "intro": "Prüfen Sie, ob eine andere Ansicht, eine klarere Erklärung oder ein anderer Weg zum Publikum hilft.",
+            "title": "Wo die Prüfung ins Stocken gerät",
+            "intro": "Zeigt die eigene Probe, dass die gewünschte Qualität fehlt, ist die Ausführung der Ansatzpunkt. Bleibt sie den anderen verborgen, obwohl sie vorhanden ist, kann eine andere Ansicht oder eine klarere Erklärung helfen.",
             "links": [
               {
-                "label": "Ansicht und Erklärung anpassen",
-                "target_heading": "Was für Ihr Publikum noch sichtbar werden muss"
+                "label": "Die passende Stelle für eine Änderung finden",
+                "target_heading": "Wo Sie ansetzen können, wenn Qualität schwer erkennbar bleibt"
               }
             ],
             "items": []
@@ -74,57 +76,54 @@
       },
       {
         "eyebrow": "Entscheidungen in der Zusammenarbeit",
-        "title": "Wenn ein Wechsel dringlich erscheint",
-        "intro": "Was soll die Änderung bewahren, und welche Aufgaben können Sie gemeinsam dafür übernehmen?",
+        "title": "Was soll bei einem Wechsel erhalten bleiben?",
+        "intro": "Ihr Urteil gibt Ihnen einen Ausgangspunkt. Welche Qualität die anderen bewahren wollen und was sie übernehmen können, erfahren Sie im Gespräch.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "Mit gemeinsamen Mitteln rasch handeln",
-                "label": "Mars"
+                "label": "Mars",
+                "title": "Sie wollen gemeinsame Mittel rasch einsetzen"
               },
               {
-                "title": "Noch abwägen, was zählt",
-                "label": "Neptun"
+                "label": "Neptun",
+                "title": "Sie wägen noch ab, was bei der Sache zählt"
               }
             ]
           },
           {
             "kind": "callout",
-            "items": [
+            "title": "Der Wechsel kann plötzlich dringlich erscheinen",
+            "intro": "Fällt beides zusammen, steht Uranus für den Reiz einer neuen Vorgehensweise, während der Maßstab für die Entscheidung noch offen ist.",
+            "links": [
               {
-                "title": "Die Methode gerät in den Vordergrund",
-                "body": "Treffen beide Bedingungen zusammen, wird ein rascher Wechsel verlockend.",
-                "label": "Uranus",
-                "links": [
-                  {
-                    "label": "Woher der Impuls zum Wechsel kommt",
-                    "target_heading": "Wenn die Methode plötzlich zur dringlichsten Frage wird"
-                  }
-                ]
+                "label": "Woher der Impuls zum Wechsel kommt",
+                "target_heading": "Wenn die Methode plötzlich zur dringlichsten Frage wird"
               }
-            ]
+            ],
+            "items": []
           },
           {
-            "kind": "cards",
+            "kind": "steps",
+            "title": "Vom Gespräch zum nächsten Versuch",
             "items": [
               {
-                "title": "Wert und Aufgaben klären",
-                "body": "Sagen Sie, was Sie bewahren wollen und welche Aufgaben Sie übernehmen können. Fragen Sie nach der Sicht und den Möglichkeiten der anderen.",
+                "title": "Nachfragen und neu abwägen",
+                "body": "Fragen Sie Ihr Gegenüber, was ihm bei der Sache wichtig ist und welche Aufgabe es übernehmen könnte. Daran können Sie prüfen, worauf es Ihnen selbst bei der Änderung ankommt.",
                 "links": [
                   {
-                    "label": "Über die Aufgaben sprechen",
+                    "label": "Urteil und Aufgaben besprechen",
                     "target_heading": "Urteil und Aufgaben gemeinsam klären"
                   }
                 ]
               },
               {
-                "title": "Vorschläge am geteilten Ziel prüfen",
-                "body": "Teilen Sie ein Ziel und können beide Seiten erklären, was jeder Vorschlag gemessen daran bewahren würde, fällt die Wahl des nächsten Versuchs leichter.",
+                "title": "Wenn Sie ein Ziel teilen",
+                "body": "Besprechen Sie, was jeder Vorschlag gemessen an diesem Ziel bewahren würde. Lässt sich auch die Arbeit aufteilen, können Sie gemeinsam wählen, welchen Ansatz Sie erproben.",
                 "links": [
                   {
-                    "label": "Wann das Ziel bei der Wahl hilft",
+                    "label": "Ein gemeinsames Ziel zur Wahl nutzen",
                     "target_heading": "Wann ein gemeinsames Ziel bei der Wahl hilft"
                   }
                 ]
@@ -133,11 +132,11 @@
           },
           {
             "kind": "note",
-            "title": "Nach dem Versuch",
-            "intro": "Prüfen Sie, ob das Ergebnis zum Ziel passt. Wenn Sie dasselbe Merkmal vor und nach dem Versuch vergleichen können, sehen Sie, was sich verändert hat.",
+            "title": "Was der Versuch gezeigt hat",
+            "intro": "Sollte etwas leichter zu handhaben sein, prüfen Sie, ob es jetzt so leicht geht wie erhofft. Können Sie denselben Handgriff vorher und nachher vergleichen, sehen Sie auch, ob er tatsächlich leichter geworden ist.",
             "links": [
               {
-                "label": "Das Ergebnis beurteilen",
+                "label": "Das Ergebnis des Versuchs beurteilen",
                 "target_heading": "Wie Sie nach einem Versuch genauer urteilen können"
               }
             ],

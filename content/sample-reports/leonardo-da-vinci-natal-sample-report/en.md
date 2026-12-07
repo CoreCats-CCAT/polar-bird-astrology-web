@@ -73,7 +73,7 @@ Venus in Taurus in the sixth house forms a trine with the Midheaven. It connects
 
 ### Give each person room to ask a question
 
-Gemini is on the Descendant, the point where the chart looks at one-to-one relationships. Its ruler, Mercury in Aries in the fourth house, links these exchanges to your ability to gather your own thoughts and then speak directly. When you can both ask questions and you have room to say what you think, you can listen to what the other person says and ask directly what you want to know. That exchange can show you both where your interests meet and what you would like to think through together.
+Gemini is on the Descendant, the point where the chart looks at one-to-one relationships. Its ruler, Mercury in Aries in the fourth house, links these exchanges to your ability to gather your own thoughts and then speak directly. When you both have room to ask questions, the other person’s answer to yours can show you where your interests meet and what you might explore together.
 
 ### See where another person’s judgement bears on the work
 

@@ -27,7 +27,7 @@ Im Neumondhoroskop für Cesena stehen Sonne und Mond gemeinsam im Löwen im 3. H
 
 Merkur in der Jungfrau im 4. Haus des Neumondhoroskops lenkt die Aufmerksamkeit darauf, wie genau Sie Ihre Unterlagen und Ihre Arbeit im eigenen Arbeitsbereich prüfen. Ihm gegenüber steht Uranus in den Fischen im 10. Haus. Er bringt die Frage auf, welche Rolle Sie bei einer beruflichen Aufgabe übernehmen und ob sich der bisherige Weg dafür eignet. Jupiter in den Zwillingen im 12. Haus bildet zu beiden ein Quadrat und damit die Spitze des T-Quadrats. Das kann Ihnen vor einem Gespräch sowohl zusätzliche Prüfpunkte als auch andere Arten der Zusammenarbeit oder des Vorgehens zeigen.
 
-**Vergleichen Sie jeden Vorschlag danach, was Sie für ein verlässliches Ergebnis prüfen müssten und welche Rolle Sie dabei hätten.** Wenn zwei Vorgehensweisen möglich sind, zeigt Ihnen der Vergleich, wo sich ein Versuch lohnt und welche Einzelheit Sie dafür noch klären sollten.
+Merkur beherrscht auch das Zeichen Zwillinge, in dem Jupiter steht. Bei den neuen Möglichkeiten kommt es deshalb wieder darauf an, was Sie anhand Ihrer Unterlagen und bei der eigenen Arbeit überprüfen können. **Vergleichen Sie jeden Vorschlag danach, was Sie für ein verlässliches Ergebnis prüfen müssten und welche Rolle Sie dabei hätten.** Wenn zwei Vorgehensweisen möglich sind, zeigt Ihnen der Vergleich, wo sich ein Versuch lohnt und welche Einzelheit Sie dafür noch klären sollten.
 
 ### Woran Sie erkennen, ob sich eine Idee erproben lässt
 

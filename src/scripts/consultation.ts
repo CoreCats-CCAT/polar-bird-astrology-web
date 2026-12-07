@@ -16,7 +16,10 @@ function setupConsultation() {
   const lang = document.documentElement.lang;
   const panel = document.querySelector<HTMLDialogElement>("#consultation-panel");
   const trigger = document.querySelector<HTMLButtonElement>("[data-consultation-trigger]");
-  if (!panel || !trigger || !isLang(lang)) return;
+  if (!panel || !trigger || !isLang(lang) || typeof panel.show !== "function" || typeof panel.showModal !== "function") return;
+  const readerTrigger = document.querySelector<HTMLButtonElement>("[data-consultation-open]");
+  const triggers = readerTrigger ? [trigger, readerTrigger] : [trigger];
+  let returnFocus = trigger;
   const copy = consultationCopy[lang];
   const title = panel.querySelector<HTMLElement>("#consultation-title")!;
   const scroll = panel.querySelector<HTMLElement>("[data-scroll]")!;
@@ -447,7 +450,7 @@ function setupConsultation() {
     if (mobile.matches) panel!.showModal();
     else panel!.show();
     root.dataset.chatOpen = "true";
-    trigger!.setAttribute("aria-expanded", "true");
+    triggers.forEach(button => button.setAttribute("aria-expanded", "true"));
     fitViewport();
     fitPanelScroll();
     if (focus) title.focus({ preventScroll: true });
@@ -460,9 +463,9 @@ function setupConsultation() {
     voice.cancel();
     panel!.close();
     delete root.dataset.chatOpen;
-    trigger!.setAttribute("aria-expanded", "false");
+    triggers.forEach(button => button.setAttribute("aria-expanded", "false"));
     rememberOpen(false);
-    trigger!.focus({ preventScroll: true });
+    returnFocus.focus({ preventScroll: true });
   }
 
   login.href = `${endpoint}/login?returnTo=${encodeURIComponent(location.pathname)}`;
@@ -474,7 +477,14 @@ function setupConsultation() {
     if (panel.open && document.visibilityState === "visible") void readSession(false);
   });
   trigger.hidden = false;
-  trigger.addEventListener("click", () => panel.open ? closePanel() : openPanel());
+  for (const button of triggers) {
+    button.addEventListener("click", () => {
+      returnFocus = button;
+      if (panel.open) closePanel();
+      else void openPanel();
+    });
+  }
+  readerTrigger?.closest("[data-consultation-entry]")?.removeAttribute("hidden");
   close.addEventListener("click", closePanel);
   panel.addEventListener("cancel", (event) => { event.preventDefault(); closePanel(); });
   document.addEventListener("keydown", (event) => {

@@ -5,62 +5,69 @@
     "subtitle": "How you judge quality, share it and decide what to change"
   },
   "overview": {
-    "title": "Your Birth Chart at a Glance",
+    "title": "Judgment and collaboration in your birth chart",
     "pages": [
       {
-        "eyebrow": "Quality and reach",
-        "title": "Make your judgment useful to others",
-        "intro": "Start with the quality you can feel or see up close. Give someone else a way to recognize it for themselves.",
+        "eyebrow": "How you judge quality",
+        "title": "Give others a way to try what you see",
+        "intro": "You can tell a lot from how something moves or feels in your hand. The point you notice can become something others can check for themselves.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Venus",
-                "title": "Notice what makes it good",
-                "body": "You judge fit, feel and finish by examining something up close."
+                "title": "Look closely at what works",
+                "body": "Notice what gives a part a good fit or makes a movement feel easy."
               },
               {
                 "label": "Jupiter",
-                "title": "Let more people benefit",
-                "body": "As the work reaches more people, its quality has to hold up."
+                "title": "Bring that quality to more people",
+                "body": "As more people use the work, can they still find the quality you recognized up close?"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Saturn gives you a way to connect them",
-            "intro": "Name what you find in the object. Turn that judgment into an explanation or a way for someone else to check the quality.",
+            "title": "Saturn turns a judgment into a test",
+            "intro": "If something is easy to handle, show where to place a finger and which movement to try. Once the next person has the same point of reference, they can feel the difference for themselves.",
             "links": [
               {
-                "label": "How you find a standard others can use",
+                "label": "A standard others can use",
                 "target_heading": "A standard other people can use"
               }
             ],
             "items": []
           },
           {
-            "kind": "cards",
-            "title": "Two ways to use the same standard",
+            "kind": "branches",
             "items": [
               {
-                "title": "More people are using the work",
-                "body": "Give them a way to check the fit, feel or finish that matters."
+                "label": "More people are trying it",
+                "title": "Give newcomers a way in",
+                "body": "Use an example they can try, with enough explanation to notice the same feature."
               },
               {
-                "title": "The way it reaches people obscures its quality",
-                "body": "Use what you want to keep to judge how much to change."
+                "label": "People can’t try it as presented",
+                "title": "Change how it reaches them",
+                "body": "If the benefit only shows up in use, find a way for people to try the thing itself.",
+                "links": [
+                  {
+                    "label": "Use the quality to judge a new approach",
+                    "target_heading": "Using the same standard to judge a new approach"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Let the person see the difference",
-            "intro": "Offer a version to try or set two examples side by side.",
+            "title": "Find where the difficulty lies",
+            "intro": "When your own test shows that the quality falls short, revisit how it’s made. If the quality is there but someone misses the key detail or gets lost in the steps, adjust what you show or how you explain it.",
             "links": [
               {
-                "label": "Making room for someone else's view",
-                "target_heading": "Making a difference visible to someone who missed the process"
+                "label": "Deciding where to make an adjustment",
+                "target_heading": "Deciding where to make an adjustment"
               }
             ],
             "items": []
@@ -68,51 +75,55 @@
         ]
       },
       {
-        "eyebrow": "Collaboration and change",
-        "title": "What to weigh when you want to change course",
-        "intro": "With shared resources at stake, you may feel ready to switch methods while the value you want to preserve is still unclear.",
+        "eyebrow": "Making a change together",
+        "title": "What should a change preserve?",
+        "intro": "Your sense of quality gives you a place to start. When the work is shared, hearing what others see helps you decide whether to use the same standard.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Mars",
-                "title": "You want to move quickly",
-                "body": "You're eager to put shared resources to use."
+                "title": "You want to use shared resources right away"
               },
               {
                 "label": "Neptune",
-                "title": "You're still weighing what matters",
-                "body": "The value that should guide the work is hard to name."
+                "title": "You’re still deciding what matters most"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Uranus can hasten a switch",
-            "intro": "This is when it's worth naming what you want to preserve and hearing what others value and can take on.",
+            "title": "A new method can look like the quickest answer",
+            "intro": "When both pressures are present, Uranus describes the urge to switch while the value at stake is still up for discussion.",
             "links": [
               {
-                "label": "Where the pressure to change comes from",
+                "label": "When the urge to switch gathers force",
                 "target_heading": "When the impulse to switch methods gathers force"
               }
             ],
             "items": []
           },
           {
-            "kind": "cards",
-            "title": "Weighing a change together",
+            "kind": "steps",
+            "title": "Before deciding what to try",
             "items": [
               {
-                "title": "You're unsure what to protect",
-                "body": "Consider what matters to you as you hear how the others see the proposal."
-              },
-              {
-                "title": "You genuinely share an aim",
-                "body": "Compare options in light of that aim. Tell each other what you think each option would preserve.",
+                "title": "Ask, then look again",
+                "body": "Ask what the other person values and what they could take on. As you hear their reasons, ask yourself what you want the change to preserve.",
                 "links": [
                   {
-                    "label": "Choosing what to try",
+                    "label": "Bring your reasons and limits",
+                    "target_heading": "Bringing your reasons and limits to the conversation"
+                  }
+                ]
+              },
+              {
+                "title": "Use an aim you actually share",
+                "body": "Compare what each proposal would preserve in light of that aim. When you’ve heard each other’s reasoning, work out who could do what and choose a trial you can take on together.",
+                "links": [
+                  {
+                    "label": "Choosing what to try together",
                     "target_heading": "Choosing what to try when the aim is shared"
                   }
                 ]
@@ -121,8 +132,8 @@
           },
           {
             "kind": "note",
-            "title": "After a trial",
-            "intro": "Ask whether the outcome meets the aim. Compare the same feature before and after to see what changed, if you can.",
+            "title": "After trying it",
+            "intro": "If you set out to make something easier to handle, check whether it’s now as easy to use as you intended. If you can repeat the same task before and after the change, you can also tell whether it became easier.",
             "links": [
               {
                 "label": "What a trial can tell you",

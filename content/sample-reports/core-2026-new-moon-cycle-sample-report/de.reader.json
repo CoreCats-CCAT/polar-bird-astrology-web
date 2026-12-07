@@ -2,7 +2,7 @@
   "cover": {
     "subject": "Core Blockchain",
     "title": "Analyse des Neumondzyklus",
-    "subtitle": "Die Themen dieses Neumondzyklus",
+    "subtitle": "Wann aus einer Nutzungsidee gemeinsame Arbeit wird",
     "period": "9. Dezember 2026 – 7. Januar 2027"
   },
   "overview": {
@@ -10,68 +10,62 @@
     "pages": [
       {
         "eyebrow": "Core Blockchain",
-        "title": "Vom Anwendungsbeispiel zur Mitarbeit",
-        "intro": "An einem konkreten Beispiel können Interessierte erkennen, wie sie Core Blockchain nutzen oder daran mitarbeiten können. Wer eine Erklärung liest, kann nach einer offenen Voraussetzung fragen. Wer sie schreibt, kann die Antwort im Beispiel zeigen.",
+        "title": "Was einen gemeinsamen Versuch trägt",
+        "intro": "Bei Core kann ein Vorschlag mit den Mitteln einer Person beginnen und für andere neue Aufgaben schaffen. Wie viel gemeinsam erprobt werden kann, zeigt sich, wenn am selben Fall Spielraum und täglicher Betrieb zusammen betrachtet werden.",
         "groups": [
           {
             "kind": "steps",
-            "title": "Eine Änderung am Ausnahmefall prüfen",
+            "title": "Was sich am selben Fall klären lässt",
             "items": [
               {
-                "title": "Bedarf und Unterstützung klären",
-                "body": "Wenn ein Vorschlag einen gemeinsam genutzten Teil des Systems betrifft, können die Nutzenden an einem möglichen Ausnahmefall erklären, was sie brauchen. Die für den Betrieb Zuständigen können sagen, welche Prüfungen sie übernehmen und welche Unterstützung sie leisten können.",
+                "title": "Die Grundlagen bestimmen den Spielraum",
+                "body": "Welche Änderung lassen die Vereinbarungen zu? Wer darf darüber entscheiden? Welche anderen Teile des Systems, Abläufe oder Personen müssen den Schritt mittragen?",
                 "links": [
                   {
-                    "label": "Ein Beispiel wählen",
-                    "target_heading": "An einem Beispiel eine Frage zur Mitarbeit finden"
+                    "label": "Die beiden Wege im Neumondhoroskop",
+                    "target_heading": "Spielraum und Folgen am selben Fall prüfen"
                   }
                 ]
               },
               {
-                "title": "Beitrag und Aufwand vergleichen",
-                "body": "Wer die Änderung vorschlägt, kann den eigenen Beitrag an Mitteln und Arbeit benennen. Der Vergleich mit den nötigen Aufgaben zeigt, wer weitere Arbeiten übernehmen könnte und wessen Abläufe sich ändern.",
-                "links": [
-                  {
-                    "label": "Arbeit und Zuständigkeiten",
-                    "target_heading": "Was eine Änderung für die Mitarbeit anderer bedeutet"
-                  }
-                ]
+                "title": "Der Alltag zeigt, wer die Arbeit trägt",
+                "body": "Am selben Fall wird sichtbar, wer die Änderung nutzen könnte und welche Arbeit den Betrieb zusätzlich trifft. Meinen Beteiligte nur Verschiedenes mit demselben Wort, hilft eine genauere Erklärung. Ob der Ablauf funktioniert, kann ein Versuch zeigen."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Wann kommt ein Versuch infrage?",
-            "intro": "Die entscheidungsbefugte Person muss den Umfang genehmigt haben. Die für den Betrieb Zuständigen müssen den Bedarf der Nutzenden decken, die nötigen Mittel tatsächlich sichern, die erforderlichen Schritte ausführen und die Mitarbeit der dafür benötigten Personen sicherstellen können.",
+            "title": "Der Bedarf bestimmt mit, was erprobt werden kann",
+            "intro": "Ein Versuch kommt dort infrage, wo der konkrete Bedarf mit einer Freigabe, verfügbaren Mitteln, einem gangbaren Verfahren und der nötigen Mitarbeit zusammenfällt.",
             "items": []
           },
           {
             "kind": "branches",
             "items": [
               {
-                "title": "Nutzung und Umsetzung sind möglich",
-                "body": "Die Beteiligten können den Teil der Änderung erproben, für den beides bestätigt ist.",
+                "title": "Ein Teil ist machbar",
+                "body": "Erprobt wird der Teil, für den die Bedingungen geklärt sind. Ein verfügbarer Platz reicht etwa für einen Versuch mit einer Person.",
                 "links": [
                   {
-                    "label": "Den Ausnahmefall prüfen",
-                    "target_heading": "Eine gemeinsame Änderung an einem Ausnahmefall prüfen"
+                    "label": "Wann ein Versuch sinnvoll ist",
+                    "target_heading": "Erproben, was Nutzung und Betrieb gemeinsam tragen"
                   }
                 ]
               },
               {
-                "title": "Eine Voraussetzung braucht Klärung",
-                "body": "Fehlt eine Voraussetzung oder ist sie noch ungeklärt, lässt sich der Versuch eingrenzen oder zurückstellen. Die Beteiligten halten fest, welche Frage sie als Nächstes klären wollen."
+                "title": "Kein machbarer Teil steht fest",
+                "body": "Der Versuch bleibt zurückgestellt. Für die nächste Klärung bleibt eine konkrete Frage, etwa wer weitere Plätze sichern könnte."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Was eine Einladung sagen kann",
-            "intro": "Bei Ausnahmen lässt sich klären, was die Vereinbarungen zulassen und was im Betrieb machbar ist. Die Einladung kann zeigen, welche Vorschläge das Projekt annimmt oder noch prüft, welche Fragen es beantworten kann und wobei es helfen kann.",
+            "title": "Was das für Einladungen bei Core bedeutet",
+            "intro": "Daraus wird für Interessierte ersichtlich, welche Vorschläge und Ausnahmen Aussicht auf Unterstützung haben und wo eine Prüfung aussteht.",
             "links": [
               {
-                "label": "Bedingungen der Mitarbeit",
-                "target_heading": "Welche Bedingungen in eine Einladung zur Mitarbeit gehören"
+                "label": "Der Zugang zur Mitarbeit",
+                "target_heading": "Was den Zugang zur Mitarbeit bestimmt"
               }
             ],
             "items": []
@@ -80,59 +74,63 @@
       },
       {
         "eyebrow": "Core Blockchain",
-        "title": "Von der ersten Frage zur Übergabe",
-        "intro": "Das Beispiel einer fiktiven, gemeinsam genutzten Testumgebung führt von der ersten Frage zum vereinfachten Anmeldeverfahren bis zur Übergabe.",
+        "title": "Wie sich bei Core klärt, was möglich ist",
+        "intro": "In vier Mondphasen wird aus einer Nutzungsidee eine Frage zur Zusammenarbeit. Am Ende kann daraus eine Auskunft werden oder eine konkrete Frage für den nächsten Zyklus. Eine fiktive Testumgebung veranschaulicht den Ablauf.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Mondphasen",
-            "intro": "Die UTC-Zeiten zeigen, wann die vier Abschnitte beginnen.",
+            "title": "Vier Abschnitte",
+            "intro": "Die Zeiten in UTC geben den Beginn jedes Abschnitts an.",
             "items": [
               {
-                "title": "Eine Frage auswählen",
-                "body": "Eine Person möchte wissen, ob sie sich anmelden und die Umgebung noch am selben Tag nutzen kann. Die Frage zeigt, was ein einfacheres Verfahren für die Anmeldestelle bedeuten könnte.",
+                "title": "Die gemeinsame Aufgabe wird greifbar",
+                "body": "Wenn Beteiligte eine Nutzungsidee verschieden verstehen, wird sichtbar, wessen Arbeit sich ändern würde. Im Beispiel ist zu klären, ob eine einfachere Anmeldung auch Zugang am selben Tag ermöglichen soll.",
                 "label": "Neumond\n9. Dezember 2026 um 00:51 Uhr",
                 "phase": "new_moon",
                 "links": [
                   {
-                    "label": "Erklärungen vergleichen",
-                    "target_heading": "Vom Neumond zum ersten Viertel eine gemeinsame Frage finden"
+                    "label": "Die Frage finden",
+                    "target_heading": "Neumond – Eine gemeinsame Frage finden"
                   }
                 ]
               },
               {
-                "title": "Einen Versuch eingrenzen",
-                "body": "Der Versuch ist genehmigt, die üblichen Abläufe sind möglich und die Unterstützung steht fest. Das Team kann nur einen Platz sichern und erprobt den Zugang am Tag der Anmeldung mit einer Person.",
+                "title": "Antworten zeigen, was sich erproben lässt",
+                "body": "Wo Bedarf, Freigabe, Mittel und Unterstützung zusammenkommen, lässt sich ein passender Versuch abgrenzen. Im Beispiel reicht ein verfügbarer Platz für eine Person. Ohne gesicherten Platz bleibt die Frage offen.",
                 "label": "Erstes Viertel\n17. Dezember 2026 um 05:42 Uhr",
                 "phase": "first_quarter",
                 "links": [
                   {
-                    "label": "Umfang und Aufgaben klären",
-                    "target_heading": "Vom ersten Viertel zum Vollmond einen begrenzten Vorschlag prüfen"
+                    "label": "Den Versuch eingrenzen",
+                    "target_heading": "Erstes Viertel – Den machbaren Versuch eingrenzen"
                   }
                 ]
               },
               {
-                "title": "Rückmeldungen und Ergebnisse prüfen",
-                "body": "Eine Person erhielt über den üblichen Ablauf am Tag der Anmeldung Zugang. Offen bleibt, ob mehrere Anfragen am selben Tag bearbeitet werden könnten.",
+                "title": "Rückmeldungen klären, was Core öffentlich sagen kann",
+                "body": "An Rückmeldungen und Ergebnissen zeigt sich, was zur öffentlichen Ausrichtung passt und welche Arbeit die Beteiligten tragen können. Im Beispiel ist der Zugang für eine Person belegt. Ohne Ergebnis bleibt die nächste Frage offen.",
                 "label": "Vollmond\n24. Dezember 2026 um 01:28 Uhr",
                 "phase": "full_moon",
                 "links": [
                   {
-                    "label": "Rückmeldungen und Folgen prüfen",
-                    "target_heading": "Vom Vollmond zum letzten Viertel Reaktionen und Ergebnisse auswerten"
+                    "label": "Ergebnisse und Rückmeldungen prüfen",
+                    "target_heading": "Vollmond – Rückmeldungen am Ergebnis messen"
                   }
                 ]
               },
               {
-                "title": "Die Übergabe vorbereiten",
-                "body": "Die Bedingungen festhalten, unter denen eine Person am selben Tag Zugang bekam. Für die Übergabe die nächste Frage an die Betriebsverantwortlichen notieren. Wann lassen sich weitere Plätze sichern?",
+                "title": "Bestätigtes und offene Fragen gehen weiter",
+                "body": "Was ein Versuch gezeigt hat, geht mit seinen Bedingungen in die Übergabe. Fehlte eine Voraussetzung oder steht ein Ergebnis aus, bleiben die nächste Frage und die passende Anlaufstelle.",
                 "label": "Letztes Viertel\n30. Dezember 2026 um 18:59 Uhr",
                 "phase": "last_quarter",
                 "links": [
                   {
-                    "label": "Schritte für die Übergabe",
-                    "target_heading": "Vom letzten Viertel zum nächsten Neumond die nächsten Schritte übergeben"
+                    "label": "Die Übergabe vorbereiten",
+                    "target_heading": "Letztes Viertel – Das Ergebnis mit seinen Bedingungen weitergeben"
+                  },
+                  {
+                    "label": "Was in den nächsten Zyklus geht",
+                    "target_heading": "Weitergeben, was bestätigt ist und was zu prüfen bleibt"
                   }
                 ]
               }
@@ -141,7 +139,7 @@
           },
           {
             "kind": "phase_end",
-            "title": "Nächster Neumond",
+            "title": "Nächster Neumond und Ende des Zyklus",
             "intro": "7. Januar 2027 um 20:24 Uhr (UTC)",
             "items": []
           }

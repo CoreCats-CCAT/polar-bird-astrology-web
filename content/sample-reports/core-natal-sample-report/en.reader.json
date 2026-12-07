@@ -1,35 +1,50 @@
 {
   "cover": {
     "subject": "Core Blockchain",
-    "title": "Natal Chart Analysis",
-    "subtitle": "The patterns of the natal chart"
+    "title": "Natal Chart Reading",
+    "subtitle": "How lasting uses shape your design"
   },
   "overview": {
-    "title": "Keeping a system useful over time",
+    "title": "How a familiar use survives an update",
     "pages": [
       {
         "eyebrow": "The natal chart",
-        "title": "Building to last, changing what gets in the way",
-        "intro": "The chart takes the timestamp of the first block on the XCB mainnet (block 0) as the network’s “birth.” The Sun and Uranus together in Taurus suggest that keeping a system useful can call for changing its design.",
+        "title": "Keeping a familiar use can change your design",
+        "intro": "Suppose a record lookup fails after an update. People still need to retrieve the same records under the conditions they usually work in.",
         "groups": [
           {
-            "kind": "converge",
-            "links": [
-              {
-                "label": "Building for lasting use",
-                "target_heading": "Building for lasting use and revising the design"
-              }
-            ],
+            "kind": "note",
             "items": [
               {
-                "title": "Build for lasting use",
-                "body": "The Taurus Sun points to making something people can use over time.",
-                "label": "Sun in Taurus"
+                "label": "Moon trine Mars",
+                "title": "What participants report becomes a shared job",
+                "body": "Regular users describe where the lookup stops. With the reported version and a matching environment, others can reproduce the failure and divide the work."
+              }
+            ],
+            "links": [
+              {
+                "label": "From daily use to shared work",
+                "target_heading": "How a problem in daily use becomes shared work"
               },
               {
-                "title": "Revisit the design",
-                "body": "Uranus points to revising the design when it gets in the way of a valued use.",
-                "label": "Uranus with the Sun"
+                "label": "What regular use makes visible",
+                "target_heading": "What becomes clear with repeated use"
+              }
+            ]
+          },
+          {
+            "kind": "converge",
+            "title": "Two sides of the same redesign",
+            "items": [
+              {
+                "label": "Sun in Taurus",
+                "title": "The lookup works as before",
+                "body": "The same records are accessible under the conditions people rely on."
+              },
+              {
+                "label": "Uranus with the Sun",
+                "title": "The design at fault is revised",
+                "body": "Reproducing the failed step helps locate the part of the system to change."
               }
             ]
           },
@@ -37,103 +52,98 @@
             "kind": "callout",
             "items": [
               {
-                "title": "Turn participant feedback into work people can share",
-                "body": "What do participants want to keep using? Where is it getting harder to use? Their answers help people who share responsibility identify work they can take on together."
-              }
-            ]
-          },
-          {
-            "kind": "branches",
-            "links": [
-              {
-                "label": "How the two responses work",
-                "target_heading": "How participants’ feedback becomes shared work"
+                "title": "One redesign brings a familiar use back",
+                "body": "A result under the original conditions shows what the new design has preserved."
               }
             ],
-            "items": [
+            "links": [
               {
-                "title": "Put a policy into practice",
-                "body": "What participants want to keep can inform a public policy. That policy can take shape in a routine people rely on."
+                "label": "What the Sun and Uranus do together",
+                "target_heading": "The value that makes change worthwhile"
               },
               {
-                "title": "Change the part that causes difficulty",
-                "body": "Reports of difficulty can help people identify the part of the design to review and the work they can share."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "links": [
-              {
-                "label": "How the results become visible",
-                "target_heading": "What the public can see of maintenance and redesign"
-              }
-            ],
-            "items": [
-              {
-                "title": "What can people outside Core Blockchain see?",
-                "body": "If a public description says a record lookup still works after an update, try the lookup with the stated version and under the stated conditions, or check whether published test results cover that use."
+                "label": "How the result becomes public",
+                "target_heading": "What an update makes visible"
               }
             ]
           }
         ]
       },
       {
-        "eyebrow": "Applying the chart",
-        "title": "Who can take on the work?",
-        "intro": "Pick a use people want to keep. Where does the current design get in the way, and would the proposal change that step? Check what work is needed and who could do it.",
+        "eyebrow": "Continuity in practice",
+        "title": "How a fix lasts into the next release",
+        "intro": "Suppose an update interrupts a familiar record lookup on your network. A fix can carry forward to later releases when someone else can repeat the check that verified it.",
         "groups": [
           {
             "kind": "callout",
-            "links": [
-              {
-                "label": "What to look for in a proposal",
-                "target_heading": "What a proposed change is meant to preserve"
-              },
-              {
-                "label": "How to explain the terms",
-                "target_heading": "Explaining what people can take on"
-              }
-            ],
             "items": [
               {
-                "title": "Give people enough detail to choose a role",
-                "body": "Before responsibilities are settled, those explaining a proposal can say which resources can be shared, on what terms, and what each open role would require. If the agreement also concerns Core Blockchain’s public work, a public explanation of the roles and who would do what can show readers how people would work together."
+                "title": "Does a revised procedure restore the lookup?",
+                "body": "Repeating the lookup in the same environment shows whether it works with revised steps or keeps stopping at the same point."
+              }
+            ]
+          },
+          {
+            "kind": "branches",
+            "items": [
+              {
+                "title": "The lookup works with revised steps",
+                "body": "The verified procedure and the conditions it covers become part of routine operations."
+              },
+              {
+                "title": "The lookup still stops at the same point",
+                "body": "The work extends to the design. A repeatable check can show whether the change restores the lookup.",
+                "links": [
+                  {
+                    "label": "When work extends to the design",
+                    "target_heading": "Where a procedure ends and redesign begins"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "cards",
-            "title": "What does the work require?",
-            "links": [
-              {
-                "label": "Daily operations and lasting cooperation",
-                "target_heading": "Revisiting who does what as the system changes"
-              }
-            ],
+            "title": "What keeps either response repeatable",
             "items": [
               {
-                "title": "To restore daily use",
-                "body": "Check which environment the people doing the work can use and who has the time to help."
+                "title": "Time and access to the environment",
+                "body": "With time and access to the same environment, another person can use the recorded version and steps to repeat the check.",
+                "links": [
+                  {
+                    "label": "What the terms of a test need to say",
+                    "target_heading": "Making the terms of joint testing clear"
+                  }
+                ]
               },
               {
-                "title": "To keep working together after the change",
-                "body": "As the system changes, check whether the original agreement covers the extra work and what each side can still take on."
+                "title": "Commitments that cover the handover",
+                "body": "If the work is shared, each side’s commitments specify which conditions it can check and who can pick up an unfinished task.",
+                "links": [
+                  {
+                    "label": "How cooperation carries through a handover",
+                    "target_heading": "Commitments both sides can keep"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "note",
-            "links": [
-              {
-                "label": "How to assess a collaboration",
-                "target_heading": "Which work and commitments make collaboration possible"
-              }
-            ],
             "items": [
               {
-                "title": "Ask a prospective partner",
-                "body": "Ask which versions and conditions they can test and what they could do if a problem emerges after release. Compare their answers with what you can take on. If you hand over work, share what was checked, what remains open, and whom to contact about problems."
+                "title": "The next release starts with a known result",
+                "body": "The record says which version and conditions were checked and what changed. Those details carry into the next round of testing and any public account of what works."
+              }
+            ],
+            "links": [
+              {
+                "label": "How the public account changes",
+                "target_heading": "When new conditions change the public account"
+              },
+              {
+                "label": "What makes the work repeatable",
+                "target_heading": "A response that can be repeated"
               }
             ]
           }

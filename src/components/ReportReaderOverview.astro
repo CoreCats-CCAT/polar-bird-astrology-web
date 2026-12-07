@@ -1,13 +1,22 @@
 ---
 import { readerLinkHref, type ReaderPresentation } from "../lib/reportPresentation";
 import type { SampleReportTocItem } from "../lib/sampleReports";
+import type { Lang } from "../lib/i18n";
 
 type Props = {
+  lang: Lang;
   overview: ReaderPresentation["overview"];
   zoneLabel?: string;
   headings: SampleReportTocItem[];
 };
-const { overview, zoneLabel, headings } = Astro.props;
+type GroupKind = ReaderPresentation["overview"]["pages"][number]["groups"][number]["kind"];
+const { lang, overview, zoneLabel, headings } = Astro.props;
+const listLabels: Record<Lang, Partial<Record<GroupKind, string>>> = {
+  ja: { branches: "分かれる選択肢", converge: "ひとつに合流する観点", cards: "並列の観点", steps: "順に進める手順" },
+  en: { branches: "Branching options", converge: "Points that come together", cards: "Parallel points", steps: "Steps in order" },
+  de: { branches: "Verzweigte Möglichkeiten", converge: "Zusammenlaufende Gesichtspunkte", cards: "Parallele Gesichtspunkte", steps: "Schritte in Reihenfolge" }
+};
+const labels = listLabels[lang];
 ---
 
 <div id="report-overview" class="reader-overview">
@@ -18,36 +27,44 @@ const { overview, zoneLabel, headings } = Astro.props;
         <h2 id={`overview-title-${index}`}>{page.title}</h2>
         <p class="reader-lead">{page.intro}</p>
       </header>
-      {page.groups.map(group => (
-        <div class="reader-group" data-kind={group.kind}>
-          {group.title && <h3>{group.title}{zoneLabel && (group.kind === "phases" || (group.kind === "rows" && group.shows_clock_time !== false)) &&
-            <small class="reader-zone"> ({zoneLabel})</small>}</h3>}
-          {group.intro && <p class="reader-lines">{group.intro}</p>}
-          {group.items.length > 0 && (
-            <ol class="reader-items" role="list">
-              {group.items.map(item => (
-                <li class="reader-item">
-                  {item.label && <div class="reader-item-label">
-                    {item.phase && <span aria-hidden="true" class="reader-moon" data-phase={item.phase}></span>}
-                    <span>{item.label.split("\n").map((part, line) => <span class:list={["reader-label-line", { "phase-name": line === 0 }]}>{part}</span>)}</span>
-                  </div>}
-                  <div class="reader-item-copy">
-                    {item.title && <h4>{item.title}</h4>}
-                    {item.body && group.kind !== "phases" && group.kind !== "rows" && <p class="reader-lines">{item.body}</p>}
-                    {item.links && <div class="reader-links">
-                      {item.links.map(link => <a href={readerLinkHref(link, headings)}>{link.label}<span aria-hidden="true"> →</span></a>)}
+      {page.groups.map(group => {
+        const List = group.kind === "steps" || group.kind === "phases" || group.kind === "rows" ? "ol" : "ul";
+        const hasArms = group.items.length > 1 && (group.kind === "branches" || group.kind === "converge");
+        const groupLinks = group.links && <div class="reader-links">
+          {group.links.map(link => <a href={readerLinkHref(link, headings)}>{link.label}<span aria-hidden="true">&nbsp;→</span></a>)}
+        </div>;
+        return (
+          <div class="reader-group" data-kind={group.kind} data-flow={hasArms ? "" : undefined}>
+            {group.title && <h3>{group.title}{zoneLabel && (group.kind === "phases" || (group.kind === "rows" && group.shows_clock_time !== false)) &&
+              <small class="reader-zone"> ({zoneLabel})</small>}</h3>}
+            {group.intro && <p class="reader-lines">{group.intro}</p>}
+            {hasArms && groupLinks}
+            {group.items.length > 0 && (
+              <List class="reader-items" role="list" aria-label={labels[group.kind]} data-count={group.items.length}>
+                {group.items.map((item, itemIndex) => (
+                  <li class="reader-item">
+                    {hasArms && <span class="reader-connector" aria-hidden="true"><span class="reader-flow-arrow"></span></span>}
+                    {group.kind === "steps" && <span class="reader-step-number" aria-hidden="true">{itemIndex + 1}</span>}
+                    {item.label && <div class="reader-item-label">
+                      {item.phase && <span aria-hidden="true" class="reader-moon" data-phase={item.phase}></span>}
+                      <span>{item.label.split("\n").map((part, line) => <span class:list={["reader-label-line", { "phase-name": line === 0 }]}>{part}</span>)}</span>
                     </div>}
-                    {item.body && (group.kind === "phases" || group.kind === "rows") && <p class="reader-lines">{item.body}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          {group.links && <div class="reader-links">
-            {group.links.map(link => <a href={readerLinkHref(link, headings)}>{link.label}<span aria-hidden="true"> →</span></a>)}
-          </div>}
-        </div>
-      ))}
+                    <div class="reader-item-copy">
+                      {item.title && <h4>{item.title}</h4>}
+                      {item.body && group.kind !== "phases" && group.kind !== "rows" && <p class="reader-lines">{item.body}</p>}
+                      {item.links && <div class="reader-links">
+                        {item.links.map(link => <a href={readerLinkHref(link, headings)}>{link.label}<span aria-hidden="true">&nbsp;→</span></a>)}
+                      </div>}
+                      {item.body && (group.kind === "phases" || group.kind === "rows") && <p class="reader-lines">{item.body}</p>}
+                    </div>
+                  </li>
+                ))}
+              </List>
+            )}
+            {!hasArms && groupLinks}
+          </div>
+        );
+      })}
     </section>
   ))}
 </div>

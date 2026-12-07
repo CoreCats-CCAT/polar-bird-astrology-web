@@ -263,26 +263,36 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "Natal report",
       title: "Core Blockchain's\nBasic Structure",
       summary:
-        "From Core Blockchain's natal chart, this report reads the long-lasting basic structure, response rhythm, and community foundation.",
-      focus: "Basic structure, response rhythm, foundation",
+        "Keeping the network useful over time can mean rethinking how it is built. Core Blockchain’s natal chart shows how feedback from users can shape changes to the network’s design and operations.",
+      focus: "Keeping the network useful as its design changes",
       emptyLabel: "Coming soon"
     },
     {
       key: "solar-return",
       label: "Solar return report",
       title: "Core Blockchain:\nThe Year Ahead",
+      edition: {
+        start: "2026-05-06",
+        summary: "How much of a new specification can be made public? This year’s solar return shows how the decision depends on what has been verified in trials and what ongoing operations and support can sustain.",
+        focus: "Trial results and what operations can sustain"
+      },
       summary:
-        "Core Blockchain’s solar return chart points to the kinds of activity most likely to bring out the community’s strengths during that year.",
-      focus: "The community’s role this year",
+        "Core Blockchain’s solar return shows which questions about technology and operations are likely to come into focus over the year and what can help collaboration work.",
+      focus: "Technology, operations and collaboration",
       emptyLabel: "Coming soon"
     },
     {
       key: "new-moon",
       label: "New moon cycle report",
       title: "Core Blockchain's\nNew Moon Cycle",
+      edition: {
+        start: "2026-12-09",
+        summary: "From December’s new moon to the next, practical examples of how to use Core Blockchain can spark collaboration. The report follows how questions and trial results can clarify what work is needed.",
+        focus: "What people can try together and what it takes"
+      },
       summary:
-        "What might people in the community be talking about, and how might others respond? We follow the phases of the Moon from one new moon to the next.",
-      focus: "Central theme, lunar rhythm, observation points",
+        "Follow the phases of the Moon to see what is likely to change for Core Blockchain and what may carry over into the next cycle.",
+      focus: "What comes into focus during this cycle",
       emptyLabel: "Coming soon"
     }
   ],
@@ -292,26 +302,36 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "出生図レポート",
       title: `${coreBlockchainJa}の\n基本構造`,
       summary:
-        `${coreBlockchainJa}の出生図から、長く続く基本構造、反応のリズム、コミュニティの土台を読みます。`,
-      focus: "基本構造、反応のリズム、土台",
+        `長く使える仕組みを保つために、作り方を見直す。${coreBlockchainJa}の出生図から、利用者の声が設計や運用の変更につながるときに表れる持ち味を読みます。`,
+      focus: "長く使える仕組みと設計の見直し",
       emptyLabel: "準備中"
     },
     {
       key: "solar-return",
       label: "太陽回帰レポート",
       title: `${coreBlockchainJa}の\n一年のテーマ`,
+      edition: {
+        start: "2026-05-06",
+        summary: "新しい仕様をどこまで公に示せるのでしょうか。この一年の太陽回帰図から、試行で確かめた機能と、運用や支援を続けられる条件が、その判断にどう関わるかを読みます。",
+        focus: "試行の結果と、続けられる運用"
+      },
       summary:
-        `太陽回帰図から、${coreBlockchainJa}の持ち味がこの一年のどんな活動に表れやすいかを読みます。`,
-      focus: "この一年に担う役割",
+        `技術や運用のどこに焦点が当たり、どんな条件が協働を支えるかを、${coreBlockchainJa}の太陽回帰図から読みます。`,
+      focus: "技術・運用・協働の一年",
       emptyLabel: "準備中"
     },
     {
       key: "new-moon",
       label: "新月サイクルレポート",
       title: `${coreBlockchainJa}の\n新月サイクル`,
+      edition: {
+        start: "2026-12-09",
+        summary: "12月の新月から次の新月まで、使い方の実例が協力のきっかけになりそうです。質問や試した結果を通じて、どんな作業が必要かが見えてくる流れを読みます。",
+        focus: "一緒に試せることと、必要な作業"
+      },
       summary:
-        "新月から次の新月まで、コミュニティで何が話題になり、人々はどう反応しそうかを月の満ち欠けに沿って読みます。",
-      focus: "中心テーマ、月相リズム、観察点",
+        `新月から次の新月まで、${coreBlockchainJa}でどんな変化が起こりやすく、何が次の周期に引き継がれるかを月の満ち欠けに沿って読みます。`,
+      focus: "この周期に動きやすいこと",
       emptyLabel: "準備中"
     }
   ],
@@ -321,26 +341,36 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "Radix-Report",
       title: "Core Blockchain:\nGrundstruktur",
       summary:
-        "Der Radix-Report beschreibt die langfristige Grundstruktur von Core Blockchain, den Reaktionsrhythmus und das Fundament der Community.",
-      focus: "Grundstruktur, Reaktionsrhythmus, Fundament",
+        "Damit das Netzwerk auf Dauer nutzbar bleibt, kann es nötig sein, seine Bauweise zu überdenken. Die Radix zeigt, wie Rückmeldungen von Nutzern Änderungen am technischen Aufbau und am Betrieb von Core Blockchain anstoßen können.",
+      focus: "Dauerhafte Nutzung und Änderungen am Aufbau",
       emptyLabel: "In Vorbereitung"
     },
     {
       key: "solar-return",
       label: "Solar-Return-Report",
       title: "Core Blockchain:\nDas Jahresthema",
+      edition: {
+        start: "2026-05-06",
+        summary: "Wie viel von einer neuen Spezifikation lässt sich öffentlich vorstellen? Der Solar Return dieses Jahres zeigt, wie die Entscheidung davon abhängt, welche Funktionen sich im Versuch bewährt haben und wie sich Betrieb und Unterstützung auf Dauer sicherstellen lassen.",
+        focus: "Ergebnisse der Versuche und laufender Betrieb"
+      },
       summary:
-        "Das Solarhoroskop zeigt, bei welchen Aktivitäten die besonderen Stärken von Core Blockchain in diesem Jahr zum Tragen kommen.",
-      focus: "Die Rolle von Core Blockchain in diesem Jahr",
+        "Der Solar Return zeigt, welche Fragen rund um Technik und Betrieb für Core Blockchain im Lauf des Jahres in den Vordergrund rücken und was die Zusammenarbeit erleichtert.",
+      focus: "Technik, Betrieb und Zusammenarbeit",
       emptyLabel: "In Vorbereitung"
     },
     {
       key: "new-moon",
       label: "Neumondzyklus-Report",
       title: "Core Blockchain:\nNeumondzyklus",
+      edition: {
+        start: "2026-12-09",
+        summary: "Vom Neumond im Dezember bis zum nächsten Neumond können konkrete Anwendungsbeispiele den Anstoß zur Zusammenarbeit geben. Der Report zeigt, wie Fragen und die Ergebnisse erster Versuche klären können, welche Arbeit dafür nötig ist.",
+        focus: "Was sich gemeinsam erproben lässt und was dafür nötig ist"
+      },
       summary:
-        "Was beschäftigt die Community, und wie reagieren die Menschen darauf? Der Report verfolgt diese Fragen von einem Neumond zum nächsten anhand der Mondphasen.",
-      focus: "Zentrales Thema, Mondphasen und Beobachtungen",
+        "Entlang der Mondphasen zeigt der Report, was sich für Core Blockchain voraussichtlich verändert und welche Themen in den nächsten Zyklus hineinreichen können.",
+      focus: "Was in diesem Zyklus in den Vordergrund rückt",
       emptyLabel: "In Vorbereitung"
     }
   ]
@@ -588,8 +618,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Business and community sample",
       title: "Core Blockchain",
       descriptionParagraphs: [
-        "Core Blockchain is an example of how we read a chart for a business or a community.",
-        "The three reports explore what holds the community together, what comes into focus over a year and what changes from one new moon to the next."
+        "These astrology reports are written for Core Blockchain itself.",
+        "The natal chart explores enduring traits of the network. The solar return looks at the year’s focus in technology and operations, and the new moon report follows the changes most likely to take shape before the next new moon."
       ],
       reports: reportTypes.en
     },
@@ -623,8 +653,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "事業・コミュニティのサンプル",
       title: coreBlockchainJa,
       descriptionParagraphs: [
-        `ここでは、事業やコミュニティを占星術で読む例として、${coreBlockchainJa}を取り上げます。`,
-        "コミュニティを支えるもの、その年に焦点が当たるテーマ、新月から次の新月までの変化を、3種類のレポートで読みます。"
+        `${coreBlockchainJa}自身に宛てた占星術の鑑定です。`,
+        "出生図ではネットワークに長く表れる性質を、太陽回帰では一年の技術や運用の焦点を読みます。新月サイクルでは、次の新月までにどんな変化が起こりやすいかをたどります。"
       ],
       reports: reportTypes.ja
     },
@@ -658,8 +688,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Beispiel für Unternehmen und Community",
       title: "Core Blockchain",
       descriptionParagraphs: [
-        "Am Beispiel von Core Blockchain zeigen wir, wie sich Unternehmen und Communities astrologisch deuten lassen.",
-        "Die drei Reports beleuchten, was die Community trägt, welche Themen im Lauf eines Jahres in den Vordergrund rücken und was sich von einem Neumond zum nächsten verändert."
+        "Die astrologischen Reports richten sich an Core Blockchain selbst.",
+        "Die Radix beleuchtet die dauerhaften Eigenschaften des Netzwerks. Der Solar Return zeigt, welche Fragen zu Technik und Betrieb das Jahr prägen. Der Neumondzyklus zeigt, welche Veränderungen bis zum nächsten Neumond naheliegen."
       ],
       reports: reportTypes.de
     },

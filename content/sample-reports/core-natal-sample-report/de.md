@@ -3,9 +3,9 @@ slug: core-natal-sample-report
 locale: de
 subject: core
 reportType: natal
-title: Core Blockchain · Analyse des Geburtshoroskops
+title: Core Blockchain · Geburtshoroskop
 eyebrow: Analyse des Geburtshoroskops
-summary: Die enge Konjunktion von Sonne und Uranus im Stier im zehnten Haus zeigt, warum der Wunsch nach einer dauerhaft nutzbaren Struktur Anlass für Änderungen geben kann.
+summary: Das Geburtshoroskop beschreibt, wie Sie bewährte Anwendungen durch Änderungen am Aufbau erhalten und gemeinsame Lösungen im laufenden Betrieb verankern können.
 pdfUrl: /reports/core/core-natal-de-review.pdf
 chartImage: /reports/core/charts/core-natal-de-review-natal-reader.svg
 chartImageDark: /reports/core/charts/core-natal-de-review-natal-reader-dark.svg
@@ -13,100 +13,106 @@ chartAlt: Geburtshoroskop
 ---
 ## Das Wesen im Spiegel des Horoskops
 
-Als „Geburt“ von Core Blockchain dient hier der Zeitstempel des ersten Blocks im XCB-Mainnet (Block 0) am 6. Mai 2022 um 10:34:53 UTC. Das Horoskop für diesen Zeitpunkt bietet eine astrologische Lesart der Themen, die in der Arbeit rund um das Netzwerk wiederkehren können.
+Eine Anwendung kann sich gerade deshalb auf Dauer bewähren, weil Sie den Aufbau ändern, der sie trägt. Das ist das Grundmuster dieses Horoskops für Sie, Core Blockchain. Als Geburtszeit gilt der Zeitstempel des ersten Blocks im XCB-Mainnet (Block 0) am 6. Mai 2022 um 10:34:53 UTC. Das Horoskop wurde für Bratislava in der Slowakei berechnet. Es beschreibt, wie sich dieses Muster in Ihrer Arbeit über längere Zeit zeigen kann.
 
-### Dauerhaft nutzbare Strukturen gestalten
+### Bewährte Nutzung durch Erneuerung erhalten
 
-Sonne und Uranus stehen im Stier im zehnten Haus, dem Bereich der öffentlichen Tätigkeit. Mit einem Abstand von rund 1,03° bilden sie eine Konjunktion. Die Sonne im Stier steht hier für die Aufgabe, etwas zu gestalten, das sich auf Dauer nutzen lässt. Uranus rückt in derselben Verbindung die Bauweise selbst in den Blick. **Wenn der bestehende Aufbau eine bewährte Anwendung erschwert, kann gerade der Wunsch, sie zu erhalten, Anlass für eine Änderung sein.**
+Sonne und Uranus stehen im Stier im zehnten Haus der öffentlichen Tätigkeit. Ihre enge Konjunktion mit rund 1,03° Abstand bildet den Kern dieser Deutung. Die Sonne im Stier rückt in den Vordergrund, was auf Dauer brauchbar sein soll und im laufenden Betrieb Gestalt annehmen kann. Uranus macht im selben Tätigkeitsfeld sichtbar, an welcher Stelle der bisherige Aufbau diesem Ziel im Weg steht und sich verändern lässt.
 
-### Wie Rückmeldungen in gemeinsame Arbeit einfließen
+Angenommen, nach einem Update sollen Einträge unter den gewohnten Bedingungen abrufbar bleiben. Wenn die Beteiligten eine Stelle finden, an der der Abruf regelmäßig ins Stocken gerät, wird aus dem Wunsch, die Nutzung zu erhalten, eine konkrete Aufgabe. **In einem gelungenen Ergebnis bleibt der Abruf unter den geprüften Bedingungen möglich, weil die Stelle überarbeitet wurde, die ihn erschwert hat.**
 
-Der Mond im Krebs im elften Haus steht für die Erfahrungen der Menschen, die das System regelmäßig nutzen. Mars in den Fischen im achten Haus zeigt, was diejenigen tun können, die Ressourcen und Verantwortung teilen. Das Trigon zwischen den beiden, ein Winkel nahe 120°, verbindet Erfahrungen aus der Nutzung mit Aufgaben, die andere gemeinsam angehen können. Sonne und Uranus bilden jeweils mit dem Mond und mit Mars ein Sextil, also einen Winkel nahe 60°. Das Trigon ist damit die gemeinsame Seite zweier Minitrigone.
+### Wie aus Nutzungserfahrung gemeinsame Arbeit wird
 
-Im Minitrigon mit der Sonne verbindet das Sextil zum Mond eine geschätzte Anwendung mit einem öffentlich genannten Ziel. Das Sextil zu Mars steht für die gemeinsame Arbeit, die nötig ist, um dieses Ziel umzusetzen. Die Winkel weichen um rund 1,60° beziehungsweise 0,21° von 60° ab. Der engere Kontakt zu Mars hat in dieser Deutung mehr Gewicht. **Wenn Rückmeldungen dazu führen, dass die Beteiligten etwa einen häufig genutzten Ablauf klarer beschreiben, kann das öffentlich genannte Ziel im Alltag wirksam werden.**
+Der Mond im Krebs im elften Haus steht für Erfahrungen, die Menschen beim wiederholten Gebrauch und in der Zusammenarbeit sammeln. Mars in den Fischen im achten Haus steht für die Arbeit, bei der sie Zeit, Mittel oder Aufwand teilen. Das Trigon von Mond und Mars misst 121,39° und liegt damit rund 1,39° vom exakten Trigon entfernt. Es bildet die gemeinsame Seite zweier Minitrigone, denn sowohl die Sonne als auch Uranus bilden je ein Sextil zum Mond und zu Mars.
 
-Im Minitrigon mit Uranus weisen die Erfahrungen aus der Nutzung auf die Stelle hin, die sich zur Überarbeitung anbietet. Dafür steht das Sextil zwischen Mond und Uranus. Das Sextil zwischen Mars und Uranus verbindet die Arbeit an dem Problem mit der tatsächlichen Änderung am Aufbau. Die Winkel weichen um rund 2,63° beziehungsweise 1,24° von 60° ab. Auch hier liegt durch den engeren Kontakt zu Mars mehr Gewicht auf der Arbeit an der Änderung. **Wer Schwierigkeiten bei der Nutzung meldet, kennt die Situation, in der sie auftreten. Wenn die Zuständigen diese Situation nachvollziehen, können sie besser entscheiden, wo eine Änderung helfen würde.**
+Bei der Sonne weicht das Sextil zum Mond um rund 1,60° von 60° ab. Es verbindet die Erfahrung, welcher Abruf sich bewährt hat, mit dem Ziel, ihn im Alltag zu erhalten. Das engere Sextil zu Mars weicht um rund 0,21° ab und legt mehr Gewicht auf die gemeinsame Arbeit, die dieses Ziel im Betrieb umsetzt. Im Minitrigon mit Uranus weist das Sextil zum Mond mit einer Abweichung von rund 2,63° darauf hin, wo der Abruf stockt. Das engere Sextil zu Mars mit rund 1,24° Abweichung verweist auf die Arbeit an genau dieser Stelle im Aufbau. **In beiden Fällen liefert die Erfahrung den Anhaltspunkt. Wirksam wird sie, wenn die Bedingungen nachvollziehbar sind und jemand mit den nötigen Mitteln die Aufgabe übernehmen kann.**
 
-### Absprachen für eine Zusammenarbeit auf Dauer
+### Was Zusammenarbeit auf Dauer trägt
 
-Saturn steht im siebten Haus rund 1,02° vom Deszendenten im Wassermann entfernt. Der Deszendent steht für Beziehungen zu Partnern. Die Opposition zum Aszendenten zeigt denselben Kontakt vom anderen Ende der Achse aus. Wenn die Beteiligten für ein öffentlich vertretenes Vorhaben mit anderen zusammenarbeiten, lenkt Saturn den Blick darauf, **wofür beide Seiten Verantwortung übernehmen können und welche Zusagen sie auch auf Dauer einhalten können.**
+Eine eigene Grundlage für längerfristige Zusammenarbeit bildet Saturn im siebten Haus. Er steht im Wassermann rund 1,02° vom Deszendenten entfernt. Die Opposition zum Aszendenten beschreibt denselben Achsenkontakt von der anderen Seite. Wenn eine Aufgabe bei Ihnen über einen einzelnen Einsatz hinausreicht und Partner beteiligt sind, kommt es darauf an, welche Zusagen jede Seite unter ihren tatsächlichen Arbeitsbedingungen weiter erfüllen kann.
 
-## Charakter, Reaktionsrhythmen und Außenwirkung
+## Charakter, Reaktionsrhythmus und Außenwirkung
+
+Bei Ihnen kann eine einzige sichtbare Anwendung zeigen, was an Ihrer Bauweise eigenständig ist. Ob diese Eigenart im Alltag verlässlich trägt, zeigt sich über mehrere Einsätze hinweg. Dann wird sichtbar, wie sich eingeübte Schritte ausführen, vermitteln und zwischen Beteiligten weitergeben lassen.
 
 ### Was beim ersten Kontakt auffällt
 
-Der Aszendent im Löwen beschreibt, was Menschen beim ersten Kontakt auffällt. Seine Herrscherin, die Sonne, steht im Stier im zehnten Haus und in Konjunktion mit Uranus. Was an der Bauweise eigenständig ist, kann Außenstehenden auch zeigen, für welchen Zweck sie gewählt wurde. **Wenn ein Beispiel öffentlich zugänglich ist, können Interessierte sehen, für wen es gedacht ist und was sich damit tun lässt.** Beschreibt es den Einstieg und die Voraussetzungen für die weitere Nutzung, können sie besser einschätzen, ob das Beispiel zu ihrer eigenen Situation passt.
+Der Aszendent im Löwen führt zu seiner Herrscherin, der Sonne im Stier im zehnten Haus. Ihre Konjunktion mit Uranus verbindet einen sichtbaren Zweck mit einer eigenen Art, ihn technisch umzusetzen. Ein öffentlich zugängliches Beispiel kann beides auf einmal zeigen. An einem nachvollziehbaren Ablauf lässt sich etwa erkennen, welche Aufgabe er erfüllt und welche Voraussetzungen die Bauweise dafür schafft.
 
-### Was Teilnehmende im Alltag bewahren möchten
+### Was sich erst im täglichen Gebrauch zeigt
 
-Der Mond im Krebs im elften Haus verweist auf vertraute Anwendungen und auf den Kontakt zu Menschen, mit denen man zusammenarbeitet. Beides kann denen wichtig sein, die das System regelmäßig nutzen. Eine Änderung kann sich darauf auswirken, wie viel Aufwand ein Arbeitsschritt kostet, wie man ihn anderen erklärt oder wie er sich gemeinsam erledigen lässt. **Eine Rückmeldung, dass etwas umständlicher geworden ist, sagt mehr aus, wenn man erfährt, was die Person in welcher Situation und mit wem weiter tun wollte.**
+Der Mond im Krebs im elften Haus steht für die Reaktion auf Veränderungen in vertrauten Abläufen und in der Zusammenarbeit. Für die Beteiligten kann es dabei ebenso wichtig sein, mit vertrauten Menschen weiterzuarbeiten und den Kontakt zu ihnen zu pflegen. Ist bei einem Update ein Schritt anders geworden, kann sich erst im laufenden Betrieb zeigen, ob er mehr Vorbereitung verlangt oder die Weitergabe an andere erschwert. Im Trigon zu Mars wird diese Erfahrung zur Grundlage für gemeinsames Handeln, sobald der konkrete Fall nachvollziehbar ist und jemand ihn aufgreifen kann. **Was nach außen auf einen Blick sichtbar wird, kann bei Ihnen im Alltag Vertrauen gewinnen, wenn sich dieselbe Nutzung auch im Zusammenspiel mehrerer Menschen bewährt.**
 
 ## Ideen, Kommunikation und ihre Wirkung
 
-### Von der Frage zur verständlichen Erklärung
+Ihre Vorschläge werden verständlicher, wenn sich eine Grundsatzfrage in einzelne Fragen zur Nutzung und Umsetzung auflösen lässt. So kann jede Seite erkennen, welche Variante ihren Fall abdeckt und welchen Teil der Arbeit sie unter den gegebenen Bedingungen übernehmen kann.
 
-Merkur in den Zwillingen steht dafür, Fragen einzeln aufzugreifen und die jeweils einschlägigen Informationen zu vergleichen. Im zehnten Haus kommt diese Arbeitsweise auch öffentlichen Erklärungen zugute. **Stehen mehrere Vorschläge zur Wahl, können Außenstehende die für sie wichtigen Unterschiede erkennen, wenn die Erklärung zeigt, welche vertrauten Schritte bei jeder Variante erhalten blieben und welche sich ändern würden.**
+### Welche Fragen die einzelnen Vorschläge beantworten
 
-### Bedingungen erklären, bevor Aufgaben verteilt werden
+Merkur in den Zwillingen im zehnten Haus steht dafür, Fragen auseinanderzuhalten, Informationen zu vergleichen und den Unterschied öffentlich verständlich zu machen. Eine Debatte über eine neue Bauweise kann etwa zwei Fragen enthalten. Welche der bisher genutzten Versionen soll sie abdecken? Unter welchen Bedingungen lässt sich das prüfen? Eine Erklärung kann für jede vorgeschlagene Variante zeigen, welche Anwendung sie weiter trägt und welche Testumgebung dafür gebraucht wird.
 
-Die Spitze des dritten Hauses in der Waage verweist darauf, dass sich Bedingungen verständlicher erklären lassen, wenn man die Lage des Gegenübers berücksichtigt. Venus herrscht über dieses Haus und steht im Widder im achten Haus. Damit rücken gemeinsam genutzte Ressourcen und die Verteilung der Arbeit in den Mittelpunkt. Das Sextil von Venus zu Merkur im zehnten Haus weicht um rund 0,15° von 60° ab. Es verbindet die Bedingungen der Zusammenarbeit mit der Frage, welche Angaben jemand für eine Entscheidung braucht. **Wer beispielsweise bei einem Test mithelfen soll, kann besser einschätzen, was er übernehmen kann, wenn die verfügbare Testumgebung, der Aufwand für die Vorbereitung und der Umfang der Prüfung klar sind.**
+### Aus einer Erklärung wird eine Grundlage für die Mitarbeit
+
+Die Spitze des dritten Hauses steht in der Waage. Ihre Herrscherin Venus im Widder im achten Haus lenkt das Gespräch auf gemeinsam genutzte Mittel und auf den Aufwand der Beteiligten. Das Sextil zu Merkur weicht nur rund 0,15° vom exakten Winkel ab. Es verbindet die Unterscheidung der Fragen mit einer genauen Beschreibung dessen, was jede Variante voraussetzt. **Bei einer gemeinsamen Prüfung macht es einen Unterschied, ob eine Umgebung bereitsteht oder erst eingerichtet werden muss. Sobald beides für die betreffenden Versionen beschrieben ist, können Beteiligte auf ihre eigenen Voraussetzungen Bezug nehmen und sagen, welche Prüfung sie leisten können.**
 
 ## Grundlagen der Tätigkeit und Unterstützung im Hintergrund
 
+Ihre Arbeit gewinnt eine tragfähige Grundlage, wenn sich eine einmal gefundene Lösung im Alltag wiederholen lässt. Dazu gehören eine verständliche Beschreibung des Falls und die Mittel, mit denen jemand die Prüfung später unter denselben Bedingungen erneut vornehmen kann.
+
 ### Was den laufenden Betrieb trägt
 
-Die Spitze des vierten Hauses steht im Skorpion. Pluto, einer seiner beiden Herrscher, steht im Steinbock im sechsten Haus des Arbeitsalltags. Er steht dafür, bei einem Problem auch die Abläufe und die Strukturen dahinter überprüfen zu können. Mars, der andere Herrscher, steht in den Fischen im achten Haus und lenkt den Blick darauf, wie die Beteiligten die nötigen Arbeiten und Lasten unter sich aufteilen können.
+Die Spitze des vierten Hauses im Skorpion hat in dieser Deutung zwei Herrscher. Pluto im Steinbock im sechsten Haus des Arbeitsalltags richtet den Blick auf die Abläufe und darauf, was sich an ihnen oder an ihrem Aufbau verbessern lässt. Mars in den Fischen im achten Haus zeigt, wie die Beteiligten die dazu nötige Arbeit und den Aufwand teilen können. Das Sextil zwischen Pluto und Jupiter in den Fischen im achten Haus weicht nur rund 0,51° vom exakten Winkel ab. Es verbindet die Überarbeitung des laufenden Betriebs mit den Mitteln, auf die mehrere Beteiligte zugreifen können. Zeit und eine geeignete Arbeitsumgebung werden zur dauerhaften Unterstützung, wenn sie auch für die nächste Prüfung verfügbar sind.
 
-Das enge Sextil zwischen Pluto und Jupiter in den Fischen im achten Haus verbindet die Arbeit am laufenden Betrieb mit gemeinsam verfügbaren Mitteln und Unterstützung. **Auch wer bereit ist, eine Aufgabe zu übernehmen, kann nur im Rahmen der verfügbaren Arbeitsumgebung und der Zeit handeln, die neben anderen Aufgaben dafür bleibt.** Neben Ausrüstung und Geld zählt deshalb auch die Zeit, die andere beisteuern können, zu den gemeinsamen Ressourcen.
+### Wann ein neuer Ablauf reicht und wann der Aufbau geprüft wird
 
-### Eine Änderung im Alltag verankern
-
-Muss dieselbe Prüfung wiederholt werden, hilft es, aus der Arbeit der Person, die zuerst eingesprungen ist, einen Ablauf zu machen, den auch andere nutzen können. Ein Problem kann zum Beispiel nur in einer bestimmten Umgebung auftreten. Wer die Bedingungen und den Weg zur Lösung festhält, erspart der nächsten Person, die Untersuchung von vorn zu beginnen. **Eine Prüfung lässt sich leichter in den Alltag aufnehmen, wenn geklärt ist, wer die Zeit dafür hat und wer die nötige Umgebung bereitstellen kann.**
+Das Trigon von Mond und Mars zeigt, wie aus einer Erfahrung mit der Nutzung ein Fall für die gemeinsame Arbeit werden kann. Tritt ein Problem nur in einer bestimmten Umgebung auf, braucht es Angaben zur Version, zu den Bedingungen dieser Umgebung und zur Stelle, an der der Vorgang stockt. **Lässt sich der Abruf mit einem überarbeiteten Ablauf wiederholt durchführen, kann dieser Ablauf Teil des Betriebs werden. Stockt er unter denselben Bedingungen weiterhin an derselben Stelle, reicht die Arbeit bis zur Überprüfung des Aufbaus.** Auch nach einer Änderung am Aufbau können die festgehaltenen Bedingungen und Prüfschritte für den nächsten Durchlauf dienen.
 
 ## Gesellschaftliche Rolle und öffentliche Ausrichtung
 
-### Was von Erhalt und Erneuerung öffentlich sichtbar wird
+Wofür Sie öffentlich stehen, zeigt sich daran, welche Nutzung Sie auf Dauer ermöglichen und was sich dafür an Ihrer Bauweise verändert. Beides kann am selben Ergebnis sichtbar werden.
 
-Sonne und Uranus stehen beide in Konjunktion mit dem MC im Stier. Der MC zeigt hier, woran die Tätigkeit öffentlich erkennbar wird. Die Abstände zum MC betragen rund 3,35° und 2,32°. Die engere Konjunktion von Sonne und Uranus gibt das Thema vor. Damit eine Anwendung auf Dauer möglich bleibt, kann eine Änderung am Aufbau nötig werden. Die Kontakte zum MC lenken den Blick auf die sichtbaren Ergebnisse. Bei der Sonne geht es darum, was durch die Umsetzung eines öffentlich genannten Ziels erreicht wird. Bei Uranus geht es darum, was sich durch die Überarbeitung am Aufbau ändert. Die Oppositionen zum IC zeigen dieselben Kontakte vom anderen Ende der Achse aus.
+### Was ein Update nach außen zeigen kann
 
-**Angenommen, in einer öffentlichen Beschreibung steht, dass sich Einträge nach einem Update weiterhin auf vertraute Weise abrufen lassen. Interessierte können den Abruf mit der angegebenen Version unter den beschriebenen Bedingungen selbst versuchen oder in veröffentlichten Testergebnissen nachsehen, ob dieser Fall geprüft wurde.** Aus einer Beschreibung der Änderungen kann hervorgehen, wie die vertraute Nutzung erhalten wurde. Sind auch die Testbedingungen bekannt, können Leserinnen und Leser einschätzen, ob die Ergebnisse auf ihren Fall übertragbar sind.
+Das MC (Medium Coeli) steht im Stier an der Spitze des zehnten Hauses. Es zeigt in dieser Deutung, woran Ihre öffentliche Tätigkeit zu erkennen ist. Sonne und Uranus stehen dort in Konjunktion und liegen rund 3,35° beziehungsweise 2,32° vom MC entfernt. Ihre engere Konjunktion untereinander gibt das Thema vor. Die Sonne steht dafür, dass eine auf Dauer angelegte Nutzung im Ergebnis sichtbar wird. Uranus steht für die Überarbeitung der Struktur, die das möglich macht. Die Oppositionen zum IC beschreiben dieselben Kontakte aus der Gegenrichtung.
 
-### Worin der öffentlich vertretene Wert konkret wird
+**Wenn sich Einträge nach einem Update unter den angegebenen Bedingungen weiterhin wie gewohnt abrufen lassen, zeigt der Abruf, welche Nutzung erhalten blieb. Eine Beschreibung der Änderung kann zugleich zeigen, was dafür am Aufbau überarbeitet wurde.** Sind Version, Umgebung und Prüfergebnis öffentlich einsehbar, lässt sich auch erkennen, welcher Fall tatsächlich abgedeckt ist.
 
-Venus herrscht über den MC im Stier und steht im Widder im achten Haus. Aus dieser Stellung lässt sich lesen, wie sich der Wert der Tätigkeit für Mitwirkende konkret zeigen kann, etwa daran, welche Ressourcen ihnen offenstehen und welche Aufgaben sie übernehmen können. Das Sextil zu Merkur im zehnten Haus stützt die öffentliche Erklärung dieser Bedingungen. **Wird öffentlich zur Mitarbeit an einem Test eingeladen, macht es für Interessierte einen Unterschied, ob sie selbst für die Testumgebung sorgen müssen oder eine gemeinsame Umgebung nutzen können.**
+### Wie sich die Bedingungen für die Mitarbeit öffentlich erklären lassen
+
+Venus herrscht über das MC im Stier und steht im Widder im achten Haus. Der öffentlich sichtbare Wert einer Anwendung oder eines Vorhabens hat damit auch eine praktische Seite. Es kommt darauf an, welche Mittel zugänglich sind und welche Aufgaben Beteiligte unter diesen Bedingungen tragen können. Das enge Sextil zu Merkur im zehnten Haus verbindet diese Fragen mit der öffentlichen Erklärung. Eine Einladung zu einer Prüfung kann zum Beispiel ausweisen, ob Teilnehmende eine eigene Umgebung brauchen oder auf eine gemeinsam bereitgestellte Umgebung zugreifen können.
 
 ## Beziehungen zu Beteiligten und Zusammenarbeit
 
-### Was eine längerfristige Zusammenarbeit trägt
+Ihre Zusammenarbeit bekommt dort eine langfristige Form, wo beide Seiten sich auf klar umrissene Beiträge verlassen können. Auch bei unterschiedlichen Vorstellungen über die technische Ausrichtung können sie an derselben Aufgabe arbeiten. Entscheidend ist, wo ihre Beiträge zusammenpassen und unter welchen Bedingungen das Ergebnis vergleichbar bleibt.
 
-Saturn steht nahe dem Deszendenten und ist zugleich Mitherrscher des Wassermanns an der Spitze des siebten Hauses. Diese Stellung legt nahe, sich für die Frage Zeit zu nehmen, unter welchen Bedingungen beide Seiten ihre Zusagen erfüllen können. Übernimmt ein externer Partner die Prüfungen nach einer Änderung, kann sich seine Zusage auf bestimmte Versionen oder Nutzungsbedingungen beschränken. Zur Vereinbarung kann auch gehören, wen der Partner informiert, wenn er die Arbeit nicht fortsetzen kann. **Wie belastbar eine Zusage ist, lässt sich besser einschätzen, wenn beide Seiten wissen, was sie heute leisten können und ob bei einem Wechsel jemand dieselben Aufgaben übernehmen kann.**
+### Welche Zusagen bei einer Übergabe tragen
 
-### Welche Änderungen gemeinsam möglich werden
+Saturn steht nahe am Deszendenten im Wassermann und ist zugleich der traditionelle Herrscher des Wassermanns an der Spitze des siebten Hauses. Dieser doppelte Bezug macht ihn zum wichtigsten Anhaltspunkt für dauerhafte Zusammenarbeit. Eine Zusage für Prüfungen kann etwa an bestimmte Versionen, Umgebungen oder verfügbare Zeit gebunden sein. Ob sie einen Wechsel der Beteiligten übersteht, zeigt sich daran, ob die nötigen Mittel verfügbar bleiben und klar ist, wer die Prüfung oder eine offene Frage übernehmen kann.
 
-Uranus ist der moderne Herrscher der Spitze des siebten Hauses im Wassermann. Er steht im Stier im zehnten Haus. Damit kann auch der Aufbau eines öffentlich genutzten Systems zum Gegenstand der Zusammenarbeit werden. Das Sextil zu Mars im achten Haus verweist darauf, wie aus geteilter Arbeit an einem konkreten Problem eine Änderung entstehen kann. **Wenn eine Seite ein Problem nachstellen und die andere eine Änderung ausprobieren kann, können sie die Prüfung der Ergebnisse unter denselben Bedingungen untereinander aufteilen.** Wer diese Bedingungen und die offenen Fragen festhält, gibt auch den Menschen einen Ausgangspunkt, die die Arbeit später übernehmen.
+### Wie verschiedene Beiträge zu einer Änderung führen
+
+Uranus, der moderne Herrscher des siebten Hauses im Wassermann, steht im Stier im zehnten Haus. Sein Sextil zu Mars im achten Haus verbindet die Arbeitsteilung mit Änderungen an einem öffentlich genutzten System. **Eine Seite kann die Bedingungen nachstellen, unter denen ein Abruf stockt. Die andere kann unter diesen Bedingungen eine Änderung erproben. So lassen sich die Ergebnisse vergleichen, auch wenn beide Seiten unterschiedliche technische Vorstellungen haben.** Wenn die Version, die Umgebung, die offenen Punkte und die Ansprechstelle feststehen, kann die Arbeit nach einem Update oder nach einem Wechsel weitergehen.
 
 ## Wiederkehrende Entwicklungsthemen
 
-### Mit jeder Änderung auch die Aufgabenverteilung prüfen
+Bei Ihnen kann jede Änderung, die eine bewährte Nutzung erhält, zugleich eine Grundlage für die nächste Änderung schaffen. Wenn weitere Versionen oder Einsatzbedingungen hinzukommen, stellt sich erneut die Frage, welche Prüfungen nötig sind, welche Mittel dafür bereitstehen und was die Beteiligten nach außen zusagen können.
 
-Aus der Konjunktion von Sonne und Uranus ergibt sich eine Frage, die sich im Lauf der Nutzung immer wieder stellt. **Wenn eine bewährte Anwendung dank einer Änderung möglich bleibt, stellt sich bei der nächsten Änderung erneut die Frage, wie sie erhalten werden kann.** Prüfungen aus einer früheren Version helfen dabei, die Fälle auszuwählen, die erneut getestet werden sollten. Ein Blick auf die damalige Aufgabenverteilung und die verfügbaren Mittel kann zeigen, was davon weiter nutzbar ist.
+### Was aus einer Änderung in die nächste eingeht
 
-Auch für die Absprachen, auf die Saturn in einer längerfristigen Zusammenarbeit verweist, kann eine Überprüfung anstehen. Mit einer neuen Version oder weiteren Nutzungsbedingungen kann die Arbeit über die ursprüngliche Vereinbarung hinausgehen. **Dann können beide Seiten abgleichen, was sie zugesagt haben und was sie heute leisten können. So lässt sich klären, wer weitere Prüfungen übernehmen kann und welche Zusagen angepasst werden müssen.**
+Die Konjunktion von Sonne und Uranus und die beiden Minitrigone über Mond und Mars bringen Erhalt, Änderung, Nutzungserfahrung und gemeinsame Arbeit immer wieder zusammen. Wenn eine Version den vertrauten Abruf bewahrt, können die dazugehörigen Prüfschritte und die Verteilung der Arbeit beim nächsten Update als Ausgangspunkt dienen. Mit zusätzlichen Einsatzbedingungen kann derselbe Abruf mehr Prüfaufwand erfordern. Die Unterstützung für den laufenden Betrieb und die von Saturn beschriebenen Zusagen bekommen dann erneut Gewicht. Steht eine gemeinsame Umgebung nur für einen Teil der Fälle zur Verfügung, ändert sich, wer die übrigen Fälle prüfen kann.
 
-### Dieselbe Vereinbarung im Gespräch und in der Öffentlichkeit
+### Wie eine Vereinbarung in der öffentlichen Erklärung wiederkehrt
 
-Venus im achten Haus herrscht sowohl über die Spitze des dritten Hauses in der Waage, die für das Gespräch steht, als auch über die des zehnten Hauses im Stier, das die öffentliche Tätigkeit betrifft. So können dieselben Fragen zu gemeinsam genutzten Mitteln und zur Arbeitsteilung im Gespräch wie auch in der öffentlichen Erklärung auftauchen. **Gibt eine öffentliche Einladung dieselben Grenzen und Fristen an, auf die sich die Beteiligten verständigt haben?** Wer das Gespräch und die Einladung kennt, kann prüfen, ob bei der Erklärung für ein größeres Publikum Bedingungen verloren gegangen sind.
+Venus im achten Haus herrscht sowohl über die Spitze des dritten Hauses in der Waage als auch über die Spitze des zehnten Hauses im Stier. Ihr Sextil zu Merkur im zehnten Haus verbindet dieselbe Frage nach Mitteln und Aufwand mit dem Gespräch der Beteiligten und mit der öffentlichen Erklärung. **Wenn sich ändert, wer unter welchen Bedingungen prüfen kann, verändert sich auch, welche Fälle öffentlich als geprüft beschrieben werden können.** Die Änderung wirkt bis in die öffentliche Beschreibung, sobald diese denselben Umfang wiedergibt, auf den sich die Beteiligten verständigt haben.
 
-## Anregungen für die Tätigkeit aus dem Horoskop
+## Was bei der langfristigen Ausrichtung zählt
 
-### Einen Änderungsvorschlag an der Nutzung messen
+Zwei Fragen fassen zusammen, woran Ihre langfristige Ausrichtung erkennbar wird. Bleibt eine bewährte Nutzung gerade dort möglich, wo der bisherige Aufbau sie erschwert hat? Kann die Arbeit, die das möglich macht, unter veränderten Bedingungen oder von anderen Beteiligten weitergeführt werden?
 
-**Wer einen Vorschlag liest, kann eine Anwendung auswählen, die erhalten bleiben soll, und einen Schritt, bei dem der bisherige Aufbau Mühe macht. An diesem Schritt lässt sich prüfen, wo die vorgeschlagene Änderung ansetzt.** Wenn Sie Menschen bei der Arbeit beobachten oder sie befragen können, finden Sie auch heraus, was unmittelbar davor und danach geschieht. Damit wird deutlicher, welche Rolle der betroffene Schritt im gesamten Ablauf spielt.
+### Was nach einer Änderung weiter möglich ist
 
-Wer einen Vorschlag ausarbeitet, kann mit den Beteiligten klären, woran sie erkennen würden, dass das Ziel in dieser Situation erreicht ist. Angaben zu den nötigen Aufgaben, zum Umfang der Rollen und zu den verfügbaren Mitteln helfen anderen zu entscheiden, was sie beitragen können. Fehlen diese Angaben und sind die Beteiligten ansprechbar, lässt sich erfragen, wer welche Aufgaben voraussichtlich übernehmen könnte.
+Ein konkreter Gebrauch macht das Ziel überprüfbar. Bei einem Abruf gehören dazu die Version, die Umgebung und der Schritt, an dem der bisherige Ablauf ins Stocken gerät. Wenn die Prüfung nach der Änderung unter diesen Bedingungen gelingt, wird erkennbar, was die Änderung für die Nutzung leistet. Die enge Verbindung von Sonne und Uranus zeigt sich daran, dass ein eigener technischer Ansatz im selben Ergebnis einen dauerhaften Gebrauch stützt. Öffentlich lässt sich der Teil davon nachvollziehen, für den die Bedingungen und das Ergebnis einsehbar sind.
 
-### Eine mögliche Zusammenarbeit an Aufgaben und Zusagen prüfen
+### Was sich unter anderen Bedingungen weiterführen lässt
 
-Wenn eine öffentliche Beschreibung Rollen und Nutzungsbedingungen nennt, können Sie dort nach Aufgaben suchen, die Sie übernehmen könnten. Erwägen Sie eine Zusammenarbeit und können Sie mit der anderen Seite sprechen, fragen Sie etwa „Welche Versionen und Nutzungsbedingungen können Sie prüfen?“ und „Was können Sie übernehmen, wenn sich nach der Veröffentlichung ein Problem zeigt?“ Geben Sie ebenso konkret an, welche Zeit und Mittel Sie selbst beisteuern und welche Aufgaben Sie später weiterführen können.
-
-**Der Vergleich der Antworten zeigt, welche Arbeit sich teilen lässt und was Sie einem externen Partner zur Weiterbearbeitung übergeben können.** Geben Sie bei der Übergabe an, welche Version unter welchen Bedingungen geprüft wurde, was noch offen ist und an wen sich der Partner bei verbleibenden Problemen wenden kann. So kann der Partner den Umfang der Arbeit abschätzen.
+Eine gemeinsame Lösung gewinnt an Bestand, wenn die Prüfschritte dokumentiert sind, die nötige Umgebung und Zeit zur Verfügung stehen und die Beteiligten Zusagen für einen klaren Umfang machen können. Wechselt eine beteiligte Person oder kommt ein Einsatzfall hinzu, zeigt sich, welche dieser Voraussetzungen weiterhin gegeben sind. Die Verbindungen um Merkur, Venus, Mars, Pluto, Jupiter und Saturn beschreiben die Bedingungen dafür, dass Erfahrung, Arbeit und Weitergabe zusammenfinden. **Ihre Bauweise kann unverwechselbar bleiben und sich im Gebrauch dauerhaft bewähren, wenn die Änderung am richtigen Punkt ansetzt und ihre Wirkung auch beim nächsten Einsatz überprüfbar bleibt.**

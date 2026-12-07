@@ -10,15 +10,15 @@
     "pages": [
       {
         "eyebrow": "The focus of this cycle",
-        "title": "What can you stand behind?",
-        "intro": "Choose which part of a larger vision you want to put forward. Give it enough room to develop and enough support in the work you do every day.",
+        "title": "How much of the idea can you put forward?",
+        "intro": "Choose the direction you want to stand behind yourself. What you can show now depends on what you can test and on the work you and your collaborators can keep doing.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Give your choice a practical scope",
+            "title": "Start with one use you can try",
             "items": [
               {
-                "body": "Keep the wider possibilities in view. Commit to the part you can check through the work you have time and means to do."
+                "body": "Pick one thing someone might want to do. With the time and help available, try the action yourself and see what result you can make visible."
               }
             ],
             "links": [
@@ -34,15 +34,12 @@
           },
           {
             "kind": "branches",
+            "title": "Decide what the audience can check",
             "items": [
               {
-                "title": "Show a change someone can try",
-                "body": "Choose one change and show what it allows someone to do. If they can try it, see which step they reach.",
+                "title": "A step and a result you’ve checked",
+                "body": "If you have a chance to demonstrate it, show a step you’ve tested and the result your audience can observe for themselves.",
                 "links": [
-                  {
-                    "label": "Show what changed",
-                    "target_heading": "Show one thing that has changed"
-                  },
                   {
                     "label": "Choose what to demonstrate",
                     "target_heading": "Try in private what you might show in public"
@@ -50,8 +47,26 @@
                 ]
               },
               {
-                "title": "Give shared work a way to continue",
-                "body": "If a procedure changes, agree which one to use. Check who can keep it going and what they can take on.",
+                "title": "A use still to try",
+                "body": "Describe a situation where the idea might help. Say what you still need to observe before you could show that use."
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Choose a change people can keep using",
+            "items": [
+              {
+                "body": "If someone can try a changed step, watch how far they get on their own. If they have used both versions, ask which step felt different and how.",
+                "links": [
+                  {
+                    "label": "Show what changed",
+                    "target_heading": "Show one thing that has changed"
+                  }
+                ]
+              },
+              {
+                "body": "Agree who decides on the change. Ask whoever would keep it going what they can take on with the time and tools available. If it’s unclear who can do the work or what they need, narrow the change or hold off.",
                 "links": [
                   {
                     "label": "Consider the work behind your public direction",
@@ -64,22 +79,13 @@
                 ]
               }
             ]
-          },
-          {
-            "kind": "note",
-            "title": "When to ask about the difference",
-            "items": [
-              {
-                "body": "Ask someone who tried the new steps what changed if they had used the old steps before or compared both versions during the trial."
-              }
-            ]
           }
         ]
       },
       {
         "eyebrow": "The rhythm of the moon phases",
-        "title": "From preparation to review",
-        "intro": "The moon phases mark four periods. In each one, the moving planets’ contacts with your birth chart guide what to check. All times are in UTC.",
+        "title": "From a first trial to what you’ll keep",
+        "intro": "Across four moon phases, work out what you can show and what’s ready to carry forward. Contacts between the moving planets and your birth chart suggest what to check. All times are in UTC.",
         "groups": [
           {
             "kind": "phases",
@@ -87,8 +93,8 @@
             "shows_clock_time": true,
             "items": [
               {
-                "title": "Put the groundwork into words",
-                "body": "Mercury at your IC (22 December) draws attention to the steps and assumptions behind your explanation. Put them into words.",
+                "title": "Find what your idea needs",
+                "body": "Mercury at your natal IC on 22 December points to the groundwork. Write down what you could explain from the work in hand and what you’d need to check first.",
                 "links": [
                   {
                     "label": "Put the groundwork into words",
@@ -100,7 +106,7 @@
               },
               {
                 "title": "Try the steps and the explanation",
-                "body": "Mercury’s sextile to your Sun on 31 December favors putting steps into words. If someone can try them, see how far they get.",
+                "body": "Mercury’s sextile to your natal Sun on 31 December favors explaining what a step does. If someone can try it and stops, ask what they thought came next.",
                 "links": [
                   {
                     "label": "Try the steps with someone",
@@ -111,8 +117,8 @@
                 "phase": "first_quarter"
               },
               {
-                "title": "Compare your vision with what you can show",
-                "body": "Mars at your IC (4 January) draws attention to the groundwork. Mercury’s opposition to Jupiter (9 January) invites you to compare your vision with what you can show.",
+                "title": "Set the scope of a demonstration",
+                "body": "Mars at your natal IC on 4 January points to the setup or procedure you can adjust. On 9 January, Mercury opposite your natal Jupiter asks how much of the wider vision you could show then and there.",
                 "links": [
                   {
                     "label": "Compare the vision with what you can show",
@@ -123,8 +129,8 @@
                 "phase": "full_moon"
               },
               {
-                "title": "Check the procedure and the result",
-                "body": "Mars trine your natal Mars (15 January) raises the question of which steps you can repeat. The Sun’s square to Neptune (18 January) prompts a separate check of the expected benefit.",
+                "title": "Can you do it again? Does it help?",
+                "body": "15 January, Mars trine your natal Mars. Run the steps again if you can and note what it takes to repeat them.\n18 January, the Sun square your natal Neptune. If you can try the feature as intended, see whether it helps the user do what they set out to do.",
                 "links": [
                   {
                     "label": "Decide what to carry forward",
@@ -144,10 +150,10 @@
           },
           {
             "kind": "note",
-            "title": "A question for your next trial",
+            "title": "Take one question into the next trial",
             "items": [
               {
-                "body": "Try the feature as you expect people to use it. If you can’t test that use yet, choose an observation that would change your next decision.",
+                "body": "Keep any steps you could repeat, along with the conditions they needed. If you couldn’t test the intended use, leave the benefit open. For the next trial, choose one task to try with the same feature and one result that would tell you whether to keep or revise it.",
                 "links": [
                   {
                     "label": "Choose the next test",

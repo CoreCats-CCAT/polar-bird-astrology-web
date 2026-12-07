@@ -1,8 +1,8 @@
 {
   "cover": {
     "subject": "Core Blockchain",
-    "title": "Analyse des Solarhoroskops 2026/27",
-    "subtitle": "Die Themen dieses Jahres",
+    "title": "Solarhoroskop 2026/27",
+    "subtitle": "Vom technischen Entwurf zum verlässlichen Angebot",
     "period": "6. Mai 2026 – 6. Mai 2027"
   },
   "overview": {
@@ -10,72 +10,65 @@
     "pages": [
       {
         "eyebrow": "Solarjahr 2026/27",
-        "title": "Was Core Blockchain zusagen kann",
-        "intro": "Was kann Core Blockchain bei technischen Änderungen öffentlich zusagen? Die Verantwortlichen prüfen, wie die Funktion im Alltag arbeitet und wer den laufenden Betrieb und die Unterstützung auf Dauer leisten kann. Die Ergebnisse können in den nächsten Entwurf und seine öffentliche Erläuterung einfließen.",
+        "title": "Was Ihre Zusage trägt",
+        "intro": "Eine technische Neuerung kann Ihre öffentliche Rolle verändern. Was Menschen auf Dauer nutzen können, zeigt sich an der Funktion und an der Arbeit, die sie im Betrieb ermöglicht.",
         "groups": [
           {
+            "kind": "converge",
+            "title": "Was soll öffentlich beschrieben werden?",
+            "items": [
+              {
+                "title": "Eine Funktion",
+                "body": "Die Spezifikation stützt sich darauf, wie die Funktion gearbeitet hat und unter welchen Bedingungen."
+              },
+              {
+                "title": "Der laufende Betrieb",
+                "body": "Eine Aussage zur Bereitstellung braucht geklärte Abläufe. Wer kann die nötige Arbeit regelmäßig übernehmen und in welchem Umfang?"
+              }
+            ]
+          },
+          {
             "kind": "callout",
-            "title": "Die tragfähige Zusage zuerst nennen",
-            "intro": "Wer eine Spezifikation und Vorgaben für den Betrieb zusammen veröffentlicht, entscheidet anhand beider Prüfergebnisse, wie weit die Zusage reicht. Zuerst steht, was sich zum Zeitpunkt der Veröffentlichung zusagen lässt.",
+            "title": "Die Zusage reicht so weit wie beide Befunde",
+            "intro": "Wenn die Erklärung Funktion und Betrieb umfasst, zählen beide Befunde. Ein Versuch mit Handeingriff kann zeigen, unter welcher Bedingung die Funktion arbeitet. Für den laufenden Betrieb muss sich dieser Eingriff regelmäßig leisten lassen.",
             "links": [
               {
-                "label": "Den Umfang der Zusage bestimmen",
-                "target_heading": "Bei der Veröffentlichung zuerst die tragfähige Zusage nennen"
+                "label": "Die öffentliche Zusage",
+                "target_heading": "Wie weit eine öffentliche Zusage reicht"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Funktionsspezifikation",
-                "body": "Vorab prüfen die Verantwortlichen im laufenden Betrieb, ob die Funktion wie beschrieben arbeitet. Für die Zusage zählt das bis dahin bestätigte Verhalten."
-              },
-              {
-                "title": "Vorgaben für den Betrieb",
-                "body": "Vorab klären Verantwortliche mit dem Betriebsteam, wer im bestehenden Ablauf welche Arbeit in welchem Umfang tragen kann. Das bestimmt die Zusage."
-              }
-            ]
-          },
-          {
             "kind": "steps",
-            "title": "Vom Entwurf zum nächsten Versuch",
-            "links": [
-              {
-                "label": "Wie Erprobung die Ausrichtung verändert",
-                "target_heading": "Wie Erprobung die technische Ausrichtung weiterentwickelt"
-              }
-            ],
+            "title": "Vom Versuch zur nächsten Entscheidung",
             "items": [
               {
-                "title": "Versuch planen",
-                "body": "Die Entwicklung zeigt einen Entwurf zum Testen. Mit dem Betrieb legt sie fest, was in welchem Umfang erprobt wird, um Ergebnisse für Entwurf oder Erklärung zu gewinnen."
+                "title": "Die offene Frage",
+                "body": "Soll der Versuch einen Einsatzfall für die Spezifikation klären oder Entwürfe vergleichbar machen? Davon hängen die Prüfbedingungen ab."
               },
               {
-                "title": "Im Betrieb erproben",
-                "body": "Das Betriebsteam meldet Funktion und Aufwand. Die Ergebnisse können Entwurf oder Erklärung ergänzen und bei erneuter Veröffentlichung helfen, die Zusage neu zu prüfen."
+                "title": "Was der Versuch zeigt",
+                "body": "Beobachtungen halten fest, was funktioniert und welche Arbeit dafür nötig ist."
               },
               {
-                "title": "Nächste Prüffrage",
-                "body": "Überarbeiten Entwicklung und Betrieb die technische Ausrichtung anhand der Versuchsergebnisse, können sie daraus die nächste Prüffrage ableiten."
+                "title": "Was sich daraus ändert",
+                "body": "Die Befunde können den Entwurf oder die öffentliche Erklärung präzisieren. Daraus ergibt sich die nächste Prüffrage."
               }
             ]
           },
           {
             "kind": "note",
+            "title": "Wann ein größerer Versuch sinnvoll ist",
             "items": [
               {
-                "body": "Den Versuch auf mehr Funktionen oder Teilnehmende ausweiten, wenn klar ist, wie bisherige Ergebnisse Entwurf oder Erklärung stützen und wer zusätzliche Vorbereitung und Betreuung im nötigen Umfang leisten kann.",
+                "body": "Ein größerer Versuch lohnt sich, wenn klar ist, wie die Ergebnisse genutzt werden, und genug Zeit für zusätzliche Anleitung, Antworten und Prüfhilfe da ist.",
                 "links": [
                   {
-                    "label": "Den Versuch ausweiten",
-                    "target_heading": "Die Größe des nächsten Versuchs bestimmen"
+                    "label": "Die Größe des Versuchs",
+                    "target_heading": "Woran sich die Größe des nächsten Versuchs bemisst"
                   }
                 ]
-              },
-              {
-                "body": "Nach der Veröffentlichung können die Verantwortlichen die Erklärung anhand von Fragen und Rückmeldungen ergänzen."
               }
             ]
           }
@@ -83,40 +76,61 @@
       },
       {
         "eyebrow": "Neumondzyklen 2026/27",
-        "title": "Änderungen, Aufwand und Zusammenarbeit",
-        "intro": "Was kann Core Blockchain auf Dauer anbieten? Jeder der drei Neumondzyklen beleuchtet für sich eine Seite dieser Jahresfrage.",
+        "title": "Was in drei Zyklen zählt",
+        "intro": "Jeder der drei Zeiträume beginnt mit dem angegebenen Neumond und endet unmittelbar vor dem folgenden.",
         "groups": [
           {
-            "kind": "rows",
-            "title": "Beginn der Neumondzyklen (UTC)",
+            "kind": "callout",
+            "title": "Was sich mit Nutzern und Partnern klären lässt",
+            "items": []
+          },
+          {
+            "kind": "branches",
             "items": [
               {
-                "body": "Wer Änderungen vorschlägt oder erklärt, kann Inhalt, Grund und Ergebnisse nennen, die dem Betrieb bei der Beurteilung helfen. Lesende können prüfen, ob solche Ergebnisse vorliegen.",
-                "label": "11. September 2026\n03:26 Uhr",
+                "title": "Eine Änderung beurteilen",
+                "body": "Wer den Zweck und die erprobten Bedingungen kennt, kann einschätzen, was die Änderung im eigenen Einsatz bedeutet."
+              },
+              {
+                "title": "Laufende Arbeit übernehmen",
+                "body": "Wie weit eine Zusage reicht, hängt davon ab, wer die laufende Arbeit tragen kann. Bei einer Zusammenarbeit zählt auch, welche Hilfe beide Seiten anbieten können."
+              }
+            ]
+          },
+          {
+            "kind": "rows",
+            "title": "Neumondzyklen",
+            "items": [
+              {
+                "label": "11. September 2026\n03:26 Uhr\nBis 10. Oktober",
+                "title": "Eine technische Änderung erklären",
+                "body": "Befunde aus der Erprobung stützen die öffentliche Erklärung, wenn der Betrieb damit die Änderung bewerten kann. Offene Bedingungen geben die nächste Prüffrage vor.",
                 "links": [
                   {
-                    "label": "Änderungen erklären",
-                    "target_heading": "Technische Änderungen im September 2026 erklären"
+                    "label": "Die Änderung im September",
+                    "target_heading": "Wie sich eine Änderung im September erklären lässt"
                   }
                 ]
               },
               {
-                "body": "Wer das Angebot oder die Ausrichtung vertritt, kann mit Betrieb und Partnern klären, wer welche laufenden Arbeiten in welchem Umfang tragen kann und wie aufwendig sie sind.",
-                "label": "9. November 2026\n07:02 Uhr",
+                "label": "9. November 2026\n07:02 Uhr\nBis 9. Dezember",
+                "title": "Das Angebot im Alltag tragen",
+                "body": "Soll ein Angebot auf Dauer bestehen, kommt es darauf an, welche Aufgaben regelmäßig anfallen und wer sie übernehmen kann.",
                 "links": [
                   {
-                    "label": "Aufwand klären",
-                    "target_heading": "Arbeitsaufwand und Zuständigkeiten im November 2026"
+                    "label": "Der Betrieb im November",
+                    "target_heading": "Welche Arbeit das Angebot im November trägt"
                   }
                 ]
               },
               {
-                "body": "Bei möglicher Zusammenarbeit können Beteiligte von Core Blockchain und externe Partner Erwartungen, tägliche Aufgaben und den Umfang der gegenseitigen Hilfe klären. Das hilft bei der Entscheidung, ob und wie sie zusammenarbeiten.",
-                "label": "6. Februar 2027\n15:56 Uhr",
+                "label": "6. Februar 2027\n15:56 Uhr\nBis 8. März",
+                "title": "Gemeinsame Arbeit abstecken",
+                "body": "Kommt eine Zusammenarbeit ins Gespräch, zeigen die Erwartungen und die mögliche Arbeitsteilung, was sich mit gegenseitiger Unterstützung auf Dauer gemeinsam leisten lässt.",
                 "links": [
                   {
-                    "label": "Zusammenarbeit klären",
-                    "target_heading": "Die Bedingungen für eine Zusammenarbeit im Februar 2027"
+                    "label": "Die Zusammenarbeit im Februar",
+                    "target_heading": "Was im Februar eine Zusammenarbeit möglich macht"
                   }
                 ]
               }
@@ -124,25 +138,10 @@
           },
           {
             "kind": "note",
-            "title": "Den eigenen Beitrag wählen",
+            "title": "Was September und November verbindet",
             "items": [
               {
-                "body": "Wie weit man am Prototypentest teilnimmt, hängt davon ab, welche Funktionen oder Schritte man für eigene Fragen selbst erproben kann, wer auf Rückmeldungen eingeht und welche Hilfe der Betrieb bietet. Berichten Teilnehmende konkret von Gelungenem und Hürden, können die Verantwortlichen Testschritte und Kriterien klären. So können Teilnehmende beim nächsten Versuch an Gelungenes anknüpfen. Wer den Prototypentest anbietet, bemisst die Ausweitung daran, was Teilnehmende selbst erprobt und erreicht haben und wie viel Vorbereitung und Betreuung das Team leisten kann.",
-                "links": [
-                  {
-                    "label": "Rückmeldungen zum Test",
-                    "target_heading": "Was beim Ausprobieren gelingt und was Mühe kostet"
-                  }
-                ]
-              },
-              {
-                "body": "Wer zusammenarbeiten möchte, bespricht Aufgaben und Hilfe und wählt den eigenen Beitrag. Auf Anfrage kann der Betrieb sagen, wer zuständig ist und wie weit seine Hilfe reicht. So können Nutzende und Partner seine Verlässlichkeit einschätzen.",
-                "links": [
-                  {
-                    "label": "Aufgaben und Hilfe abwägen",
-                    "target_heading": "Den eigenen Anteil an einem Versuch oder einer Zusammenarbeit wählen"
-                  }
-                ]
+                "body": "In beiden Neumondhoroskopen steht Pluto im Quadrat zur MC-IC-Achse des Solarhoroskops. So rücken die Abläufe und Zuständigkeiten hinter einer öffentlichen Zusage in den Blick."
               }
             ]
           }

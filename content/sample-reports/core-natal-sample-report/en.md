@@ -3,110 +3,100 @@ slug: core-natal-sample-report
 locale: en
 subject: core
 reportType: natal
-title: Core Blockchain · Natal Chart Analysis
-eyebrow: Natal Chart Analysis
-summary: The Sun and Uranus meet in Taurus in the tenth house of Core Blockchain’s natal chart. Their conjunction suggests that keeping a system useful over time can call for changing how it is built.
+title: Core Blockchain · Natal Chart Reading
+eyebrow: Natal Chart Reading
+summary: Core Blockchain’s natal chart ties lasting use to a design that can change. It traces how a familiar use can survive an update, from what participants report to the work others can carry forward.
 pdfUrl: /reports/core/core-natal-en-review.pdf
 chartImage: /reports/core/charts/core-natal-en-review-natal-reader.svg
 chartImageDark: /reports/core/charts/core-natal-en-review-natal-reader-dark.svg
 chartAlt: Natal chart
 ---
-## Essential nature in the natal chart
+## How you stay useful as your design changes
 
-This reading takes the timestamp of the first block on the XCB mainnet (block 0) as the network’s “birth” at 10:34:53 UTC on 6 May 2022. The chart for that moment offers an astrological reading of themes that may recur in the work of people involved with Core Blockchain.
+Your natal chart takes its time from XCB mainnet block 0, recorded at 10:34:53 UTC on 6 May 2022, and uses Bratislava, Slovakia, as the calculation location. It describes enduring patterns in your life as a network.
 
-### Building for lasting use and revising the design
+### The value that makes change worthwhile
 
-The Sun and Uranus sit about 1.03° apart in Taurus in the tenth house, the area of the chart concerned with public activity. The Taurus Sun points to making something that can stay useful for a long time. Uranus brings the design itself up for review. **When an existing design makes a valued use or function hard to preserve, keeping the system useful can be the reason to change how it is built.**
+**One of your enduring traits is the ability to change the design that supports a use people have come to rely on.** The Sun and Uranus sit about 1.03° apart in Taurus in your tenth house, the part of the chart concerned with public activity. The Taurus Sun gives public work a durable aim and brings it into daily use. Uranus brings the design itself into question where it can no longer serve that aim. The conjunction is clearest when one change does both things. A way of using you stays available because the part that made it difficult is rebuilt.
 
-### How participants’ feedback becomes shared work
+### How a problem in daily use becomes shared work
 
-The Moon in Cancer in the eleventh house describes how people experience taking part. Mars in Pisces in the eighth house points to action by people who share resources and responsibility. The two form a trine, an angle close to 120°, connecting what people notice in use with work others can take on together. The Sun and Uranus each form sextiles, or angles close to 60°, with both bodies. The Moon–Mars trine is therefore the common side of two patterns known as mini trines.
+The Moon in Cancer in your eleventh house points to the experience of people who use you and contribute regularly. Mars in Pisces in your eighth house points to work undertaken with shared resources and responsibilities. The angle between them is 121.39°, a trine about 1.39° from exact. **This link comes into play when participants can describe the use they want to keep and where it has become difficult, and others have the means to take up the work.** A report of a lookup that fails after an update, for example, gives people something specific to reproduce.
 
-In the mini trine with the Sun, the Moon’s sextile connects a use participants want to keep with a publicly stated policy. Mars’s sextile connects the policy with joint work to put it into practice. The two angles differ from 60° by about 1.60° and 0.21° respectively. The closer contact with Mars carries more weight in this reading. **When feedback leads to work such as clarifying a routine people rely on, the policy can start to make a difference in daily use.**
+The trine is the common side of two smaller triangles called mini trines. The Moon and Mars each form a sextile, an angle close to 60°, with the Sun and with Uranus. In the Sun’s triangle, the Moon shows which use is worth keeping available, and Mars shows the joint work that makes it part of ordinary operation. Their sextiles are about 1.60° and 0.21° from exact, respectively. In Uranus’s triangle, the Moon gives a clue to where the design needs attention, and Mars brings the work to bear on that part of the system. Those sextiles are about 2.63° and 1.24° from exact. Mars has the closer contact in both triangles. What people encounter supplies the evidence, and what others can carry out together turns it into a result.
 
-In the mini trine with Uranus, the Moon’s sextile makes participants’ experience a clue to where the design needs attention. Mars’s sextile links the work of responding with the change to the design itself. The angles differ from 60° by about 2.63° and 1.24° respectively. Here, too, the closer contact with Mars puts more weight on the work of making the change. **Participants know where the trouble turns up. Following what happens in that situation can help those doing the work see which part of the design to change so that the use can continue.**
+### What makes cooperation last
 
-### Commitments that help sustain public work
+When this work extends to an ongoing partnership, your chart gives that relationship a weight of its own. Saturn in your seventh house sits about 1.02° from the Aquarius Descendant. Its opposition to the Ascendant is the same contact viewed from the other end of the axis. Here the question is what each side can take on and keep doing as the work changes hands or reaches another release.
 
-Saturn in the seventh house is about 1.02° from the Aquarius Descendant, the angle associated with partners. Its opposition to the Ascendant is the same contact seen from the other end of the axis. Where pursuing a distinctive public direction involves an outside partner, this placement draws attention to **what each side can take responsibility for and which promises will still be possible to keep over time.**
+## First impressions and the rhythm of daily use
 
-## Character, response patterns and outward impressions
+### What a first encounter makes visible
 
-### What catches an outsider’s attention
+**A single public example can make your approach to design recognizable.** Your Leo Ascendant is ruled by the Sun, which meets Uranus in Taurus in the tenth house. The design choice and the use it makes possible are often visible in the same result. A working lookup, for instance, can show a distinctive way of making records accessible.
 
-The Leo Ascendant describes what stands out to someone encountering the work for the first time. Its ruler, the Sun, is in Taurus in the tenth house and conjunct Uranus. What is distinctive about a design can help a newcomer see what it was built to do. **If an example is available publicly, a newcomer can look at who it is meant for and what it lets them do.** Instructions for getting started and conditions for continued use can help someone judge whether their own situation fits.
+### What becomes clear with repeated use
 
-### What regular participants want to keep
+The Cancer Moon in your eleventh house shows another rhythm. People who rely on you come to value their familiar routines and the ties they build by working together. A change that looks straightforward in a demonstration can affect how someone teaches a step or when a task passes from one person to another. The effect on the way people work together becomes clear through repeated use. The Moon’s trine to Mars links that experience to a response when someone can describe the circumstances and people with the time and tools can act on the report. **Your public character is visible in a result. Trust in using you builds as that result holds up through ordinary work.**
 
-The Cancer Moon in the eleventh house draws attention to the value people place on familiar ways of using a system and on the ties they form by working with others. A change may affect how much effort it takes to do something, how people teach others to do it, or how they work together. **A report that something has become harder to use can tell you more once you know what the person was trying to keep doing, in what situation, and with whom.**
+## How technical choices become easier to understand
 
-## Ideas, communication and how they are received
+### Separating the questions inside a proposal
 
-### Using new questions to clarify the options
+**Understanding deepens around you when a single argument about a design gives way to questions that can be answered separately.** Mercury in Gemini in your tenth house brings that ability to compare and distinguish into public explanations. Two proposed changes might both preserve a lookup while requiring different versions or environments. The question of whether the lookup works and the question of who can run the test then have answers of their own.
 
-Mercury in Gemini describes the habit of taking questions one at a time and comparing the information each one calls for. In the tenth house, the distinctions that emerge can also make a public explanation clearer. **When several options are on the table, people outside the discussion can see which differences matter to them if the explanation spells out which familiar steps each option preserves and which would change.**
+### Making the terms of joint testing clear
 
-### Explaining what people can take on
+Libra on your third-house cusp brings the other party’s situation into the exchange. Its ruler, Venus, is in Aries in the eighth house, where access to resources and the share of work each party can carry become part of the discussion. Venus forms a sextile to Mercury about 0.15° from exact. This close contact brings the practical terms into the explanation. In joint testing, the same description can specify what each version needs, which environment is available to both sides, and who would handle setup. People then have enough detail to say which checks they can actually take on.
 
-Libra on the third-house cusp points to explaining terms with the other person’s situation in mind. Its ruler, Venus, is in Aries in the eighth house, making shared resources and workloads practical subjects for discussion. Venus and tenth-house Mercury form a sextile that differs from 60° by about 0.15°. Their connection points to giving people enough detail to make their own decision. **If you ask someone to help test a change, for example, they can give a better answer if they know what environment they can use, how much setup is involved, and what you are asking them to check.**
+## What keeps your day-to-day work going
 
-## Foundations of activity and support behind the scenes
+### Support that will be there next time
 
-### The people and resources that sustain daily operations
+**A response strengthens your operations when the next person has what they need to repeat it.** Scorpio is on your fourth-house cusp. Its two rulers describe the support behind the visible work. Pluto in Capricorn in the sixth house points to reworking daily procedures when they break down. Mars in Pisces in the eighth house brings in people who can share the response and the cost of doing it. Pluto’s sextile to Jupiter in Pisces in the eighth house, about 0.51° from exact, supports that work with resources people can draw on together. An available testing environment and time set aside to use it give a successful procedure a chance to become routine.
 
-At the base of the chart, Scorpio is on the fourth-house cusp. Pluto, one of its rulers, is in Capricorn in the sixth house of daily work. It points to the ability to revisit procedures or the arrangements behind them when something goes wrong. The other ruler, Mars in Pisces in the eighth house, turns attention to how people share the work and the burdens of responding.
+### Where a procedure ends and redesign begins
 
-Pluto forms a close sextile with Jupiter in Pisces in the eighth house. That connection brings shared resources and support into the work of getting daily operations back on track. **What someone can take on depends on the environment they can access and the time they can spare alongside other work.** Time that others can contribute is one of the shared resources, alongside equipment and money.
+The Moon–Mars trine describes how the difficulty first comes to the people who can respond. Suppose a lookup fails only in a particular environment. If a revised procedure restores it and the result can be reproduced there, the conditions and the working steps can go into your daily operations. If the lookup consistently stops at the same point after the procedure is corrected, the work can extend to the design itself. In either case, keeping the means of verification available helps the next person start with what has already been established.
 
-### Keeping a change in the daily routine
+## Your public role takes shape in the results
 
-When the same check has to be done again, it helps if the work of the person who first stepped in can become a procedure someone else can use. If a problem arose only in a particular environment, for example, a record of the conditions and what solved it saves the next person from starting the investigation again. **A check is easier to build into day-to-day work once it is clear who can make the time for it and who can provide the environment it needs.**
+### What an update makes visible
 
-## Social role and public direction
+**Your public role takes shape when a commitment to lasting use becomes a result whose conditions others can see.** Your Taurus Midheaven is close to both the Sun and Uranus, by about 3.35° and 2.32° respectively. The tighter Sun–Uranus conjunction gives the reading its central theme. Their contacts with the Midheaven bring the outcome into public view. The oppositions to the IC express those same two contacts from the other end of the axis.
 
-### What the public can see of maintenance and redesign
+A release that preserves a familiar record lookup could show both parts of that outcome. A result tied to a particular version and set of conditions shows that people can still perform the lookup. An account of what changed shows how the revised design supports it. The two together give substance to a public commitment to keep that use available.
 
-The Sun and Uranus both conjoin the Taurus Midheaven, the angle for how an activity is known publicly. They sit about 3.35° and 2.32° from it respectively, both wider than the conjunction between the two bodies. The closer Sun–Uranus conjunction supplies the central theme of redesign for lasting use. The contacts with the Midheaven direct attention to results others can see. The Sun points to what comes of putting a policy into practice and Uranus to what becomes visible after a design changes. Their oppositions to the IC describe the same contacts from the other end of the axis.
+### What participation makes possible
 
-**Suppose a public document says people will still be able to look up records the familiar way after an update. A reader can try the lookup with the stated version and under the stated conditions, or check whether published test results cover that use.** Documentation of what changed can show how the earlier use was preserved. If the results specify what was tested, readers can judge whether those conditions cover their own use.
+Venus, ruler of your Taurus Midheaven, is in Aries in your eighth house. Some of your public value takes shape in the practical terms on which others can join the work. Venus’s close sextile to Mercury in the tenth house brings those terms into public language. For example, an invitation to test a release means something different when participants can use a shared environment. Stating who can access it and which checks are open makes the scope of that invitation clear.
 
-### How the terms of participation show public value
-
-Venus rules the Taurus Midheaven from Aries in the eighth house. This points to a way in which the value an activity offers publicly can take concrete form through the resources people can use and the work they can take on. Its sextile to tenth-house Mercury shows how those terms can be made clear in public. **If an invitation to help test a change is published, knowing whether each person must provide their own environment or can use a shared one can help someone work out whether they can contribute.**
-
-## Relationships with those involved and collaboration
+## How you sustain collaboration
 
 ### Commitments both sides can keep
 
-Saturn is both close to the Descendant and a co-ruler of Aquarius, the sign on the seventh-house cusp. That placement suggests that taking time to learn how each side can meet its commitments helps sustain a partnership. If an outside partner is taking over checks after a change, their commitment might cover only certain versions or conditions. The agreement can also specify who to tell if the work can no longer continue. **A commitment is easier to assess when both sides know what they can do now and whether the next person could take on the same work if someone steps away.**
+**Your collaborations take shape around work the parties can undertake together, even when their wider technical aims differ.** Saturn is both the traditional ruler of Aquarius on your seventh-house cusp and closely conjunct the Descendant in that sign. It puts the emphasis on commitments that can survive a change of version or a handover. In a continuing arrangement, the resources each side can use, the conditions each can check and who can pick up the work if it stops give those commitments practical limits.
 
-### What collaborators can change together
+### Where separate tasks meet
 
-Uranus, the modern ruler of the Aquarius seventh-house cusp, is in Taurus in the tenth house. This brings the design of a system in public use within the possible scope of a collaboration. The sextile from eighth-house Mars points to how sharing work on a specific problem can lead to a concrete change. **If one side can reproduce a difficulty and the other can try a change, they can divide the work of checking what happens under the same conditions.** They can give someone taking over a clear place to start by recording those conditions and the questions that remain open.
+Uranus, the modern ruler of your seventh-house cusp, is in Taurus in the tenth house. It brings the design people use into the scope of joint work. The sextile from Mars in your eighth house, about 1.24° from exact, connects the division of work to a change in the design. One side might reproduce a failure and the other test a proposed change. They can compare results when both run the same lookup in the same environment and record which version they used. If someone else later takes over, that record gives them a place to resume.
 
-## Recurring themes in development
+## What comes up again as you change
 
-### Revisiting who does what as the system changes
+### A successful change gives the next one a starting point
 
-The Sun–Uranus conjunction suggests a question that returns over the life of a system. **Each time a change preserves a valued use, the next change can raise the same question of how to keep that use working.** Checks from an earlier version can help people choose what to test again. The earlier division of work and the resources each side could access are worth revisiting at the same time.
+**Every successful adjustment has the potential to leave a useful check and a workable division of labor for the next release.** The Sun–Uranus conjunction and its two mini trines describe the recurring link between keeping a use available and revising what supports it. When the same use extends to more environments, the work needed to verify it can grow even though what people rely on is familiar. The resources behind daily operation then matter again, and Saturn’s partnership theme returns when an earlier commitment has to cover new work.
 
-In a continuing partnership, the commitments associated with Saturn also have a point at which they need to be reviewed. A new version or an additional use may require more work than the original agreement covered. **Both sides can compare what they agreed to do with what they can do now, decide who could take on the extra checks, and agree on any changes to their commitments.**
+### When new conditions change the public account
 
-### When the same terms come up in discussion and in public
+Venus in your eighth house rules both the Libra third-house cusp and the Taurus tenth-house cusp. An arrangement about shared resources can therefore shape both the exchange between the people doing the work and the public explanation. The sextile to Mercury gives those details a place in what is said publicly. If a shared testing environment becomes unavailable for one version, that can change who is able to perform the check and how much of the lookup’s behavior can be described as verified. **That round of work is complete when the division of work and the public account both reflect the new conditions.**
 
-Eighth-house Venus rules both the Libra third house of discussion and the Taurus tenth house of public activity. This connects the terms people discuss among themselves with the terms they explain publicly. **Does a public invitation describe the same limits or deadlines the parties agreed to when deciding what they could share?** Someone familiar with both the discussion and the invitation can see whether any conditions were lost when the agreement was explained to a wider audience.
+## What carries your strengths forward
 
-## Ways to apply the chart to collective activity
+### A change that keeps the same use working
 
-### What a proposed change is meant to preserve
+The first measure of your long-term direction is what someone can still do after a change. A specific use, a named point of difficulty, and a result under the conditions that produced it make the connection visible. If a lookup is supposed to carry forward, recovering it in the environment where people depended on it shows how the practical choice and the decision to preserve the use work together. This is the Taurus Sun and Uranus in the same outcome.
 
-**When reading a proposal, pick a use that people want to keep and a step where the existing design causes difficulty. Compare that step with the change being proposed.** If you can watch people use the system or speak with a participant, find out what happens immediately before and after that step. This places the proposed change in the context of how the whole task gets done.
+### A response that can be repeated
 
-If you are making a proposal, agree with those involved on what success would look like in that situation. Describing the work, the scope of each role, and which resources are available helps people decide how they can contribute. If you are assessing a proposal and cannot find these details, ask who is in a position to do each part if you have access to the people involved.
-
-### Which work and commitments make collaboration possible
-
-A public description of roles and terms of access can help you identify work you could do. If you are considering working with someone and can speak with them, ask, “Which versions and conditions can you test?” and “What could you take on if a problem emerges after release?” Give equally specific answers about the time and tools you can make available and what you can continue to do.
-
-**Comparing both sides’ answers helps you see which tasks you can share and what work you can ask an outside partner to take over.** When handing over, state which version was checked and under what conditions, which points still need checking, and whom to contact if a problem remains. That gives the partner enough information to estimate what they are taking on.
+The second measure is whether the work holds up when the version or the people doing it change. A test environment people can access, a procedure someone can repeat, and commitments that cover the handover give a response a life beyond the first fix. The Moon–Mars trine ties that work back to daily use. Mercury and Venus give the terms a form others can understand, and Saturn shows where the people involved can continue to rely on one another. **Together, these two measures show how the distinctiveness of your design becomes something people can depend on from one release to the next.**

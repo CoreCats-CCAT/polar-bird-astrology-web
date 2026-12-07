@@ -2,47 +2,49 @@
   "cover": {
     "subject": "Core Blockchain",
     "title": "New Moon Cycle Analysis",
-    "subtitle": "The themes of this new moon cycle",
+    "subtitle": "From a possible use to work people can do together",
     "period": "9 December 2026 – 7 January 2027"
   },
   "overview": {
-    "title": "Core Blockchain New Moon Cycle at a Glance",
+    "title": "What people can take on together",
     "pages": [
       {
         "eyebrow": "Core Blockchain New Moon Report",
-        "title": "What can people take on together?",
-        "intro": "Start with one example of using Core Blockchain or working together on it. Show who could do what and what they would need. If you are reading a proposal, turn one unclear point into a question.",
+        "title": "When a shared change is workable",
+        "intro": "Core Blockchain, when a proposal changes something people share through you, what its proposer can supply and what others will have to do can be quite different. Both become clear when people look at the same case.",
         "groups": [
           {
-            "kind": "steps",
-            "title": "If the proposal changes a shared system",
+            "kind": "converge",
+            "title": "Two checks on the same case",
             "links": [
               {
-                "label": "Work and responsibilities",
-                "target_heading": "Who does the work when shared systems change?"
+                "label": "What a change would require",
+                "target_heading": "What a shared change would require"
               }
             ],
             "items": [
               {
-                "title": "Compare the work",
-                "body": "Match what the proposer can supply or do against what the change requires. Ask who can take on any extra work and whose routine would change."
+                "title": "What the shared system allows",
+                "body": "Who can approve the change? What must stay in place, and which other systems, procedures or people would the change depend on?"
               },
               {
-                "title": "Check who can approve it",
-                "body": "Ask the people with authority how far the change can go. Identify the systems, procedures and people it depends on."
-              },
-              {
-                "title": "Walk through an exception",
-                "body": "Review the same case with the people explaining the change and those doing the work. Check what users would need and who could handle the exception."
+                "title": "What ordinary operations can support",
+                "body": "Who could use it as proposed? If an assumption fails, who would take on the extra work and what would they need?"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "What part can you try?",
+            "title": "The scope both checks support",
+            "links": [
+              {
+                "label": "What makes a trial possible",
+                "target_heading": "The overlap that makes a trial possible"
+              }
+            ],
             "items": [
               {
-                "body": "Start a trial only within the scope approved by the people with authority. Check that the people running the trial can meet users’ needs, secure the necessary resources, follow the required procedures and get the cooperation they need."
+                "body": "Some disagreements clear up when people define a term. If the answer depends on how the work goes, a trial is possible where approval, resources, procedures and cooperation support the use being proposed."
               }
             ]
           },
@@ -50,35 +52,29 @@
             "kind": "branches",
             "items": [
               {
-                "title": "Outline a small trial",
-                "body": "Once the conditions are confirmed, the people involved can choose what they can try. Those proposing the change can show what the trial would cover and how the project could support it.",
-                "label": "The conditions are met"
+                "label": "A workable scope is confirmed",
+                "title": "A trial can go ahead within those limits",
+                "body": "If only part of the proposal is supported, the people involved can try that part and see what happens under those conditions."
               },
               {
-                "title": "Ask one question",
-                "body": "Narrow the trial or put it on hold. Record one question that could help you decide what can be tried.",
-                "label": "A condition is unmet or unconfirmed",
-                "links": [
-                  {
-                    "label": "Choosing what to try",
-                    "target_heading": "Find a part of a shared change that people can try"
-                  }
-                ]
+                "label": "A required condition is still open",
+                "title": "The proposal remains a question",
+                "body": "If no part can be tried yet, the proposal waits. A specific question can show what has to be confirmed before a trial can go ahead."
               }
             ]
           },
           {
             "kind": "note",
-            "title": "When inviting collaborators",
+            "title": "What an invitation can offer",
             "links": [
               {
-                "label": "Setting the terms",
-                "target_heading": "Setting the terms of an invitation to collaborate"
+                "label": "Terms of participation",
+                "target_heading": "What an invitation can offer"
               }
             ],
             "items": [
               {
-                "body": "Say what kinds of proposals you welcome and how you can follow up. Before offering to handle an exception, check that the shared rules allow it and that people can handle it using their usual procedures."
+                "body": "The limits established in practice shape how people can take part. An invitation can name the proposals that fit, the support available and the conditions still under review."
               }
             ]
           }
@@ -86,58 +82,58 @@
       },
       {
         "eyebrow": "Core Blockchain New Moon Report",
-        "title": "When to take the next step",
-        "intro": "Follow a proposal to simplify applications for a fictional shared testing environment, from the first question to the handoff.",
+        "title": "What this cycle can establish about shared work",
+        "intro": "Core Blockchain, a question about a shared system can become a trial, a finding people can share and a question for the next cycle. A fictional access proposal illustrates each phase.",
         "groups": [
           {
             "kind": "phases",
             "title": "Moon phases",
             "items": [
               {
-                "title": "Clarify one question",
-                "body": "A prospective participant asks whether applying and getting access on the same day would be possible. This helps the team see what a simpler application might mean for the people handling it.",
+                "title": "Different readings reveal whose work would change",
+                "body": "A term in your public explanation can point to different procedures for the people involved. In the example, a shorter form raises a question about whether requests would also be handled the same day.",
                 "label": "New Moon\n9 December 2026 at 00:51",
                 "phase": "new_moon",
                 "links": [
                   {
-                    "label": "Terms and workload",
-                    "target_heading": "New moon to first quarter — one question to start with"
+                    "label": "From wording to workload",
+                    "target_heading": "New moon — find the question that changes the work"
                   }
                 ]
               },
               {
-                "title": "Find what people can try",
-                "body": "The trial has approval and the usual procedures and support are in place. Only one slot is available, so the team tries with one person who needs same-day access.",
+                "title": "Available support sets the scale of a trial",
+                "body": "Replies show where users' needs fit the work collaborators can take on. Approval, resources and procedures set the limits. In the example, one slot means trying one same-day request.",
                 "label": "First Quarter\n17 December 2026 at 05:42",
                 "phase": "first_quarter",
                 "links": [
                   {
-                    "label": "Trial scope",
-                    "target_heading": "First quarter to full moon — a small trial proposal ready to share"
+                    "label": "What sets the trial's scope",
+                    "target_heading": "First quarter — see what the available support permits"
                   }
                 ]
               },
               {
-                "title": "Review replies and results",
-                "body": "One person got same-day access through the usual process. How the team would handle several requests on the same day remains open.",
+                "title": "Replies and results shape what you can say publicly",
+                "body": "Replies and trial results can show what your public explanation can substantiate. In the example, one successful request gives evidence for one case. If no result is available, the review identifies what still needs to be learned.",
                 "label": "Full Moon\n24 December 2026 at 01:28",
                 "phase": "full_moon",
                 "links": [
                   {
-                    "label": "Checking discrepancies",
-                    "target_heading": "Full moon to last quarter — what replies and results can show"
+                    "label": "What a result can show",
+                    "target_heading": "Full moon — see how far the evidence reaches"
                   }
                 ]
               },
               {
-                "title": "Prepare the handoff",
-                "body": "Record the conditions that allowed one person to get same-day access. Pass on the next question for the people running the environment. When can they secure more slots?",
+                "title": "The handoff carries findings and open questions",
+                "body": "The handoff records what happened and the conditions that were confirmed. If a trial failed or had to wait, it names the first condition still open and who can check it. The access example leaves a question about when more slots could be secured.",
                 "label": "Last Quarter\n30 December 2026 at 18:59",
                 "phase": "last_quarter",
                 "links": [
                   {
-                    "label": "Handoff record",
-                    "target_heading": "Last quarter to the next new moon — confirmed findings and open questions"
+                    "label": "What goes in the handoff",
+                    "target_heading": "Last quarter — carry the result and its conditions forward"
                   }
                 ]
               }
@@ -149,6 +145,21 @@
             "title": "Next New Moon",
             "intro": "7 January 2027 at 20:24",
             "items": []
+          },
+          {
+            "kind": "note",
+            "title": "When a trial has to wait",
+            "links": [
+              {
+                "label": "What carries forward",
+                "target_heading": "A finding with its conditions and a question for next time"
+              }
+            ],
+            "items": [
+              {
+                "body": "The handoff can name the condition that still needs to be confirmed and who can check it."
+              }
+            ]
           }
         ]
       }
