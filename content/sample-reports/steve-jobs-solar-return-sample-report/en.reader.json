@@ -9,105 +9,97 @@
     "title": "The 2006 solar return at a glance",
     "pages": [
       {
-        "eyebrow": "The year’s central decision",
-        "title": "What can you promise to deliver?",
-        "intro": "This year you may see what makes an idea worth pursuing before you know how to make it real. Where you put your time and resources, and what others can take on, will shape what you can offer.",
+        "eyebrow": "2006 solar return",
+        "title": "Giving shape to the ideas you value",
+        "intro": "You can see what people would value in an idea before its form is clear. This year, choosing where to put your time and resources goes hand in hand with finding out what your collaborators can take on.",
         "groups": [
           {
-            "kind": "steps",
+            "kind": "cards",
             "items": [
               {
-                "title": "Say what people would gain",
-                "body": "When several ideas need the same people or time, put the benefit of each into words. Use those answers to choose where to put your effort.",
+                "title": "More ideas than time to try them",
+                "body": "Several ideas can feel worth trying right away, and each takes time away from the others. Putting into words what people would gain from each gives you a way to choose.",
                 "links": [
                   {
-                    "label": "Choosing what to invest in",
+                    "label": "Which ideas deserve your time?",
                     "target_heading": "Which ideas deserve your time and resources?"
                   }
                 ]
               },
               {
-                "title": "Find a workable form",
-                "body": "Ask what work your collaborators can take on and under what conditions. Changing the way you work or divide the tasks may let you keep the part that matters most."
+                "title": "Conversation clarifies what matters",
+                "body": "Hearing someone’s response helps you see what you most want to keep in an idea. Changing how you work or share the tasks to fit what they can take on makes it easier to preserve that value.",
+                "links": [
+                  {
+                    "label": "Talking through a difference in priorities",
+                    "target_heading": "Talking through a difference in priorities"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "When the full plan is ready",
-            "intro": "An early response can show you which part people are waiting for. Promise the scope you planned when it delivers the intended benefit, preparations are in place and the people needed have agreed to do the work.",
+            "title": "Your ideas can draw an early response",
+            "intro": "Explaining an idea can bring in collaborators and broaden your public role. Expectations may grow before people can use what you describe. How much you can promise publicly depends on what you are ready to deliver and what your collaborators have agreed to take on. A smaller version can still offer the essential benefit.",
             "links": [
               {
-                "label": "Reading a public response",
-                "target_heading": "What a public response tells you"
+                "label": "When expectations get ahead of delivery",
+                "target_heading": "When expectations get ahead of delivery"
               },
               {
-                "label": "Setting the scope of a promise",
+                "label": "Deciding what you can promise",
                 "target_heading": "Deciding what you can promise"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "title": "If the original scope is still uncertain",
-            "items": [
+            "kind": "note",
+            "title": "Frankness can strengthen an agreement",
+            "intro": "Even when you sound composed, what moves you can show in your voice or choice of words. Your natural frankness helps you make agreements you can keep when it extends to what you can take on and when you can reply.",
+            "links": [
               {
-                "title": "Commit to a smaller version",
-                "body": "A smaller version can keep the essential benefit, for instance by offering the main use on its own. Promise that much if it is ready and the people doing the work have agreed."
-              },
-              {
-                "title": "Hold off on a promise",
-                "body": "If a workable smaller version is still unclear, wait before making a public commitment. Find out what needs to be ready and who could take on the work."
+                "label": "What a composed reply can reveal",
+                "target_heading": "What a composed reply can reveal"
               }
-            ]
+            ],
+            "items": []
           }
         ]
       },
       {
-        "eyebrow": "Selected new moon cycles",
-        "title": "What to settle before you act",
-        "intro": "How far you can go with an idea depends on what each person is prepared to take on.",
+        "eyebrow": "2006 solar return",
+        "title": "The year’s theme in three new moons",
+        "intro": "When you decide where resources go and someone else takes on part of the work, both decisions shape what the idea can become.",
         "groups": [
           {
-            "kind": "callout",
-            "title": "Ask your collaborator directly",
-            "intro": "Say what you want to preserve and why. Ask what they want and what work they can take on.",
-            "links": [
-              {
-                "label": "Asking what the other person wants",
-                "target_heading": "Finding out what the other person wants"
-              },
-              {
-                "label": "Agreeing on terms for the work",
-                "target_heading": "Finding terms for working together"
-              }
-            ],
-            "items": []
-          },
-          {
-            "kind": "branches",
+            "kind": "converge",
             "items": [
               {
-                "title": "Decide together",
-                "body": "Agree on what to deliver and who will take responsibility for each part."
+                "title": "What you choose to back",
+                "body": "The Sun in Pisces is in the second house of personal resources. What people stand to gain from an idea helps you decide where to put your time and effort."
               },
               {
-                "title": "Decide independently",
-                "body": "Identify the choices about how to do the work that each of you can make on your own."
+                "title": "What others agree to do",
+                "body": "Saturn in Leo falls in the seventh house, which concerns commitments with others. The people doing the work decide what they can take on and on what terms."
               }
             ]
           },
           {
+            "kind": "callout",
+            "title": "Room to adjust how you work together",
+          "intro": "The almost exact 150-degree angle between the Sun and Saturn points to adjustments that can preserve what matters in the idea. That need comes up in different ways when you put an idea forward, test it together or consider expanding it.",
+            "items": []
+          },
+          {
             "kind": "rows",
-            "title": "Three points in the year",
-            "intro": "What you need to settle depends on the situation. Each window runs from one new moon until just before the next (UTC).",
             "shows_clock_time": false,
             "items": [
               {
                 "label": "28 February–29 March 2006",
-                "title": "Put a proposal forward",
-                "body": "Present the intended benefit and the groundwork it needs. Find out who can approve it and which jobs the people carrying it out can take on first.",
+                "title": "A proposal brings priorities into view",
+                "body": "The case you make in public and the work behind it come into focus together. As you put an idea forward, it becomes clearer who can decide whether it goes ahead, what they give priority to, and who is in a position to do the work.",
                 "links": [
                   {
                     "label": "Putting a proposal forward",
@@ -117,8 +109,8 @@
               },
               {
                 "label": "27 May–25 June 2006",
-                "title": "Choose a test you can run together",
-                "body": "Pick a trial that shows a difference people would notice. Agree on who does what and in what order with the time you have.",
+                "title": "You see what you can try together",
+                "body": "New approaches look plausible, and promising ideas compete for the same time and people. What you and your collaborators can each take on shows how far you can test an idea together and what you can learn about its value.",
                 "links": [
                   {
                     "label": "Choosing a joint trial",
@@ -128,8 +120,8 @@
               },
               {
                 "label": "20 December 2006–\n19 January 2007",
-                "title": "Decide how far to expand",
-                "body": "Specify what added time or money would make possible. Find out who can take on the extra work and on what terms before you settle the scale.",
+                "title": "Growing expectations raise a question of scale",
+                "body": "Interest can build while the terms of delivery are still taking shape. If expansion comes up, its scale depends on what more time, money or help would let you offer and how much of the added responsibility your collaborators can share.",
                 "links": [
                   {
                     "label": "Judging the scale of an expansion",
@@ -137,7 +129,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "intro": "Each period begins at a new moon and ends just before the next one. Dates are in UTC."
           }
         ]
       }

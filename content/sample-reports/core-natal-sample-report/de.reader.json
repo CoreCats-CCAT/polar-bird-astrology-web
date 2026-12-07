@@ -5,61 +5,56 @@
     "subtitle": "Was im Gebrauch Bestand hat und wie es sich erneuert"
   },
   "overview": {
-    "title": "Wie bewährte Nutzung und Erneuerung zusammenwirken",
+    "title": "Dauerhaft nützlich durch Erneuerung",
     "pages": [
       {
-        "eyebrow": "Das Geburtshoroskop",
-        "title": "Bewährte Nutzung gibt der Änderung ihr Ziel",
-        "intro": "Bei Ihnen können Erhalt und Erneuerung in demselben Ergebnis sichtbar werden. Ein Beispiel ist der Abruf von Einträgen, der auch nach einem Update unter den gewohnten Bedingungen möglich bleiben soll.",
+        "eyebrow": "Das Geburtshoroskop von Core Blockchain",
+        "title": "Bewährte Nutzung gibt der Erneuerung ihr Ziel",
+        "intro": "Was Menschen im Alltag an Core Blockchain brauchen, kann gerade deshalb verfügbar bleiben, weil sich die Technik dahinter verändern lässt.",
         "groups": [
           {
-            "kind": "steps",
-            "title": "Vom stockenden Abruf zur gemeinsamen Prüfung",
+            "kind": "note",
+            "title": "Erfahrungen aus dem Gebrauch fließen in die Arbeit ein",
             "items": [
               {
-                "label": "Mond",
-                "title": "Die Erfahrung aus der Nutzung",
-                "body": "Die Rückmeldung zeigt, welcher Abruf gebraucht wird und unter welchen Bedingungen er stockt."
-              },
-              {
-                "label": "Mars",
-                "title": "Die Arbeit am konkreten Fall",
-                "body": "Die Beteiligten stellen den Fall nach. Mit der nötigen Umgebung und Zeit können sie die Prüfung und die Arbeit an der Ursache teilen."
+                "body": "Der Mond im Krebs steht für das, was Menschen beim Gebrauch erfahren. Sie wissen, was ihnen nützt und wo die Bauweise die Nutzung erschwert. Die Verbindung zu Mars in den Fischen zeigt, wie diese Erfahrung in gemeinsame Arbeit einfließt, wenn die Beteiligten Zeit und Mittel teilen."
               }
             ],
             "links": [
               {
-                "label": "Was sich im täglichen Gebrauch zeigt",
-                "target_heading": "Was sich erst im täglichen Gebrauch zeigt"
-              },
-              {
-                "label": "Das Trigon von Mond und Mars",
+                "label": "Von der Nutzungserfahrung zur gemeinsamen Arbeit",
                 "target_heading": "Wie aus Nutzungserfahrung gemeinsame Arbeit wird"
               }
             ]
           },
           {
             "kind": "converge",
-            "title": "Was am selben Fall zusammenwirkt",
+            "title": "Sonne und Uranus stehen eng beieinander im Stier",
             "items": [
               {
                 "label": "Sonne",
-                "title": "Den vertrauten Abruf erhalten",
-                "body": "Die bewährte Nutzung gibt vor, was nach dem Update im Alltag möglich bleiben soll."
+                "title": "Was sich bewährt, bekommt einen festen Platz",
+                "body": "Die Sonne zeigt, was auf Dauer brauchbar bleiben soll und im Alltag Gestalt annehmen kann."
               },
               {
                 "label": "Uranus",
-                "title": "Die Ursache im Aufbau beheben",
-                "body": "Liegt die Ursache im Aufbau, zeigt der nachgestellte Fall, an welcher Stelle eine Änderung ansetzen kann."
+                "title": "Eine neue Bauweise trägt den vertrauten Gebrauch",
+                "body": "Uranus steht dafür, den Aufbau dort zu ändern, wo die bisherige Technik an ihre Grenzen kommt."
+              }
+            ],
+            "links": [
+              {
+                "label": "Was Sonne und Uranus verbindet",
+                "target_heading": "Bewährte Nutzung durch Erneuerung erhalten"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Ein Ergebnis zeigt beides",
+            "title": "Eine neue Bauweise kann Bewährtes erhalten",
             "items": [
               {
-                "body": "Der Abruf gelingt wieder unter den geprüften Bedingungen. An der überarbeiteten Stelle wird sichtbar, wie die Änderung die bewährte Nutzung erhält."
+                "body": "Bleibt eine vertraute Nutzung möglich, können auch Außenstehende erkennen, wozu die Änderung am Aufbau dient."
               }
             ],
             "links": [
@@ -72,84 +67,49 @@
         ]
       },
       {
-        "eyebrow": "Die gemeinsame Arbeit",
-        "title": "Den Abruf auch beim nächsten Update sichern",
-        "intro": "Eine Lösung kann bei Ihnen Teil des laufenden Betriebs werden. Dazu muss sich der Abruf unter bekannten Bedingungen wiederholen lassen, und die Prüfung muss auch nach einem Wechsel möglich bleiben.",
+        "eyebrow": "Was die Nutzung und die Zusammenarbeit trägt",
+        "title": "Vertrauen wächst im Alltag und in der Zusammenarbeit",
+        "intro": "Was die Bauweise besonders macht, lässt sich schon beim ersten Kontakt erkennen. Wie verlässlich Core ist, erfahren Menschen erst im täglichen Gebrauch.",
         "groups": [
           {
-            "kind": "callout",
-            "title": "Was zeigt die Prüfung unter denselben Bedingungen?",
+            "kind": "note",
+            "title": "Erfahrung lässt sich weitergeben",
             "items": [
               {
-                "body": "Die betreffende Version, die Umgebung und der Schritt, an dem der Abruf stockt, bilden den Ausgangspunkt."
+                "body": "Vertrauen wächst, wenn Menschen ihre gewohnten Aufgaben mit Core erledigen und anderen zeigen können, wie das geht."
               }
             ],
             "links": [
               {
-                "label": "Ablauf oder Aufbau prüfen",
-                "target_heading": "Wann ein neuer Ablauf reicht und wann der Aufbau geprüft wird"
-              }
-            ]
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Der neue Ablauf reicht aus",
-                "body": "Gelingt der Abruf damit wiederholt, kann der Ablauf in den Betrieb eingehen."
-              },
-              {
-                "title": "Der Abruf stockt weiterhin",
-                "body": "Bleibt er an derselben Stelle hängen, wird auch der Aufbau geprüft. Nach einer Änderung lässt sich der Abruf mit denselben Schritten erneut prüfen."
+                "label": "Was sich erst im täglichen Gebrauch zeigt",
+                "target_heading": "Was sich erst im täglichen Gebrauch zeigt"
               }
             ]
           },
           {
             "kind": "cards",
-            "title": "Was die nächste Prüfung trägt",
             "items": [
               {
-                "title": "Verfügbare Mittel",
-                "body": "Die Bedingungen und Prüfschritte sind festgehalten. Für denselben Fall stehen Umgebung und Zeit wieder zur Verfügung.",
+                "label": "Merkur und Venus",
+                "title": "Möglichkeiten zur Mitarbeit werden sichtbar",
+                "body": "Wenn öffentlich beschrieben ist, worin die Arbeit besteht und welche Mittel bereitstehen, können Interessierte einschätzen, welchen Teil sie übernehmen können.",
                 "links": [
                   {
-                    "label": "Grundlagen des laufenden Betriebs",
-                    "target_heading": "Was den laufenden Betrieb trägt"
+                    "label": "Bedingungen für die Mitarbeit öffentlich erklären",
+                    "target_heading": "Wie sich die Bedingungen für die Mitarbeit öffentlich erklären lassen"
                   }
                 ]
               },
               {
-                "title": "Zusagen für die Übergabe",
-                "body": "Bei gemeinsamer Arbeit ist klar, wer welchen Fall abdeckt und wer bei einem Wechsel offene Prüfungen übernehmen kann.",
+                "label": "Saturn im Wassermann",
+                "title": "Verlässliche Zusagen halten die Zusammenarbeit zusammen",
+                "body": "Auch mit unterschiedlichen technischen Vorstellungen können Partner langfristig an derselben Aufgabe arbeiten, wenn beide sich auf die vereinbarten Beiträge verlassen können.",
                 "links": [
                   {
-                    "label": "Welche Zusagen bei einer Übergabe tragen",
+                    "label": "Welche Zusagen auf Dauer tragen",
                     "target_heading": "Welche Zusagen bei einer Übergabe tragen"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Was in das nächste Update eingeht",
-            "items": [
-              {
-                "body": "Die geprüfte Nutzung und die gemeinsamen Prüfschritte stehen wieder als Ausgangspunkt bereit. Die dokumentierten Bedingungen zeigen auch, für welche Fälle sich das Ergebnis öffentlich belegen lässt."
-              }
-            ],
-            "links": [
-              {
-                "label": "Was aus einer Änderung in die nächste eingeht",
-                "target_heading": "Was aus einer Änderung in die nächste eingeht"
-              },
-              {
-                "label": "Wie Bedingungen für die Mitarbeit verständlich werden",
-                "target_heading": "Aus einer Erklärung wird eine Grundlage für die Mitarbeit"
-              },
-              {
-                "label": "Was sich unter anderen Bedingungen weiterführen lässt",
-                "target_heading": "Was sich unter anderen Bedingungen weiterführen lässt"
               }
             ]
           }

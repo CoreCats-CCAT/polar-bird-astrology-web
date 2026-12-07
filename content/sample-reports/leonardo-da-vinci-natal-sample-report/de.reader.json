@@ -5,131 +5,102 @@
     "subtitle": "Wie Sie Ihren Ideen Gestalt geben und sie erproben"
   },
   "overview": {
-    "title": "Von der Beobachtung zum Werk für andere",
+    "title": "Was unter Ihren Händen Gestalt annimmt",
     "pages": [
       {
-        "eyebrow": "Gestalten und Untersuchen",
-        "title": "Wie weit die Überarbeitung reichen kann",
-        "intro": "Wenn Sie ein beobachtetes Merkmal mit der entstehenden Form vergleichen, sehen Sie, ob eine Änderung an der Ausarbeitung genügt oder eine Annahme über den Gegenstand zur Frage wird.",
+        "eyebrow": "Beobachten und Gestalten",
+        "title": "Beim Gestalten entwickelt sich Ihre Idee",
+        "intro": "Während Sie selbst am Material arbeiten, finden Sie heraus, welche Form zu Ihrer Vorstellung passt. Was Ihnen auffällt, kann die Form verändern und manchmal auch Ihr Verständnis der Sache.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Mond und Jupiter",
-                "title": "Aus einem Eindruck wird eine Frage",
-                "body": "Was Sie sehen oder hören, erinnert Sie womöglich an etwas anderes. Ein vergleichbares Merkmal gibt Ihnen einen Anhaltspunkt, dem Sie nachgehen können."
+                "title": "Ein Detail regt zum Weiterfragen an",
+                "body": "Was Sie sehen oder hören, kann Sie an einen ähnlichen Vorgang erinnern. Daraus ergibt sich die Frage, wie weit die Ähnlichkeit reicht."
               },
               {
                 "label": "Sonne und Venus",
-                "title": "Beim Arbeiten entwickelt sich die Form",
-                "body": "Wenn Sie selbst über Material und Handgriffe entscheiden, können Sie nach jeder Änderung sehen oder fühlen, wie die Form wirkt."
+                "title": "Tägliche Arbeit gibt der Idee Gestalt",
+                "body": "Was Ihnen an einer Form wichtig ist, zeigt sich schon im Umgang mit dem Material und in den einzelnen Handgriffen."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Das Beobachtete mit der entstehenden Form vergleichen",
-            "intro": "Das Sextil von Mond und Sonne verbindet Ihre Beobachtung mit dem, was Sie gestalten. Lässt sich das Merkmal bei der Ausarbeitung deutlicher zeigen, können Sie zugleich bewahren, was an der Form schon stimmig ist.",
+            "title": "Im Vergleich werden Unterschiede sichtbar",
+            "intro": "Die Verbindung von Mond und Sonne bringt Beobachtung und Gestaltung zusammen. Im Vergleich mit der entstehenden Form sehen Sie, wie sich ein beobachtetes Merkmal besser zeigen lässt. So erkennen Sie auch, worin sich zwei Dinge unterscheiden, die zunächst ähnlich wirken.",
             "links": [
               {
-                "label": "Wie Beobachtungen in Ihre Arbeit eingehen",
+                "label": "Wie eine Beobachtung in Ihre Arbeit eingeht",
                 "target_heading": "Wann eine Beobachtung zur Frage wird"
+              },
+              {
+                "label": "Wie weit die Ähnlichkeit reicht",
+                "target_heading": "Wo eine Ähnlichkeit trägt"
               }
             ],
             "items": []
           },
           {
-            "kind": "cards",
-            "title": "Wenn die Abweichung trotz einer Änderung bleibt",
-            "intro": "Das Quadrat von Sonne und Pluto beschreibt zwei Impulse, die dann zusammenkommen können. Sie möchten das Gewachsene bewahren und können zugleich seine Grundlage hinterfragen.",
-            "items": [
-              {
-                "title": "Beim Gestalten fehlt ein Merkmal",
-                "body": "Auch nach der Überarbeitung ist das beobachtete Merkmal in der Form kaum zu erkennen. Was an der Form soll bleiben, und von welcher Vorstellung über den Gegenstand sind Sie ausgegangen?"
-              },
-              {
-                "title": "Beim Untersuchen weicht das Ergebnis ab",
-                "body": "Auch nach einem Wechsel des Vergleichsverfahrens weicht das Beobachtete weiter von Ihrer Erwartung ab. Wie weit trägt die bisherige Untersuchung, und welche Annahme lag der Erwartung zugrunde?"
-              }
-            ],
+            "kind": "note",
+            "title": "Sie schätzen die gewachsene Form und prüfen Ihre Annahmen",
+            "intro": "Die Form, an der Sie lange gearbeitet haben, bedeutet Ihnen etwas. Wenn Sie etwas anderes beobachten, als Sie erwartet haben, möchten Sie wissen, warum. Bleibt der Unterschied nach einer Änderung bestehen, können Sie prüfen, ob die Sache so funktioniert, wie Sie es sich vorgestellt haben.",
             "links": [
               {
                 "label": "Die Spannung beim Gestalten und Untersuchen",
                 "target_heading": "Wenn eine Abweichung trotz Änderungen bleibt"
-              },
-              {
-                "label": "Wie weit Sie etwas ändern können",
-                "target_heading": "Wie weit eine Änderung reichen sollte"
               }
-            ]
+            ],
+            "items": []
           }
         ]
       },
       {
-        "eyebrow": "Arbeit für andere und Zusammenarbeit",
-        "title": "Wie andere Ihre erprobte Lösung nutzen können",
-        "intro": "An den Schritten können andere nachvollziehen, wie Ihr Ergebnis zustande kam. An der Gestalt des Werks können sie erkennen, worauf es Ihnen dabei ankommt.",
+        "eyebrow": "Arbeit für andere",
+        "title": "Was andere an Ihrer Arbeit sehen und prüfen können",
+        "intro": "Wenn Sie einer eigenen Frage bis ins Detail nachgehen können, kommt anderen die Sorgfalt zugute, mit der Sie Ihre Arbeit ausführen.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "label": "Mars",
-                "title": "Spielraum für den Einsatz Ihrer Mittel",
-                "body": "Mit den Werkzeugen und Fertigkeiten, die Sie haben, können Sie ausprobieren, wie sich Ihre eigene Frage untersuchen lässt."
+                "label": "Mars und Saturn",
+                "title": "Andere können Ihr Vorgehen nachvollziehen",
+                "body": "Wenn Sie Spielraum beim Einsatz Ihrer Werkzeuge und Fertigkeiten haben und die gemeinsamen Maßstäbe kennen, können Sie eine erprobte Methode für andere nutzbar machen."
               },
               {
-                "label": "Saturn",
-                "title": "Klarheit über die gemeinsamen Maßstäbe",
-                "body": "Sie wissen, woran die Beteiligten beurteilen, ob das Vorgehen und das Ergebnis für die Aufgabe taugen."
+                "label": "Thema und Material",
+                "title": "Die Form zeigt, worauf es Ihnen ankommt",
+                "body": "Wenn viele Beobachtungen zur Wahl stehen, gibt Ihre Absicht der Auswahl eine Richtung. Ihr Gespür für Material und Form hilft Ihnen, die entscheidenden Einzelheiten sichtbar zu machen."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Zeigen, was Sie in welcher Reihenfolge geprüft haben",
-            "intro": "Wenn beides zusammenkommt, können Sie aus einem Versuch ein Vorgehen entwickeln, das andere nachvollziehen, an denselben Maßstäben prüfen und selbst erproben können.",
+            "title": "Andere können an Ihrer Arbeit anknüpfen",
+            "intro": "Ihr Gegenüber kann erkennen, worauf Sie aufmerksam machen möchten, und selbst prüfen, worauf Ihr Ergebnis beruht.",
             "links": [
               {
-                "label": "Was andere an Ihrer Arbeit prüfen können",
+                "label": "Was andere selbst prüfen können",
                 "target_heading": "Was andere an Ihrer Arbeit prüfen können"
               },
               {
-                "label": "Was sich auf neue Aufgaben übertragen lässt",
-                "target_heading": "Was Sie in eine neue Arbeit mitnehmen können"
+                "label": "Wie die Form vermittelt, worauf es Ihnen ankommt",
+                "target_heading": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln"
               }
             ],
             "items": []
           },
           {
-            "kind": "steps",
-            "title": "Mit Auswahl und Gestaltung Ihre Absicht zeigen",
-            "items": [
-              {
-                "title": "Ein Beispiel wählen, das den entscheidenden Zug zeigt",
-                "body": "Kommen mehrere Beispiele infrage, wählen Sie eines, an dem Ihr Gegenüber erkennen kann, worauf Sie aufmerksam machen möchten."
-              },
-              {
-                "title": "Den Unterschied sichtbar machen",
-                "body": "Soll ein kleiner Formunterschied erkennbar werden, können Sie ein Material wählen, das die Konturen klar hervortreten lässt, und die beiden Formen nebeneinander zeigen."
-              }
-            ],
-            "links": [
-              {
-                "label": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln",
-                "target_heading": "Wie Auswahl und Gestaltung Ihre Absicht vermitteln"
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "In der Zusammenarbeit die Frage und die Entscheidungen klären",
-            "intro": "Sprechen Sie darüber, was Sie gemeinsam herausfinden möchten. Klären Sie dann miteinander, wer welche Entscheidung trifft und wo Sie beide mitentscheiden.",
+            "title": "Ein persönliches Ideal kann Ihrer Aufgabe Sinn geben",
+            "intro": "Eine öffentliche Aufgabe kann für Sie an Bedeutung gewinnen, wenn in ihr etwas zum Ausdruck kommt, das Ihnen wichtig ist. Das kann die Harmonie sein, mit der die Teile eines Werks zusammenwirken.",
             "links": [
               {
-                "label": "Gemeinsame Fragen und Entscheidungen",
-                "target_heading": "Was Sie miteinander klären und worüber Sie entscheiden"
+                "label": "Was einer Aufgabe persönlich Sinn gibt",
+                "target_heading": "Was einer Aufgabe für Sie persönlich Sinn gibt"
               }
             ],
             "items": []

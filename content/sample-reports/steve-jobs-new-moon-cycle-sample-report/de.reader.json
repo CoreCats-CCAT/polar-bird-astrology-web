@@ -9,72 +9,61 @@
     "title": "Ihr Neumondzyklus im Überblick",
     "pages": [
       {
-        "eyebrow": "Die Richtung dieses Zyklus",
-        "title": "Was können Sie von Ihrer Idee schon zeigen?",
-        "intro": "Wählen Sie die Richtung, die Sie selbst vertreten wollen. Entscheiden Sie anhand Ihrer Versuche, was Sie zeigen können, und prüfen Sie, welche Arbeit sich im Alltag weiterführen lässt.",
+        "eyebrow": "Ihre Richtung in diesem Zyklus",
+        "title": "Eine Richtung, die Sie selbst vertreten",
+        "intro": "Dieser Neumond weitet den Blick für Ihre Möglichkeiten und gibt Ihrer persönlichen Wahl Gewicht. Welche Richtung Sie öffentlich vertreten können, zeigt sich auch an der Arbeit, die sie im Hintergrund trägt.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Mit einer konkreten Anwendung beginnen",
+            "title": "Wofür Sie Ihre Kraft einsetzen wollen",
             "items": [
               {
-                "body": "Was möchte jemand in dieser Situation tun? Wählen Sie einen Schritt, den Sie mit der verfügbaren Zeit und Unterstützung selbst ausprobieren können. Achten Sie darauf, welches Ergebnis sichtbar wird."
+                "body": "Sonne und Mond treffen sich im 1. Haus des Neumondhoroskops im Schützen. Im weiten Feld Ihrer Ideen tritt die Richtung hervor, die Sie vertreten und der Sie Ihre Kraft widmen möchten. Pluto steht nahe am Neumond und gibt der Frage Gewicht, was am bisherigen Kurs weiter trägt und wo Sie neu ansetzen wollen."
               }
             ],
             "links": [
               {
-                "label": "Ihre Richtung wählen",
+                "label": "Die Richtung, die Sie selbst vertreten",
                 "target_heading": "Eine Richtung wählen, die Sie selbst vertreten"
-              },
-              {
-                "label": "Den Umfang bestimmen",
-                "target_heading": "Entscheiden, wie viel Sie jetzt übernehmen können"
               }
             ]
           },
           {
-            "kind": "branches",
-            "title": "Was Ihr Gegenüber selbst prüfen kann",
+            "kind": "cards",
+            "title": "Die Arbeit, die Ihre Richtung trägt",
             "items": [
               {
-                "title": "Ein Schritt mit sichtbarem Ergebnis",
-                "body": "Wenn sich eine Vorführung anbietet, zeigen Sie den Einstieg, die erprobte Handlung und das Ergebnis, das Ihr Gegenüber dabei beobachten kann.",
+                "title": "Weite Möglichkeiten und Arbeit im Alltag",
+                "body": "Jupiter lässt Sie abseits der Öffentlichkeit viele Möglichkeiten erwägen. Sein Quadrat zu Ihrer Geburtssonne zeigt die Spannung. Je größer das Vorhaben, desto schwerer lässt es sich im Alltag erproben und weiterführen.",
                 "links": [
                   {
-                    "label": "Die Vorführung vorbereiten",
-                    "target_heading": "In der Vorbereitung erproben, was Sie zeigen wollen"
+                    "label": "Was sich erproben und weiterführen lässt",
+                    "target_heading": "Entscheiden, wie viel Sie jetzt übernehmen können"
                   }
                 ]
               },
               {
-                "title": "Eine Anwendung, die Sie noch erproben wollen",
-                "body": "Beschreiben Sie, wobei die Idee später helfen könnte. Fragen Sie sich, was Sie im Versuch beobachten müssten, um diese Anwendung zeigen zu können."
+                "title": "Ihr Kurs und die Arbeit mit anderen",
+                "body": "Pluto steht im Neumondhoroskop dicht bei seiner Position im Solarhoroskop. Damit wird ein Jahresthema in diesem Zyklus greifbar. Ihr Kurs kann die gemeinsame Arbeit prägen. Ändert sich die Richtung nach außen, betrifft das auch Vorbereitung und Aufgabenverteilung.",
+                "links": [
+                  {
+                    "label": "Ihr öffentlicher Kurs und das Jahresthema",
+                    "target_heading": "Was den öffentlichen Kurs in der gemeinsamen Arbeit trägt"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Was eine Änderung im Alltag braucht",
+            "title": "Die Idee erproben und ihren Wert anschaulich machen",
             "items": [
               {
-                "body": "Kann jemand einen geänderten Schritt ausprobieren, achten Sie darauf, wie weit die Person allein kommt. Hat sie beide Abläufe angewandt, fragen Sie, bei welchem Schritt sie einen Unterschied bemerkt hat.",
+                "body": "Das Trigon des Neumonds zu Ihrem Geburtsmars unterstützt Sie dabei, die Idee selbst zu erproben. Das Sextil zu Ihrem Geburtsneptun hilft, die Anwendung so zu zeigen, dass andere sich ihren möglichen Nutzen vorstellen können.",
                 "links": [
                   {
-                    "label": "Eine Änderung sichtbar machen",
-                    "target_heading": "Eine Änderung an einem Schritt sichtbar machen"
-                  }
-                ]
-              },
-              {
-                "body": "Klären Sie, wer über die Änderung mitentscheidet. Fragen Sie die Person, die den Ablauf weiterführen würde, was sie übernehmen kann und was sie dafür braucht. Bleibt das offen, grenzen Sie die Änderung ein oder stellen Sie die Entscheidung zurück.",
-                "links": [
-                  {
-                    "label": "Das Jahresthema einordnen",
-                    "target_heading": "Was den öffentlichen Kurs in der gemeinsamen Arbeit trägt"
-                  },
-                  {
-                    "label": "Die Zuständigkeit klären",
-                    "target_heading": "Klären, wer nach der Entscheidung weiterarbeitet"
+                    "label": "Was Sie aus der Vorbereitung zeigen können",
+                    "target_heading": "In der Vorbereitung erproben, was Sie zeigen wollen"
                   }
                 ]
               }
@@ -83,23 +72,23 @@
         ]
       },
       {
-        "eyebrow": "Vom 20. Dezember bis zum 19. Januar",
-        "title": "Vom ersten Versuch zur Entscheidung",
-        "intro": "In vier Abschnitten klären Sie, was Sie zeigen und später weiterführen können. Die Aspekte der laufenden Himmelskörper zu Ihrem Geburtshoroskop geben Hinweise für die jeweilige Prüfung. Alle Zeiten in UTC.",
+        "eyebrow": "Die vier Mondphasen",
+        "title": "Vom weiten Entwurf zu dem, was sich weiterführen lässt",
+        "intro": "Zunächst steht im Vordergrund, was Sie zeigen möchten. In der Vorbereitung und beim Ausprobieren wird deutlicher, was Sie von Ihrer Idee greifbar machen und weiterführen können.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Die vier Abschnitte",
+            "title": "Mondphasen",
             "shows_clock_time": true,
             "items": [
               {
                 "phase": "new_moon",
                 "label": "Neumond\n20. Dezember 2006 um 14:00 Uhr",
-                "title": "Die Grundlage für Ihre Erklärung legen",
-                "body": "Merkur erreicht am 22. Dezember das IC Ihres Geburtshoroskops. Halten Sie fest, was Sie schon erklären können und was Sie in der Vorbereitung noch prüfen müssen.",
+                "title": "Worte für die Arbeit im Hintergrund",
+                "body": "Merkur erreicht am 22. Dezember das IC Ihres Geburtshoroskops, das hier für die Arbeitsgrundlage steht. So lässt sich leichter benennen, worauf die Richtung beruht, die Sie nach außen vertreten wollen.",
                 "links": [
                   {
-                    "label": "Die Voraussetzungen klären",
+                    "label": "Die Voraussetzungen",
                     "target_heading": "Vom Neumond bis zum ersten Viertel die Voraussetzungen klären"
                   }
                 ]
@@ -107,11 +96,11 @@
               {
                 "phase": "first_quarter",
                 "label": "Erstes Viertel\n27. Dezember 2006 um 14:47 Uhr",
-                "title": "Ablauf und Erklärung erproben",
-                "body": "Das Sextil von Merkur zu Ihrer Geburtssonne am 31. Dezember hilft, Handlung und Ergebnis zu beschreiben. Wenn jemand beim Ausprobieren stockt, fragen Sie, welchen nächsten Schritt die Person erwartet hat.",
+                "title": "Aus der Idee wird ein Ablauf",
+                "body": "Nach dem ersten Viertel wechselt Merkur in den Steinbock. Der Blick wandert von den Möglichkeiten zu prüfbaren Schritten. Merkurs Sextil zur Geburtssonne am 31. Dezember hilft Ihnen zu erklären, was ein Schritt tatsächlich bewirkt.",
                 "links": [
                   {
-                    "label": "Ablauf und Erklärung prüfen",
+                    "label": "Ablauf und Erklärung",
                     "target_heading": "Zwischen erstem Viertel und Vollmond Ablauf und Erklärung erproben"
                   }
                 ]
@@ -119,11 +108,11 @@
               {
                 "phase": "full_moon",
                 "label": "Vollmond\n3. Januar 2007 um 13:57 Uhr",
-                "title": "Den Umfang einer Vorführung bestimmen",
-                "body": "Mars an Ihrem Geburts-IC am 4. Januar lenkt den Blick auf Arbeitsort und Ablauf. Am 9. Januar steht Merkur Ihrem Geburtsjupiter gegenüber. Gleichen Sie ab, welche Möglichkeiten Sie beschreiben und was Sie dabei konkret zeigen können.",
+                "title": "Wie viel vom Entwurf können Sie zeigen?",
+                "body": "Mars an Ihrem Geburts-IC lenkt am 4. Januar die Kraft in die Vorbereitung. Am 9. Januar steht Merkur Ihrem Geburtsjupiter gegenüber. So tritt deutlicher hervor, wie weit Ihre Ideen reichen und was Sie schon konkret zeigen können.",
                 "links": [
                   {
-                    "label": "Den Ausblick abgleichen",
+                    "label": "Ausblick und Vorführbares",
                     "target_heading": "Nach dem Vollmond Ausblick und Vorführbares abgleichen"
                   }
                 ]
@@ -131,11 +120,11 @@
               {
                 "phase": "last_quarter",
                 "label": "Letztes Viertel\n11. Januar 2007 um 12:44 Uhr",
-                "title": "Lässt es sich wiederholen? Hilft es?",
-                "body": "Am 15. Januar steht Mars im Trigon zu Ihrem Geburtsmars. Wenn möglich, wiederholen Sie den Ablauf selbst und prüfen Sie, welche Bedingungen das erfordert.\nAm 18. Januar steht die Sonne im Quadrat zu Ihrem Geburtsneptun. Falls sich die Funktion wie vorgesehen erproben lässt, beobachten Sie, ob sie den erhofften Nutzen bringt.",
+                "title": "Was lässt sich wiederholen? Was bringt es?",
+                "body": "Am 15. Januar begünstigt das Trigon von Mars zu Ihrem Geburtsmars einen erneuten Versuch. Das Quadrat der Sonne zu Ihrem Geburtsneptun wirft am 18. Januar eine zweite Frage auf. Zeigt sich bei der vorgesehenen Anwendung der erhoffte Nutzen?",
                 "links": [
                   {
-                    "label": "Den Zyklus auswerten",
+                    "label": "Ablauf und Ergebnis",
                     "target_heading": "Bis zum nächsten Neumond prüfen, was sich weiterführen lässt"
                   }
                 ]
@@ -150,13 +139,13 @@
           },
           {
             "kind": "note",
-            "title": "Eine Frage für den nächsten Versuch",
+            "title": "Die Frage für den nächsten Zyklus",
             "items": [
               {
-                "body": "Halten Sie fest, welche Schritte sich unter welchen Bedingungen wiederholen lassen. Steht der Versuch mit der vorgesehenen Anwendung aus, bleibt der Nutzen offen. Wählen Sie für den nächsten Versuch eine Handlung mit derselben Funktion und ein Ergebnis, das Ihre Entscheidung beeinflussen würde.",
+                "body": "Für den nächsten Zyklus zählt, welches Ergebnis Sie darin bestärken würde, den Kurs beizubehalten, und bei welchem Sie neu ansetzen würden.",
                 "links": [
                   {
-                    "label": "Eine Frage für den nächsten Versuch wählen",
+                    "label": "Eine Frage für Ihre nächste Entscheidung",
                     "target_heading": "Einen Versuch wählen, der Ihre nächste Entscheidung klärt"
                   }
                 ]

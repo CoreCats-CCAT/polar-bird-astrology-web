@@ -9,72 +9,61 @@
     "title": "Your new moon cycle at a glance",
     "pages": [
       {
-        "eyebrow": "The focus of this cycle",
-        "title": "How much of the idea can you put forward?",
-        "intro": "Choose the direction you want to stand behind yourself. What you can show now depends on what you can test and on the work you and your collaborators can keep doing.",
+        "eyebrow": "Your direction this cycle",
+        "title": "A direction you can stand behind",
+        "intro": "This new moon brings a wide range of possibilities back to a personal choice. The direction you put forward takes shape alongside the work that can support it.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Start with one use you can try",
+            "title": "Where you want to put your energy",
             "items": [
               {
-                "body": "Pick one thing someone might want to do. With the time and help available, try the action yourself and see what result you can make visible."
+                "body": "The Sun and Moon meet in Sagittarius in the first house of your new moon chart. A broad outlook helps you see where the direction you want to show others meets the work you want to do. Pluto close by gives weight to what you keep from your present course and what you reconsider."
               }
             ],
             "links": [
               {
-                "label": "Choose your direction",
+                "label": "The direction you want to stand behind",
                 "target_heading": "Choose the direction you want to stand behind"
-              },
-              {
-                "label": "Find the scale you can work with",
-                "target_heading": "Give the work a scope it can sustain"
               }
             ]
           },
           {
-            "kind": "branches",
-            "title": "Decide what the audience can check",
+            "kind": "cards",
+            "title": "The work that supports your direction",
             "items": [
               {
-                "title": "A step and a result you’ve checked",
-                "body": "If you have a chance to demonstrate it, show a step you’ve tested and the result your audience can observe for themselves.",
+                "title": "Wide possibilities, everyday limits",
+                "body": "Jupiter gives you room to explore ideas in private. Its close square to your natal Sun brings a strain into view. The larger the plan, the more daily work it takes to test it and keep it going.",
                 "links": [
                   {
-                    "label": "Choose what to demonstrate",
-                    "target_heading": "Try in private what you might show in public"
+                    "label": "The scope you can sustain",
+                    "target_heading": "Give the work a scope it can sustain"
                   }
                 ]
               },
               {
-                "title": "A use still to try",
-                "body": "Describe a situation where the idea might help. Say what you still need to observe before you could show that use."
+                "title": "Your choices reach the work you share",
+                "body": "Pluto in the new moon chart comes close to its place in your solar return. A theme of the year now comes into focus as you put forward a direction yourself. A change in the course you show publicly also reaches the work you do with others to support it.",
+                "links": [
+                  {
+                    "label": "Your public direction and the year",
+                    "target_heading": "Bring the work behind your public direction into view"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Choose a change people can keep using",
+            "title": "Trying the idea and showing its value",
             "items": [
               {
-                "body": "If someone can try a changed step, watch how far they get on their own. If they have used both versions, ask which step felt different and how.",
+                "body": "The new moon’s trine to your natal Mars supports trying the idea yourself. Its sextile to your natal Neptune helps you show a use in a way that lets others picture its value.",
                 "links": [
                   {
-                    "label": "Show what changed",
-                    "target_heading": "Show one thing that has changed"
-                  }
-                ]
-              },
-              {
-                "body": "Agree who decides on the change. Ask whoever would keep it going what they can take on with the time and tools available. If it’s unclear who can do the work or what they need, narrow the change or hold off.",
-                "links": [
-                  {
-                    "label": "Consider the work behind your public direction",
-                    "target_heading": "Bring the work behind your public direction into view"
-                  },
-                  {
-                    "label": "Agree who will continue the work",
-                    "target_heading": "Agree who will keep a change going"
+                    "label": "What private preparation can bring to light",
+                    "target_heading": "Try in private what you might show in public"
                   }
                 ]
               }
@@ -83,62 +72,62 @@
         ]
       },
       {
-        "eyebrow": "The rhythm of the moon phases",
-        "title": "From a first trial to what you’ll keep",
-        "intro": "Across four moon phases, work out what you can show and what’s ready to carry forward. Contacts between the moving planets and your birth chart suggest what to check. All times are in UTC.",
+        "eyebrow": "Across four moon phases",
+        "title": "How much of the vision can you carry forward?",
+        "intro": "At first, the focus is on what you want to show. As you prepare and try the idea, you see how much of the vision you can make tangible and what has a basis for continuing.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Four phases of the cycle",
+            "title": "Moon phases",
             "shows_clock_time": true,
             "items": [
               {
-                "title": "Find what your idea needs",
-                "body": "Mercury at your natal IC on 22 December points to the groundwork. Write down what you could explain from the work in hand and what you’d need to check first.",
+                "phase": "new_moon",
+                "label": "New Moon\n20 December 2006 at 14:00",
+                "title": "Words for the work behind the idea",
+                "body": "On 22 December, Mercury meets your natal IC, the point that represents your groundwork. It’s easier to put into words what the direction you want to show will depend on.",
                 "links": [
                   {
-                    "label": "Put the groundwork into words",
+                    "label": "The groundwork",
                     "target_heading": "New moon to first quarter — put the groundwork into words"
                   }
-                ],
-                "label": "New Moon\n20 December 2006 at 14:00",
-                "phase": "new_moon"
+                ]
               },
               {
-                "title": "Try the steps and the explanation",
-                "body": "Mercury’s sextile to your natal Sun on 31 December favors explaining what a step does. If someone can try it and stops, ask what they thought came next.",
+                "phase": "first_quarter",
+                "label": "First Quarter\n27 December 2006 at 14:47",
+                "title": "An idea becomes a set of steps you can try",
+                "body": "After the first quarter, Mercury moves into Capricorn, shifting the focus from possibilities to steps you can try. Its sextile to your natal Sun on 31 December helps you explain what an action actually does.",
                 "links": [
                   {
-                    "label": "Try the steps with someone",
+                    "label": "The steps and the explanation",
                     "target_heading": "First quarter to full moon — try the steps and the explanation"
                   }
-                ],
-                "label": "First Quarter\n27 December 2006 at 14:47",
-                "phase": "first_quarter"
+                ]
               },
               {
-                "title": "Set the scope of a demonstration",
-                "body": "Mars at your natal IC on 4 January points to the setup or procedure you can adjust. On 9 January, Mercury opposite your natal Jupiter asks how much of the wider vision you could show then and there.",
+                "phase": "full_moon",
+                "label": "Full Moon\n3 January 2007 at 13:57",
+                "title": "The vision meets what you can show",
+                "body": "Mars at your natal IC on 4 January turns your efforts to the groundwork. On 9 January, Mercury opposite your natal Jupiter brings the difference into focus between the wide outlook you can share and what you can show then and there.",
                 "links": [
                   {
-                    "label": "Compare the vision with what you can show",
+                    "label": "The outlook and what you can show",
                     "target_heading": "Full moon to last quarter — compare the vision with what you can show"
                   }
-                ],
-                "label": "Full Moon\n3 January 2007 at 13:57",
-                "phase": "full_moon"
+                ]
               },
               {
-                "title": "Can you do it again? Does it help?",
-                "body": "15 January, Mars trine your natal Mars. Run the steps again if you can and note what it takes to repeat them.\n18 January, the Sun square your natal Neptune. If you can try the feature as intended, see whether it helps the user do what they set out to do.",
+                "phase": "last_quarter",
+                "label": "Last Quarter\n11 January 2007 at 12:44",
+                "title": "What can you repeat? What value does it offer?",
+                "body": "On 15 January, Mars trine your natal Mars supports trying the steps again. On 18 January, the Sun squares your natal Neptune, raising a second question. Does the use you imagined deliver the benefit you expected?",
                 "links": [
                   {
-                    "label": "Decide what to carry forward",
+                    "label": "The procedure and the result",
                     "target_heading": "Last quarter to next new moon — decide what to carry forward"
                   }
-                ],
-                "label": "Last Quarter\n11 January 2007 at 12:44",
-                "phase": "last_quarter"
+                ]
               }
             ]
           },
@@ -150,13 +139,13 @@
           },
           {
             "kind": "note",
-            "title": "Take one question into the next trial",
+            "title": "What you take into the next cycle",
             "items": [
               {
-                "body": "Keep any steps you could repeat, along with the conditions they needed. If you couldn’t test the intended use, leave the benefit open. For the next trial, choose one task to try with the same feature and one result that would tell you whether to keep or revise it.",
+                "body": "What you learn from the trials shapes the next question. What result would lead you to keep the course you chose, and what would make you reconsider it?",
                 "links": [
                   {
-                    "label": "Choose the next test",
+                    "label": "A question worth taking forward",
                     "target_heading": "Choose a test that could change your next decision"
                   }
                 ]

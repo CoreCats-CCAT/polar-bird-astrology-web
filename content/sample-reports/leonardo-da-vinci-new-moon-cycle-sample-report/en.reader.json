@@ -10,32 +10,32 @@
     "pages": [
       {
         "eyebrow": "The focus of this cycle",
-        "title": "Let a measured detail guide your first trial",
-        "intro": "A sketch of where you took a measurement can show how you got an idea. If it suggests several ways forward, compare what you can verify and what part of the work you can take on.",
+        "title": "How a detail becomes an idea",
+        "intro": "The chart for Cesena places the new moon in Leo. The details that stay with you after you see or hear something come into focus. What makes you curious can become the starting point for an idea you can explain and put to the test.",
         "groups": [
           {
-            "kind": "steps",
+            "kind": "cards",
             "items": [
               {
-                "title": "Mark where you measured",
-                "body": "If the gap between two parts catches your eye, mark both ends on a sketch and note why it stood out. If another drawing shows a different distance, check whether you measured from the same point.",
+                "title": "What caught your eye can guide a closer look",
+                "body": "When you record what you noticed and why it mattered to you, others can see how you got the idea. A record from another place or field can help you decide which detail to look at again.",
                 "links": [
                   {
-                    "label": "Record what caught your eye",
+                    "label": "Keep the detail that struck you",
                     "target_heading": "Keep the detail that caught your attention"
                   },
                   {
-                    "label": "Compare what you observed",
+                    "label": "Compare observations",
                     "target_heading": "Let a comparison guide your next observation"
                   }
                 ]
               },
               {
-                "title": "Compare ways to check the measurement",
-                "body": "You might repeat the measurement or take a second one elsewhere. For each approach, ask what you would need to check for a reliable result and which part of the job you would take on.",
+                "title": "More to check, more ways to work",
+                "body": "Mercury draws you to the finer points of your own work. Uranus across from it raises the possibility of a different role or way of working. Jupiter brings up more to check and more ideas to consider. Each idea raises two questions. What would make the result reliable? What part would you take on?",
                 "links": [
                   {
-                    "label": "Weigh accuracy and your role",
+                    "label": "Compare accuracy and roles",
                     "target_heading": "Compare what each approach lets you check"
                   }
                 ]
@@ -43,47 +43,25 @@
             ]
           },
           {
-            "kind": "converge",
-            "title": "What would you need to try a step?",
-            "items": [
-              {
-                "title": "Time and role",
-                "body": "Estimate how much time you can give the trial and which part of the work you can do yourself."
-              },
-              {
-                "title": "Shared tools and materials",
-                "body": "Find out whether you can use the tools or materials the step requires."
-              },
-              {
-                "title": "Another person's help",
-                "body": "If you need a second measurement, show where you took the first and ask if the other person can take the next one."
-              }
-            ]
-          },
-          {
-            "kind": "callout",
-            "title": "Begin with one step you can check",
-            "intro": "Try a step you can manage with what you have, even while you’re waiting for an answer about another part. Note what help you asked for, what someone offered and what you managed to test with it. Keep any other idea alongside the condition it still needs.",
+            "kind": "note",
+            "title": "Someone else can give you a different way to work",
+            "intro": "In a conversation, someone may show you a way of working you wouldn’t have considered. If the tools or materials available to you change, that can also change what you can decide yourself and what calls for agreement.",
             "links": [
               {
-                "label": "Keep track of what still needs arranging",
-                "target_heading": "Keep a way back to an idea you cannot try yet"
+                "label": "See when a change calls for agreement",
+                "target_heading": "When the tools change, revisit who decides"
               }
             ],
             "items": []
           },
           {
             "kind": "note",
-            "title": "When the method changes, revisit who decides",
-            "intro": "If someone suggests a different measuring tool or method, work out who would take the measurement and who would choose the method. If the change affects someone else’s tools or work, check what you need to agree on together.",
+            "title": "Time and help shape what you can try",
+            "intro": "How much time you can give, what you can take on, and which tools and help you can count on all affect how far you can test an idea. Other ideas can wait until the conditions are in place.",
             "links": [
               {
-                "label": "Revisit the agreement",
-                "target_heading": "When the tools change, revisit who decides"
-              },
-              {
-                "label": "Work out who does what",
-                "target_heading": "Distinguish proposing, doing and deciding"
+                "label": "See what it would take to try an idea",
+                "target_heading": "Work out what it would take to try an idea"
               }
             ],
             "items": []
@@ -92,15 +70,15 @@
       },
       {
         "eyebrow": "The moon phases",
-        "title": "What you can learn before the next new moon",
-        "intro": "Choose a detail, show what you’ve checked and use what you can test to decide what to look at next. Each row runs to the next phase. Dates use the Gregorian calendar extended into the past. UTC times omit seconds and fractions.",
+        "title": "An observation leads to the next question",
+        "intro": "Each row runs to the next moon phase. Dates use the Gregorian calendar extended into the past. UTC times omit seconds and fractions.",
         "groups": [
           {
             "kind": "phases",
-            "title": "What to do in each phase",
+            "title": "The four moon phases",
             "items": [
               {
-                "body": "Note where you measured and what drew your attention there. Check the time and tools you have, then choose a step you can start while you wait for any help you need on the rest.",
+                "body": "A detail that catches your eye gives you somewhere to begin. As you see what time you can give and where you need someone else’s help or agreement, you can tell which idea you can take up.",
                 "label": "New Moon\n12 August 1502 at 23:28",
                 "phase": "new_moon",
                 "links": [
@@ -111,34 +89,34 @@
                 ]
               },
               {
-                "body": "Mercury conjoins your natal Neptune exactly at 00:14 on 28 August. The full moon follows at 05:22. If you share an idea around then, show where you measured and explain what that measurement could help you test together.",
+                "body": "At 00:14 on 28 August, Mercury is exactly conjunct Neptune in your birth chart. The full moon follows at 05:22. As ideas come more readily, showing what you’ve checked and what you’d still like to try gives someone else a way to consider your proposal.",
                 "label": "First Quarter\n21 August 1502 at 03:59",
                 "phase": "first_quarter",
                 "links": [
                   {
-                    "label": "Show what you measured",
+                    "label": "Show what supports the idea",
                     "target_heading": "First quarter to full moon — Show what supports the idea"
                   }
                 ]
               },
               {
-                "body": "If you have a sketch, try using it to explain the same detail. Mars conjoins your natal Midheaven exactly at 17:22 on 29 August. In the first half of the interval from full moon to last quarter, check who needs to decide or help, then choose the first task you can take on.",
+                "body": "You may find a new way to explain the same observation. At 17:22 on 29 August, Mars is exactly conjunct your natal Midheaven, the point for public work in your birth chart. In the first half of this interval, you can reconsider which role to take on, where you need others, and what to do first.",
                 "label": "Full Moon\n28 August 1502 at 05:22",
                 "phase": "full_moon",
                 "links": [
                   {
-                    "label": "Review roles and choose where to start",
+                    "label": "Review your role and where to start",
                     "target_heading": "Full moon to last quarter — Revisit the explanation and choose what to take on"
                   }
                 ]
               },
               {
-                "body": "If you have the time and tools, measure again from the same point and see if the readings agree. If you have another account or drawing, check whether it uses the same starting point or assumes something different.",
+                "body": "Testing a step can show how far it works as you expected. Comparing your explanation with someone else’s or with another record can bring out an assumption or a choice of words that changes what people understand.",
                 "label": "Last Quarter\n3 September 1502 at 20:29",
                 "phase": "last_quarter",
                 "links": [
                   {
-                    "label": "Test the step and compare accounts",
+                    "label": "Test a step and compare accounts",
                     "target_heading": "Last quarter to next new moon — Test a step and consider what it tells you"
                   }
                 ]
@@ -152,21 +130,15 @@
             "intro": "11 September 1502 at 14:52",
             "items": [
               {
-                "body": "Carry forward an observation or question that will change what you check, arrange or explain next."
+                "body": "What you learn from a trial or a comparison can help you choose a question that will change your next decision.",
+                "links": [
+                  {
+                    "label": "Choose what to revisit",
+                    "target_heading": "Decide what to change for the next attempt"
+                  }
+                ]
               }
             ]
-          },
-          {
-            "kind": "note",
-            "title": "A trial with differing results and a trial you couldn’t run",
-            "intro": "If the readings differ after a trial, choose a step to check next, such as where you placed the tool. If you couldn’t borrow the tool, record how you might get access. If your method worked but the explanation was unclear, show where the measured result ends and the proposal begins.",
-            "links": [
-              {
-                "label": "Choose what to change next",
-                "target_heading": "Decide what to change for the next attempt"
-              }
-            ],
-            "items": []
           }
         ]
       }

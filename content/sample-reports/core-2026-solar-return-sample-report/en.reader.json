@@ -10,27 +10,13 @@
     "pages": [
       {
         "eyebrow": "Core Blockchain · 2026 Solar Return",
-        "title": "What supports your public promise?",
-        "intro": "A change to your technology becomes something people can rely on when it works under known conditions and the daily work that keeps it available can be sustained.",
+        "title": "How new technology reshapes your public role",
+        "intro": "Core Blockchain, the Sun and Uranus meet in your natal chart, a sign of how distinctive technology can reshape your public role. This year, what the people running your technology can keep delivering shapes how others see you.",
         "groups": [
           {
-            "kind": "converge",
-            "title": "What you can show in public",
-            "items": [
-              {
-                "title": "Feature specification",
-                "body": "Which behavior has been observed? State the conditions in which the feature worked, including any steps someone had to do by hand."
-              },
-              {
-                "title": "Operating policy",
-                "body": "What recurring work keeps the policy in effect? The current procedures, the people available and the work they can cover set its reach."
-              }
-            ]
-          },
-          {
             "kind": "callout",
-            "title": "What people can count on from you",
-            "intro": "When both are published, the promise needs both kinds of evidence. A manual intervention can be part of a trial result. Routine delivery depends on that step being covered every time.",
+            "title": "The daily work behind a public promise",
+            "intro": "Mercury’s square to Pluto in your solar return puts public statements and daily operations in tension. What people can count on depends on the conditions in which a feature works and who can keep it available.",
             "links": [
               {
                 "label": "What belongs in a public commitment",
@@ -40,67 +26,63 @@
             "items": []
           },
           {
-            "kind": "steps",
-            "title": "How one trial informs the next",
+            "kind": "cards",
             "items": [
               {
-                "title": "Name the decision",
-                "body": "A specification needs evidence about the conditions it describes. A design choice needs results that can be compared."
+                "title": "What trials reveal and change",
+                "body": "Seeing what works and what it takes to run it can reshape the next design or clarify a public explanation. What people do on their own and where they need help can also lead to clearer guidance for the next group.",
+                "links": [
+                  {
+                    "label": "How far a trial can go",
+                    "target_heading": "How far a trial can go"
+                  }
+                ]
               },
               {
-                "title": "Observe the design at work",
-                "body": "Record what happened and what people had to do to make it happen."
-              },
-              {
-                "title": "Use the findings",
-                "body": "Update the design or public explanation. What still needs to be known gives the next trial its question."
+                "title": "The quiet work that enables participation",
+                "body": "When more people get to try the technology, more guidance, replies and help with checking results are needed. Participation has room to grow when the findings can inform what comes next and people can provide that extra support.",
+                "links": [
+                  {
+                    "label": "Choosing the size of a trial",
+                    "target_heading": "When a trial can grow"
+                  }
+                ]
               }
             ]
-          },
-          {
-            "kind": "note",
-            "title": "When a trial can grow",
-            "intro": "A wider trial makes sense when its results have a clear use and the extra instructions, replies and help with verification can be covered.",
-            "links": [
-              {
-                "label": "Choosing the size of a trial",
-                "target_heading": "When a trial can grow"
-              }
-            ],
-            "items": []
           }
         ]
       },
       {
-        "eyebrow": "Core Blockchain · 2026 Solar Return",
-        "title": "What three new moons bring into focus",
-        "intro": "Each of the three periods starts at the new moon shown and runs until just before the following one.",
+        "eyebrow": "New moon cycles",
+        "title": "From explaining a change to making a lasting commitment",
+        "intro": "This year, what Core Blockchain shares in public gives people outside the network a way to see what it would take to use or support the technology in their own work.",
         "groups": [
           {
             "kind": "callout",
-            "title": "When a technical change is ready to discuss",
+            "title": "A public explanation opens a conversation",
             "items": []
           },
           {
             "kind": "branches",
             "items": [
               {
-                "title": "Assess the change",
-                "body": "With its purpose and tested conditions in view, others can judge what a change would mean for their own use or operations."
+                "title": "Questions from users",
+                "body": "When someone asks about a different setup, it shows what they still need to know before they can count on the feature in their own work."
               },
               {
-                "title": "Take on ongoing work",
-                "body": "How much you can promise depends on who can cover the recurring work. In a joint effort, that includes the help each side can offer."
+                "title": "Work that partners can share",
+                "body": "A shared technical interest gives potential partners a reason to talk. A partnership takes shape around what both sides need and what work each can reliably take on."
               }
             ]
           },
           {
             "kind": "rows",
             "title": "New moon cycles",
+            "intro": "Each of the three periods starts at the new moon shown and runs until just before the following one.",
             "items": [
               {
-                "title": "Evidence for a technical change",
-                "body": "Trial results can support an explanation by showing what the change means in practice. Untested conditions point to the next question.",
+                "title": "When a technical change goes public",
+                "body": "Trial results make the reasons for a technical change clearer when they show what worked and under which conditions. Users and operators can then see how far the findings apply to their own setup.",
                 "label": "11 September 2026\n03:26\nUntil 10 October",
                 "links": [
                   {
@@ -110,8 +92,8 @@
                 ]
               },
               {
-                "title": "Capacity behind a public policy",
-                "body": "If the scope of an offer is public, the recurring tasks and the people who can cover them show how much of the offer can last.",
+                "title": "The daily work behind an offer",
+                "body": "The recurring work that keeps an offer available comes into view. How much of the offer can last depends on what the people doing the work, including partners, can keep doing day to day.",
                 "label": "9 November 2026\n07:02\nUntil 9 December",
                 "links": [
                   {
@@ -121,8 +103,8 @@
                 ]
               },
               {
-                "title": "Scope for a joint effort",
-                "body": "If a joint effort is being considered, what each side expects takes shape in the day-to-day work and support it can offer.",
+                "title": "What outside partners can do together",
+                "body": "If a joint idea comes up, the goals and expectations on both sides meet the realities of daily work. The tasks each side can take on and the support they can offer shape what the partnership can become.",
                 "label": "6 February 2027\n15:56\nUntil 8 March",
                 "links": [
                   {
@@ -132,6 +114,12 @@
                 ]
               }
             ]
+          },
+          {
+            "kind": "note",
+            "title": "What the new moon charts highlight",
+            "intro": "In both the September and November new moon charts, Pluto squares the axis in your solar return that links your public role to the work beneath it. In February, the new moon is close to your return Descendant, the point that describes contact with others.",
+            "items": []
           }
         ]
       }

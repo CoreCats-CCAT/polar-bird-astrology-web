@@ -5,64 +5,61 @@
     "subtitle": "How lasting uses shape your design"
   },
   "overview": {
-    "title": "How a familiar use survives an update",
+    "title": "Changing the design to stay useful",
     "pages": [
       {
-        "eyebrow": "The natal chart",
-        "title": "Keeping a familiar use can change your design",
-        "intro": "Suppose a record lookup fails after an update. People still need to retrieve the same records under the conditions they usually work in.",
+        "eyebrow": "Core Blockchain’s natal chart",
+        "title": "What people rely on gives change its purpose",
+        "intro": "Core Blockchain’s natal chart shows how the network can change its design to preserve what people rely on it to do.",
         "groups": [
           {
             "kind": "note",
+            "title": "People’s experience can shape the design",
             "items": [
               {
-                "label": "Moon trine Mars",
-                "title": "What participants report becomes a shared job",
-                "body": "Regular users describe where the lookup stops. With the reported version and a matching environment, others can reproduce the failure and divide the work."
+                "body": "The Moon in Cancer points to what people learn from using the network regularly. They know what helps them and where the design makes things harder. The link to Mars in Pisces shows how that knowledge can guide work people have the time and tools to do together."
               }
             ],
             "links": [
               {
                 "label": "From daily use to shared work",
                 "target_heading": "How a problem in daily use becomes shared work"
-              },
-              {
-                "label": "What regular use makes visible",
-                "target_heading": "What becomes clear with repeated use"
               }
             ]
           },
           {
             "kind": "converge",
-            "title": "Two sides of the same redesign",
+            "title": "The Sun and Uranus meet in Taurus",
             "items": [
               {
-                "label": "Sun in Taurus",
-                "title": "The lookup works as before",
-                "body": "The same records are accessible under the conditions people rely on."
+                "label": "The Sun",
+                "title": "Give lasting use a place in daily life",
+                "body": "The Sun points to deciding what is worth keeping and giving it a place in everyday work."
               },
               {
-                "label": "Uranus with the Sun",
-                "title": "The design at fault is revised",
-                "body": "Reproducing the failed step helps locate the part of the system to change."
-              }
-            ]
-          },
-          {
-            "kind": "callout",
-            "items": [
-              {
-                "title": "One redesign brings a familiar use back",
-                "body": "A result under the original conditions shows what the new design has preserved."
+                "label": "Uranus",
+                "title": "Change the design that supports it",
+                "body": "Uranus points to rebuilding the parts of the system that can no longer support that use well."
               }
             ],
             "links": [
               {
                 "label": "What the Sun and Uranus do together",
                 "target_heading": "The value that makes change worthwhile"
-              },
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "title": "People can keep doing what they rely on Core for",
+            "items": [
               {
-                "label": "How the result becomes public",
+                "body": "Seeing what still works makes the purpose of the redesign clear."
+              }
+            ],
+            "links": [
+              {
+                "label": "What a redesign keeps available",
                 "target_heading": "What an update makes visible"
               }
             ]
@@ -70,80 +67,49 @@
         ]
       },
       {
-        "eyebrow": "Continuity in practice",
-        "title": "How a fix lasts into the next release",
-        "intro": "Suppose an update interrupts a familiar record lookup on your network. A fix can carry forward to later releases when someone else can repeat the check that verified it.",
+        "eyebrow": "What makes use and cooperation last",
+        "title": "Trust in the system and in the people behind it",
+        "intro": "People may notice what is distinctive about the design right away. They learn whether they can rely on it by using it day to day.",
         "groups": [
           {
-            "kind": "callout",
+            "kind": "note",
+            "title": "People can pass on what they know",
             "items": [
               {
-                "title": "Does a revised procedure restore the lookup?",
-                "body": "Repeating the lookup in the same environment shows whether it works with revised steps or keeps stopping at the same point."
+                "body": "Trust grows when people can use the network in their everyday work and show others how to do the same."
               }
-            ]
-          },
-          {
-            "kind": "branches",
-            "items": [
+            ],
+            "links": [
               {
-                "title": "The lookup works with revised steps",
-                "body": "The verified procedure and the conditions it covers become part of routine operations."
-              },
-              {
-                "title": "The lookup still stops at the same point",
-                "body": "The work extends to the design. A repeatable check can show whether the change restores the lookup.",
-                "links": [
-                  {
-                    "label": "When work extends to the design",
-                    "target_heading": "Where a procedure ends and redesign begins"
-                  }
-                ]
+                "label": "What becomes clear with repeated use",
+                "target_heading": "What becomes clear with repeated use"
               }
             ]
           },
           {
             "kind": "cards",
-            "title": "What keeps either response repeatable",
             "items": [
               {
-                "title": "Time and access to the environment",
-                "body": "With time and access to the same environment, another person can use the recorded version and steps to repeat the check.",
+                "label": "Mercury and Venus",
+                "title": "People can see where they can help",
+                "body": "A public explanation of the work and the tools available lets people judge what they can take on.",
                 "links": [
                   {
-                    "label": "What the terms of a test need to say",
-                    "target_heading": "Making the terms of joint testing clear"
+                    "label": "The practical terms of participation",
+                    "target_heading": "What participation makes possible"
                   }
                 ]
               },
               {
-                "title": "Commitments that cover the handover",
-                "body": "If the work is shared, each side’s commitments specify which conditions it can check and who can pick up an unfinished task.",
+                "label": "Saturn in Aquarius",
+                "title": "Cooperation rests on promises people can keep",
+                "body": "Partners with different technical aims can keep working on the same task when each can count on the other to do their part.",
                 "links": [
                   {
-                    "label": "How cooperation carries through a handover",
+                    "label": "Commitments both sides can keep",
                     "target_heading": "Commitments both sides can keep"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "items": [
-              {
-                "title": "The next release starts with a known result",
-                "body": "The record says which version and conditions were checked and what changed. Those details carry into the next round of testing and any public account of what works."
-              }
-            ],
-            "links": [
-              {
-                "label": "How the public account changes",
-                "target_heading": "When new conditions change the public account"
-              },
-              {
-                "label": "What makes the work repeatable",
-                "target_heading": "A response that can be repeated"
               }
             ]
           }

@@ -5,69 +5,48 @@
     "subtitle": "Wie Sie Qualität erkennen, vermitteln und bewahren"
   },
   "overview": {
-    "title": "Urteilskraft und Zusammenarbeit im Geburtshoroskop",
+    "title": "Wie Sie Qualität erkennen und weitergeben",
     "pages": [
       {
-        "eyebrow": "Ihr Sinn für Qualität",
-        "title": "Wie andere Ihr Urteil selbst prüfen können",
-        "intro": "Ob etwas gut in der Hand liegt, merken Sie oft schon beim ersten Ausprobieren. Sie können anderen zeigen, an welcher Stelle sie sich selbst ein Urteil bilden können.",
+        "eyebrow": "Ihr Gespür für Qualität",
+        "title": "Sie machen Qualität für andere greifbar",
+        "intro": "Wie ein Gegenstand in Ihrer Hand liegt oder wie viel Widerstand ein Teil beim Bewegen bietet, verrät Ihnen viel über seine Qualität.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Venus",
-                "title": "Aus der Nähe sehen, was überzeugt",
-                "body": "Sie merken, ob etwas sauber verarbeitet ist, wie die Teile sitzen und wie sich etwas bewegen lässt."
+                "title": "Was sich im Gebrauch bewährt",
+                "body": "Wenn Sie einen selbst gewählten Gegenstand lange benutzen, spüren Sie, welche Details den Gebrauch im Alltag angenehm machen."
               },
               {
                 "label": "Jupiter",
-                "title": "Mehr Menschen einen Zugang geben",
-                "body": "Wenn mehr Menschen etwas benutzen, soll die Qualität, die Sie anfangs erkannt haben, auch für sie erfahrbar bleiben."
+                "title": "Qualität für mehr Menschen",
+                "body": "Sie können eine Arbeit so weit entwickeln, dass mehr Menschen etwas davon haben. Je größer dieser Kreis wird, desto wichtiger ist eine Arbeitsweise, die die anfangs erkannte Qualität erhält."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Mit Saturn wird das Urteil nachvollziehbar",
-            "intro": "Wenn sich etwas gut greifen lässt, können Sie zum Beispiel zeigen, wo die Finger Halt finden und bei welcher Bewegung es darauf ankommt. So kann jemand dieselbe Stelle selbst ausprobieren.",
+            "title": "Sie finden Worte für den Unterschied",
+            "intro": "Saturn hilft Ihnen, herauszufinden, warum sich etwas stimmig anfühlt, und es in Worte zu fassen. Wenn andere wissen, wo sie etwas anfassen und wie sie es ausprobieren können, spüren sie den Unterschied selbst.",
             "links": [
               {
-                "label": "Vom eigenen Urteil zum Prüfschritt",
+                "label": "Das eigene Urteil für andere nachvollziehbar machen",
                 "target_heading": "Woran andere dieselbe Qualität erkennen können"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "items": [
-              {
-                "label": "Der Kreis der Nutzer wächst",
-                "title": "Den Einstieg erleichtern",
-                "body": "Ein Beispiel und eine klare Abfolge der Schritte helfen auch Menschen, die das Stück zum ersten Mal in der Hand halten."
-              },
-              {
-                "label": "Das Merkmal ist kaum zugänglich",
-                "title": "Eine andere Art der Vermittlung wählen",
-                "body": "Zeigt sich der Vorteil erst im Gebrauch, suchen Sie einen Weg, auf dem die Menschen das Stück selbst ausprobieren können.",
-                "links": [
-                  {
-                    "label": "Was bei der Änderung erhalten bleiben soll",
-                    "target_heading": "Was Sie bewahren, gibt der Veränderung eine Richtung"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "Wo die Prüfung ins Stocken gerät",
-            "intro": "Zeigt die eigene Probe, dass die gewünschte Qualität fehlt, ist die Ausführung der Ansatzpunkt. Bleibt sie den anderen verborgen, obwohl sie vorhanden ist, kann eine andere Ansicht oder eine klarere Erklärung helfen.",
+            "title": "Beim Machen denken Sie weiter",
+            "intro": "Merkur zeigt, wie Sie beim Ausarbeiten eines Beispiels erkennen, was sich damit zeigen lässt und was Sie noch erklären müssen. Andere können dasselbe Beispiel selbst ausprobieren.",
             "links": [
               {
-                "label": "Die passende Stelle für eine Änderung finden",
-                "target_heading": "Wo Sie ansetzen können, wenn Qualität schwer erkennbar bleibt"
+                "label": "Beim Ausprobieren weiterdenken",
+                "target_heading": "Beim Ausprobieren verändert sich der Gedanke"
               }
             ],
             "items": []
@@ -75,10 +54,22 @@
         ]
       },
       {
-        "eyebrow": "Entscheidungen in der Zusammenarbeit",
-        "title": "Was soll bei einem Wechsel erhalten bleiben?",
-        "intro": "Ihr Urteil gibt Ihnen einen Ausgangspunkt. Welche Qualität die anderen bewahren wollen und was sie übernehmen können, erfahren Sie im Gespräch.",
+        "eyebrow": "Wie Sie etwas anders vermitteln",
+        "title": "Was bleiben soll, gibt der Änderung eine Richtung",
+        "intro": "Manchmal genügt eine klarere Vorführung oder Erklärung, damit andere eine Qualität erkennen. Fehlt ihnen die Gelegenheit, diese Qualität selbst zu erleben, können Sie überdenken, auf welchem Weg Ihre Arbeit sie erreicht.",
         "groups": [
+          {
+            "kind": "callout",
+            "title": "Wie weit eine Änderung gehen kann",
+            "intro": "Uranus steht für die Fähigkeit, anderen einen neuen Zugang zu Ihrer Arbeit zu eröffnen. Mit Saturn können Sie vom eigenen Urteil ausgehen und abwägen, wie weit die Änderung gehen soll.",
+            "links": [
+              {
+                "label": "Was beim Ändern erhalten bleiben soll",
+                "target_heading": "Was Sie bewahren, gibt der Veränderung eine Richtung"
+              }
+            ],
+            "items": []
+          },
           {
             "kind": "converge",
             "items": [
@@ -88,14 +79,14 @@
               },
               {
                 "label": "Neptun",
-                "title": "Sie wägen noch ab, was bei der Sache zählt"
+                "title": "Sie wägen noch ab, was dabei zählt"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Der Wechsel kann plötzlich dringlich erscheinen",
-            "intro": "Fällt beides zusammen, steht Uranus für den Reiz einer neuen Vorgehensweise, während der Maßstab für die Entscheidung noch offen ist.",
+            "title": "Wenn ein Wechsel plötzlich dringlich wirkt",
+            "intro": "Treffen beide Anliegen aufeinander, kann Uranus auch den Drang anzeigen, die Vorgehensweise zu ändern, während Sie noch abwägen, worauf es ankommt.",
             "links": [
               {
                 "label": "Woher der Impuls zum Wechsel kommt",
@@ -105,39 +96,17 @@
             "items": []
           },
           {
-            "kind": "steps",
-            "title": "Vom Gespräch zum nächsten Versuch",
-            "items": [
-              {
-                "title": "Nachfragen und neu abwägen",
-                "body": "Fragen Sie Ihr Gegenüber, was ihm bei der Sache wichtig ist und welche Aufgabe es übernehmen könnte. Daran können Sie prüfen, worauf es Ihnen selbst bei der Änderung ankommt.",
-                "links": [
-                  {
-                    "label": "Urteil und Aufgaben besprechen",
-                    "target_heading": "Urteil und Aufgaben gemeinsam klären"
-                  }
-                ]
-              },
-              {
-                "title": "Wenn Sie ein Ziel teilen",
-                "body": "Besprechen Sie, was jeder Vorschlag gemessen an diesem Ziel bewahren würde. Lässt sich auch die Arbeit aufteilen, können Sie gemeinsam wählen, welchen Ansatz Sie erproben.",
-                "links": [
-                  {
-                    "label": "Ein gemeinsames Ziel zur Wahl nutzen",
-                    "target_heading": "Wann ein gemeinsames Ziel bei der Wahl hilft"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "Was der Versuch gezeigt hat",
-            "intro": "Sollte etwas leichter zu handhaben sein, prüfen Sie, ob es jetzt so leicht geht wie erhofft. Können Sie denselben Handgriff vorher und nachher vergleichen, sehen Sie auch, ob er tatsächlich leichter geworden ist.",
+            "title": "Was ein gemeinsames Ziel zur Wahl beiträgt",
+            "intro": "Was Sie erhalten wollen, was Ihr Gegenüber daran schätzt und was beide übernehmen können, fließt in die Entscheidung ein. Teilen Sie tatsächlich ein Ziel, können Sie daran abwägen, was bei jedem Vorschlag erhalten bliebe.",
             "links": [
               {
-                "label": "Das Ergebnis des Versuchs beurteilen",
-                "target_heading": "Wie Sie nach einem Versuch genauer urteilen können"
+                "label": "Die Gründe und Möglichkeiten beider Seiten",
+                "target_heading": "Urteil und Aufgaben gemeinsam klären"
+              },
+              {
+                "label": "Vorschläge an einem gemeinsamen Ziel messen",
+                "target_heading": "Wann ein gemeinsames Ziel bei der Wahl hilft"
               }
             ],
             "items": []

@@ -6,63 +6,33 @@
     "period": "24. April 1502 – 25. April 1503"
   },
   "overview": {
-    "title": "Das Solarjahr im Überblick",
+    "title": "Das Solarjahr 1502/03 im Überblick",
     "pages": [
       {
         "eyebrow": "Das Solarjahr 1502/03",
-        "title": "Was Versuch und Gespräch klären",
-        "intro": "Aus einer Beobachtung oder Vorstellung wird dieses Jahr ein Entwurf, den Sie erproben und mit anderen besprechen können.",
+        "title": "Aus Zeichnungen und Probestücken wächst eine gemeinsame Arbeit",
+        "intro": "In diesem Jahr kann aus einem beobachteten Detail oder einer Form, die Ihnen vorschwebt, ein Entwurf für das Gespräch mit anderen werden. Was Sie beim Zeichnen und am Probestück herausfinden, zeigt Ihnen auch, welche Entscheidungen bei der gemeinsamen Arbeit in Ihrer Hand liegen.",
         "groups": [
           {
-            "kind": "steps",
-            "title": "Den Versuch nach der offenen Frage wählen",
-            "links": [
-              {
-                "label": "Den passenden Versuch wählen",
-                "target_heading": "Dem Versuch Vorrang geben, der eine Wahl ermöglicht"
-              }
-            ],
+            "kind": "cards",
             "items": [
               {
-                "title": "Den Entwurf festhalten",
-                "body": "Zeichnen oder beschreiben Sie, was Sie beobachtet haben oder sich vorstellen."
-              },
-              {
-                "title": "Den Unterschied prüfen",
-                "body": "Vergleichen Sie Formen unter gleichen Bedingungen oder stellen Sie dieselbe Form auf zwei Wegen her."
-              },
-              {
-                "title": "Die Ausführung wählen",
-                "body": "Prüfen Sie, welche Form die gewünschte Wirkung erzielt und welches Verfahren sich wiederholen lässt."
-              }
-            ]
-          },
-          {
-            "kind": "callout",
-            "title": "Wenn sich der Entwurf ändern soll",
-            "intro": "Ob Ihr Gegenüber eine Änderung wünscht oder Sie sie vorschlagen, klären Sie, woran Sie den Erfolg erkennen. Müssen Sie die Änderung erproben und betrifft sie den Zweck oder die Arbeitsteilung, brauchen Sie auch eine Einigung.",
-            "items": []
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Am Probestück prüfen",
-                "body": "Prüfen Sie am Probestück, ob die Änderung die gewünschte Wirkung hat. Ändert sich der Zweck, prüfen Sie gemeinsam, ob das Stück sich dafür eignet.",
+                "title": "Eine Form, die sich erneut herstellen lässt",
+                "body": "Eine Zeichnung hält fest, welche Form Sie gesehen haben oder welche Ihnen vorschwebt. Venus und Saturn stehen im Bereich des Gestaltens dicht beieinander. In diesem Jahr verbindet sich die Freude an verschiedenen Formen mit der Möglichkeit, die gewünschte Ausführung zu finden und zu wiederholen.",
                 "links": [
                   {
-                    "label": "Die Änderung am Stück beurteilen",
-                    "target_heading": "Einen Änderungswunsch klären und umsetzen"
+                    "label": "Wie sich Zeichnung und Probestück ergänzen",
+                    "target_heading": "Eine Idee so festhalten, dass Sie sie prüfen können"
                   }
                 ]
               },
               {
-                "title": "Sich über den Auftrag einigen",
-                "body": "Prüfen Sie Ihre Zeit und Mittel. Einigen Sie sich vor einer Zusage über Umfang und Aufgaben und darüber, wer das fertige Stück beurteilt.",
+                "title": "Das Gespräch gibt der Arbeit eine Richtung",
+                "body": "Mars steht dort, wo das Solarhoroskop die direkte Begegnung beschreibt. Auf eine Bitte können Sie mit einem eigenen Vorschlag eingehen. Entscheidet Ihr Gegenüber über Zweck oder Vorgehen mit, gewinnt die Frage an Gewicht, was Sie bei der Ausführung selbst bestimmen können.",
                 "links": [
                   {
-                    "label": "Den Umfang der Zusage wählen",
-                    "target_heading": "Eine Änderung besprechen und bewusst zusagen"
+                    "label": "Ihr Einfluss auf die gemeinsame Arbeit",
+                    "target_heading": "Im Gespräch Einfluss auf die Arbeit nehmen"
                   }
                 ]
               }
@@ -70,12 +40,12 @@
           },
           {
             "kind": "note",
-            "title": "Wann brauchen Sie die Zeit?",
-            "intro": "Beschleunigt ein Werkzeug die Vorbereitung, sehen Sie auf Ihre laufenden Aufträge. Können Sie die gewonnene Zeit dann nutzen, wenn das Stück fertig werden soll?",
+            "title": "Eine Rückmeldung zeigt, was Ihnen wichtig ist",
+            "intro": "Worauf Ihr Gegenüber am Entwurf eingeht, kann Ihre eigene Neugier auf eine bestimmte Stelle lenken. Wenn Sie sich an die Worte oder die Reaktion erinnern, wird klarer, was Sie mit dem Entwurf vermitteln wollten.",
             "links": [
               {
-                "label": "Den Auftragsumfang abschätzen",
-                "target_heading": "Welchen Auftragsumfang Sie bewältigen können"
+                "label": "Was eine Reaktion in Ihnen bewegt",
+                "target_heading": "Was die Antwort Ihres Gegenübers in Ihnen bewegt"
               }
             ],
             "items": []
@@ -83,61 +53,61 @@
         ]
       },
       {
-        "eyebrow": "Stationen des Solarjahres",
-        "title": "Was die nächste Entscheidung braucht",
-        "intro": "Gespräche und Probestücke helfen Ihnen, den nächsten Schritt zu wählen. In drei Neumondzyklen stehen verschiedene Entscheidungen im Vordergrund.",
+        "eyebrow": "Neumondzyklen",
+        "title": "Was andere erwarten, was Sie bewahren, was Form annimmt",
+        "intro": "Die drei Neumonde zeigen, was Sie im Gespräch erfahren und was Sie mit eigenen Augen und Händen prüfen können.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "Rückmeldung im Gespräch",
-                "body": "Was schätzt Ihr Gegenüber am Entwurf, und welches Ergebnis erwartet es?"
+                "title": "Die Richtung im Gespräch finden",
+                "body": "Was sich Ihr Gegenüber für das fertige Stück vorstellt und was ihm am Entwurf auffällt, kann Ihnen die Richtung für die gemeinsame Arbeit zeigen."
               },
               {
-                "title": "Ergebnis am Probestück",
-                "body": "Was bewirkt die Änderung, und was lässt sich mit den vorhandenen Mitteln umsetzen?"
+                "title": "Eine Form selbst prüfen können",
+                "body": "Zeichnung und Probestück zeigen, welcher Teil Ihrer Vorstellung mit den vorhandenen Werkzeugen Gestalt annimmt und sich erneut herstellen lässt."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Woran Ihre Entscheidung hängt",
-            "intro": "Für eine Zusage klären Sie Ziel und Aufgaben. Wählen Sie die Ausführung gemeinsam, prüfen Sie die gewünschte Wirkung am Stück. Für den nächsten Versuch halten Sie das entscheidende Detail fest.",
+            "title": "Ein gemeinsamer Maßstab für die Ausführung",
+            "intro": "Die Wirkung eines Details, das Ihrem Gegenüber ins Auge fällt, kann zum gemeinsamen Maßstab werden, wenn Sie sie mit Ihren Werkzeugen wieder erzielen können.",
             "items": []
           },
           {
             "kind": "rows",
-            "title": "Drei Neumondzyklen",
-            "intro": "Vom Neumond bis unmittelbar vor den nächsten. Die Daten folgen dem rückgerechneten gregorianischen Kalender.",
+            "title": "Vom Neumond bis unmittelbar vor den nächsten",
+            "intro": "Die Daten folgen dem rückgerechneten gregorianischen Kalender.",
             "shows_clock_time": true,
             "items": [
               {
                 "label": "14. Juli 1502 um 10:37 Uhr\nbis 12. August 1502 um 23:28 Uhr",
-                "body": "Ist das Ergebnis unklar, gleichen Sie Ihre Vorstellungen ab. Sind Umfang oder Aufgaben offen, prüfen Sie Ihre Möglichkeiten und klären die Aufteilung. Auch wenn Sie sich über das Ergebnis einig sind, kann eine hastige Antwort das Gespräch belasten. Sagen Sie, was feststeht. Klären Sie offene Punkte, bevor Sie entscheiden, ob Sie zusagen.",
+                "body": "Im persönlichen Gespräch kann sich die Richtung der Arbeit entscheiden. Ist das Ergebnis unklar, rücken Ihre Vorstellungen und die Ihres Gegenübers in den Blick. Sind Umfang oder Aufgaben offen, kommt es für eine Zusage darauf an, was Sie übernehmen können. Selbst bei einem gemeinsamen Bild vom fertigen Stück kann eine hastige Antwort Spannung erzeugen.",
                 "links": [
                   {
-                    "label": "Antwort und Zusage trennen",
+                    "label": "Was Sie antworten und was Sie zusagen können",
                     "target_heading": "Juli 1502 – Was Sie gleich beantworten und später zusagen können"
                   }
                 ]
               },
               {
                 "label": "11. Oktober 1502 um 08:25 Uhr\nbis 10. November 1502 um 02:51 Uhr",
-                "body": "Können Sie die Ausführung gemeinsam wählen, greifen Sie auf, worauf Ihr Gegenüber reagiert. Prüfen Sie, welche Werkzeuge oder Schritte die Wirkung bewahren. Nehmen Sie diese Wirkung als Maßstab für das fertige Stück.",
+                "body": "Können Sie die Ausführung gemeinsam wählen, kann Ihnen die Reaktion auf ein bestimmtes Detail zeigen, was sich am Entwurf gemeinsam weiterentwickeln lässt. Das Merkmal, das Sie bewahren wollen, gibt Ihnen einen Maßstab für das fertige Stück und für die Wahl der Werkzeuge oder Arbeitsschritte.",
                 "links": [
                   {
-                    "label": "Die Wirkung als Maßstab für das fertige Stück",
+                    "label": "Die gewünschte Wirkung bewahren",
                     "target_heading": "Oktober 1502 – Den Reiz des Entwurfs in der Ausführung bewahren"
                   }
                 ]
               },
               {
                 "label": "7. Februar 1503 um 01:40 Uhr\nbis 8. März 1503 um 12:58 Uhr",
-                "body": "Lässt sich der Entwurf verschieden lesen und der Unterschied prüfen, präzisieren Sie ein Detail. Geben Sie an, von wo aus gemessen wird oder welcher Arbeitsschritt zuerst kommt.",
+                "body": "Eine Zeichnung oder Beschreibung kann verschiedene Vorstellungen von der Form wecken. Lässt sich der Unterschied im Versuch prüfen, kann es für den nächsten Schritt schon darauf ankommen, ein Maß genauer anzugeben. In diesem Zyklus lässt sich die gewünschte Form leichter in eine Zeichnung oder Anleitung übertragen, mit der Sie weiterarbeiten und den Versuch wiederholen können.",
                 "links": [
                   {
-                    "label": "Den Entwurf für den nächsten Versuch präzisieren",
+                    "label": "Den Entwurf für die Werkstatt festhalten",
                     "target_heading": "Februar 1503 – Einen Entwurf für den nächsten Arbeitsschritt präzisieren"
                   }
                 ]

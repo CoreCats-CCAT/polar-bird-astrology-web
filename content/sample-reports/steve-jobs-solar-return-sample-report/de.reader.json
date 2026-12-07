@@ -10,134 +10,127 @@
     "pages": [
       {
         "eyebrow": "Solarjahr 2006/07",
-        "title": "Was Sie öffentlich zusagen können",
-        "intro": "Sie können den Wert einer Idee erkennen, bevor ihre Form feststeht. Ob sie Gestalt annimmt, hängt dieses Jahr davon ab, wofür Sie Ihre Mittel einsetzen und welche Arbeit andere übernehmen können.",
+        "title": "Welchen Ideen Sie Gestalt geben",
+        "intro": "Sie können erahnen, was Menschen an einer Idee schätzen würden, bevor sie eine klare Form hat. Für Ihre Arbeit in diesem Jahr ist entscheidend, welchen Ideen Sie Zeit und Mittel geben und wie Sie diese Ideen mit anderen verwirklichen.",
         "groups": [
           {
-            "kind": "steps",
+            "kind": "cards",
             "items": [
               {
-                "title": "Wählen, wofür Sie Zeit einsetzen",
-                "body": "Wenn mehrere Entwürfe um dieselbe Arbeitszeit konkurrieren, fragen Sie bei jedem, was die Menschen später damit tun können. Das gibt Ihnen einen Maßstab für die Wahl.",
+                "title": "Viele Einfälle, begrenzte Zeit",
+                "body": "Sie möchten womöglich mehrere Einfälle sofort erproben. Die Zeit für einen Versuch fehlt dann bei den übrigen. Wenn Sie in Worte fassen, was die Menschen von jeder Idee hätten, fällt Ihnen die Wahl leichter.",
                 "links": [
                   {
-                    "label": "Die Jahresfrage",
+                    "label": "Welcher Entwurf Ihre Zeit verdient",
                     "target_heading": "Welcher Entwurf Ihre Zeit verdient"
                   }
                 ]
               },
               {
-                "title": "Die Umsetzung abstimmen",
-                "body": "Fragen Sie die Beteiligten, welche Arbeit sie unter welchen Bedingungen übernehmen können. Mit einer anderen Arbeitsteilung oder einem neuen Verfahren lässt sich der Kern der Idee womöglich bewahren."
+                "title": "Im Gespräch wird der Kern der Idee klarer",
+                "body": "Die Antwort Ihres Gegenübers hilft Ihnen zu erkennen, was Ihnen an der Idee wichtig ist. Stimmen Arbeitsweise und Aufgabenverteilung mit dem überein, was Ihr Gegenüber übernehmen kann, lässt sich der Kern der Idee leichter verwirklichen.",
+                "links": [
+                  {
+                    "label": "Unterschiedliche Prioritäten im Gespräch",
+                    "target_heading": "Worüber Sie sich bei einem Vorschlag verständigen müssen"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Wann der geplante Umfang möglich ist",
-            "intro": "An der frühen Resonanz erkennen Sie, was Menschen von der Idee erwarten. Den geplanten Umfang können Sie zusagen, wenn er den beabsichtigten Nutzen bietet, die nötigen Vorbereitungen getroffen sind und die Beteiligten die Aufgaben verbindlich übernehmen.",
+            "title": "Ihre Ideen können früh Erwartungen wecken",
+            "intro": "Wenn Sie eine Idee selbst vorstellen, können Sie Menschen zur Mitarbeit gewinnen und Ihre öffentliche Rolle erweitern. Erwartungen können schon vor der Umsetzung wachsen. Was Sie öffentlich zusagen können, hängt davon ab, wie weit die Vorbereitungen sind und welche Aufgaben die Beteiligten verbindlich übernehmen. Auch eine kleinere Fassung kann den wesentlichen Nutzen bieten.",
             "links": [
               {
-                "label": "Resonanz und Vorbereitung",
-                "target_heading": "Was auf eine Vorstellung tatsächlich folgen kann"
+                "label": "Wenn Erwartungen früh wachsen",
+                "target_heading": "Wenn die Erwartungen schneller wachsen als das Angebot"
               },
               {
-                "label": "Der Maßstab für eine Zusage",
+                "label": "Wie viel Sie zusagen können",
                 "target_heading": "Wie viel Sie zusagen können"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "title": "Wenn der geplante Umfang noch ungewiss ist",
-            "items": [
+            "kind": "note",
+            "title": "Offenheit hilft bei verlässlichen Absprachen",
+            "intro": "Was Sie bewegt, kann sich auch dann in Ihrer Stimme oder Antwort zeigen, wenn Sie gefasst bleiben. Ihre Offenheit hilft Ihnen, verlässliche Absprachen zu treffen, wenn Sie sagen, was Sie übernehmen können und wann eine Antwort möglich ist.",
+            "links": [
               {
-                "title": "Eine kleinere Fassung zusagen",
-                "body": "Vielleicht genügt eine einzige Anwendung, um den wesentlichen Nutzen zu bieten. Sagen Sie diese Fassung zu, wenn sie vorbereitet ist und die Beteiligten die nötigen Aufgaben zugesagt haben."
-              },
-              {
-                "title": "Die Zusage zurückstellen",
-                "body": "Bleibt auch eine tragfähige kleinere Fassung offen, warten Sie mit der öffentlichen Zusage. Klären Sie, was noch vorbereitet werden muss und wer die Arbeit übernehmen kann."
+                "label": "Was eine ruhige Antwort erkennen lässt",
+                "target_heading": "Was eine ruhige Antwort erkennen lässt"
               }
-            ]
+            ],
+            "items": []
           }
         ]
       },
       {
-        "eyebrow": "Ausgewählte Neumondzyklen",
-        "title": "Was Sie miteinander klären",
-        "intro": "Wie weit ein Vorhaben gehen kann, hängt auch davon ab, welche Aufgaben die Beteiligten übernehmen können.",
+        "eyebrow": "Solarjahr 2006/07",
+        "title": "Drei Neumonde zeigen das Jahresthema",
+        "intro": "Wenn Sie über die Mittel verfügen und andere einen Teil der Umsetzung übernehmen, bestimmen beide Entscheidungen, welche Form die Idee annehmen kann.",
         "groups": [
           {
-            "kind": "callout",
-            "title": "Ihr Gegenüber direkt fragen",
-            "intro": "Sagen Sie, was Sie an der Idee bewahren wollen und warum. Fragen Sie, was Ihr Gegenüber möchte und welche Arbeit es übernehmen kann.",
-            "links": [
-              {
-                "label": "Beim Gegenüber nachfragen",
-                "target_heading": "Was Ihr Gegenüber selbst sagt"
-              },
-              {
-                "label": "Bedingungen der Zusammenarbeit",
-                "target_heading": "Wie Sie bei verschiedenen Ansichten zusammenarbeiten können"
-              }
-            ],
-            "items": []
-          },
-          {
-            "kind": "branches",
+            "kind": "converge",
             "items": [
               {
-                "title": "Gemeinsam entscheiden",
-                "body": "Einigen Sie sich darauf, was Sie erreichen wollen und wer welche Aufgabe übernimmt."
+                "title": "Welche Idee Sie verwirklichen wollen",
+                "body": "Die Sonne in den Fischen steht im zweiten Haus der eigenen Mittel. Was Menschen von einer Idee hätten, hilft Ihnen zu entscheiden, wofür Sie Ihre Mittel einsetzen."
               },
               {
-                "title": "Selbst entscheiden",
-                "body": "Klären Sie, welche Entscheidungen über die Ausführung jede Seite selbst treffen kann."
+                "title": "Was die anderen übernehmen können",
+                "body": "Saturn im Löwen steht im siebten Haus verbindlicher Beziehungen. Die Beteiligten entscheiden, für welche Aufgaben sie unter welchen Bedingungen einstehen können."
               }
             ]
           },
           {
+            "kind": "callout",
+            "title": "Spielraum bei der Umsetzung",
+          "intro": "Der fast exakte Winkel von 150 Grad zwischen Sonne und Saturn spricht dafür, die Bedingungen der Umsetzung auf das abzustimmen, was Ihnen an der Idee wichtig ist. Bei einem Vorschlag, beim Erproben und bei einer möglichen Ausweitung stellt sich diese Frage jeweils anders.",
+            "items": []
+          },
+          {
             "kind": "rows",
-            "title": "Drei Zeitfenster im Solarjahr",
-            "intro": "Je nach Vorhaben brauchen Sie andere Absprachen. Die Zeitfenster reichen von einem Neumond bis unmittelbar vor den nächsten (UTC).",
             "shows_clock_time": false,
             "items": [
               {
                 "label": "28. Februar –\n29. März 2006",
-                "title": "Den Vorschlag vorlegen",
-                "body": "Zeigen Sie den beabsichtigten Nutzen und den Plan für die Umsetzung. Klären Sie, wer über den Vorschlag entscheidet und wer welche Arbeit zuerst übernehmen kann.",
+                "title": "Ein Vorschlag macht Prioritäten sichtbar",
+                "body": "Der Entwurf und die Arbeit, die er erfordert, rücken gemeinsam in den Blick. Wenn Sie ihn nach außen vertreten, wird deutlicher, wer entscheiden kann, welche Prioritäten dabei zählen und wer zur Umsetzung beitragen kann.",
                 "links": [
                   {
-                    "label": "Der Vorschlag im Bericht",
+                    "label": "Wer über einen Vorschlag entscheidet",
                     "target_heading": "Ab 28. Februar | Wer über einen Vorschlag entscheidet"
                   }
                 ]
               },
               {
                 "label": "27. Mai –\n25. Juni 2006",
-                "title": "Einen gemeinsamen Versuch auswählen",
-                "body": "Wählen Sie einen Versuch, der den Nutzen eines Entwurfs zeigt. Klären Sie, wer in der verfügbaren Zeit welche Aufgabe übernehmen kann und in welcher Reihenfolge.",
+                "title": "Was Sie gemeinsam erproben können",
+                "body": "Auch ungewohnte Arbeitsweisen kommen infrage. Vielversprechende Einfälle beanspruchen dieselbe Arbeitszeit. Welche Aufgaben Sie und die anderen übernehmen können, zeigt, wie weit ein gemeinsamer Versuch reicht und was er über den Wert der Idee verrät.",
                 "links": [
                   {
-                    "label": "Die Erprobung im Bericht",
+                    "label": "Gemeinsam einen Entwurf erproben",
                     "target_heading": "Ab 27. Mai | Was Sie gemeinsam erproben können"
                   }
                 ]
               },
               {
                 "label": "20. Dezember 2006 –\n19. Januar 2007",
-                "title": "Den Umfang einer Ausweitung bestimmen",
-                "body": "Benennen Sie, was mehr Zeit, Geld oder Mitarbeit ermöglichen soll. Klären Sie, wer für welche zusätzliche Aufgabe einstehen kann. Daran messen Sie den Umfang.",
+                "title": "Wachsende Erwartungen, geteilte Verantwortung",
+                "body": "Das Interesse kann zunehmen, während die Bedingungen für ein größeres Angebot noch offen sind. Kommt eine Ausweitung zur Sprache, hängt ihr Umfang davon ab, was mehr Zeit, Geld oder Mitarbeit ermöglichen und wie viel zusätzliche Verantwortung die Beteiligten übernehmen können.",
                 "links": [
                   {
-                    "label": "Die Ausweitung im Bericht",
+                    "label": "Wie weit ein Vorhaben reichen kann",
                     "target_heading": "Ab 20. Dezember | Wie weit sich ein Vorhaben ausweiten lässt"
                   }
                 ]
               }
-            ]
+            ],
+            "intro": "Jeder Zeitraum reicht von einem Neumond bis unmittelbar vor den nächsten. Die Daten sind in UTC angegeben."
           }
         ]
       }

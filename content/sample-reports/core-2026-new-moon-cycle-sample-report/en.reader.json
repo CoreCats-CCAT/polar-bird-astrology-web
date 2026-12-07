@@ -6,133 +6,110 @@
     "period": "9 December 2026 – 7 January 2027"
   },
   "overview": {
-    "title": "What people can take on together",
+    "title": "Core Blockchain’s New Moon Cycle",
     "pages": [
       {
-        "eyebrow": "Core Blockchain New Moon Report",
-        "title": "When a shared change is workable",
-        "intro": "Core Blockchain, when a proposal changes something people share through you, what its proposer can supply and what others will have to do can be quite different. Both become clear when people look at the same case.",
+        "eyebrow": "December 2026 New Moon",
+        "title": "What turns a possible use into shared work",
+        "intro": "The new moon in Sagittarius brings fresh possibilities into everyday conversations about using Core. With Jupiter in the house of groups and allies, those conversations turn to what people could take on together.",
         "groups": [
           {
-            "kind": "converge",
-            "title": "Two checks on the same case",
+            "kind": "note",
+            "title": "The work a change creates",
+            "intro": "Mercury opposite Uranus brings out the gap between what someone can contribute to a proposal and what a change to a shared system would require. Mars points to the extra checks and follow-up that fall to others when the work goes beyond what the proposer can take on.",
             "links": [
               {
-                "label": "What a change would require",
+                "label": "What a shared change would require",
                 "target_heading": "What a shared change would require"
               }
             ],
+            "items": []
+          },
+          {
+            "kind": "converge",
+            "title": "Two ways to read the same change",
             "items": [
               {
                 "title": "What the shared system allows",
-                "body": "Who can approve the change? What must stay in place, and which other systems, procedures or people would the change depend on?"
+                "body": "Pluto points to how far a change can go. The agreements people depend on and the parts of the system involved help set those limits."
               },
               {
-                "title": "What ordinary operations can support",
-                "body": "Who could use it as proposed? If an assumption fails, who would take on the extra work and what would they need?"
+                "title": "What people can support day to day",
+                "body": "Neptune shows who could use the same change and whose work it would affect. Clearer wording can settle some differences. How a change works in everyday use can take time to learn."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "The scope both checks support",
+            "title": "What people can support shapes participation",
+            "intro": "Where the system allows a change and people can support what users need, a proposal becomes something they can do together. When Core’s guides and replies make that clear, people can see how they might join in.",
             "links": [
               {
-                "label": "What makes a trial possible",
+                "label": "What makes a shared use workable",
                 "target_heading": "The overlap that makes a trial possible"
-              }
-            ],
-            "items": [
-              {
-                "body": "Some disagreements clear up when people define a term. If the answer depends on how the work goes, a trial is possible where approval, resources, procedures and cooperation support the use being proposed."
-              }
-            ]
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "label": "A workable scope is confirmed",
-                "title": "A trial can go ahead within those limits",
-                "body": "If only part of the proposal is supported, the people involved can try that part and see what happens under those conditions."
               },
               {
-                "label": "A required condition is still open",
-                "title": "The proposal remains a question",
-                "body": "If no part can be tried yet, the proposal waits. A specific question can show what has to be confirmed before a trial can go ahead."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "What an invitation can offer",
-            "links": [
-              {
-                "label": "Terms of participation",
+                "label": "What an invitation can offer",
                 "target_heading": "What an invitation can offer"
               }
             ],
-            "items": [
-              {
-                "body": "The limits established in practice shape how people can take part. An invitation can name the proposals that fit, the support available and the conditions still under review."
-              }
-            ]
+            "items": []
           }
         ]
       },
       {
-        "eyebrow": "Core Blockchain New Moon Report",
-        "title": "What this cycle can establish about shared work",
-        "intro": "Core Blockchain, a question about a shared system can become a trial, a finding people can share and a question for the next cycle. A fictional access proposal illustrates each phase.",
+        "eyebrow": "Through the Lunar Phases",
+        "title": "From a question to what Core can say publicly",
+        "intro": "Early in the cycle, differences surface in the words people use. As the phases unfold, replies and what happens in practice give those differences clearer meaning.",
         "groups": [
           {
             "kind": "phases",
             "title": "Moon phases",
             "items": [
               {
-                "title": "Different readings reveal whose work would change",
-                "body": "A term in your public explanation can point to different procedures for the people involved. In the example, a shorter form raises a question about whether requests would also be handled the same day.",
                 "label": "New Moon\n9 December 2026 at 00:51",
                 "phase": "new_moon",
+                "title": "Wording reveals whose work would change",
+                "body": "A proposed use and an existing guide can use the same words for different steps. The shared question becomes whose work would change under each reading.",
                 "links": [
                   {
-                    "label": "From wording to workload",
+                    "label": "Finding the shared question",
                     "target_heading": "New moon — find the question that changes the work"
                   }
                 ]
               },
               {
-                "title": "Available support sets the scale of a trial",
-                "body": "Replies show where users' needs fit the work collaborators can take on. Approval, resources and procedures set the limits. In the example, one slot means trying one same-day request.",
                 "label": "First Quarter\n17 December 2026 at 05:42",
                 "phase": "first_quarter",
+                "title": "Replies show what people can take on",
+                "body": "Replies show what each person can take on. Where a change is allowed and people have the means to support it in their usual routines, they can check the proposed use together. What’s still missing becomes a question for the full moon.",
                 "links": [
                   {
-                    "label": "What sets the trial's scope",
+                    "label": "What replies can establish",
                     "target_heading": "First quarter — see what the available support permits"
                   }
                 ]
               },
               {
-                "title": "Replies and results shape what you can say publicly",
-                "body": "Replies and trial results can show what your public explanation can substantiate. In the example, one successful request gives evidence for one case. If no result is available, the review identifies what still needs to be learned.",
                 "label": "Full Moon\n24 December 2026 at 01:28",
                 "phase": "full_moon",
+                "title": "Interest and evidence shape the public explanation",
+                "body": "Responses show where interest in using Core fits the work people can support and the direction described in Core’s public materials. If a use works in practice, the conditions that made it possible belong in the explanation.",
                 "links": [
                   {
-                    "label": "What a result can show",
+                    "label": "What the evidence can support",
                     "target_heading": "Full moon — see how far the evidence reaches"
                   }
                 ]
               },
               {
-                "title": "The handoff carries findings and open questions",
-                "body": "The handoff records what happened and the conditions that were confirmed. If a trial failed or had to wait, it names the first condition still open and who can check it. The access example leaves a question about when more slots could be secured.",
                 "label": "Last Quarter\n30 December 2026 at 18:59",
                 "phase": "last_quarter",
+                "title": "What holds up and what remains open",
+                "body": "As people see which conditions they can maintain, they can tell what belongs in Core’s explanation. Questions raised along the way that still lack an answer become the questions for the next cycle.",
                 "links": [
                   {
-                    "label": "What goes in the handoff",
+                    "label": "What holds and what remains open",
                     "target_heading": "Last quarter — carry the result and its conditions forward"
                   }
                 ]
@@ -144,20 +121,11 @@
             "kind": "phase_end",
             "title": "Next New Moon",
             "intro": "7 January 2027 at 20:24",
-            "items": []
-          },
-          {
-            "kind": "note",
-            "title": "When a trial has to wait",
+            "items": [],
             "links": [
               {
-                "label": "What carries forward",
+                "label": "Looking to the next cycle",
                 "target_heading": "A finding with its conditions and a question for next time"
-              }
-            ],
-            "items": [
-              {
-                "body": "The handoff can name the condition that still needs to be confirmed and who can check it."
               }
             ]
           }

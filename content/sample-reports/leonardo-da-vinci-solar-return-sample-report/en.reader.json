@@ -6,63 +6,33 @@
     "period": "24 April 1502 – 25 April 1503"
   },
   "overview": {
-    "title": "Your solar year at a glance",
+    "title": "Your 1502 solar return at a glance",
     "pages": [
       {
         "eyebrow": "1502 Solar Return",
-        "title": "What a trial can settle, and where you need agreement",
-        "intro": "This year a drawing or a trial piece can take what you’ve observed at your bench into a conversation about how the work will go.",
+        "title": "Drawings and trial pieces give your work a shared direction",
+        "intro": "This year, a detail you notice or a form you picture can become a design you can discuss with someone else. Moving between the drawing and the trial piece also shows you which choices are yours to make when others have a say in the work.",
         "groups": [
           {
-            "kind": "steps",
-            "title": "Design the trial around your next choice",
-            "links": [
-              {
-                "label": "Choose which trial to do first",
-                "target_heading": "Start with the trial that helps you choose"
-              }
-            ],
+            "kind": "cards",
             "items": [
               {
-                "title": "Record what you see",
-                "body": "Draw or describe the feature you noticed or the form you pictured so you can return to it."
-              },
-              {
-                "title": "Test one difference",
-                "body": "Compare shapes under similar conditions. To compare methods, use each one to make the same shape."
-              },
-              {
-                "title": "Choose what works",
-                "body": "See which form gives the effect you want and which method you can use again."
-              }
-            ]
-          },
-          {
-            "kind": "callout",
-            "title": "Whether the change is their idea or yours",
-            "intro": "Get clear about what would change and how you’ll recognise a good result. If you need to try the change and it affects the purpose or who does the work, you need both decisions below.",
-            "items": []
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Settle what you can by trying it",
-                "body": "Make a trial piece and look for the difference you intended. If the purpose changes, look at the trial together to see whether it suits the new use.",
+                "title": "A finish you can make again",
+                "body": "A drawing lets you return to the form you saw or the one you imagined. Venus and Saturn sit close together in the part of the chart concerned with making. This year the pleasure of trying different forms goes hand in hand with finding a finish you can produce again.",
                 "links": [
                   {
-                    "label": "Check what a change would do",
-                    "target_heading": "When someone asks you to change the work"
+                    "label": "How a drawing and a trial inform each other",
+                    "target_heading": "Turn an observation into something you can test"
                   }
                 ]
               },
               {
-                "title": "Settle the terms together",
-                "body": "Check the time and materials you can spare. Before committing, agree what the work includes, who does each part and who judges the finish.",
+                "title": "Face to face, you can shape the work",
+                "body": "Mars at the point that marks one-to-one encounters helps you respond to someone’s request with a proposal of your own. When a patron or collaborator has a say in the purpose or method, the decisions you can make as you carry out the work take on particular weight.",
                 "links": [
                   {
-                    "label": "Decide what you can promise",
-                    "target_heading": "Answer the request, then decide what you can promise"
+                    "label": "Your say in the direction of the work",
+                    "target_heading": "Use a conversation to give the work direction"
                   }
                 ]
               }
@@ -70,12 +40,12 @@
           },
           {
             "kind": "note",
-            "title": "Will you have time when it matters?",
-            "intro": "If a tool saves time in preparation, check your existing commitments to see whether you can use that time when the piece needs finishing.",
+            "title": "A response can show what matters to you",
+            "intro": "The detail that catches someone’s attention can change what you want to explore. When you think back to what they said or how they reacted, it becomes easier to name what you most wanted the design to convey.",
             "links": [
               {
-                "label": "Work out what you can take on",
-                "target_heading": "Judge how much work you can take on"
+                "label": "Put the response into words",
+                "target_heading": "Put a response into words"
               }
             ],
             "items": []
@@ -84,60 +54,60 @@
       },
       {
         "eyebrow": "New moon cycles",
-        "title": "What your next decision depends on",
-        "intro": "A conversation and a trial tell you different things. Each of these new moon cycles shows how to use what you learn in a different decision.",
+        "title": "What someone expects, what you want to keep, what takes shape",
+        "intro": "The three new moons show what you can discover in person and what you can draw and test for yourself.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
-                "title": "What you hear in person",
-                "body": "A specific comment can show what your collaborator notices or expects."
+                "title": "A direction you find in person",
+                "body": "The finish someone pictures and the detail that catches their eye can show what you could develop together."
               },
               {
-                "title": "What you learn at the bench",
-                "body": "A trial shows what a change can achieve with the means at hand."
+                "title": "A form you can test for yourself",
+                "body": "A drawing and a trial piece show which parts of an imagined form you can make again with the tools you have."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Check the point that will guide your choice",
-            "intro": "Before a promise, check the intended finish and the division of work. To choose a finish together, test the effect you want to keep. For the next trial, mark the detail you need to test.",
+            "title": "A finish you can choose together",
+            "intro": "When you can reproduce the quality your collaborator responds to, it can become a shared standard for the finished piece.",
             "items": []
           },
           {
             "kind": "rows",
-            "title": "From one new moon to the next",
+            "title": "From one new moon to just before the next",
             "intro": "Dates use the Gregorian calendar extended back to this period.",
             "shows_clock_time": true,
             "items": [
               {
                 "label": "14 Jul 1502, 10:37\n→ 12 Aug 1502, 23:28",
-                "body": "If the finish is unclear, compare what you each picture. If the scope or roles are open, check what you can take on and discuss who does what. Even if you agree on the result, when you feel pressed to reply, answer what you know. Check what you can manage before deciding what you can promise.",
+                "body": "An exchange in person can influence the direction of the work. If the finish is unclear, what each of you pictures comes to the fore. If the scope or roles are open, what you can actually take on shapes any promise. A hurried answer can create tension even when you both picture the same result.",
                 "links": [
                   {
-                    "label": "Separate your reply from a promise",
+                    "label": "What you can answer and what you can promise",
                     "target_heading": "July 1502 · What you can answer now"
                   }
                 ]
               },
               {
                 "label": "11 Oct 1502, 08:25\n→ 10 Nov 1502, 02:51",
-                "body": "If you can choose the finish together, start with the feature your collaborator responds to. Try tools or steps that can reproduce it. Use that effect to judge whether the piece is ready.",
+                "body": "If you can choose the finish together, the detail your collaborator responds to may show what you can develop together. The effect you want to keep gives you a way to judge both which tools or steps can reproduce it and whether the finished piece has that quality.",
                 "links": [
                   {
-                    "label": "Use the effect you want to keep to judge the finish",
+                    "label": "The effect you want to keep",
                     "target_heading": "October 1502 · What to keep and how to make it"
                   }
                 ]
               },
               {
                 "label": "7 Feb 1503, 01:40\n→ 8 Mar 1503, 12:58",
-                "body": "If a drawing can be read two ways and you can test the difference, mark a detail the next person needs. Show where to measure from or say which step comes first.",
+                "body": "A drawing or description can suggest several forms. If you can test the difference by making them, a single measurement may show how to try the form you had in mind. This cycle helps you put the form you have in mind into a drawing or procedure you can return to and try out again at your bench.",
                 "links": [
                   {
-                    "label": "Put one detail for the next trial on paper",
+                    "label": "A drawing you can work from",
                     "target_heading": "February 1503 · Put the next step on paper"
                   }
                 ]

@@ -10,27 +10,13 @@
     "pages": [
       {
         "eyebrow": "Solarjahr 2026/27",
-        "title": "Was Ihre Zusage trägt",
-        "intro": "Eine technische Neuerung kann Ihre öffentliche Rolle verändern. Was Menschen auf Dauer nutzen können, zeigt sich an der Funktion und an der Arbeit, die sie im Betrieb ermöglicht.",
+        "title": "Wie neue Technik Ihre öffentliche Rolle prägt",
+        "intro": "Core Blockchain, in Ihrem Geburtshoroskop stehen Sonne und Uranus zusammen. Darin zeigt sich, wie eigene technische Ansätze Ihre öffentliche Rolle immer wieder verändern können. In diesem Solarjahr wird diese Rolle daran sichtbar, was sich im Betrieb dauerhaft anbieten lässt.",
         "groups": [
           {
-            "kind": "converge",
-            "title": "Was soll öffentlich beschrieben werden?",
-            "items": [
-              {
-                "title": "Eine Funktion",
-                "body": "Die Spezifikation stützt sich darauf, wie die Funktion gearbeitet hat und unter welchen Bedingungen."
-              },
-              {
-                "title": "Der laufende Betrieb",
-                "body": "Eine Aussage zur Bereitstellung braucht geklärte Abläufe. Wer kann die nötige Arbeit regelmäßig übernehmen und in welchem Umfang?"
-              }
-            ]
-          },
-          {
             "kind": "callout",
-            "title": "Die Zusage reicht so weit wie beide Befunde",
-            "intro": "Wenn die Erklärung Funktion und Betrieb umfasst, zählen beide Befunde. Ein Versuch mit Handeingriff kann zeigen, unter welcher Bedingung die Funktion arbeitet. Für den laufenden Betrieb muss sich dieser Eingriff regelmäßig leisten lassen.",
+            "title": "Die tägliche Arbeit hinter einer öffentlichen Zusage",
+            "intro": "Im Solarhoroskop steht Merkur im Quadrat zu Pluto. So trifft das, was öffentlich über Ihre Technik gesagt wird, auf den Alltag im Betrieb. Wie weit eine Zusage reicht, hängt davon ab, unter welchen Bedingungen eine Funktion arbeitet und wer sie auf Dauer bereitstellen kann.",
             "links": [
               {
                 "label": "Die öffentliche Zusage",
@@ -40,29 +26,21 @@
             "items": []
           },
           {
-            "kind": "steps",
-            "title": "Vom Versuch zur nächsten Entscheidung",
+            "kind": "cards",
             "items": [
               {
-                "title": "Die offene Frage",
-                "body": "Soll der Versuch einen Einsatzfall für die Spezifikation klären oder Entwürfe vergleichbar machen? Davon hängen die Prüfbedingungen ab."
+                "title": "Was aus der Erprobung in die Technik zurückfließt",
+                "body": "Was unter welchen Bedingungen funktioniert und welche Arbeit dafür anfällt, kann den nächsten Entwurf oder die öffentliche Erklärung präzisieren. Die Erfahrungen der Menschen, die selbst etwas ausprobieren, können auch die Anleitung für andere verbessern.",
+                "links": [
+                  {
+                    "label": "Was ein Versuch bewirken kann",
+                    "target_heading": "Wie ein Versuch die nächste Entscheidung vorbereitet"
+                  }
+                ]
               },
               {
-                "title": "Was der Versuch zeigt",
-                "body": "Beobachtungen halten fest, was funktioniert und welche Arbeit dafür nötig ist."
-              },
-              {
-                "title": "Was sich daraus ändert",
-                "body": "Die Befunde können den Entwurf oder die öffentliche Erklärung präzisieren. Daraus ergibt sich die nächste Prüffrage."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Wann ein größerer Versuch sinnvoll ist",
-            "items": [
-              {
-                "body": "Ein größerer Versuch lohnt sich, wenn klar ist, wie die Ergebnisse genutzt werden, und genug Zeit für zusätzliche Anleitung, Antworten und Prüfhilfe da ist.",
+                "title": "Die Arbeit, die Beteiligung möglich macht",
+                "body": "Wer die Technik selbst ausprobiert, braucht mitunter eine Anleitung, eine Antwort oder Hilfe beim Prüfen des Ergebnisses. Mehr Menschen können teilnehmen, wenn die Ergebnisse in die weitere Arbeit einfließen und jemand die zusätzliche Betreuung übernehmen kann.",
                 "links": [
                   {
                     "label": "Die Größe des Versuchs",
@@ -76,35 +54,36 @@
       },
       {
         "eyebrow": "Neumondzyklen 2026/27",
-        "title": "Was in drei Zyklen zählt",
-        "intro": "Jeder der drei Zeiträume beginnt mit dem angegebenen Neumond und endet unmittelbar vor dem folgenden.",
+        "title": "Von der technischen Neuerung zur verlässlichen Zusage",
+        "intro": "In diesem Solarjahr wird sichtbar, wo die öffentliche Ausrichtung von Core Blockchain zu den Bedürfnissen und Möglichkeiten anderer passt. Das prägt, was Menschen im Alltag nutzen oder gemeinsam tragen können.",
         "groups": [
           {
             "kind": "callout",
-            "title": "Was sich mit Nutzern und Partnern klären lässt",
+            "title": "Eine öffentliche Erklärung eröffnet den Austausch",
             "items": []
           },
           {
             "kind": "branches",
             "items": [
               {
-                "title": "Eine Änderung beurteilen",
-                "body": "Wer den Zweck und die erprobten Bedingungen kennt, kann einschätzen, was die Änderung im eigenen Einsatz bedeutet."
+                "title": "Fragen aus der Nutzung",
+                "body": "Wer nach einer anderen Einsatzbedingung fragt, zeigt, welche Auskunft noch fehlt, um die Funktion im eigenen Alltag einschätzen zu können."
               },
               {
-                "title": "Laufende Arbeit übernehmen",
-                "body": "Wie weit eine Zusage reicht, hängt davon ab, wer die laufende Arbeit tragen kann. Bei einer Zusammenarbeit zählt auch, welche Hilfe beide Seiten anbieten können."
+                "title": "Aufgaben, die Partner teilen können",
+                "body": "Ein gemeinsames Interesse an der Technik bringt mögliche Partner ins Gespräch. Welche Form die Zusammenarbeit annimmt, hängt davon ab, was beide Seiten brauchen und im Alltag übernehmen können."
               }
             ]
           },
           {
             "kind": "rows",
             "title": "Neumondzyklen",
+            "intro": "Jeder der drei Zeiträume beginnt mit dem angegebenen Neumond und endet unmittelbar vor dem jeweils nächsten Neumond.",
             "items": [
               {
                 "label": "11. September 2026\n03:26 Uhr\nBis 10. Oktober",
-                "title": "Eine technische Änderung erklären",
-                "body": "Befunde aus der Erprobung stützen die öffentliche Erklärung, wenn der Betrieb damit die Änderung bewerten kann. Offene Bedingungen geben die nächste Prüffrage vor.",
+                "title": "Wenn eine technische Änderung öffentlich wird",
+                "body": "Ergebnisse aus der Erprobung machen die Gründe für eine Änderung greifbar. Wer die Technik nutzt oder betreibt, kann so einschätzen, für welche Einsatzbedingungen die Befunde gelten.",
                 "links": [
                   {
                     "label": "Die Änderung im September",
@@ -114,8 +93,8 @@
               },
               {
                 "label": "9. November 2026\n07:02 Uhr\nBis 9. Dezember",
-                "title": "Das Angebot im Alltag tragen",
-                "body": "Soll ein Angebot auf Dauer bestehen, kommt es darauf an, welche Aufgaben regelmäßig anfallen und wer sie übernehmen kann.",
+                "title": "Die tägliche Arbeit hinter dem Angebot",
+                "body": "Im November wird sichtbar, welche Arbeit Ihr öffentliches Angebot trägt. Wie weit Ihre Zusage reicht, hängt davon ab, welche laufenden Aufgaben die Menschen im Betrieb und mögliche Partner übernehmen können.",
                 "links": [
                   {
                     "label": "Der Betrieb im November",
@@ -125,8 +104,8 @@
               },
               {
                 "label": "6. Februar 2027\n15:56 Uhr\nBis 8. März",
-                "title": "Gemeinsame Arbeit abstecken",
-                "body": "Kommt eine Zusammenarbeit ins Gespräch, zeigen die Erwartungen und die mögliche Arbeitsteilung, was sich mit gegenseitiger Unterstützung auf Dauer gemeinsam leisten lässt.",
+                "title": "Welche Zusammenarbeit Bestand haben kann",
+                "body": "Kommt eine gemeinsame Idee zur Sprache, treffen die Ziele und Erwartungen beider Seiten auf den Alltag im Betrieb. Welche Aufgaben und welche Hilfe beide Seiten beisteuern können, gibt der Zusammenarbeit ihre Form.",
                 "links": [
                   {
                     "label": "Die Zusammenarbeit im Februar",
@@ -138,12 +117,9 @@
           },
           {
             "kind": "note",
-            "title": "Was September und November verbindet",
-            "items": [
-              {
-                "body": "In beiden Neumondhoroskopen steht Pluto im Quadrat zur MC-IC-Achse des Solarhoroskops. So rücken die Abläufe und Zuständigkeiten hinter einer öffentlichen Zusage in den Blick."
-              }
-            ]
+            "title": "Worauf die Neumondhoroskope hinweisen",
+            "intro": "In den Neumondhoroskopen für September und November steht Pluto im Quadrat zur Achse, die im Solarhoroskop Ihre öffentliche Rolle mit ihrer Grundlage verbindet. Im Februar steht der Neumond am Deszendenten des Solarhoroskops. Dieser Punkt zeigt den Kontakt zu anderen.",
+            "items": []
           }
         ]
       }

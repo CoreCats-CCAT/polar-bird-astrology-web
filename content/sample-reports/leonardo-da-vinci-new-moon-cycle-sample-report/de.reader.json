@@ -10,42 +10,20 @@
     "pages": [
       {
         "eyebrow": "Das Thema des Zyklus",
-        "title": "Von einem gemessenen Abstand zum ersten Versuch",
-        "intro": "Eine Skizze kann zeigen, wie Sie auf eine Idee gekommen sind. Ergeben sich daraus mehrere Möglichkeiten, hilft der Vergleich, einen Schritt zu wählen, den Sie mit der verfügbaren Zeit, den nötigen Mitteln und bei Bedarf mit Hilfe erproben können.",
+        "title": "Wie aus einem Detail eine Idee wird",
+        "intro": "Im Horoskop für Cesena steht der Neumond im Löwen. In diesem Zyklus fallen Ihnen im Alltag Einzelheiten auf, denen Sie nachgehen möchten. Daraus können Ideen entstehen, die Sie anderen erklären und unter passenden Bedingungen erproben können.",
         "groups": [
           {
-            "kind": "callout",
-            "title": "Zeigen Sie, wo Sie gemessen haben",
-            "links": [
-              {
-                "label": "Festhalten, was Ihnen auffiel",
-                "target_heading": "Festhalten, was Ihnen aufgefallen ist"
-              }
-            ],
+            "kind": "cards",
             "items": [
               {
-                "body": "Fällt Ihnen etwa der Abstand zwischen zwei Teilen auf, markieren Sie in einer Skizze die beiden Messpunkte. Notieren Sie, was Sie an diesem Abstand interessiert. So können auch andere sehen, wie Sie auf Ihre Idee gekommen sind."
-              }
-            ]
-          },
-          {
-            "kind": "steps",
-            "title": "Vom Vergleich zur Wahl eines Versuchs",
-            "links": [
-              {
-                "label": "Vorschläge vergleichen",
-                "target_heading": "Vorschläge nach Genauigkeit und Rolle vergleichen"
-              },
-              {
-                "label": "Voraussetzungen prüfen",
-                "target_heading": "Woran Sie erkennen, ob sich eine Idee erproben lässt"
-              }
-            ],
-            "items": [
-              {
-                "title": "Die Messpunkte mit einer anderen Skizze vergleichen",
-                "body": "Weicht dort das Maß ab, achten Sie darauf, ob die Teile anders liegen oder die Messung an einem anderen Punkt beginnt. Dann können Sie gezielt nachmessen.",
+                "title": "Was Ihnen auffällt, lenkt den nächsten Blick",
+                "body": "Halten Sie fest, was Ihnen auffiel und warum es Sie interessierte. So können andere nachvollziehen, wie Sie auf Ihre Idee kamen. Eine Aufzeichnung von einem anderen Ort oder aus einem anderen Fachgebiet kann zeigen, wo sich ein genauerer Blick lohnt.",
                 "links": [
+                  {
+                    "label": "Festhalten, was Ihnen auffiel",
+                    "target_heading": "Festhalten, was Ihnen aufgefallen ist"
+                  },
                   {
                     "label": "Beobachtungen vergleichen",
                     "target_heading": "Beobachtungen vergleichen und gezielter hinsehen"
@@ -53,62 +31,54 @@
                 ]
               },
               {
-                "title": "Genauigkeit und eigene Rolle abwägen",
-                "body": "Sie könnten dieselbe Messung wiederholen oder an einer anderen Stelle ein weiteres Maß nehmen. Prüfen Sie für beide Wege, wie Sie ein verlässliches Ergebnis erzielen können und welche Aufgabe Sie dabei übernehmen würden."
-              },
-              {
-                "title": "Mit einem machbaren Schritt beginnen",
-                "body": "Schätzen Sie ab, wie viel Zeit Sie haben und welchen Teil der Arbeit Sie übernehmen können. Prüfen Sie bei gemeinsam genutztem Werkzeug und Material, was Ihnen tatsächlich zur Verfügung steht. Brauchen Sie Hilfe, fragen Sie, wer welche Arbeit übernehmen kann."
+                "title": "Mehr Ideen geben Anlass, genauer hinzusehen",
+                "body": "Merkur lenkt Ihren Blick auf die Genauigkeit Ihrer Arbeit. Ihm gegenüber deutet Uranus darauf, dass sich Ihre berufliche Rolle oder Ihr Vorgehen ändern kann. Jupiter bringt weitere Ideen und mehr Fragen ins Spiel. Bei jeder Idee stellt sich die Frage, was Sie für ein verlässliches Ergebnis prüfen müssten und welche Rolle Sie dabei hätten.",
+                "links": [
+                  {
+                    "label": "Genauigkeit und eigene Rolle abwägen",
+                    "target_heading": "Vorschläge nach Genauigkeit und Rolle vergleichen"
+                  }
+                ]
               }
             ]
           },
           {
             "kind": "note",
-            "title": "Was Sie tun können, während Sie auf eine Antwort warten",
-            "links": [
-              {
-                "label": "Ideen mit offenen Voraussetzungen festhalten",
-                "target_heading": "Welche Idee Sie erproben können und welche noch etwas braucht"
-              }
-            ],
-            "items": [
-              {
-                "body": "Einen Schritt, für den alles bereitsteht, können Sie bereits selbst prüfen. Halten Sie fest, worum Sie jemanden gebeten haben, welche Hilfe Ihnen zugesagt wurde und was Sie damit tatsächlich erproben konnten. Notieren Sie bei einem offenen Vorschlag, was noch fehlt."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Wenn eine Methode die Aufgabenverteilung ändert",
+            "title": "Das Wissen anderer eröffnet einen neuen Weg",
+            "intro": "Im Gespräch zu zweit kann sich ein Weg zeigen, den Sie allein kaum gefunden hätten. Bringt Ihr Gegenüber eine andere Methode oder eigene Mittel ein, kann sich ändern, was Sie selbst übernehmen und worüber Sie sich verständigen müssen.",
             "links": [
               {
                 "label": "Klären, was Sie gemeinsam entscheiden",
                 "target_heading": "Wenn andere Mittel eine neue Absprache verlangen"
-              },
-              {
-                "label": "Aufgaben und Entscheidungen verteilen",
-                "target_heading": "Wer die Arbeit übernimmt und wer über den Weg entscheidet"
               }
             ],
-            "items": [
+            "items": []
+          },
+          {
+            "kind": "note",
+            "title": "Zeit und Unterstützung bestimmen, was sich erproben lässt",
+            "intro": "Wie weit Sie eine Idee erproben können, hängt von Ihrer Zeit, Ihrer Rolle und den verfügbaren Mitteln ab. Wenn Sie Hilfe brauchen, kommt es auch darauf an, welche Aufgaben andere übernehmen können.",
+            "links": [
               {
-                "body": "Schlägt Ihnen jemand eine andere Messmethode vor, sprechen Sie darüber, wer misst und wer die Methode auswählt. Ändert sich durch den Vorschlag, wie Ihr Gegenüber arbeitet oder welches Werkzeug es bereitstellt, verständigen Sie sich darüber."
+                "label": "Prüfen, was ein Versuch braucht",
+                "target_heading": "Woran Sie erkennen, ob sich eine Idee erproben lässt"
               }
-            ]
+            ],
+            "items": []
           }
         ]
       },
       {
         "eyebrow": "Die Mondphasen",
-        "title": "Was Sie bis zum nächsten Neumond herausfinden können",
-        "intro": "Wählen Sie eine Beobachtung aus, zeigen Sie, was Sie geprüft haben, und entscheiden Sie anhand des Versuchs, was als Nächstes zu klären ist. Jeder Abschnitt reicht bis zur nächsten Mondphase. Die Daten folgen dem rückwirkend angewandten gregorianischen Kalender. Alle Uhrzeiten sind in UTC, ohne Sekunden und Sekundenbruchteile.",
+        "title": "Von der ersten Beobachtung zur nächsten Frage",
+        "intro": "Jeder Abschnitt reicht bis zur nächsten Mondphase. Die Daten folgen dem rückwirkend angewandten gregorianischen Kalender. Bei den Uhrzeiten in UTC entfallen Sekunden und Sekundenbruchteile.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Was Sie in den vier Mondphasen prüfen können",
+            "title": "Die vier Mondphasen",
             "items": [
               {
-                "body": "Notieren Sie, wo Sie gemessen haben und was Sie daran interessiert hat. Prüfen Sie, welche Zeit und welches Werkzeug Ihnen zur Verfügung stehen und für welchen Schritt Sie noch eine Zusage brauchen.",
+                "body": "Ein Detail, das Ihnen auffällt, kann Ihnen zeigen, wo Sie ansetzen. Wenn Sie wissen, wie viel Zeit Sie haben und wo Sie Hilfe oder Zustimmung brauchen, wird klarer, welche Idee Sie aufgreifen können.",
                 "label": "Neumond\n12. August 1502 um 23:28 Uhr",
                 "phase": "new_moon",
                 "links": [
@@ -119,35 +89,35 @@
                 ]
               },
               {
-                "body": "Am 28. August um 00:14 Uhr steht Merkur exakt auf Neptun in Ihrem Geburtshoroskop. Um 05:22 Uhr folgt der Vollmond. Wenn Sie um diese Zeit eine Idee vorstellen, zeigen Sie zuerst, wo Sie gemessen haben. Daraus können Sie ableiten, was Sie gemeinsam prüfen könnten.",
+                "body": "Am 28. August um 00:14 Uhr steht Merkur in exakter Konjunktion mit Neptun in Ihrem Geburtshoroskop. Um 05:22 Uhr folgt der Vollmond. Wenn Ihnen beim Erklären weitere Ideen kommen, kann Ihr Gegenüber mitdenken, sobald es weiß, was Sie schon geprüft haben und was noch offen ist.",
                 "label": "Erstes Viertel\n21. August 1502 um 03:59 Uhr",
                 "phase": "first_quarter",
                 "links": [
                   {
-                    "label": "Zeigen, was Sie gemessen haben",
+                    "label": "Zeigen, was Ihre Idee stützt",
                     "target_heading": "Erstes Viertel bis Vollmond – Zeigen, was Ihre Idee stützt"
                   }
                 ]
               },
               {
-                "body": "Mit einer Skizze können Sie dieselbe Beobachtung anders erklären. Mars steht am 29. August um 17:22 Uhr exakt am MC Ihres Geburtshoroskops. Klären Sie in der ersten Hälfte der Zeit zwischen Vollmond und letztem Viertel, wessen Entscheidung oder Hilfe Sie brauchen und welche Aufgabe Sie zuerst übernehmen können.",
+                "body": "Vielleicht finden Sie einen anderen Weg, dieselbe Beobachtung zu vermitteln. Am 29. August um 17:22 Uhr steht Mars in exakter Konjunktion mit dem MC, der im Geburtshoroskop für die berufliche Arbeit steht. In der ersten Hälfte dieses Abschnitts können Sie neu abwägen, was Sie übernehmen, wo Sie andere brauchen und womit Sie beginnen.",
                 "label": "Vollmond\n28. August 1502 um 05:22 Uhr",
                 "phase": "full_moon",
                 "links": [
                   {
-                    "label": "Entscheiden, was Sie wann übernehmen",
+                    "label": "Entscheiden, was Sie übernehmen",
                     "target_heading": "Vollmond bis zum letzten Viertel – Entscheiden, was Sie übernehmen"
                   }
                 ]
               },
               {
-                "body": "Wenn Zeit und Werkzeug bereitstehen, messen Sie vom selben Punkt aus erneut. Weichen die Werte ab, prüfen Sie beim nächsten Versuch etwa, wo Sie das Werkzeug ansetzen. Konnten Sie gar nicht messen, notieren Sie, was dafür fehlte. Gleichen Sie die Erklärung, wenn möglich, mit einer anderen Aufzeichnung ab.",
+                "body": "Ein Versuch zeigt, ob ein Arbeitsschritt unter den gegebenen Bedingungen wie erwartet funktioniert. Beim Abgleich mit einer anderen Erklärung oder Aufzeichnung können Ihnen Annahmen oder Formulierungen auffallen, die zu Missverständnissen führen.",
                 "label": "Letztes Viertel\n3. September 1502 um 20:29 Uhr",
                 "phase": "last_quarter",
                 "links": [
                   {
-                    "label": "Nachmessen und die Erklärung abgleichen",
-                  "target_heading": "Letztes Viertel bis zum nächsten Neumond – Erproben und vergleichen"
+                    "label": "Erproben und vergleichen",
+                    "target_heading": "Letztes Viertel bis zum nächsten Neumond – Erproben und vergleichen"
                   }
                 ]
               }
@@ -160,10 +130,10 @@
             "intro": "11. September 1502 um 14:52 Uhr",
             "items": [
               {
-                "body": "Nehmen Sie in den nächsten Zyklus mit, was Ihre nächste Entscheidung verändert: einen Schritt, den Sie prüfen wollen, eine noch fehlende Voraussetzung oder eine Erklärung, die Sie präzisieren möchten.",
+                "body": "Aus einem Versuch oder einem Vergleich kann sich die Frage ergeben, die Ihre nächste Entscheidung verändert.",
                 "links": [
                   {
-                    "label": "Die nächste Änderung wählen",
+                    "label": "Wählen, was Sie als Nächstes prüfen",
                     "target_heading": "Welche Änderung den nächsten Versuch weiterbringt"
                   }
                 ]

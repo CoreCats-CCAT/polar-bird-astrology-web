@@ -6,65 +6,56 @@
     "period": "9. Dezember 2026 – 7. Januar 2027"
   },
   "overview": {
-    "title": "Neumondzyklus im Überblick",
+    "title": "Der Neumondzyklus von Core Blockchain",
     "pages": [
       {
-        "eyebrow": "Core Blockchain",
-        "title": "Was einen gemeinsamen Versuch trägt",
-        "intro": "Bei Core kann ein Vorschlag mit den Mitteln einer Person beginnen und für andere neue Aufgaben schaffen. Wie viel gemeinsam erprobt werden kann, zeigt sich, wenn am selben Fall Spielraum und täglicher Betrieb zusammen betrachtet werden.",
+        "eyebrow": "Neumond im Dezember 2026",
+        "title": "Wie aus einer Nutzungsidee gemeinsame Arbeit wird",
+        "intro": "Der Neumond im Schützen bringt neue Möglichkeiten in die Gespräche darüber, wie sich Core nutzen lässt. Mit Jupiter im Haus der Gruppen und Verbündeten führen solche Gespräche zu der Frage, was die Beteiligten gemeinsam übernehmen könnten.",
         "groups": [
           {
-            "kind": "steps",
-            "title": "Was sich am selben Fall klären lässt",
+            "kind": "note",
+            "title": "Welche Arbeit durch eine Änderung entsteht",
+            "intro": "Merkur steht Uranus gegenüber. Das macht den Abstand zwischen dem sichtbar, was jemand zu einem Vorschlag beitragen kann, und dem, was eine gemeinsame Änderung erfordert. Mars zeigt, wo die Arbeit über diesen Beitrag hinausgeht und auch andere etwas prüfen oder auf Änderungen reagieren müssen.",
+            "links": [
+              {
+                "label": "Wo eine Änderung zusätzliche Arbeit schafft",
+                "target_heading": "Wo eine Änderung zusätzliche Arbeit schafft"
+              }
+            ],
+            "items": []
+          },
+          {
+            "kind": "converge",
+            "title": "Dieselbe Änderung aus zwei Blickwinkeln",
+            "links": [
+              {
+                "label": "Spielraum und täglicher Betrieb",
+                "target_heading": "Spielraum und Folgen am selben Fall prüfen"
+              }
+            ],
             "items": [
               {
-                "title": "Die Grundlagen bestimmen den Spielraum",
-                "body": "Welche Änderung lassen die Vereinbarungen zu? Wer darf darüber entscheiden? Welche anderen Teile des Systems, Abläufe oder Personen müssen den Schritt mittragen?",
-                "links": [
-                  {
-                    "label": "Die beiden Wege im Neumondhoroskop",
-                    "target_heading": "Spielraum und Folgen am selben Fall prüfen"
-                  }
-                ]
+                "title": "Was das gemeinsame System zulässt",
+                "body": "Pluto zeigt, wie weit eine Änderung reichen kann. Das hängt von den geltenden Absprachen und von den Teilen des Systems ab, die der Vorschlag berührt."
               },
               {
-                "title": "Der Alltag zeigt, wer die Arbeit trägt",
-                "body": "Am selben Fall wird sichtbar, wer die Änderung nutzen könnte und welche Arbeit den Betrieb zusätzlich trifft. Meinen Beteiligte nur Verschiedenes mit demselben Wort, hilft eine genauere Erklärung. Ob der Ablauf funktioniert, kann ein Versuch zeigen."
+                "title": "Was sich im Alltag leisten lässt",
+                "body": "Neptun zeigt, wer dieselbe Änderung nutzen könnte und für wen sich die Arbeit dadurch ändert. Manches klärt sich mit genaueren Worten. Anderes zeigt sich erst bei der Nutzung."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Der Bedarf bestimmt mit, was erprobt werden kann",
-            "intro": "Ein Versuch kommt dort infrage, wo der konkrete Bedarf mit einer Freigabe, verfügbaren Mitteln, einem gangbaren Verfahren und der nötigen Mitarbeit zusammenfällt.",
-            "items": []
-          },
-          {
-            "kind": "branches",
-            "items": [
-              {
-                "title": "Ein Teil ist machbar",
-                "body": "Erprobt wird der Teil, für den die Bedingungen geklärt sind. Ein verfügbarer Platz reicht etwa für einen Versuch mit einer Person.",
-                "links": [
-                  {
-                    "label": "Wann ein Versuch sinnvoll ist",
-                    "target_heading": "Erproben, was Nutzung und Betrieb gemeinsam tragen"
-                  }
-                ]
-              },
-              {
-                "title": "Kein machbarer Teil steht fest",
-                "body": "Der Versuch bleibt zurückgestellt. Für die nächste Klärung bleibt eine konkrete Frage, etwa wer weitere Plätze sichern könnte."
-              }
-            ]
-          },
-          {
-            "kind": "note",
-            "title": "Was das für Einladungen bei Core bedeutet",
-            "intro": "Daraus wird für Interessierte ersichtlich, welche Vorschläge und Ausnahmen Aussicht auf Unterstützung haben und wo eine Prüfung aussteht.",
+            "title": "Wo Mitarbeit möglich wird",
+            "intro": "Wo die Absprachen eine Änderung erlauben und der Betrieb leisten kann, was für die Nutzung nötig ist, kann gemeinsame Arbeit entstehen. Wird dieser Spielraum in Anleitungen und Antworten sichtbar, erkennen Interessierte, wie sie bei Core mitarbeiten können.",
             "links": [
               {
-                "label": "Der Zugang zur Mitarbeit",
+                "label": "Was Nutzung und Betrieb gemeinsam tragen",
+                "target_heading": "Erproben, was Nutzung und Betrieb gemeinsam tragen"
+              },
+              {
+                "label": "Bedingungen für die Mitarbeit",
                 "target_heading": "Was den Zugang zur Mitarbeit bestimmt"
               }
             ],
@@ -73,64 +64,59 @@
         ]
       },
       {
-        "eyebrow": "Core Blockchain",
-        "title": "Wie sich bei Core klärt, was möglich ist",
-        "intro": "In vier Mondphasen wird aus einer Nutzungsidee eine Frage zur Zusammenarbeit. Am Ende kann daraus eine Auskunft werden oder eine konkrete Frage für den nächsten Zyklus. Eine fiktive Testumgebung veranschaulicht den Ablauf.",
+        "eyebrow": "Im Lauf der Mondphasen",
+        "title": "Von der ersten Frage zur öffentlichen Auskunft",
+        "intro": "Zu Beginn zeigt sich, wie unterschiedlich Menschen dieselben Worte verstehen. Im Lauf der Mondphasen wird an den Antworten der Beteiligten und an der Praxis deutlicher, was diese Unterschiede für Core bedeuten.",
         "groups": [
           {
             "kind": "phases",
-            "title": "Vier Abschnitte",
-            "intro": "Die Zeiten in UTC geben den Beginn jedes Abschnitts an.",
+            "title": "Vier Mondphasen",
             "items": [
               {
-                "title": "Die gemeinsame Aufgabe wird greifbar",
-                "body": "Wenn Beteiligte eine Nutzungsidee verschieden verstehen, wird sichtbar, wessen Arbeit sich ändern würde. Im Beispiel ist zu klären, ob eine einfachere Anmeldung auch Zugang am selben Tag ermöglichen soll.",
                 "label": "Neumond\n9. Dezember 2026 um 00:51 Uhr",
                 "phase": "new_moon",
+                "title": "Die Worte zeigen, wessen Arbeit sich ändern würde",
+                "body": "Ein neuer Vorschlag und eine bestehende Anleitung können mit denselben Worten verschiedene Abläufe meinen. Daraus ergibt sich die gemeinsame Frage, wessen Arbeit sich bei welcher Auslegung ändern würde.",
                 "links": [
                   {
-                    "label": "Die Frage finden",
+                    "label": "Wie die gemeinsame Frage entsteht",
                     "target_heading": "Neumond – Eine gemeinsame Frage finden"
                   }
                 ]
               },
               {
-                "title": "Antworten zeigen, was sich erproben lässt",
-                "body": "Wo Bedarf, Freigabe, Mittel und Unterstützung zusammenkommen, lässt sich ein passender Versuch abgrenzen. Im Beispiel reicht ein verfügbarer Platz für eine Person. Ohne gesicherten Platz bleibt die Frage offen.",
                 "label": "Erstes Viertel\n17. Dezember 2026 um 05:42 Uhr",
                 "phase": "first_quarter",
+                "title": "Antworten zeigen, was gemeinsam machbar ist",
+                "body": "Aus den Antworten wird klar, wer was übernehmen kann. Lassen die Absprachen die Änderung zu und können die Beteiligten sie im Alltag mit ihren Mitteln tragen, lässt sich die Nutzung gemeinsam prüfen. Was noch fehlt, bleibt eine Frage für den Vollmond.",
                 "links": [
                   {
-                    "label": "Den Versuch eingrenzen",
+                    "label": "Was sich aus den Antworten ergibt",
                     "target_heading": "Erstes Viertel – Den machbaren Versuch eingrenzen"
                   }
                 ]
               },
               {
-                "title": "Rückmeldungen klären, was Core öffentlich sagen kann",
-                "body": "An Rückmeldungen und Ergebnissen zeigt sich, was zur öffentlichen Ausrichtung passt und welche Arbeit die Beteiligten tragen können. Im Beispiel ist der Zugang für eine Person belegt. Ohne Ergebnis bleibt die nächste Frage offen.",
                 "label": "Vollmond\n24. Dezember 2026 um 01:28 Uhr",
                 "phase": "full_moon",
+                "title": "Erfahrung stützt die öffentliche Auskunft",
+                "body": "Rückmeldungen zeigen, wo das Interesse zur öffentlichen Ausrichtung von Core und zur Arbeit passt, die Beteiligte leisten können. Was sich in der Praxis bestätigt, kann Core mit den Bedingungen erläutern, unter denen es gilt.",
                 "links": [
                   {
-                    "label": "Ergebnisse und Rückmeldungen prüfen",
+                    "label": "Was sich öffentlich sagen lässt",
                     "target_heading": "Vollmond – Rückmeldungen am Ergebnis messen"
                   }
                 ]
               },
               {
-                "title": "Bestätigtes und offene Fragen gehen weiter",
-                "body": "Was ein Versuch gezeigt hat, geht mit seinen Bedingungen in die Übergabe. Fehlte eine Voraussetzung oder steht ein Ergebnis aus, bleiben die nächste Frage und die passende Anlaufstelle.",
                 "label": "Letztes Viertel\n30. Dezember 2026 um 18:59 Uhr",
                 "phase": "last_quarter",
+                "title": "Was Bestand hat und was offen ist",
+                "body": "Was sich bestätigt hat und im Alltag Bestand haben kann, gehört mit seinen Bedingungen in die Erläuterungen zu Core. Offene Fragen der Beteiligten bleiben als Ausgangspunkt für den nächsten Zyklus.",
                 "links": [
                   {
-                    "label": "Die Übergabe vorbereiten",
+                    "label": "Was gilt und was offenbleibt",
                     "target_heading": "Letztes Viertel – Das Ergebnis mit seinen Bedingungen weitergeben"
-                  },
-                  {
-                    "label": "Was in den nächsten Zyklus geht",
-                    "target_heading": "Weitergeben, was bestätigt ist und was zu prüfen bleibt"
                   }
                 ]
               }
@@ -141,7 +127,13 @@
             "kind": "phase_end",
             "title": "Nächster Neumond und Ende des Zyklus",
             "intro": "7. Januar 2027 um 20:24 Uhr (UTC)",
-            "items": []
+            "items": [],
+            "links": [
+              {
+                "label": "Was in den nächsten Zyklus eingeht",
+                "target_heading": "Weitergeben, was bestätigt ist und was zu prüfen bleibt"
+              }
+            ]
           }
         ]
       }

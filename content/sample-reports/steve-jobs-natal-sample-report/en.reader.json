@@ -5,69 +5,48 @@
     "subtitle": "How you judge quality, share it and decide what to change"
   },
   "overview": {
-    "title": "Judgment and collaboration in your birth chart",
+    "title": "How you judge quality and bring it to others",
     "pages": [
       {
-        "eyebrow": "How you judge quality",
-        "title": "Give others a way to try what you see",
-        "intro": "You can tell a lot from how something moves or feels in your hand. The point you notice can become something others can check for themselves.",
+        "eyebrow": "Your feel for quality",
+        "title": "You make quality tangible for others",
+        "intro": "You can tell a great deal about how well something is made from the way it sits in your hand or the resistance you feel when a part moves.",
         "groups": [
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Venus",
-                "title": "Look closely at what works",
-                "body": "Notice what gives a part a good fit or makes a movement feel easy."
+                "title": "What you learn through use",
+                "body": "Living with the things you’ve chosen lets you see which details make them feel good to use day after day."
               },
               {
                 "label": "Jupiter",
-                "title": "Bring that quality to more people",
-                "body": "As more people use the work, can they still find the quality you recognized up close?"
+                "title": "Quality that reaches more people",
+                "body": "You can develop work that more people can use. As the circle grows, the way you make things has to preserve the quality you first recognized up close."
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "Saturn turns a judgment into a test",
-            "intro": "If something is easy to handle, show where to place a finger and which movement to try. Once the next person has the same point of reference, they can feel the difference for themselves.",
+            "title": "You can say what makes the difference",
+            "intro": "Saturn helps you work out why something feels right and put that reason into words. When people know where to touch and what to try, they can feel the difference for themselves.",
             "links": [
               {
-                "label": "A standard others can use",
+                "label": "Sharing what you’ve learned to recognize",
                 "target_heading": "A standard other people can use"
               }
             ],
             "items": []
           },
           {
-            "kind": "branches",
-            "items": [
-              {
-                "label": "More people are trying it",
-                "title": "Give newcomers a way in",
-                "body": "Use an example they can try, with enough explanation to notice the same feature."
-              },
-              {
-                "label": "People can’t try it as presented",
-                "title": "Change how it reaches them",
-                "body": "If the benefit only shows up in use, find a way for people to try the thing itself.",
-                "links": [
-                  {
-                    "label": "Use the quality to judge a new approach",
-                    "target_heading": "Using the same standard to judge a new approach"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "Find where the difficulty lies",
-            "intro": "When your own test shows that the quality falls short, revisit how it’s made. If the quality is there but someone misses the key detail or gets lost in the steps, adjust what you show or how you explain it.",
+            "title": "Making something helps you think it through",
+            "intro": "Mercury shows how making a first version helps you see what an idea can convey and what still needs explaining. Others can try that version for themselves.",
             "links": [
               {
-                "label": "Deciding where to make an adjustment",
-                "target_heading": "Deciding where to make an adjustment"
+                "label": "Thinking by making something",
+                "target_heading": "Making something to find out what you think"
               }
             ],
             "items": []
@@ -75,69 +54,59 @@
         ]
       },
       {
-        "eyebrow": "Making a change together",
-        "title": "What should a change preserve?",
-        "intro": "Your sense of quality gives you a place to start. When the work is shared, hearing what others see helps you decide whether to use the same standard.",
+        "eyebrow": "How you change your approach",
+        "title": "What you want to keep guides what you change",
+        "intro": "A clearer demonstration or explanation can bring a quality into view. When the way people receive your work gives them little chance to experience that quality, you can rethink how it reaches them.",
         "groups": [
+          {
+            "kind": "callout",
+            "title": "Judging how far to change your approach",
+            "intro": "Uranus shows your capacity to change how people encounter your work so they can experience what’s good about it. Saturn helps you use what you’ve judged worth keeping to decide how much needs to change.",
+            "links": [
+              {
+                "label": "What the quality you want to keep can tell you",
+                "target_heading": "Using the same standard to judge a new approach"
+              }
+            ],
+            "items": []
+          },
           {
             "kind": "converge",
             "items": [
               {
                 "label": "Mars",
-                "title": "You want to use shared resources right away"
+                "title": "You want to put shared resources to use quickly"
               },
               {
                 "label": "Neptune",
-                "title": "You’re still deciding what matters most"
+                "title": "You’re still weighing up what matters"
               }
             ]
           },
           {
             "kind": "callout",
-            "title": "A new method can look like the quickest answer",
-            "intro": "When both pressures are present, Uranus describes the urge to switch while the value at stake is still up for discussion.",
+            "title": "When a change of approach starts to feel urgent",
+            "intro": "When both concerns are present, Uranus can show up as a sudden urge to change course while you’re still deciding what matters.",
             "links": [
               {
-                "label": "When the urge to switch gathers force",
+                "label": "Where the urge to switch comes from",
                 "target_heading": "When the impulse to switch methods gathers force"
               }
             ],
             "items": []
           },
           {
-            "kind": "steps",
-            "title": "Before deciding what to try",
-            "items": [
-              {
-                "title": "Ask, then look again",
-                "body": "Ask what the other person values and what they could take on. As you hear their reasons, ask yourself what you want the change to preserve.",
-                "links": [
-                  {
-                    "label": "Bring your reasons and limits",
-                    "target_heading": "Bringing your reasons and limits to the conversation"
-                  }
-                ]
-              },
-              {
-                "title": "Use an aim you actually share",
-                "body": "Compare what each proposal would preserve in light of that aim. When you’ve heard each other’s reasoning, work out who could do what and choose a trial you can take on together.",
-                "links": [
-                  {
-                    "label": "Choosing what to try together",
-                    "target_heading": "Choosing what to try when the aim is shared"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "kind": "note",
-            "title": "After trying it",
-            "intro": "If you set out to make something easier to handle, check whether it’s now as easy to use as you intended. If you can repeat the same task before and after the change, you can also tell whether it became easier.",
+            "title": "What a shared aim brings to the decision",
+            "intro": "The quality you want to keep, what the other person finds worthwhile and what each of you can take on all play a part. When you truly share an aim, it gives you a common basis for weighing what each proposal would preserve.",
             "links": [
               {
-                "label": "What a trial can tell you",
-                "target_heading": "What a trial can tell you"
+                "label": "The reasons and limits each person brings",
+                "target_heading": "Bringing your reasons and limits to the conversation"
+              },
+              {
+                "label": "Weighing proposals against a shared aim",
+                "target_heading": "Choosing what to try when the aim is shared"
               }
             ],
             "items": []
