@@ -259,6 +259,36 @@ test('a verified re-login fills the existing monthly row without changing the ba
   assert.equal(db.prepare('SELECT count(*) AS count FROM consultation_sessions').get().count, 1);
 });
 
+test('a separate budget binding records verified usage while sessions and login replays stay in their own database', async t => {
+  const env = environment(), other = environment();
+  const ledger = database();
+  env.CONSULTATION_BUDGET_DB = other.CONSULTATION_BUDGET_DB = ledger;
+  for (const db of [env.CONSULTATION_DB, other.CONSULTATION_DB, ledger]) t.after(() => db.sqlite.close());
+  ledger.sqlite.exec('DROP TABLE consultation_sessions; DROP TABLE consultation_used_logins');
+  env.CONSULTATION_DB.sqlite.exec('DROP TABLE consultation_account_months');
+  const first = await start(env);
+  mockProvider(t, env, first);
+  const accepted = await callback({ request: first.request, env });
+  assert.equal(accepted.status, 303);
+  const cookie = cookieFrom(accepted, '__Host-pb_consult_session=');
+  const request = makeRequest('/api/consultation/session', cookie);
+  assert.equal((await getConsultationSession(request, env)).state, 'ready');
+  assert.equal((await getConsultationSession(request, other)).state, 'login_required');
+  assert.equal(ledger.sqlite.prepare('SELECT core_id FROM consultation_account_months').get().core_id, coreId);
+  assert.equal((await callback({ request: first.request, env })).status, 400);
+  // A budget write failure leaves the existing session available and issues no replacement.
+  ledger.sqlite.exec('DROP TABLE consultation_account_months');
+  const second = await start(env);
+  mockProvider(t, env, second);
+  const warn = t.mock.method(console, 'warn', () => {});
+  const blocked = await callback({ request: new Request(second.request, { headers: { Cookie: second.cookie + '; ' + cookie } }), env });
+  assert.equal(blocked.status, 503);
+  assert.deepEqual(blocked.headers.getSetCookie(), []);
+  assert.equal((await getConsultationSession(request, env)).state, 'ready');
+  assert.equal(env.CONSULTATION_DB.sqlite.prepare('SELECT count(*) AS n FROM consultation_sessions').get().n, 1);
+  assert.doesNotMatch(JSON.stringify(warn.mock.calls.map(call => call.arguments)), new RegExp(coreId));
+});
+
 test('the migration retains earlier anonymous monthly rows and rejects malformed identifiers', () => {
   const { sqlite } = database(false);
   try {

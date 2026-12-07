@@ -77,8 +77,9 @@ function query(entry, options, sql) {
 function readUsage(entry, options, resetAt) {
   const columns = query(entry, options, "SELECT name FROM pragma_table_info('consultation_account_months') WHERE name = 'core_id'");
   const id = columns.some(column => column.name === 'core_id') ? 'core_id' : 'NULL';
-  return query(entry, options, `SELECT ${id} AS core_id, CAST(reserved_microusd AS TEXT) AS micros, COUNT(*) OVER () AS row_count
-    FROM consultation_account_months WHERE reset_at = ${resetAt} ORDER BY core_id, account_key`);
+  return query(entry, options, `SELECT ${id} AS core_id, CAST(sum(reserved_microusd) AS TEXT) AS micros, COUNT(*) OVER () AS row_count
+    FROM consultation_account_months WHERE reset_at = ${resetAt}
+    GROUP BY ${id}, CASE WHEN ${id} IS NULL THEN account_key END ORDER BY core_id, min(account_key)`);
 }
 
 export function usageCsv(month, resetAt, rows, now = new Date()) {

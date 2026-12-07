@@ -23,7 +23,7 @@ function fixture(t) {
   t.after(() => db.close());
   for (const filename of ['0001_consultation_auth.sql', '0002_consultation_budget.sql', '0003_consultation_voice.sql',
     '0004_consultation_monthly_renewal.sql', '0005_consultation_account_monthly_limit.sql',
-    '0006_consultation_account_core_id.sql']) {
+    '0006_consultation_account_core_id.sql', '0007_consultation_shared_accounts.sql']) {
     db.exec(readFileSync(new URL('../migrations/' + filename, import.meta.url), 'utf8'));
   }
   const now = Math.floor(Date.now() / 1000);
@@ -866,6 +866,73 @@ test('shared credit that can fund voice only still enables voice, and answer den
   f.provider.mock.mockImplementationOnce(async () => Response.json({ text: 'Synthetic transcription.' }));
   assert.deepEqual(await (await f.voice(syntheticWav())).json(), { text: 'Synthetic transcription.' });
   assert.equal((await sessionStatus(f)).state, 'limit_reached');
+});
+
+test('two environments share the live grant, reservations and the verified account ceiling across UTC rollover', async t => {
+  const f = fixture(t);
+  const advance = controlClock(t, f, '2032-01-31T23:59:59Z');
+  f.grant({ start: seconds('2032-01-20T00:00:00Z'), end: seconds('2032-02-15T00:00:00Z'),
+    model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
+  const preview = f.env;
+  const production = { ...preview, CONSULTATION_BUDGET_DB: preview.CONSULTATION_DB,
+    CONSULTATION_DB: { prepare() { throw Error('Budget operation in authentication DB'); } },
+    CONSULTATION_AUTH_SECRET: 'p'.repeat(43) };
+  const otherSubject = 'r'.repeat(43), coreId = 'ab'.repeat(22);
+  const login = async (env, reader) => (await prepareConsultationLoginMonth(env, reader, coreId)).run();
+  const book = (env, reader, label, tokens) => reserveConsultation(env, reader, { label }, { inputTokens: tokens });
+  await login(preview, subject);
+  const old = await book(preview, subject, 'existing preview question', 922000);
+  assert.equal(old.state, 'ready');
+  await login(production, otherSubject);
+  assert.equal((await book(production, otherSubject, 'same reader', 922000)).state, 'account_request_too_large');
+  assert.equal((await book(production, otherSubject, 'remaining credit', 881392)).state, 'ready');
+  for (const [env, reader] of [[preview, subject], [production, otherSubject]]) {
+    assert.equal((await getConsultationAvailability(env, reader)).state, 'account_limit_reached');
+  }
+  assert.equal(f.reserved(), 10_000_000);
+  advance('2032-02-01T00:00:01Z');
+  // Both sessions are still active. Only the new month can fund another charge.
+  const bookings = await Promise.all([book(preview, subject, 'new month A', 922000),
+    book(production, otherSubject, 'new month B', 922000)]);
+  assert.deepEqual(bookings.map(result => result.state).sort(), ['account_request_too_large', 'ready']);
+  const winner = bookings.findIndex(result => result.state === 'ready');
+  await settleAnswer(winner === 0 ? preview : production, bookings[winner], {
+    model: 'gpt-6.2-sol', serviceTier: 'default', usage: { input_tokens: 1000, output_tokens: 200, total_tokens: 1200 },
+  });
+  assert.equal(f.reserved(), 10_004_000);
+  assert.equal(monthlyAccounts(f).filter(row => row.reset_at === seconds('2032-03-01T00:00:00Z'))
+    .reduce((total, row) => total + row.reserved_microusd, 0), 4000);
+  // Two different people in different environments compete for the final shared funds.
+  f.db.prepare('UPDATE consultation_grants SET budget_microusd = reserved_microusd + ?').run(5_101_520);
+  const last = await Promise.all([book(preview, subject, 'last A', 922000),
+    book(production, 'q'.repeat(43), 'last B', 922000)]);
+  assert.deepEqual(last.map(result => result.state).sort(), ['limit_reached', 'ready']);
+  assert.equal(f.reserved(), 15_105_520);
+});
+
+test('the shared ledger rolls back an older writer exceeding the combined cap, including first use after midnight', async t => {
+  const f = fixture(t);
+  f.grant({ budget: 200_000_000 });
+  const reset = seconds('2032-03-01T00:00:00Z'), id = 'ab'.repeat(22);
+  const login = f.db.prepare('INSERT INTO consultation_account_months VALUES (?, ?, ?, ?)');
+  login.run(reset, 'production', 9_999_500, id);
+  login.run(reset, 'preview', 200, id);
+  const insert = f.db.prepare(`INSERT INTO consultation_reservations
+    (grant_start, created_at, subject_key, request_key, cost_microusd, account_reset_at, account_key)
+    VALUES (?, unixepoch(), 'old-writer', 'request', 4500, ?, ?)`);
+  assert.throws(() => insert.run(f.now - 60, reset, 'preview'), /monthly allowance exceeded/);
+  // A session carried from the previous month attaches its verified Core ID
+  // immediately after the charge, in the older writer's D1 batch.
+  login.run(seconds('2032-02-01T00:00:00Z'), 'previous', 0, id);
+  const carry = f.env.CONSULTATION_DB.prepare(`UPDATE consultation_account_months AS current SET core_id = previous.core_id
+    FROM consultation_account_months AS previous WHERE current.account_key = 'new-month' AND previous.account_key = 'previous'`).bind();
+  const charge = f.env.CONSULTATION_DB.prepare(`INSERT INTO consultation_reservations
+    (grant_start, created_at, subject_key, request_key, cost_microusd, account_reset_at, account_key)
+    VALUES (?, unixepoch(), 'old-writer', 'request', 4500, ?, 'new-month')`).bind(f.now - 60, reset);
+  await assert.rejects(f.env.CONSULTATION_DB.batch([charge, carry]), /monthly allowance exceeded/);
+  assert.equal(f.reserved(), 0);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM consultation_reservations').get().n, 0);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM consultation_account_months WHERE reset_at = ?').get(reset).n, 2);
 });
 
 test('UTC rollover is independent of the shared period and late settlement refunds only the original month', async t => {

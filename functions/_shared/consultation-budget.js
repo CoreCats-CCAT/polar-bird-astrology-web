@@ -14,9 +14,23 @@ export const cycleCeilingMicrousd = 200_000_000;
 const accountCeilingMicrousd = 10_000_000;
 const accountMonthStartSql = "unixepoch(unixepoch(), 'unixepoch', 'start of month')";
 const accountResetSql = `unixepoch(${accountMonthStartSql}, 'unixepoch', '+1 month')`;
+// Each origin keeps its own keyed pseudonyms. Verified monthly records for
+// the same Core ID share the cap, including a session that crosses midnight.
+const accountUsageSql = `
+  SELECT coalesce(sum(usage.reserved_microusd), 0) AS used
+  FROM (SELECT ? AS reset_at, ? AS account_key) AS this_month
+  LEFT JOIN consultation_account_months AS current USING (reset_at, account_key)
+  LEFT JOIN consultation_account_months AS previous ON previous.reset_at = ? AND previous.account_key = ?
+  JOIN consultation_account_months AS usage ON usage.reset_at = this_month.reset_at
+    AND (usage.account_key = this_month.account_key OR usage.core_id = coalesce(current.core_id, previous.core_id))
+`;
 export const audioRateCard = 'gpt-transcribe-0.0045-per-minute';
 const audioMinuteCost = 4500;
 const encoder = new TextEncoder();
+
+function budgetDatabase(env) {
+  return env.CONSULTATION_BUDGET_DB ?? env.CONSULTATION_DB;
+}
 
 function textCost(rates, input, output, { cached = 0, written = 0 } = {}) {
   const longContext = input > 272000;
@@ -71,11 +85,20 @@ async function accountWindow(db, secret, subject) {
       CASE WHEN unixepoch() <= ${accountMonthStartSql} + 2 * 86400 THEN ${accountMonthStartSql} END AS previous_reset_at
   `).bind().first();
   if (!Number.isSafeInteger(resetAt)) throw new RangeError('Missing consultation account month boundary');
-  return { resetAt, previousResetAt, accountKey: await accountKeyForMonth(secret, subject, resetAt) };
+  const account = { resetAt, previousResetAt, accountKey: await accountKeyForMonth(secret, subject, resetAt), previousKey: null };
+  if (previousResetAt !== null) {
+    const previousKey = await accountKeyForMonth(secret, subject, previousResetAt);
+    const prior = await db.prepare(`
+      SELECT 1 AS identified FROM consultation_account_months
+      WHERE reset_at = ? AND account_key = ? AND core_id IS NOT NULL
+    `).bind(previousResetAt, previousKey).first();
+    if (prior) account.previousKey = previousKey;
+  }
+  return account;
 }
 
 export async function prepareConsultationLoginMonth(env, subject, coreId) {
-  const db = env.CONSULTATION_DB;
+  const db = budgetDatabase(env);
   const { resetAt, accountKey } = await accountWindow(db, env.CONSULTATION_AUTH_SECRET, subject);
   return db.prepare(`
     INSERT INTO consultation_account_months (reset_at, account_key, reserved_microusd, core_id)
@@ -153,7 +176,7 @@ async function activeGrant(db) {
 }
 
 async function loadFundedGrant(env, units) {
-  const db = env.CONSULTATION_DB;
+  const db = budgetDatabase(env);
   if (!db || typeof env.OPENAI_API_KEY !== 'string' || !env.OPENAI_API_KEY.trim()) {
     console.warn('consultation-api', { stage: 'provider_configuration' });
     return { state: 'unavailable' };
@@ -234,17 +257,16 @@ async function fundingDenial(db, { state, grant }, units) {
 
 export async function getConsultationAvailability(env, subject) {
   try {
+    const db = budgetDatabase(env);
     const funding = await loadFundedGrant(env);
     const { state, voiceAvailable, operationMinimum } = funding;
     if (!subject || (state !== 'ready' && !voiceAvailable)) {
-      return state === 'ready' && voiceAvailable ? { state, voiceAvailable } : fundingDenial(env.CONSULTATION_DB, funding);
+      return state === 'ready' && voiceAvailable ? { state, voiceAvailable } : fundingDenial(db, funding);
     }
-    const db = env.CONSULTATION_DB;
     const account = await accountWindow(db, env.CONSULTATION_AUTH_SECRET, subject);
-    const usage = await db.prepare(`
-      SELECT reserved_microusd FROM consultation_account_months WHERE reset_at = ? AND account_key = ?
-    `).bind(account.resetAt, account.accountKey).first();
-    const remaining = accountCeilingMicrousd - (usage?.reserved_microusd ?? 0);
+    const usage = await db.prepare(accountUsageSql)
+      .bind(account.resetAt, account.accountKey, account.previousResetAt, account.previousKey).first();
+    const remaining = accountCeilingMicrousd - usage.used;
     const accountResetAt = account.resetAt;
     if (remaining < operationMinimum) return { state: 'account_limit_reached', accountResetAt };
     if (voiceAvailable && remaining >= audioMinuteCost) return { state: 'ready', voiceAvailable: true, accountResetAt };
@@ -259,22 +281,12 @@ export async function reserveConsultation(env, subject, payload, units) {
   if (!units || (!units.inputTokens && !units.audioSamples)) return { state: 'invalid_request' };
   const audio = units.audioSamples !== undefined;
   const funding = await loadFundedGrant(env, units);
-  const db = env.CONSULTATION_DB;
+  const db = budgetDatabase(env);
   if (!funding.grant || funding.sharedRemaining < funding.operationMinimum) return fundingDenial(db, funding, units);
   const secret = env.CONSULTATION_AUTH_SECRET;
   const keys = await receiptKeys(secret, subject, payload, audio);
   const attempt = async current => {
     const account = await accountWindow(db, secret, subject);
-    if (account.previousResetAt !== null) {
-      const previousKey = await accountKeyForMonth(secret, subject, account.previousResetAt);
-      // A verified session can remain active after midnight. The previous login
-      // committed its monthly row before issuing the session cookie.
-      const prior = await db.prepare(`
-        SELECT 1 AS identified FROM consultation_account_months
-        WHERE reset_at = ? AND account_key = ? AND core_id IS NOT NULL
-      `).bind(account.previousResetAt, previousKey).first();
-      if (prior) account.previousKey = previousKey;
-    }
     return await reserveFromGrant(db, current, keys, audio, account) ??
       await reservationDenial(db, current, keys, account, units);
   };
@@ -300,15 +312,15 @@ async function reserveFromGrant(db, { grant, cost, boundedInput }, keys, audio, 
       AND budget_microusd BETWEEN 0 AND ? AND reserved_microusd BETWEEN 0 AND ?
       AND budget_microusd - reserved_microusd >= ?
       AND ${accountResetSql} = ?
-      AND coalesce((SELECT reserved_microusd FROM consultation_account_months
-                    WHERE reset_at = ? AND account_key = ?), 0) <= ?
+      AND (${accountUsageSql}) <= ?
       AND NOT EXISTS (SELECT 1 FROM consultation_reservations
            WHERE subject_key = ? AND request_key = ? AND created_at >= unixepoch() - 86400)
     RETURNING rowid AS id, cost_microusd
   `).bind(keys.actor, keys.request, cost, account.resetAt, account.accountKey, grant.starts_at,
     grant.model, grant.rate_card, grant.organization_id, grant.project_id, Number(audio), audioRateCard,
     cycleCeilingMicrousd, cycleCeilingMicrousd, cost,
-    account.resetAt, account.resetAt, account.accountKey, accountCeilingMicrousd - cost,
+    account.resetAt, account.resetAt, account.accountKey, account.previousResetAt, account.previousKey,
+    accountCeilingMicrousd - cost,
     keys.actor, keys.request);
   let reserved;
   if (account.previousKey) {
@@ -346,11 +358,10 @@ async function reservationDenial(db, { grant, cost, textMinimum }, keys, account
         WHERE subject_key = ? AND request_key = ? AND created_at >= unixepoch() - 86400) AS duplicate,
       (SELECT remaining FROM active_grant) AS shared_remaining,
       (SELECT audio_rate_card FROM active_grant) AS audio_rate_card,
-      coalesce((SELECT reserved_microusd FROM consultation_account_months
-                WHERE reset_at = ? AND account_key = ?), 0) AS account_used
+      (${accountUsageSql}) AS account_used
   `).bind(grant.starts_at, grant.model, grant.rate_card, grant.organization_id, grant.project_id,
     Number(units.audioSamples !== undefined), audioRateCard, keys.actor, keys.request,
-    account.resetAt, account.accountKey).first();
+    account.resetAt, account.accountKey, account.previousResetAt, account.previousKey).first();
   if (latest.duplicate) return { state: 'rate_limited' };
   if (latest.reset_at !== account.resetAt || latest.shared_remaining === null) return null;
   const remaining = accountCeilingMicrousd - latest.account_used;
@@ -387,7 +398,7 @@ export async function settleAnswer(env, reservation, result) {
   if (cost >= reservation.cost) return;
   const key = [reservation.id, reservation.requestKey, reservation.grantStart, reservation.cost];
   const matches = 'rowid = ? AND request_key = ? AND grant_start = ? AND cost_microusd = ?';
-  const db = env.CONSULTATION_DB;
+  const db = budgetDatabase(env);
   try {
     // Both writes commit together. Only the original charge can release
     // the surplus, even if settlement is retried after a lost database reply.

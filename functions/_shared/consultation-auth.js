@@ -279,7 +279,16 @@ async function createSession(request, env, result, returnTo) {
   const statements = previous
     ? [db.prepare('DELETE FROM consultation_sessions WHERE token_hash = ?').bind(previous), replacement]
     : [replacement];
-  if (result.state === 'ready') statements.push(await prepareConsultationLoginMonth(env, result.subject, result.coreId));
+  if (result.state === 'ready') {
+    const month = await prepareConsultationLoginMonth(env, result.subject, result.coreId);
+    if (env.CONSULTATION_BUDGET_DB) {
+      // D1 batches cannot span databases. Record verified identity before
+      // replacing a working session. Repeating this upsert preserves all usage.
+      await month.run();
+    } else {
+      statements.push(month);
+    }
+  }
   await db.batch(statements);
   const response = redirect(consultationReturn(returnTo, env.CONSULTATION_ORIGIN));
   setCookie(response, sessionCookie, token, expiry - now());

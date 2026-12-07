@@ -66,13 +66,16 @@ test('the Windows-compatible CLI publishes once, preserves exact amounts and inc
   insert.run(f.resetAt, 'a', 0, fixtureId);
   insert.run(f.resetAt, 'b', 1, null);
   insert.run(f.resetAt, 'c', 9012345, null);
+  const secondId = 'cd'.repeat(22);
+  insert.run(f.resetAt, 'preview', 123456, secondId);
+  insert.run(f.resetAt, 'production', 900001, secondId);
   insert.run(f.resetAt - 86400, 'other', 2345, null);
   const attempts = await Promise.all([f.run(), f.run()]);
   assert.equal(attempts.filter(item => item.stdout.includes('CSV saved')).length, 1);
   for (const item of attempts) assert.doesNotMatch(item.stdout + item.stderr, new RegExp(fixtureId));
   assert.deepEqual(readdirSync(f.directory), [`consultation-usage-${f.month}.csv`]);
   const csv = readFileSync(f.output, 'utf8');
-  assert.equal(csv, `month_utc,core_id,usage_usd\r\n${f.month},,0.000001\r\n${f.month},,9.012345\r\n${f.month},${fixtureId},0.000000\r\n`);
+  assert.equal(csv, `month_utc,core_id,usage_usd\r\n${f.month},,0.000001\r\n${f.month},,9.012345\r\n${f.month},${fixtureId},0.000000\r\n${f.month},${secondId},1.023457\r\n`);
   f.db.exec('DELETE FROM consultation_account_months');
   await f.run([], { TEST_FAILURE: 'must not query an archived month' });
   assert.equal(readFileSync(f.output, 'utf8'), csv);
