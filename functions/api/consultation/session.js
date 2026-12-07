@@ -13,5 +13,6 @@ export async function onRequestGet({ request, env }) {
     : { state: 'unavailable' };
   if (availability.voiceAvailable) details.voiceAvailable = true;
   if (availability.accountResetAt !== undefined) details.accountResetAt = availability.accountResetAt;
+  if (availability.sharedResetAt !== undefined) details.sharedResetAt = availability.sharedResetAt;
   return authResponse(availability.state, 200, { ...details, signedIn: true });
 }

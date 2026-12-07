@@ -91,6 +91,7 @@ export type ReportTypeCopy = {
   summary: string;
   focus: string;
   emptyLabel: string;
+  edition?: { start: string; summary: string; focus?: string };
 };
 
 type SampleSubjectCopy = {
@@ -237,19 +238,19 @@ export const chartLegendGroups: Record<Lang, ChartLegendGroup[]> = {
 export const navItems: Record<Lang, NavItem[]> = {
   en: [
     { href: "sample-reports", label: "Samples" },
-    { href: "order", label: "Order", badge: "soon" },
+    { href: "order", label: "About ordering", badge: "Coming soon" },
     { href: "approach", label: "Approach" },
     { href: "writer", label: "Writer" }
   ],
   ja: [
     { href: "sample-reports", label: "サンプルレポート" },
-    { href: "order", label: "レポート注文", badge: "soon" },
+    { href: "order", label: "注文について", badge: "準備中" },
     { href: "approach", label: "読み方と方針" },
     { href: "writer", label: "書き手" }
   ],
   de: [
     { href: "sample-reports", label: "Beispielreports" },
-    { href: "order", label: "Bestellen", badge: "soon" },
+    { href: "order", label: "Bestellinfo", badge: "In Vorbereitung" },
     { href: "approach", label: "Leseweise" },
     { href: "writer", label: "Autor" }
   ]
@@ -269,10 +270,10 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
     {
       key: "solar-return",
       label: "Solar return report",
-      title: "Core Blockchain's\n2026 Theme",
+      title: "Core Blockchain:\nThe Year Ahead",
       summary:
-        "From the solar return chart, this report reads the themes most likely to draw focus in 2026 and how Core Blockchain's existing ecosystem patterns become visible that year.",
-      focus: "Annual theme, visible ecosystem pattern, focus",
+        "Core Blockchain’s solar return chart points to the kinds of activity most likely to bring out the community’s strengths during that year.",
+      focus: "The community’s role this year",
       emptyLabel: "Coming soon"
     },
     {
@@ -280,7 +281,7 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "New moon cycle report",
       title: "Core Blockchain's\nNew Moon Cycle",
       summary:
-        "This report reads the published new moon cycle for active themes, community atmosphere, and lunar rhythms worth observing.",
+        "What might people in the community be talking about, and how might others respond? We follow the phases of the Moon from one new moon to the next.",
       focus: "Central theme, lunar rhythm, observation points",
       emptyLabel: "Coming soon"
     }
@@ -298,10 +299,10 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
     {
       key: "solar-return",
       label: "太陽回帰レポート",
-      title: `${coreBlockchainJa}の\n2026年のテーマ`,
+      title: `${coreBlockchainJa}の\n一年のテーマ`,
       summary:
-        `太陽回帰図から、2026年に焦点が当たりやすいテーマと、${coreBlockchainJa}の性質がその年にどう表へ出るかを読みます。`,
-      focus: "年間テーマ、表に出る役割、焦点",
+        `太陽回帰図から、${coreBlockchainJa}の持ち味がこの一年のどんな活動に表れやすいかを読みます。`,
+      focus: "この一年に担う役割",
       emptyLabel: "準備中"
     },
     {
@@ -309,7 +310,7 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "新月サイクルレポート",
       title: `${coreBlockchainJa}の\n新月サイクル`,
       summary:
-        "新月から次の新月までの公開中のサイクルから、動きやすいテーマ、コミュニティの空気、観察したい月相リズムを読みます。",
+        "新月から次の新月まで、コミュニティで何が話題になり、人々はどう反応しそうかを月の満ち欠けに沿って読みます。",
       focus: "中心テーマ、月相リズム、観察点",
       emptyLabel: "準備中"
     }
@@ -327,10 +328,10 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
     {
       key: "solar-return",
       label: "Solar-Return-Report",
-      title: "Core Blockchain:\nThema 2026",
+      title: "Core Blockchain:\nDas Jahresthema",
       summary:
-        "Der Solar-Return-Report arbeitet heraus, welche Themen 2026 leicht in den Fokus rücken. Er zeigt, wie bestehende Muster von Core Blockchain in diesem Jahr sichtbar werden.",
-      focus: "Jahresthema, sichtbare Rolle, Fokus",
+        "Das Solarhoroskop zeigt, bei welchen Aktivitäten die besonderen Stärken von Core Blockchain in diesem Jahr zum Tragen kommen.",
+      focus: "Die Rolle von Core Blockchain in diesem Jahr",
       emptyLabel: "In Vorbereitung"
     },
     {
@@ -338,8 +339,8 @@ export const reportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "Neumondzyklus-Report",
       title: "Core Blockchain:\nNeumondzyklus",
       summary:
-        "Der Report zum Neumondzyklus zeigt, welche Themen im aktuell veröffentlichten Zyklus leichter in Bewegung kommen. Er beschreibt die Stimmung in der Community und benennt Beobachtungspunkte im Mondphasenrhythmus.",
-      focus: "Zentrales Thema, Mondphasenrhythmus, Beobachtungspunkte",
+        "Was beschäftigt die Community, und wie reagieren die Menschen darauf? Der Report verfolgt diese Fragen von einem Neumond zum nächsten anhand der Mondphasen.",
+      focus: "Zentrales Thema, Mondphasen und Beobachtungen",
       emptyLabel: "In Vorbereitung"
     }
   ]
@@ -360,18 +361,27 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "Solar return report",
       title: "Steve Jobs:\nSolar Return",
+      edition: {
+        start: "2006-02-24",
+        summary: "Which projects did Jobs put his energy into, and how did he work with others to move them forward? This reading covers the year beginning in February 2006.",
+        focus: "Choosing projects and working with collaborators"
+      },
       summary:
-        "The solar return report reads the stage of the year, visible themes, and the ways existing qualities can take form.",
-      focus: "Annual theme, visible stage, emphasis",
+        "The solar return chart highlights the year’s themes and the situations most likely to bring out Jobs’s strengths.",
+      focus: "Themes and priorities for the year",
       emptyLabel: "Coming soon"
     },
     {
       key: "new-moon",
       label: "New moon cycle report",
       title: "Steve Jobs:\nNew Moon Cycle",
+      edition: {
+        start: "2006-12-20",
+        summary: "In the month following the December 2006 new moon, how did Jobs narrow down his ideas, and what did he want to show the public?"
+      },
       summary:
-        "The new moon cycle report reads active themes, daily choices, and observation points within the cycle.",
-      focus: "Cycle theme, choices, observation points",
+        "This reading follows the lunar phases, looking at emerging themes and what to watch for when making everyday decisions.",
+      focus: "Themes, choices and lunar phases",
       emptyLabel: "Coming soon"
     }
   ],
@@ -389,6 +399,11 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "太陽回帰レポート",
       title: `${steveJobsJa}の\n太陽回帰`,
+      edition: {
+        start: "2006-02-24",
+        summary: "2006年2月からの一年、ジョブズがどんな企画に力を注ぎ、協力者とどう仕事を進めたかを読みます。",
+        focus: "企画の選び方と協力者との仕事"
+      },
       summary:
         "太陽回帰図から、一年の舞台、表に出やすいテーマ、既存の性質の使われ方を読みます。",
       focus: "年間テーマ、表に出る舞台、焦点",
@@ -398,6 +413,10 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "new-moon",
       label: "新月サイクルレポート",
       title: `${steveJobsJa}の\n新月サイクル`,
+      edition: {
+        start: "2006-12-20",
+        summary: "2006年12月の新月からの約1か月。ジョブズが構想を絞り、人前で何を示そうとしたかを読みます。"
+      },
       summary:
         "新月サイクルから、そのサイクルで動きやすいテーマ、日々の選択、観察点を読みます。",
       focus: "サイクルのテーマ、選択、観察点",
@@ -410,7 +429,7 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "Radix-Report",
       title: "Steve Jobs:\nGrundstruktur",
       summary:
-        "Der Radix-Report beschreibt dauerhafte Grundstruktur, Reaktionsrhythmus und die Grundlagen von Vision und Entscheidung.",
+        "Die Radix zeigt, was Steve Jobs auf Dauer prägte, wie er auf Neues reagierte und was seinen Ideen und Entscheidungen zugrunde lag.",
       focus: "Grundstruktur, Reaktionsrhythmus, Entscheidung",
       emptyLabel: "In Vorbereitung"
     },
@@ -418,6 +437,11 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "Solar-Return-Report",
       title: "Steve Jobs:\nSolar Return",
+      edition: {
+        start: "2006-02-24",
+        summary: "Welchen Projekten widmete sich Steve Jobs zwischen Februar 2006 und Februar 2007? Das Solarhoroskop zeigt, wie er sie gemeinsam mit anderen voranbrachte.",
+        focus: "Projektwahl und Zusammenarbeit"
+      },
       summary:
         "Der Solar-Return-Report deutet den Jahresrahmen, sichtbare Themen und die Art, wie vorhandene Qualitäten Form annehmen.",
       focus: "Jahresthema, sichtbarer Rahmen, Schwerpunkt",
@@ -427,6 +451,10 @@ const steveJobsReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "new-moon",
       label: "Neumondzyklus-Report",
       title: "Steve Jobs:\nNeumondzyklus",
+      edition: {
+        start: "2006-12-20",
+        summary: "Wie grenzte Jobs seine Ideen ein, und was wollte er der Öffentlichkeit zeigen? Der Report betrachtet die rund vier Wochen ab dem Neumond im Dezember 2006."
+      },
       summary:
         "Der Report zum Neumondzyklus zeigt aktive Themen, tägliche Entscheidungen und Beobachtungspunkte innerhalb des Zyklus.",
       focus: "Zyklusthema, Entscheidungen, Beobachtungspunkte",
@@ -450,18 +478,27 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "Solar return report",
       title: "Leonardo da Vinci:\nSolar Return",
+      edition: {
+        start: "1502-04-24",
+        summary: "The solar return chart for the year beginning in April 1502 offers a look at how Leonardo put his observations and ideas to work.",
+        focus: "Observation, prototypes and work with patrons"
+      },
       summary:
-        "The solar return report reads the stage of the year, visible themes, and the ways existing qualities can take form.",
-      focus: "Annual theme, visible stage, emphasis",
+        "The solar return chart highlights the year’s themes and the situations most likely to bring out Leonardo’s strengths.",
+      focus: "Themes and priorities for the year",
       emptyLabel: "Coming soon"
     },
     {
       key: "new-moon",
       label: "New moon cycle report",
       title: "Leonardo da Vinci:\nNew Moon Cycle",
+      edition: {
+        start: "1502-08-12",
+        summary: "What caught Leonardo’s eye in the month following the August 1502 new moon, and how did he set about recording it?"
+      },
       summary:
-        "The new moon cycle report reads active themes, daily choices, and observation points within the cycle.",
-      focus: "Cycle theme, choices, observation points",
+        "This reading follows the lunar phases, looking at emerging themes and what to watch for when making everyday decisions.",
+      focus: "Themes, choices and lunar phases",
       emptyLabel: "Coming soon"
     }
   ],
@@ -479,6 +516,11 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "太陽回帰レポート",
       title: `${leonardoDaVinciJa}の\n太陽回帰`,
+      edition: {
+        start: "1502-04-24",
+        summary: "1502年4月からの一年、ダ・ヴィンチが観察や着想をどう仕事に生かしたかを読みます。",
+        focus: "観察、試作、依頼主との仕事"
+      },
       summary:
         "太陽回帰図から、一年の舞台、表に出やすいテーマ、既存の性質の使われ方を読みます。",
       focus: "年間テーマ、表に出る舞台、焦点",
@@ -488,6 +530,10 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "new-moon",
       label: "新月サイクルレポート",
       title: `${leonardoDaVinciJa}の\n新月サイクル`,
+      edition: {
+        start: "1502-08-12",
+        summary: "1502年8月の新月からの約1か月。ダ・ヴィンチが何に目を留め、それをどう記録に残そうとしたかを読みます。"
+      },
       summary:
         "新月サイクルから、そのサイクルで動きやすいテーマ、日々の選択、観察点を読みます。",
       focus: "サイクルのテーマ、選択、観察点",
@@ -500,7 +546,7 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       label: "Radix-Report",
       title: "Leonardo da Vinci:\nGrundstruktur",
       summary:
-        "Der Radix-Report beschreibt dauerhafte Grundstruktur, Reaktionsrhythmus und die Grundlagen von Wahrnehmung und Handwerk.",
+        "Die Radix zeigt, was Leonardo auf Dauer prägte, wie er auf seine Umgebung reagierte und worauf seine Beobachtungsgabe und sein handwerkliches Können beruhten.",
       focus: "Grundstruktur, Wahrnehmung, Handwerk",
       emptyLabel: "In Vorbereitung"
     },
@@ -508,6 +554,11 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "solar-return",
       label: "Solar-Return-Report",
       title: "Leonardo da Vinci:\nSolar Return",
+      edition: {
+        start: "1502-04-24",
+        summary: "Wie setzte Leonardo zwischen April 1502 und April 1503 seine Beobachtungen und Einfälle bei der Arbeit um? Dieser Frage geht der Report anhand seines Solarhoroskops nach.",
+        focus: "Beobachtungen, erste Modelle und die Arbeit mit Auftraggebern"
+      },
       summary:
         "Der Solar-Return-Report deutet den Jahresrahmen, sichtbare Themen und die Art, wie vorhandene Qualitäten Form annehmen.",
       focus: "Jahresthema, sichtbarer Rahmen, Schwerpunkt",
@@ -517,6 +568,10 @@ const leonardoDaVinciReportTypes: Record<Lang, ReportTypeCopy[]> = {
       key: "new-moon",
       label: "Neumondzyklus-Report",
       title: "Leonardo da Vinci:\nNeumondzyklus",
+      edition: {
+        start: "1502-08-12",
+        summary: "Was fiel Leonardo auf, und wie wollte er seine Beobachtungen festhalten? Der Report betrachtet die rund vier Wochen ab dem Neumond im August 1502."
+      },
       summary:
         "Der Report zum Neumondzyklus zeigt aktive Themen, tägliche Entscheidungen und Beobachtungspunkte innerhalb des Zyklus.",
       focus: "Zyklusthema, Entscheidungen, Beobachtungspunkte",
@@ -533,8 +588,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Business and community sample",
       title: "Core Blockchain",
       descriptionParagraphs: [
-        "Core Blockchain is a sample for reading a business, a public ecosystem, and a community through astrology rather than a person.",
-        "You can read its enduring basic structure, its annual theme, and its roughly one-month new moon cycle."
+        "Core Blockchain is an example of how we read a chart for a business or a community.",
+        "The three reports explore what holds the community together, what comes into focus over a year and what changes from one new moon to the next."
       ],
       reports: reportTypes.en
     },
@@ -544,8 +599,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Public figure sample",
       title: "Steve Jobs",
       descriptionParagraphs: [
-        "Steve Jobs is a sample for reading a widely known person through astrology.",
-        "The three reports show how personal structure, annual timing, and a short cycle can be read for a person."
+        "In his natal chart, we explore what Jobs valued when developing products and how he made decisions.",
+        "The solar return and new moon reports take a closer look at his work in 2006 and 2007."
       ],
       reports: steveJobsReportTypes.en
     },
@@ -555,8 +610,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Public figure sample",
       title: "Leonardo da Vinci",
       descriptionParagraphs: [
-        "Leonardo da Vinci is a sample for reading a widely known person across historical distance.",
-        "The three reports show how personal structure, annual timing, and a short cycle can be read for a person."
+        "In Leonardo’s natal chart, we explore how his powers of observation shaped his creative work.",
+        "The solar return and new moon reports take a closer look at his work in 1502 and 1503."
       ],
       reports: leonardoDaVinciReportTypes.en
     }
@@ -568,8 +623,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "事業・コミュニティのサンプル",
       title: coreBlockchainJa,
       descriptionParagraphs: [
-        `${coreBlockchainJa}は、人ではない事業・公開エコシステム・コミュニティを占星術で読むサンプルです。`,
-        "長く続く基本構造、一年のテーマ、約1か月の新月サイクルを読むことができます。"
+        `ここでは、事業やコミュニティを占星術で読む例として、${coreBlockchainJa}を取り上げます。`,
+        "コミュニティを支えるもの、その年に焦点が当たるテーマ、新月から次の新月までの変化を、3種類のレポートで読みます。"
       ],
       reports: reportTypes.ja
     },
@@ -579,8 +634,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "人物のサンプル",
       title: steveJobsJa,
       descriptionParagraphs: [
-        `${steveJobsJa}は、広く知られている人物を占星術で読むサンプルです。`,
-        "基本構造、一年のテーマ、約1か月の新月サイクルを通して、個人の読み方を確認できます。"
+        "ジョブズの出生図から、ものづくりで何を大切にし、どう決断する人だったかを読みます。",
+        "2006年から2007年の仕事に光を当てる太陽回帰と新月のレポートも読めます。"
       ],
       reports: steveJobsReportTypes.ja
     },
@@ -590,8 +645,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "人物のサンプル",
       title: leonardoDaVinciJa,
       descriptionParagraphs: [
-        `${leonardoDaVinciJa}は、時代を越えて知られる人物を占星術で読むサンプルです。`,
-        "基本構造、一年のテーマ、約1か月の新月サイクルを通して、個人の読み方を確認できます。"
+        "ダ・ヴィンチの出生図から、観察したことを制作に生かす彼の持ち味を読みます。",
+        "1502年から1503年の仕事に光を当てる太陽回帰と新月のレポートも読めます。"
       ],
       reports: leonardoDaVinciReportTypes.ja
     }
@@ -603,8 +658,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Beispiel für Unternehmen und Community",
       title: "Core Blockchain",
       descriptionParagraphs: [
-        "Core Blockchain ist ein Beispiel dafür, wie sich mit Astrologie etwas lesen lässt, das keine Person ist: ein Unternehmen, ein öffentliches Ökosystem und eine Community.",
-        "Bei Core Blockchain lassen sich die dauerhafte Grundstruktur, das Thema eines Jahres und ein rund einmonatiger Neumondzyklus lesen."
+        "Am Beispiel von Core Blockchain zeigen wir, wie sich Unternehmen und Communities astrologisch deuten lassen.",
+        "Die drei Reports beleuchten, was die Community trägt, welche Themen im Lauf eines Jahres in den Vordergrund rücken und was sich von einem Neumond zum nächsten verändert."
       ],
       reports: reportTypes.de
     },
@@ -614,8 +669,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Beispiel einer Person",
       title: "Steve Jobs",
       descriptionParagraphs: [
-        "Steve Jobs ist ein Beispiel dafür, wie sich eine weithin bekannte Person astrologisch lesen lässt.",
-        "Die drei Reports zeigen, wie Grundstruktur, Jahresthema und ein kurzer Zyklus für eine Person gelesen werden können."
+        "Steve Jobs’ Geburtshoroskop gibt Aufschluss darüber, was ihm bei der Entwicklung von Produkten wichtig war und wie er Entscheidungen traf.",
+        "Die Reports zum Solar Return und zum Neumondzyklus beleuchten seine Arbeit in den Jahren 2006 und 2007."
       ],
       reports: steveJobsReportTypes.de
     },
@@ -625,8 +680,8 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
       eyebrow: "Beispiel einer Person",
       title: "Leonardo da Vinci",
       descriptionParagraphs: [
-        "Leonardo da Vinci ist ein Beispiel dafür, wie sich eine weithin bekannte Person mit historischer Distanz astrologisch lesen lässt.",
-        "Die drei Reports zeigen, wie Grundstruktur, Jahresthema und ein kurzer Zyklus für eine Person gelesen werden können."
+        "Leonardo da Vincis Geburtshoroskop zeigt, wie er seine Beobachtungen in sein Schaffen einfließen ließ.",
+        "Die Reports zum Solar Return und zum Neumondzyklus beleuchten seine Arbeit in den Jahren 1502 und 1503."
       ],
       reports: leonardoDaVinciReportTypes.de
     }
@@ -636,7 +691,7 @@ export const sampleSubjects: Record<Lang, SampleSubjectCopy[]> = {
 export const uiCopy: Record<Lang, UiCopy> = {
   en: {
     heroPrimary: "Read sample reports",
-    heroSecondary: "Report ordering",
+    heroSecondary: "About ordering",
     readCurrentCycle: "Read this new moon cycle",
     browseSamples: "Browse samples",
     openReport: "Open a report",
@@ -653,7 +708,7 @@ export const uiCopy: Record<Lang, UiCopy> = {
       "The natal report reads Core Blockchain's basic structure. The solar return reads the annual stage for 2026. The new moon cycle report reads the currently published cycle.",
       "Polar Bird Astrology publishes the set as an example of reading a business or community."
     ],
-    homeRouteLabel: "Main routes",
+    homeRouteLabel: "Reports, ordering and reading methods",
     sampleReportsEyebrow: "Published samples",
     sampleReportsTitle: "Sample Reports",
     sampleReportsDescription:
@@ -664,33 +719,33 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "Choose a Sample Subject",
     readNoteLabel: "Read",
-    orderStatusLabel: "View ordering details",
-    sampleReportsBackLabel: "Back to sample reports",
+    orderStatusLabel: "About ordering a report",
+    sampleReportsBackLabel: "Browse all sample reports",
     otherSamplesLabel: "Other sample reports",
     otherSamplesShortLabel: "Other samples",
     focusLabel: "Focus",
     periodLabel: "Period",
     chartLegendTitle: "Legend",
     tableOfContentsTitle: "Contents",
-    publicationBoundaryTitle: "Reading Style and Boundary",
+    publicationBoundaryTitle: "What this report covers",
     publicationBoundaryText:
-      "The report body covers themes that can be read astrologically. For product facts, the report refers to public source information. Price and investment decisions are outside these reports.",
+      "This report explores themes in the astrological chart. For details on the features and availability of a product or service, check the provider’s published information. Prices and investment decisions fall outside the scope of this report.",
     publicationBoundaryParagraphs: [
-      "The report body covers themes that can be read astrologically.",
-      "For product facts, the report refers to public source information. Price and investment decisions are outside these reports."
+      "This report explores themes in the astrological chart.",
+      "For details on the features and availability of a product or service, check the provider’s published information. Prices and investment decisions fall outside the scope of this report."
     ],
     footerNotice:
       "Polar Bird Astrology publishes astrology reports that read natal charts, solar returns, and new moon cycles.",
     footerLinks: {
       sampleReports: "Sample Reports",
       approach: "How we read",
-      order: "Report ordering",
+      order: "About ordering",
       writer: "Writer"
     }
   },
   ja: {
     heroPrimary: "サンプルレポートを読む",
-    heroSecondary: "レポート注文",
+    heroSecondary: "注文について",
     readCurrentCycle: "今期の新月を読む",
     browseSamples: "サンプル一覧を見る",
     openReport: "レポートを開く",
@@ -718,40 +773,40 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "サンプル対象を選ぶ",
     readNoteLabel: "読む",
-    orderStatusLabel: "レポート注文へ",
-    sampleReportsBackLabel: "サンプルレポートへ戻る",
+    orderStatusLabel: "レポート注文の案内",
+    sampleReportsBackLabel: "サンプル一覧へ",
     otherSamplesLabel: "他のサンプルレポート",
     otherSamplesShortLabel: "他のサンプル",
     focusLabel: "焦点",
     periodLabel: "対象期間",
     chartLegendTitle: "凡例",
     tableOfContentsTitle: "目次",
-    publicationBoundaryTitle: "読み方と境界",
+    publicationBoundaryTitle: "レポートで扱う範囲",
     publicationBoundaryText:
-      "レポート本文では、占星術で読めるテーマを扱います。プロダクト事実は公開元の情報を参照します。価格や投資判断は、このレポートの対象外です。",
+      "レポート本文では、占星術で読めるテーマを扱います。製品やサービスの仕様・提供状況は、提供元の公開情報をご確認ください。価格や投資判断は、このレポートの対象外です。",
     publicationBoundaryParagraphs: [
       "レポート本文では、占星術で読めるテーマを扱います。",
-      "プロダクト事実は公開元の情報を参照します。価格や投資判断は、このレポートの対象外です。"
+      "製品やサービスの仕様・提供状況は、提供元の公開情報をご確認ください。価格や投資判断は、このレポートの対象外です。"
     ],
     footerNotice:
       "Polar Bird Astrologyは、出生図・太陽回帰・新月サイクルを読む占星術レポートを公開しています。",
     footerLinks: {
       sampleReports: "サンプルレポート",
       approach: "読み方と方針",
-      order: "レポート注文",
+      order: "注文について",
       writer: "書き手"
     }
   },
   de: {
     heroPrimary: "Beispielreports lesen",
-    heroSecondary: "Reportbestellung",
-    readCurrentCycle: "Aktuellen Neumond lesen",
+    heroSecondary: "Informationen zur Bestellung",
+    readCurrentCycle: "Zum aktuellen Neumond",
     browseSamples: "Alle Beispiele",
     openReport: "Report öffnen",
     reportShortcuts: {
       natal: { label: "Radix", scope: "Grundstruktur" },
       "solar-return": { label: "Solar Return", scope: "Ein Jahr" },
-      "new-moon": { label: "Neumond", scope: "Ein Zyklus" }
+      "new-moon": { label: "Neumond", scope: "Etwa ein Monat" }
     },
     reportHubEyebrow: "Derzeit veröffentlicht",
     reportHubTitle: "Drei Blickwinkel auf Core Blockchain",
@@ -772,27 +827,27 @@ export const uiCopy: Record<Lang, UiCopy> = {
     ],
     sampleSubjectTitle: "Beispielthema wählen",
     readNoteLabel: "Lesen",
-    orderStatusLabel: "Informationen zur Bestellung",
-    sampleReportsBackLabel: "Zurück zu den Beispielreports",
+    orderStatusLabel: "Informationen zur Reportbestellung",
+    sampleReportsBackLabel: "Zur Übersicht der Beispielreports",
     otherSamplesLabel: "Weitere Beispielreports",
     otherSamplesShortLabel: "Weitere Beispiele",
     focusLabel: "Fokus",
     periodLabel: "Zeitraum",
     chartLegendTitle: "Legende",
     tableOfContentsTitle: "Inhalt",
-    publicationBoundaryTitle: "Leseweise und Grenze",
+    publicationBoundaryTitle: "Was der Report behandelt",
     publicationBoundaryText:
-      "Der Report behandelt Themen, die sich astrologisch deuten lassen. Für Produktfakten verweist er auf öffentliche Quellen. Preise und Anlageentscheidungen gehören nicht zum Gegenstand dieser Reports.",
+      "Der Report behandelt Themen, die sich astrologisch deuten lassen. Angaben zu Funktionen und Verfügbarkeit von Produkten und Dienstleistungen finden Sie beim jeweiligen Anbieter. Preise und Anlageentscheidungen sind nicht Gegenstand dieses Reports.",
     publicationBoundaryParagraphs: [
       "Der Report behandelt Themen, die sich astrologisch deuten lassen.",
-      "Für Produktfakten verweist er auf öffentliche Quellen. Preise und Anlageentscheidungen gehören nicht zum Gegenstand dieser Reports."
+      "Angaben zu Funktionen und Verfügbarkeit von Produkten und Dienstleistungen finden Sie beim jeweiligen Anbieter. Preise und Anlageentscheidungen sind nicht Gegenstand dieses Reports."
     ],
     footerNotice:
       "Polar Bird Astrology veröffentlicht astrologische Reports auf Basis von Radix, Solar Return und Neumondzyklus.",
     footerLinks: {
       sampleReports: "Beispielreports",
       approach: "Leseweise",
-      order: "Reportbestellung",
+      order: "Informationen zur Bestellung",
       writer: "Autor"
     }
   }
@@ -811,17 +866,17 @@ export const homeCopy: Record<Lang, PageCopy> = {
       {
         heading: "Sample reports",
         body: [
-          "Our samples include astrology reports on Core Blockchain. Browse the list to find the reports available to read on this site."
+          "Explore astrological readings of Core Blockchain, Steve Jobs and Leonardo da Vinci."
         ],
         link: { href: "sample-reports", label: "Browse sample reports" }
       },
       {
         heading: "Ordering reports with CorePay",
         body: [
-          "Polar Bird Astrology is preparing a simple cross-border report ordering and payment flow using CorePay.",
-          "As CorePay expands token support for the Core Blockchain ecosystem, the plan is to make payment possible with a range of tokens."
+          "We’re preparing a way to order reports across borders and pay easily with CorePay.",
+          "We plan to accept a range of tokens as support expands on Core Blockchain."
         ],
-        link: { href: "order", label: "Report ordering" }
+        link: { href: "order", label: "About ordering" }
       },
       {
         heading: "How we read",
@@ -844,14 +899,14 @@ export const homeCopy: Record<Lang, PageCopy> = {
       {
         heading: "サンプルレポート",
         body: [
-          `${coreBlockchainJaWithEnglish}を題材にした占星術レポートを公開しています。公開中のレポートはサンプル一覧から読めます。`
+          `${coreBlockchainJaWithEnglish}、${steveJobsJa}、${leonardoDaVinciJa}の星まわりを読んだレポートを公開しています。`
         ],
         link: { href: "sample-reports", label: "サンプル一覧を見る" }
       },
       {
         heading: "CorePayでのレポート注文",
         body: [
-          "CorePayを使い、国境を越えた簡単なレポート注文・支払い導線を準備しています。",
+          "国境を越えてレポートを注文し、CorePayで手軽に支払えるよう準備しています。",
           `${coreBlockchainJa}の対応に合わせてさまざまなトークンで支払えるようになる予定です。`
         ],
         link: { href: "order", label: "注文について" }
@@ -867,27 +922,27 @@ export const homeCopy: Record<Lang, PageCopy> = {
   },
   de: {
     title: "Polar Bird Astrology",
-    eyebrow: "Astrologische Reports, die Sternrhythmen lesen",
+    eyebrow: "Astrologische Reports",
     description:
-      "Polar Bird Astrology liest Radix, Solar Return und Neumondzyklen und formt die darin erkennbaren Muster zu Worten, die Selbstverstehen, tägliche Entscheidungen und die Planung nächster Schritte unterstützen.",
+      "Polar Bird Astrology deutet Geburtshoroskope, Solarhoroskope und Neumondzyklen. Die Reports helfen Ihnen, sich selbst besser zu verstehen, im Alltag Entscheidungen zu treffen und Ihre nächsten Schritte zu planen.",
     descriptionParagraphs: [
-      "Polar Bird Astrology liest Radix, Solar Return und Neumondzyklen und formt die darin erkennbaren Muster zu Worten, die Selbstverstehen, tägliche Entscheidungen und die Planung nächster Schritte unterstützen."
+      "Polar Bird Astrology deutet Geburtshoroskope, Solarhoroskope und Neumondzyklen. Die Reports helfen Ihnen, sich selbst besser zu verstehen, im Alltag Entscheidungen zu treffen und Ihre nächsten Schritte zu planen."
     ],
     blocks: [
       {
         heading: "Beispielreports",
         body: [
-          "Zu Core Blockchain gibt es astrologische Beispielreports. In der Übersicht finden Sie die Reports, die Sie auf dieser Website lesen können."
+          "In unseren Beispielreports deuten wir die Horoskope von Core Blockchain, Steve Jobs und Leonardo da Vinci."
         ],
         link: { href: "sample-reports", label: "Zur Übersicht der Beispielreports" }
       },
       {
-        heading: "Reports mit CorePay bestellen",
+        heading: "Bestellung und Zahlung mit CorePay",
         body: [
-          "Polar Bird Astrology bereitet mit CorePay einen einfachen grenzüberschreitenden Bestell- und Zahlungsablauf für Reports vor.",
-          "Mit der Token-Unterstützung von CorePay für das Core-Blockchain-Ökosystem sollen künftig Zahlungen mit verschiedenen Token möglich werden."
+          "Wir arbeiten daran, dass Sie Reports über Ländergrenzen hinweg bestellen und bequem mit CorePay bezahlen können.",
+          "Für die Zahlung sind verschiedene Token vorgesehen, sofern Core Blockchain sie unterstützt."
         ],
-        link: { href: "order", label: "Reportbestellung" }
+        link: { href: "order", label: "Informationen zur Bestellung" }
       },
       {
         heading: "Leseweise und Grundsätze",
@@ -904,24 +959,24 @@ export const reportTypeGuideCopy: Record<Lang, TextBlock> = {
   en: {
     heading: "Report types",
     body: [
-      "Natal reports read basic structure. Solar returns read the stage of the year. New moon cycle reports read the active themes in each cycle.",
-      "The reports are shaped for personal self-understanding, as gifts, and as readings for observing the flow of a business or community."
+      "A natal chart reveals enduring qualities. A solar return highlights the themes of a single year. A new moon report follows the roughly month-long cycle from one new moon to the next.",
+      "Read a report to understand yourself better or give one to someone you care about. A reading can also offer a fresh perspective on what’s happening in a business or community."
     ],
     link: { href: "approach", label: "See how we read" }
   },
   ja: {
     heading: "レポートの種類",
     body: [
-      "出生図は基本構造、太陽回帰は一年の舞台、新月サイクルはそのサイクルで動きやすいテーマを読みます。",
-      "個人の自己理解や贈りものとしても、事業やコミュニティの流れを観察する読み物としても使える形で整えています。"
+      "出生図からは長く続く持ち味を、太陽回帰からは一年のテーマを読みます。新月のレポートでは、次の新月までの約1か月の流れをたどります。",
+      "自分を知るために読むのはもちろん、大切な人への贈りものにもできます。事業やコミュニティの動きを観察するための読み物としてもお楽しみいただけます。"
     ],
     link: { href: "approach", label: "読み方と方針を見る" }
   },
   de: {
     heading: "Reportarten",
     body: [
-      "Der Radix-Report beschreibt die Grundstruktur. Der Solar-Return-Report deutet den Jahresrahmen. Der Report zum Neumondzyklus zeigt Themen, die in diesem Zyklus leichter in Bewegung kommen.",
-      "Die Reports sind so gestaltet, dass sie persönliches Selbstverstehen unterstützen und auch als Geschenk funktionieren. Zugleich eignen sie sich als Lektüre, mit der sich der Fluss eines Unternehmens oder einer Community beobachten lässt."
+      "Das Geburtshoroskop zeigt, welche Eigenschaften von Dauer sind. Das Solarhoroskop beleuchtet die Themen eines Jahres. Der Neumondreport folgt dem Lauf der Mondphasen über rund einen Monat bis zum nächsten Neumond.",
+      "Sie können einen Report lesen, um sich selbst besser kennenzulernen, oder ihn einem Menschen schenken, der Ihnen nahesteht. Die Reports bieten auch einen astrologischen Blick darauf, wie sich ein Unternehmen oder eine Community entwickelt."
     ],
     link: { href: "approach", label: "Leseweise ansehen" }
   }
@@ -929,93 +984,27 @@ export const reportTypeGuideCopy: Record<Lang, TextBlock> = {
 
 export const paytoOrderPage: Record<Lang, PageCopy> = {
   en: {
-    title: "PayTo Order Flow",
-    eyebrow: "PayTo order flow in preparation",
+    title: "Paying with PayTo",
+    eyebrow: "Preparing to take orders",
     description:
-      "Polar Bird Astrology is preparing an order flow that combines Gmail-based order confirmation with individual PayTo payment links.",
-    blocks: [
-      {
-        heading: "Order code and Gmail confirmation",
-        body: [
-          "When this flow is ready to be shown, each order will use a private order code and continue in a Gmail thread.",
-          "Birth details, delivery email addresses, names, and Core IDs will not be entered on the public website."
-        ]
-      },
-      {
-        heading: "Individual PayTo link or QR",
-        body: [
-          "Payment is planned to use an individual PayTo link or QR for each order. Shared payment links and public QR examples will not be published here.",
-          "The PayTo link is intended to connect the report name and order code. After payment, the confirmation screen or transaction information will be checked in the same Gmail thread."
-        ]
-      },
-      {
-        heading: "Confirmation and delivery",
-        body: [
-          "A same-amount transfer or transaction hash alone will not be treated as proof of the order.",
-          "Delivery timing for the PDF report and the scope of any follow-up question will be made clear before ordering opens."
-        ]
-      }
-    ],
+      "Once ordering opens, we plan to provide a PayTo payment link or QR code for each order.",
+    blocks: [],
     links: [{ href: "sample-reports", label: "Read sample reports" }]
   },
   ja: {
-    title: "PayTo注文導線の準備",
-    eyebrow: "PayToでの注文導線を準備中",
+    title: "PayToでのお支払いについて",
+    eyebrow: "注文受付は準備中です",
     description:
-      "Polar Bird Astrologyの占星術レポートを、Gmailでの注文確認とPayToでの支払い案内を組み合わせて注文できる導線を準備しています。",
-    blocks: [
-      {
-        heading: "注文コードとGmail確認",
-        body: [
-          "実際に案内できる段階では、注文ごとに発行する個別の注文コードを使い、Gmailのスレッドで必要事項を確認する予定です。",
-          "公開サイトでは、出生情報、納品先メールアドレス、氏名、Core IDを入力させる形にはしません。"
-        ]
-      },
-      {
-        heading: "個別のPayToリンクまたはQR",
-        body: [
-          "支払いには、注文ごとに個別発行するPayToリンクまたはQRを案内する予定です。固定リンクや共通QRは公開しません。",
-          "PayToリンクには、レポート名と注文コードを紐づけ、支払い後の確認画面やトランザクション情報を同じGmailスレッドで照合する想定です。"
-        ]
-      },
-      {
-        heading: "確認と納品",
-        body: [
-          "同額の入金やトランザクションハッシュだけでは、注文者本人の支払いとして扱わない方針です。",
-          "PDFレポートの納品目安や注文後の質問範囲は、注文受付開始前にこのページで分かるようにします。"
-        ]
-      }
-    ],
+      "受付開始後は、ご注文ごとにPayToの支払い用リンクまたはQRコードをご案内する予定です。",
+    blocks: [],
     links: [{ href: "sample-reports", label: "サンプルレポートを読む" }]
   },
   de: {
-    title: "PayTo-Bestellablauf",
-    eyebrow: "PayTo-Bestellung in Vorbereitung",
+    title: "Zahlung mit PayTo",
+    eyebrow: "Wir bereiten den Bestellstart vor",
     description:
-      "Polar Bird Astrology bereitet einen Bestellablauf vor, der Bestellbestätigung per Gmail mit individuellen PayTo-Zahlungslinks verbindet.",
-    blocks: [
-      {
-        heading: "Bestellcode und Bestätigung per Gmail",
-        body: [
-          "Wenn dieser Ablauf bereit ist, erhält jede Bestellung einen privaten Bestellcode und wird in einem Gmail-Thread weitergeführt.",
-          "Geburtsdaten, Liefer-E-Mail-Adressen, Namen und Core IDs werden nicht auf der öffentlichen Website eingegeben."
-        ]
-      },
-      {
-        heading: "Individueller PayTo-Link oder QR-Code",
-        body: [
-          "Die Zahlung soll für jede Bestellung über einen individuellen PayTo-Link oder QR-Code erfolgen. Gemeinsame Zahlungslinks und öffentliche QR-Beispiele werden hier nicht veröffentlicht.",
-          "Der PayTo-Link soll Reportname und Bestellcode verbinden. Nach der Zahlung werden Bestätigungsbildschirm oder Transaktionsinformationen im selben Gmail-Thread geprüft."
-        ]
-      },
-      {
-        heading: "Prüfung und Lieferung",
-        body: [
-          "Eine gleich hohe Zahlung oder ein Transaktionshash allein gilt nicht als Nachweis für die Bestellung.",
-          "Lieferzeit für den PDF-Report und Umfang einer möglichen Anschlussfrage werden vor Öffnung der Bestellung klar angegeben."
-        ]
-      }
-    ],
+      "Sobald wir Bestellungen annehmen, möchten wir Ihnen für jede Bestellung einen eigenen PayTo-Zahlungslink oder QR-Code zur Verfügung stellen.",
+    blocks: [],
     links: [{ href: "sample-reports", label: "Beispielreports lesen" }]
   }
 };
@@ -1023,23 +1012,23 @@ export const paytoOrderPage: Record<Lang, PageCopy> = {
 export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   en: {
     order: {
-      title: "Report Ordering",
-      eyebrow: "CorePay order flow in preparation",
+      title: "Ordering a Report",
+      eyebrow: "Ordering with CorePay",
       description:
-        "Polar Bird Astrology is preparing a way to order astrology reports online.",
+        "We’re getting ready to accept report orders.",
       blocks: [
         {
           heading: "Ordering reports with CorePay",
           body: [
-            "Polar Bird Astrology is preparing a simple cross-border report ordering and payment flow using CorePay.",
-            "As CorePay expands token support for the Core Blockchain ecosystem, the plan is to make payment possible with a range of tokens."
+            "We’re preparing a way to order reports across borders and pay easily with CorePay.",
+            "We plan to accept a range of tokens as support expands on Core Blockchain."
           ]
         },
         {
           heading: "Sample reports to read before ordering",
           body: [
             "The sample reports cover Core Blockchain, Steve Jobs, and Leonardo da Vinci.",
-            "They are shaped for personal self-understanding, as gifts, and as readings for observing the flow of a business or community."
+            "Read a report to understand yourself better or give one to someone you care about. A reading can also offer a fresh perspective on what’s happening in a business or community."
           ],
           link: { href: "sample-reports", label: "Browse sample reports" }
         }
@@ -1072,15 +1061,15 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
         {
           heading: "Solar return",
           body: [
-            "A solar return reads the stage of the year, the themes most likely to draw focus, and the way existing qualities are used.",
-            "It is a year-level reading. Finer monthly or date-level timing belongs to another time layer, such as new moon cycles."
+            "A solar return chart highlights the year’s themes and the situations most likely to bring out a person’s natural qualities.",
+            "For a closer look at a particular month or day, turn to a reading that covers a shorter period, such as a new moon cycle."
           ]
         },
         {
           heading: "New moon cycle",
           body: [
-            "A new moon cycle reads the rhythm from one new moon to the next, active themes, and observation points for daily choices.",
-            "It helps organize what to start, what to adjust, and the order that makes the cycle easier to work with."
+            "A new moon reading follows the lunar phases and highlights themes to watch for in everyday decisions.",
+            "As you follow the cycle from one new moon to the next, consider what to start with and what to adjust along the way."
           ]
         },
         {
@@ -1091,18 +1080,18 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           ]
         },
         {
-          heading: "Interpretive boundary",
+          heading: "What a reading covers",
           body: [
-            "Astrology reports work with themes that can support self-understanding, observation, and clarifying choices.",
-            "Medical and legal matters, investment decisions, price forecasts, guaranteed outcomes, and fact-checking that should come from official sources are outside the scope of an astrology report."
+            "An astrological reading can help you understand yourself, notice patterns and think through your choices.",
+            "Medical, legal and investment decisions fall outside the scope of our reports. We do not predict prices or guarantee outcomes. To check a published fact, consult the official source."
           ]
         },
         {
-          heading: "Transparency",
+          heading: "How the reports are written",
           body: [
-            "Polar Bird Astrology makes its reading assumptions and the publishable parts of its creation process available through the website and public repository."
+            "You can read the sample report manuscripts alongside the guidelines we use to put our chart interpretations into words."
           ],
-          link: { href: repoUrl, label: "View public repository" }
+          link: { href: repoUrl, label: "View the writing materials on GitHub" }
         }
       ]
     },
@@ -1122,10 +1111,10 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
       ],
       blocks: [
         {
-          heading: "Astrology stance",
+          heading: "What draws me to astrology",
           body: [
             "Looking at the night sky clears my mind.",
-            "I am drawn to the way coherent symbolism rises from the movement of the stars, in a way that is hard to dismiss as coincidence.",
+            "Sometimes, when I read a chart, the meanings I find in the planetary placements fit together so well that it feels like more than coincidence. That’s one of the things that draws me to astrology.",
             "I do not treat astrology as fortune-telling alone. I aim for concrete, clear readings that can support self-understanding, daily decisions, and action planning."
           ]
         },
@@ -1149,7 +1138,7 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "Public work",
           body: [
             "Core Cats is another public creative project for the Core Blockchain community.",
-            "The same stance carries through: making something readable, enjoyable, and easy for the community to talk about."
+            "With both projects, I want to give people in the community something they can enjoy reading and talk about together."
           ],
           link: { href: coreCatsUrl, label: "See Core Cats" }
         }
@@ -1159,14 +1148,14 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   ja: {
     order: {
       title: "レポート注文",
-      eyebrow: "CorePayでの注文導線を準備中",
+      eyebrow: "CorePayでのご注文",
       description:
-        "Polar Bird Astrologyの占星術レポートを注文できる導線を準備しています。",
+        "レポートの注文受付は準備中です。",
       blocks: [
         {
           heading: "CorePayでのレポート注文",
           body: [
-            "CorePayを使い、国境を越えた簡単なレポート注文・支払い導線を準備しています。",
+            "国境を越えてレポートを注文し、CorePayで手軽に支払えるよう準備しています。",
             `${coreBlockchainJaWithEnglish}の対応に合わせてさまざまなトークンで支払えるようになる予定です。`
           ]
         },
@@ -1174,7 +1163,7 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "注文前に読めるレポート例",
           body: [
             `${coreBlockchainJa}、${steveJobsJa}、${leonardoDaVinciJa}を題材にしたサンプルレポートを公開しています。`,
-            "個人の自己理解や贈りものとしても、事業やコミュニティの流れを観察する読み物としても使える形で整えています。"
+            "自分を知るために読むのはもちろん、大切な人への贈りものにもできます。事業やコミュニティの動きを観察するための読み物としてもお楽しみいただけます。"
           ],
           link: { href: "sample-reports", label: "サンプル一覧を見る" }
         }
@@ -1207,15 +1196,15 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
         {
           heading: "太陽回帰",
           body: [
-            "太陽回帰は、その年の舞台、焦点が当たりやすいテーマ、既存の性質の使われ方を読みます。",
-            "年単位の読みとして扱い、月ごと・日付ごとの細かなタイミングは新月サイクルなど別の時間層で確認します。"
+            "太陽回帰図からは、その年のテーマと、生まれ持った性質がどんな場面に表れやすいかを読みます。",
+            "月ごと、日ごとの動きを詳しく知りたいときは、新月サイクルなど、より短い期間を扱うレポートで確かめます。"
           ]
         },
         {
           heading: "新月サイクル",
           body: [
             "新月サイクルは、新月から次の新月までのリズム、動きやすいテーマ、日々の選択に使える観察点を読みます。",
-            "その月に何を始め、何を整え、どの順番で扱うと動きやすいかを、現在のサイクルの言葉で整理します。"
+            "新月から次の新月までの流れに沿って、何から始め、次に何を整えるとよいかを考えます。"
           ]
         },
         {
@@ -1229,15 +1218,15 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "解釈の境界",
           body: [
             "占星術レポートは、自己理解や観察、選択の整理に使えるテーマを扱います。",
-            "医療、法律、投資判断、価格予測、成果保証、公式情報の代替になる事実確認は、占星術レポートの対象外です。"
+            "医療・法律・投資に関する判断、価格の予測、成果の保証は扱いません。公表された事実を確かめる際は、公式情報をご覧ください。"
           ]
         },
         {
-          heading: "透明性について",
+          heading: "レポートの制作資料",
           body: [
-            "Polar Bird Astrologyは、読み方の前提や公開できる制作過程を、Webサイトと公開リポジトリで確認できる形にしています。"
+            "サンプルレポートの原稿と、星の配置から読み取ったことを文章にするときの方針を公開しています。"
           ],
-          link: { href: repoUrl, label: "公開リポジトリを見る" }
+          link: { href: repoUrl, label: "GitHubで制作資料を見る" }
         }
       ]
     },
@@ -1260,7 +1249,7 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "占星術への姿勢",
           body: [
             "星空を見上げると、心が洗われる感覚があります。",
-            "その星まわりから、偶然では片づけにくい整合的な象意が立ち上がるところに惹かれています。",
+            "星の配置を読んでいると、そこに偶然とは思えないほど一貫した意味を感じることがあります。占星術に惹かれる理由のひとつです。",
             "ただの占いとしてではなく、自己理解、日々の意思決定、行動計画に使える読みとして、具体的で分かりやすい鑑定を心がけています。"
           ]
         },
@@ -1284,7 +1273,7 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "公開している制作物",
           body: [
             `Core Catsは、${coreBlockchainJa}のコミュニティに向けて公開している別の制作物です。`,
-            "コミュニティに読みやすく、楽しめて、話題にできるものを届けたいという姿勢は共通しています。"
+            "どちらの活動でも、コミュニティの人たちが読んで楽しめて、会話のきっかけにもできるものを届けたいと思っています。"
           ],
           link: { href: coreCatsUrl, label: "Core Catsを見る" }
         }
@@ -1294,22 +1283,22 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
   de: {
     order: {
       title: "Reportbestellung",
-      eyebrow: "CorePay-Bestellung in Vorbereitung",
+      eyebrow: "Bestellung mit CorePay",
       description:
-        "Polar Bird Astrology bereitet eine Möglichkeit vor, astrologische Reports online zu bestellen.",
+        "Wir bereiten alles vor, um Bestellungen für die Reports entgegenzunehmen.",
       blocks: [
         {
-          heading: "Reports mit CorePay bestellen",
+          heading: "Bestellung und Zahlung mit CorePay",
           body: [
-            "Polar Bird Astrology bereitet mit CorePay einen einfachen grenzüberschreitenden Bestell- und Zahlungsablauf für Reports vor.",
-            "Mit der Token-Unterstützung von CorePay für das Core-Blockchain-Ökosystem sollen künftig Zahlungen mit verschiedenen Token möglich werden."
+            "Wir arbeiten daran, dass Sie Reports über Ländergrenzen hinweg bestellen und bequem mit CorePay bezahlen können.",
+            "Für die Zahlung sind verschiedene Token vorgesehen, sofern Core Blockchain sie unterstützt."
           ]
         },
         {
           heading: "Beispielreports vor der Bestellung",
           body: [
             "Die Beispielreports behandeln Core Blockchain, Steve Jobs und Leonardo da Vinci.",
-            "Sie sind so gestaltet, dass sie persönliches Selbstverstehen unterstützen und auch als Geschenk funktionieren. Zugleich eignen sie sich als Lektüre, mit der sich der Fluss eines Unternehmens oder einer Community beobachten lässt."
+            "Sie können einen Report lesen, um sich selbst besser kennenzulernen, oder ihn einem Menschen schenken, der Ihnen nahesteht. Die Reports bieten auch einen astrologischen Blick darauf, wie sich ein Unternehmen oder eine Community entwickelt."
           ],
           link: { href: "sample-reports", label: "Zur Übersicht der Beispielreports" }
         }
@@ -1323,56 +1312,56 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
       title: "Leseweise und Grundsätze",
       eyebrow: "Astrologischer Stil",
       description:
-        "Der astrologische Stil von Polar Bird Astrology, die Rollen der drei Reportarten und die Grenze der Deutung.",
+        "Hier erfahren Sie, wie Polar Bird Astrology Horoskope deutet, welche Fragen die drei Reportarten beantworten und wo die Grenzen der Deutung liegen.",
       blocks: [
         {
           heading: "Verwendeter Stil",
           body: [
             "Polar Bird Astrology basiert auf westlicher Astrologie und orientiert sich an psychologischer und humanistischer Astrologie.",
-            "Die drei Standardreports nutzen den tropischen Tierkreis und Placidus-Häuser. Aufsteigender und absteigender Mondknoten werden mit True Node gelesen."
+            "Alle drei Reportarten beruhen auf dem tropischen Tierkreis und dem Häusersystem nach Placidus. Den aufsteigenden und den absteigenden Mondknoten deuten wir anhand ihrer wahren Position (True Node)."
           ]
         },
         {
           heading: "Radix",
           body: [
-            "Der Radix-Report beschreibt Grundstruktur, schwer veränderliche Eigenschaften und Reaktionsmuster.",
-            "Die Radixdeutung betrachtet, welchen Rhythmus eine Person oder ein Thema über längere Zeit in sich trägt. Daraus entstehen Worte, die Selbstverständnis und Entscheidungen stützen."
+            "Im Geburtshoroskop, der Radix, lesen wir, welche Eigenschaften Bestand haben und welche Reaktionen sich wiederholen.",
+            "Wir beschreiben diese wiederkehrenden Muster so, dass sie Ihnen helfen, sich selbst oder das Thema des Reports besser zu verstehen und Entscheidungen zu treffen."
           ]
         },
         {
           heading: "Solar Return",
           body: [
-            "Der Solar Return deutet den Jahresrahmen und die Themen, die leicht in den Fokus rücken. Er zeigt auch, wie vorhandene Eigenschaften in diesem Jahr zum Tragen kommen.",
-            "Er ist eine Lesung auf Jahresebene. Feinere Monats- oder Tageszeitpunkte gehören in eine andere Zeitschicht, zum Beispiel in Neumondzyklen."
+            "Das Solarhoroskop zeigt, welche Themen das Jahr prägen und in welchen Situationen die im Geburtshoroskop angelegten Eigenschaften zum Tragen kommen.",
+            "Wenn Sie einzelne Monate oder Tage genauer betrachten möchten, helfen Reports zu kürzeren Zeiträumen, etwa zum Neumondzyklus."
           ]
         },
         {
           heading: "Neumondzyklus",
           body: [
-            "Der Neumondzyklus betrachtet den Rhythmus von einem Neumond zum nächsten, aktive Themen und Beobachtungspunkte für tägliche Entscheidungen.",
-            "Er ordnet, womit man beginnt, was man justiert und welche Reihenfolge den Zyklus leichter nutzbar macht."
+            "Der Neumondreport folgt dem Rhythmus der Mondphasen. Er zeigt, welche Themen während des Zyklus in den Vordergrund treten und worauf Sie bei Entscheidungen im Alltag achten können.",
+            "Von einem Neumond zum nächsten fragen wir, womit es sich zu beginnen lohnt und was danach Aufmerksamkeit braucht."
           ]
         },
         {
           heading: "Einzelpersonen, Unternehmen und Communities",
           body: [
-            "Bei einer Einzelperson übersetzt Polar Bird Astrology die Konstellationen in Gefühle, Beziehungen, Arbeit und Alltag.",
-            "Bei einem Unternehmen oder einer Community übersetzt Polar Bird Astrology dieselben Symbole in Begriffe wie Community-Stimmung, Beteiligung, Vertrauen, öffentliche Kommunikation und Betrieb."
+            "Im Horoskop eines Menschen beziehen wir die Konstellationen auf Gefühle, Beziehungen, Arbeit und Alltag.",
+            "Bei Unternehmen und Communities deuten wir dieselben Symbole mit Blick auf die Stimmung unter den Beteiligten, ihr Vertrauen und die Frage, wie sie mitwirken, ihre Arbeit erklären und den Betrieb organisieren."
           ]
         },
         {
-          heading: "Deutungsgrenze",
+          heading: "Grenzen der Deutung",
           body: [
-            "Astrologische Reports behandeln Themen, die Selbstverständnis, Beobachtung und das Ordnen von Entscheidungen unterstützen können.",
-            "Medizinische und rechtliche Fragen, Anlageentscheidungen, Preisprognosen, Erfolgsgarantien sowie Fakten, die aus offiziellen Quellen geprüft werden müssen, liegen außerhalb eines Astrologiereports."
+            "Die Reports helfen Ihnen, sich selbst besser zu verstehen, Beobachtungen einzuordnen und Entscheidungen abzuwägen.",
+            "Medizinische und rechtliche Entscheidungen, Anlageentscheidungen, Preisprognosen und Erfolgsgarantien sind nicht Gegenstand der Reports. Veröffentlichte Fakten können Sie in den offiziellen Quellen nachprüfen."
           ]
         },
         {
-          heading: "Transparenz",
+          heading: "Materialien zu den Reports",
           body: [
-            "Polar Bird Astrology macht die Grundlagen der Leseweise und die öffentlich teilbaren Teile des Entstehungsprozesses auf der Website und im öffentlichen Repository nachvollziehbar."
+            "Wir veröffentlichen die Manuskripte der Beispielreports und die Grundsätze, nach denen wir unsere Deutungen der Konstellationen in Worte fassen."
           ],
-          link: { href: repoUrl, label: "Öffentliches Repository ansehen" }
+          link: { href: repoUrl, label: "Materialien auf GitHub ansehen" }
         }
       ]
     },
@@ -1380,31 +1369,31 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
       title: "Über den Autor",
       eyebrow: "Autor von Polar Bird Astrology",
       description:
-        "Polar Bird Astrology übersetzt Sternrhythmen in Worte, die bei täglichen Entscheidungen und bei der Planung der nächsten Schritte helfen.",
+        "Für Polar Bird Astrology deute ich Konstellationen mit Blick auf die Entscheidungen, die im Alltag anstehen, und die nächsten Schritte, die sich daraus ergeben.",
       profileImage: {
         src: "/images/profile/writer-profile.jpg?v=privacy-20260607",
         darkSrc: "/images/profile/writer-profile-dark.webp?v=privacy-20260607",
         alt: "Porträt des Autors von Polar Bird Astrology"
       },
       descriptionParagraphs: [
-        "Polar Bird Astrology übersetzt Sternrhythmen in Worte, die bei täglichen Entscheidungen und bei der Planung der nächsten Schritte helfen.",
-        "Symbolik bleibt nicht bei vagen Metaphern stehen. Themen aus Radix, Solar Return und Neumondzyklus werden zu konkreten, brauchbaren Sätzen geformt."
+        "Für Polar Bird Astrology deute ich Konstellationen mit Blick auf die Entscheidungen, die im Alltag anstehen, und die nächsten Schritte, die sich daraus ergeben.",
+        "Was ich in der Radix, im Solarhoroskop und im Neumondzyklus erkenne, beschreibe ich so konkret, dass die astrologischen Symbole im Alltag greifbar werden."
       ],
       blocks: [
         {
           heading: "Astrologische Haltung",
           body: [
-            "Der Nachthimmel gibt mir das Gefühl, innerlich klarer zu werden.",
-            "Mich zieht an, wie aus den Bewegungen der Sterne eine stimmige Symbolik entsteht. Sie lässt sich schwer als bloßer Zufall abtun.",
-            "Ich behandle Astrologie nicht nur als Wahrsagerei. Mir geht es um konkrete, verständliche Lesungen. Sie sollen Selbstverständnis, tägliche Entscheidungen und die Planung nächster Schritte unterstützen."
+            "Wenn ich in den Sternenhimmel schaue, wird mein Kopf wieder klar.",
+            "Wenn ich ein Horoskop deute, fügen sich die einzelnen Konstellationen für mich manchmal so schlüssig zusammen, dass ich kaum an Zufall glauben kann. Das ist einer der Gründe, warum mich die Astrologie fasziniert.",
+            "Für mich geht Astrologie über die Frage nach der Zukunft hinaus. Ich möchte so konkret und verständlich schreiben, dass meine Deutungen helfen, sich selbst besser zu verstehen, im Alltag Entscheidungen zu treffen und die nächsten Schritte zu planen."
           ]
         },
         {
           heading: "Autor",
           body: [
-            "Ich bin Japaner und Absolvent der University of Tokyo.",
-            "Ich lebe in einem alten Haus in den Bergen und schreibe astrologische Reports nahe an Jahreszeiten und Nachthimmel.",
-            "Ob es um einen Menschen, ein Unternehmen oder eine Community geht: Ich lese, was sich aus den Konstellationen stimmig ergibt, und bringe es in Worte, mit denen der Leser arbeiten kann."
+            "Ich bin Japaner und habe mein Studium an der Universität Tokio abgeschlossen.",
+            "Meine Reports schreibe ich in einem alten Haus in den Bergen. Hier erlebe ich den Wechsel der Jahreszeiten und den Nachthimmel ganz unmittelbar.",
+            "Bei jeder Deutung halte ich mich an das, was die Konstellationen nahelegen, und suche dafür Worte, mit denen Sie etwas anfangen können. Das gilt für Menschen ebenso wie für Unternehmen und Communities."
           ]
         },
         {
@@ -1419,7 +1408,7 @@ export const pages: Record<Lang, Record<PageKey, PageCopy>> = {
           heading: "Öffentliche Arbeiten",
           body: [
             "Core Cats ist ein weiteres öffentliches Kreativprojekt für die Community rund um Core Blockchain.",
-            "Die Haltung ist dieselbe. Es geht darum, etwas Lesbares und Angenehmes zu schaffen, worüber die Community gern spricht."
+            "Mit beiden Projekten möchte ich den Menschen in der Community etwas geben, das sie gern lesen und das sie miteinander ins Gespräch bringt."
           ],
           link: { href: coreCatsUrl, label: "Core Cats ansehen" }
         }

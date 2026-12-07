@@ -1,12 +1,12 @@
 import { consultationCopy } from "../lib/consultationCopy";
 import { maxQuestionBytes, maxRequestBytes } from "../lib/consultation-limits.mjs";
 import { isLang } from "../lib/i18n";
-import { setupConsultationVoice } from "./consultationVoice";
+import { setupConsultationVoice, type AllowanceResetDates } from "./consultationVoice";
 import { renderConsultationAnswer } from "./consultationAnswer";
 
 type Message = { role: "user" | "assistant"; content: string };
 type QuestionPayload = { question: string; locale: string; pagePath: string; sectionId?: string; history: Message[] };
-type AllowanceNotice = { text: string; resetDate?: { label: string; iso: string } };
+type AllowanceNotice = { text: string; resetDate?: { label: string; iso: string; at: number } };
 const sessionStates = ["ready", "login_required", "verification_required", "limit_reached", "account_limit_reached", "unavailable"] as const;
 type SessionState = (typeof sessionStates)[number];
 const isSessionState = (value: unknown): value is SessionState =>
@@ -59,9 +59,11 @@ function setupConsultation() {
   let voiceAvailable = false;
   let canReconnect = false;
   let sessionTag: string | null = null;
+  let sessionExpiresAt: number | undefined;
   let expiryTimer = 0;
   let allowanceTimer = 0;
   let accountResetAt: number | undefined;
+  let sharedResetAt: number | undefined;
   let allowanceNotice: AllowanceNotice | undefined;
   let declinedAction: "send" | "regenerate" | undefined;
   let sessionRequest: AbortController | undefined;
@@ -202,18 +204,43 @@ function setupConsultation() {
     if (value === "speaking") speechTimer = window.setTimeout(() => setBird("idle"), 2400);
   }
 
-  function withResetDate(template: string, resetAt: number | undefined): AllowanceNotice {
-    if (typeof resetAt !== "number" || !Number.isSafeInteger(resetAt) || resetAt <= 0 || resetAt > 253402300799) {
-      return { text: copy.unavailable };
-    }
-    const instant = new Date(resetAt * 1000);
-    const date = new Intl.DateTimeFormat(lang, {
-      month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC",
-    }).format(instant) + " UTC";
-    return { text: template.replace("{date}", date), resetDate: { label: date, iso: instant.toISOString() } };
+  function readResetAt(value: unknown) {
+    if (typeof value === "number" && Number.isSafeInteger(value) && value > 0 && value <= 253402300799) return value;
   }
 
-  function showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string) {
+  function withResetDate(template: string, resetAt: number | undefined): AllowanceNotice {
+    if (resetAt === undefined) return { text: copy.unavailable };
+    const instant = new Date(resetAt * 1000);
+    const date = new Intl.DateTimeFormat(lang, {
+      month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+      timeZone: lang === "ja" ? "Asia/Tokyo" : "UTC",
+    }).format(instant) + (lang === "ja" ? "（日本時間）" : " UTC");
+    return { text: template.replace("{date}", date), resetDate: { label: date, iso: instant.toISOString(), at: resetAt } };
+  }
+
+  function withSharedResetDate(message: string, resetAt: number | undefined, retryHint = ""): AllowanceNotice {
+    if (resetAt === undefined || resetAt * 1000 <= Date.now()) return { text: message };
+    const template = [message, retryHint, copy.sharedResetSchedule].filter(Boolean).join(lang === "ja" ? "" : " ");
+    return withResetDate(template, resetAt);
+  }
+
+  function scheduleAllowanceRefresh() {
+    clearTimeout(allowanceTimer);
+    const tag = sessionTag;
+    if (!tag || sessionExpiresAt === undefined) return;
+    const now = Date.now();
+    const next = Math.min(...[accountResetAt, sharedResetAt, allowanceNotice?.resetDate?.at]
+      .filter((at): at is number => at !== undefined && at * 1000 > now));
+    if (next >= sessionExpiresAt) return;
+    allowanceTimer = window.setTimeout(() => {
+      if (sessionTag !== tag || !panel!.open) return;
+      if (allowanceNotice?.resetDate?.at === next) allowanceNotice = undefined;
+      void readSession(false, true);
+    }, next * 1000 - now);
+  }
+
+  function showAllowanceFailure(reason: string, dates: AllowanceResetDates, accountMessage: string, sharedMessage: string, retryHint = "") {
+    const resetAt = readResetAt(dates.accountResetAt);
     // A reply from the previous month can arrive after a session refresh saw the new allowance.
     if ((reason === "account_limit_reached" || reason === "account_request_too_large") &&
         resetAt && accountResetAt && resetAt < accountResetAt) {
@@ -226,13 +253,15 @@ function setupConsultation() {
       voiceAvailable = false;
       allowanceNotice = undefined;
     } else if (reason === "account_request_too_large") {
-      allowanceNotice = withResetDate(accountMessage, resetAt);
+      const localizedHint = retryHint && lang !== "ja" ? retryHint + " " : retryHint;
+      allowanceNotice = withResetDate(accountMessage.replace("{retryHint}", localizedHint), resetAt);
     } else if (reason === "limit_reached") {
-      allowanceNotice = { text: sharedMessage };
+      allowanceNotice = withSharedResetDate(sharedMessage, readResetAt(dates.sharedResetAt), retryHint);
     } else {
       return false;
     }
     notice = "";
+    scheduleAllowanceRefresh();
     sync();
     return true;
   }
@@ -268,7 +297,7 @@ function setupConsultation() {
     retry.textContent = canRecheck ? copy.recheck : copy.retry;
     const serviceStatus = canReconnect ? copy.loginUnavailable : state === "ready" ? "" : copy[state];
     const quota: AllowanceNotice | undefined = state === "account_limit_reached" ? withResetDate(copy.account_limit_reached, accountResetAt)
-      : state === "limit_reached" ? { text: copy.limit_reached } : state === "ready" ? allowanceNotice : undefined;
+      : state === "limit_reached" ? withSharedResetDate(copy.limit_reached, sharedResetAt) : state === "ready" ? allowanceNotice : undefined;
     const quotaMessage = quota?.text ?? "";
     const message = notice || quotaMessage || (tooLong ? copy.tooLong : serviceStatus);
     const footMessage = showSignIn ? "" : message;
@@ -364,31 +393,29 @@ function setupConsultation() {
       if (nextTag && sessionTag !== nextTag) notice = "";
       sessionTag = nextTag;
       voiceAvailable = result?.voiceAvailable === true;
-      if (accountResetAt !== result.accountResetAt || state !== result.state) {
+      const nextAccountResetAt = readResetAt(result.accountResetAt);
+      const nextSharedResetAt = result.state === "limit_reached" ? readResetAt(result.sharedResetAt) : undefined;
+      if (accountResetAt !== nextAccountResetAt || sharedResetAt !== nextSharedResetAt || state !== result.state) {
         allowanceNotice = undefined;
         declinedAction = undefined;
         if (!busy && (result.state === "limit_reached" || result.state === "account_limit_reached")) notice = "";
       }
-      accountResetAt = result.accountResetAt;
+      accountResetAt = nextAccountResetAt;
+      sharedResetAt = nextSharedResetAt;
       state = result.state;
       signedIn = result?.signedIn === true || state === "ready" || state === "verification_required";
       canReconnect = state === "unavailable" && result?.canReconnect === true;
       verified = !!nextTag && signedIn && state !== "verification_required" && !canReconnect;
       if (state === "unavailable" && verified) state = "signed_in_unavailable";
       clearTimeout(expiryTimer);
-      clearTimeout(allowanceTimer);
-      if (nextTag && Number.isSafeInteger(result.sessionExpiresAt)) {
-        // A session opened just before midnight can stay open into the new month.
-        if (accountResetAt && accountResetAt * 1000 > Date.now() && accountResetAt < result.sessionExpiresAt) {
-          allowanceTimer = window.setTimeout(() => {
-            if (sessionTag === nextTag && panel!.open) void readSession(false, true);
-          }, accountResetAt * 1000 - Date.now());
-        }
+      sessionExpiresAt = readResetAt(result.sessionExpiresAt);
+      scheduleAllowanceRefresh();
+      if (nextTag && sessionExpiresAt !== undefined) {
         expiryTimer = window.setTimeout(() => {
           if (sessionTag !== nextTag) return;
           forgetSession(verified ? copy.sessionEnded : "");
           void readSession(false, true);
-        }, Math.max(0, result.sessionExpiresAt * 1000 - Date.now()));
+        }, Math.max(0, sessionExpiresAt * 1000 - Date.now()));
       }
       return true;
     } catch {
@@ -514,7 +541,7 @@ function setupConsultation() {
     }
     const sendingPosition = sendingViewport.scrollTop;
     const controller = new AbortController();
-    let rejectedResetAt: number | undefined;
+    let rejectedResetDates: AllowanceResetDates = {};
     request = controller;
     try {
       const headers = new Headers({ "Content-Type": "application/json", "X-Consultation-Session": submissionTag });
@@ -532,7 +559,7 @@ function setupConsultation() {
       }
       if (!response.ok || typeof result?.answer !== "string" || !result.answer.trim()) {
         const reason = result?.state;
-        rejectedResetAt = result?.accountResetAt;
+        rejectedResetDates = result ?? {};
         throw new Error(["input_too_long", "rate_limited", "limit_reached", "account_limit_reached", "account_request_too_large"].includes(reason) ? reason : "error");
       }
       // The account can change while the provider is answering in another tab.
@@ -568,7 +595,7 @@ function setupConsultation() {
       if (state === "ready") {
         const reason = error instanceof Error ? error.message : "";
         if (reason === "account_request_too_large") declinedAction = target ? "regenerate" : "send";
-        if (showAllowanceFailure(reason, rejectedResetAt, copy.accountRequestLimit, copy.requestLimit)) return;
+        if (showAllowanceFailure(reason, rejectedResetDates, copy.accountRequestLimit, copy.requestLimit)) return;
         if (reason === "input_too_long") notice = copy.tooLong;
         else if (reason === "rate_limited") notice = copy.rate_limited;
         else notice = target ? copy.regenerateError : copy.error;
@@ -595,6 +622,8 @@ function setupConsultation() {
     clearTimeout(expiryTimer);
     clearTimeout(allowanceTimer);
     accountResetAt = undefined;
+    sharedResetAt = undefined;
+    sessionExpiresAt = undefined;
     sessionTag = null;
     voiceAvailable = false;
     canReconnect = false;

@@ -2,6 +2,7 @@ import { isLang } from "../lib/i18n";
 import { audioSampleRate, maxAudioSeconds } from "../lib/consultation-limits.mjs";
 
 const maxMinutes = Math.floor(maxAudioSeconds / 60);
+const wavHeaderBytes = 44;
 
 export const voiceCopy = {
   ja: {
@@ -13,9 +14,10 @@ export const voiceCopy = {
     discarded: "録音を破棄しました。", skipped: "文字起こしを下書きに追加せずに終了しました。",
     permission: "ブラウザのマイク設定を確認して、もう一度お試しください。",
     unavailable: "現在、音声入力は利用できません。", unsupported: "このブラウザは音声入力に対応していません。",
-    interrupted: "録音が中断されました。もう一度お試しください。", empty: "音声から文字を読み取れませんでした。",
-    error: "文字起こしができませんでした。", limit: "この録音を文字にするには、みんなで使う無料相談の枠が足りません。",
-    accountRequestLimit: "この録音を文字にするには、今月の残り枠が足りません。次の更新は{date}です。",
+    interrupted: "録音が中断されました。もう一度お試しください。", empty: "録音から言葉を聞き取れませんでした。もう一度録音してお試しください。",
+    error: "文字起こしができませんでした。", limit: "今は、この録音を文字起こしできません。",
+    accountRequestLimit: "今月の相談枠では、この長さの録音を文字にできません。{retryHint}次の更新は{date}です。",
+    retryShorter: "短く録り直すこともできます。",
     rateLimited: "文字起こしが混み合っています。少し待ってからお試しください。",
     signIn: "音声入力を使うには、もう一度ログインしてください。",
     verify: "音声入力するには、CorePassで身分証の確認を済ませてから、もう一度ログインしてください。",
@@ -30,30 +32,32 @@ export const voiceCopy = {
     discarded: "Recording discarded.", skipped: "The transcript was left out of your draft.",
     permission: "Check your browser’s microphone settings and try again.",
     unavailable: "Dictation is currently unavailable.", unsupported: "This browser doesn’t support dictation.",
-    interrupted: "Recording was interrupted. Please try again.", empty: "No speech could be transcribed.",
-    error: "The audio could not be transcribed.", limit: "There isn’t enough left in our shared free chat allowance for me to transcribe this recording.",
-    accountRequestLimit: "There isn’t enough left in your monthly allowance for me to transcribe this recording. It resets on {date}.",
+    interrupted: "Recording was interrupted. Please try again.", empty: "We couldn’t make out any words. Please record your question again.",
+    error: "We couldn’t transcribe the recording.", limit: "I can’t transcribe this recording right now.",
+    accountRequestLimit: "There isn’t enough left in your monthly allowance to transcribe a recording this long. {retryHint}Your allowance resets on {date}.",
+    retryShorter: "You can try a shorter recording.",
     rateLimited: "Transcription is busy. Please try again in a moment.",
-    signIn: "Please sign in again to use dictation.",
+    signIn: "Sign in again to use dictation.",
     verify: "To use dictation, verify an ID document in CorePass, then sign in again.",
-    sessionChanged: "Your sign-in changed. This recording was not added to your draft."
+    sessionChanged: "Your sign-in session changed, so the transcript wasn’t added to your draft."
   },
   de: {
     start: "Diktieren", stop: "Fertig", cancel: "Abbrechen", discard: "Aufnahme verwerfen", skip: "Text nicht übernehmen",
-    waiting: "Bitte den Mikrofonzugriff erlauben.",
+    waiting: "Erlauben Sie den Zugriff auf Ihr Mikrofon, um die Aufnahme zu starten.",
     recording: `Aufnahme läuft. Mit „Fertig“ senden Sie die Aufnahme zur Transkription an OpenAI. Nach etwa ${maxMinutes} Minuten wird sie automatisch gesendet.`,
     preparing: "Die Aufnahme wird zum Senden vorbereitet…", sending: "Die Aufnahme wird zur Transkription an OpenAI gesendet…",
     done: "Der Text steht jetzt im Entwurf. Sie können ihn prüfen und bearbeiten, bevor Sie Ihre Frage senden.",
     discarded: "Aufnahme verworfen.", skipped: "Der Text wurde nicht in den Entwurf übernommen.",
-    permission: "Bitte die Mikrofoneinstellungen im Browser prüfen und erneut versuchen.",
+    permission: "Prüfen Sie die Mikrofoneinstellungen Ihres Browsers und versuchen Sie es erneut.",
     unavailable: "Die Diktierfunktion ist derzeit nicht verfügbar.", unsupported: "Dieser Browser unterstützt die Diktierfunktion nicht.",
-    interrupted: "Die Aufnahme wurde unterbrochen. Bitte erneut versuchen.", empty: "Es konnte keine Sprache transkribiert werden.",
-    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Unser gemeinsames Kontingent für den kostenlosen Chat reicht gerade nicht, um diese Aufnahme in Text umzuwandeln.",
-    accountRequestLimit: "Ihr Monatskontingent reicht nicht mehr, um diese Aufnahme für Sie in Text umzuwandeln. Es wird am {date} erneuert.",
+    interrupted: "Die Aufnahme wurde unterbrochen. Bitte versuchen Sie es noch einmal.", empty: "In der Aufnahme waren keine Worte zu verstehen. Bitte nehmen Sie Ihre Frage noch einmal auf.",
+    error: "Die Aufnahme konnte nicht transkribiert werden.", limit: "Diese Aufnahme kann ich im Moment nicht transkribieren.",
+    accountRequestLimit: "Für eine Aufnahme dieser Länge reicht Ihr restliches Monatskontingent nicht aus. {retryHint}Ihr Kontingent wird am {date} erneuert.",
+    retryShorter: "Sie können es mit einer kürzeren Aufnahme versuchen.",
     rateLimited: "Die Transkription ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.",
     signIn: "Melden Sie sich erneut an, um zu diktieren.",
-    verify: "Zum Diktieren lassen Sie Ihren Ausweis in CorePass prüfen und melden Sie sich danach erneut an.",
-    sessionChanged: "Ihre Anmeldung hat sich geändert. Die Aufnahme wurde nicht in den Entwurf übernommen."
+    verify: "Um die Diktierfunktion zu nutzen, verifizieren Sie Ihren Ausweis in CorePass und melden Sie sich dann erneut an.",
+    sessionChanged: "Ihr Anmeldestatus hat sich geändert. Der Text wurde deshalb nicht in Ihren Entwurf übernommen."
   }
 } as const;
 
@@ -64,7 +68,7 @@ async function pcmWave(recording: Blob) {
   const audio = await decoder.decodeAudioData(await recording.arrayBuffer());
   const frames = Math.min(audio.length, maxAudioSeconds * audioSampleRate);
   if (!frames || !audio.numberOfChannels || audio.sampleRate !== audioSampleRate) throw new Error("audio_format");
-  const samples = new ArrayBuffer(44 + 2 * frames);
+  const samples = new ArrayBuffer(wavHeaderBytes + 2 * frames);
   const view = new DataView(samples);
   function marker(offset: number, value: string) {
     for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i));
@@ -80,17 +84,19 @@ async function pcmWave(recording: Blob) {
     let sum = 0;
     for (const channel of channels) sum += channel[i];
     const amplitude = Math.max(-1, Math.min(1, sum / channels.length));
-    view.setInt16(44 + i * 2, Math.round(amplitude * (amplitude < 0 ? 32768 : 32767)), true);
+    view.setInt16(wavHeaderBytes + i * 2, Math.round(amplitude * (amplitude < 0 ? 32768 : 32767)), true);
   }
   return new Blob([samples], { type: "audio/wav" });
 }
+
+export type AllowanceResetDates = { accountResetAt?: number; sharedResetAt?: number };
 
 type VoiceHooks = {
   getReadyTag(): string | null;
   getSessionTag(): string | null;
   refreshSession(): Promise<boolean>;
   showVoiceAvailability(): boolean;
-  showAllowanceFailure(reason: string, resetAt: number | undefined, accountMessage: string, sharedMessage: string): boolean;
+  showAllowanceFailure(reason: string, dates: AllowanceResetDates, accountMessage: string, sharedMessage: string, retryHint?: string): boolean;
   onChange(): void;
 };
 type Recording = {
@@ -234,7 +240,11 @@ export function setupConsultationVoice(panel: HTMLDialogElement, hooks: VoiceHoo
       if (hooks.getSessionTag() !== take.tag) return finish(labels.sessionChanged);
       if (!result.ok) {
         finish("");
-        if (!hooks.showAllowanceFailure(data.state, data.accountResetAt, labels.accountRequestLimit, labels.limit)) {
+        // A shorter take can use one reserved minute only if this take cost more
+        // than one minute and the refreshed session still allows recording.
+        const retryHint = wav.size > wavHeaderBytes + 2 * audioSampleRate * 60 && hooks.getReadyTag() === take.tag
+          ? labels.retryShorter : "";
+        if (!hooks.showAllowanceFailure(data?.state, data ?? {}, labels.accountRequestLimit, labels.limit, retryHint)) {
           finish(labels.error);
         }
         return;

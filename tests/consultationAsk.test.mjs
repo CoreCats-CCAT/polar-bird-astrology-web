@@ -340,7 +340,10 @@ test('specific passages are read on demand and regeneration uses the current tex
 
 test('each model turn must be funded and attempted reads cannot continue indefinitely', async t => {
   const f = fixture(t);
-  f.grant();
+  const templateStart = '2032-01-01T12:00:00Z', startsAt = '2032-01-15T12:00:00Z';
+  controlClock(t, f, startsAt);
+  f.grant({ start: seconds(templateStart), end: seconds(startsAt) });
+  setRenewal(f, { startsAt, anchorAt: startsAt, templateStart });
   const outline = () => toolResponse(readCall(f.pack.reports[0].slug, 'outline'));
   f.provider.mock.mockImplementation(outline);
   const result = await (await f.ask()).json();
@@ -351,10 +354,11 @@ test('each model turn must be funded and attempted reads cannot continue indefin
   // All three responses returned confirmed usage, including the unusable final call.
   assert.equal(f.reserved(), 3 * 150);
   f.provider.mock.mockImplementationOnce(() => {
-    f.db.exec('UPDATE consultation_grants SET budget_microusd = 0');
+    f.db.exec('UPDATE consultation_grants SET budget_microusd = 0 WHERE renews_monthly = 1');
     return outline();
   });
-  assert.deepEqual(await (await f.ask({ ...message, question: 'Another reading?' })).json(), { state: 'limit_reached' });
+  assert.deepEqual(await (await f.ask({ ...message, question: 'Another reading?' })).json(),
+    { state: 'limit_reached', sharedResetAt: seconds('2032-02-15T12:00:00Z') });
   assert.equal(f.provider.mock.callCount(), 4);
 });
 
@@ -573,6 +577,8 @@ test('monthly creation preserves a fixed overlap and never tops up that period',
   assert.deepEqual(await availability(), { state: 'unavailable' });
   advance(fixedStart);
   assert.deepEqual(await availability(), { state: 'ready' });
+  f.db.prepare('UPDATE consultation_grants SET reserved_microusd = budget_microusd WHERE starts_at = ?').run(seconds(fixedStart));
+  assert.deepEqual(await availability(), { state: 'limit_reached', sharedResetAt: seconds(anchorAt) });
   advance(fixedEnd);
   assert.deepEqual(await availability(), { state: 'unavailable' });
   assert.equal(grantPeriods(f).length, 2);
@@ -580,6 +586,60 @@ test('monthly creation preserves a fixed overlap and never tops up that period',
   assert.deepEqual(await availability(), { state: 'ready' });
   assert.deepEqual(grantPeriods(f).at(-1),
     [seconds(anchorAt), seconds('2033-03-01T00:00:00Z'), 1_000_000, 0, 1]);
+});
+
+test('shared denials use the funded renewal schedule across a fixed grant, partial month and leap day', async t => {
+  const f = fixture(t);
+  const templateStart = '2032-01-01T00:00:00Z', startsAt = '2032-01-16T00:00:00Z';
+  const anchorAt = '2032-01-31T12:34:56Z', leapDay = '2032-02-29T12:34:56Z';
+  const advance = controlClock(t, f, '2032-01-14T00:00:00Z');
+  f.grant({ start: seconds(templateStart), end: seconds('2032-01-15T00:00:00Z') });
+  f.enableVoice();
+  setRenewal(f, { templateStart, startsAt, anchorAt });
+  f.db.exec('UPDATE consultation_grants SET reserved_microusd = budget_microusd - 4500');
+  const denial = { state: 'limit_reached', sharedResetAt: seconds(startsAt) };
+  const initial = await sessionStatus(f);
+  assert.equal(initial.state, 'ready');
+  assert.equal(initial.voiceAvailable, true);
+  assert.equal(initial.sharedResetAt, undefined);
+  assert.deepEqual(await (await f.ask()).json(), denial);
+  assert.deepEqual(await (await f.voice(syntheticWav(audioSampleRate * 60 + 1))).json(), denial);
+  // Even a short recording now fails before the reservation write.
+  f.db.exec('UPDATE consultation_grants SET reserved_microusd = budget_microusd');
+  assert.deepEqual(await (await f.voice(syntheticWav())).json(), denial);
+  assert.deepEqual(await sessionStatus(f), { ...denial, signedIn: true, sessionTag,
+    sessionExpiresAt: seconds('2032-01-14T01:00:00Z') });
+  assert.equal(grantPeriods(f).length, 1);
+  for (const [opens, next] of [[startsAt, anchorAt], [anchorAt, leapDay]]) {
+    advance(opens);
+    assert.equal((await sessionStatus(f)).state, 'ready');
+    f.db.prepare('UPDATE consultation_grants SET budget_microusd = 0 WHERE starts_at = ?').run(seconds(opens));
+    assert.deepEqual(await (await f.ask()).json(), { state: 'limit_reached', sharedResetAt: seconds(next) });
+  }
+  advance(leapDay);
+  assert.equal((await sessionStatus(f)).state, 'ready');
+  assert.equal(f.provider.mock.callCount(), 0);
+});
+
+test('a shared denial retains its undated response when the next renewal cannot be confirmed', async t => {
+  const f = fixture(t);
+  const start = '2032-01-01T00:00:00Z', end = '2032-01-20T12:00:00Z';
+  controlClock(t, f, '2032-01-15T00:00:00Z');
+  f.grant({ start: seconds(start), end: seconds(end) });
+  f.db.exec('UPDATE consultation_grants SET reserved_microusd = budget_microusd');
+  const undated = async () => assert.deepEqual(await (await f.ask()).json(), { state: 'limit_reached' });
+  await undated();
+  setRenewal(f, { templateStart: start, startsAt: end, anchorAt: end, enabled: 0, firstBudget: 0 });
+  await undated();
+  f.db.exec('UPDATE consultation_monthly_renewal SET enabled = 1');
+  await undated();
+  f.db.exec('UPDATE consultation_monthly_renewal SET first_budget_microusd = NULL');
+  f.grant({ start: seconds('2032-02-02T00:00:00Z'), end: seconds('2032-02-03T00:00:00Z') });
+  await undated(); // The renewal writer cannot open its planned period around another grant.
+  f.db.exec('DROP TABLE consultation_monthly_renewal');
+  await undated();
+  assert.match(JSON.stringify(f.warn.mock.calls.map(call => call.arguments)), /shared_renewal_status/);
+  assert.equal(f.provider.mock.callCount(), 0);
 });
 
 test('a monthly period that expires before creation is skipped while the first question uses the new period', async t => {
@@ -714,6 +774,8 @@ test('simultaneous reservations honor one account cap and preserve the separate 
   controlClock(t, f, '2032-01-15T00:00:00Z');
   f.grant({ start: seconds('2032-01-01T00:00:00Z'), end: seconds('2032-01-31T00:00:00Z'),
     model: 'gpt-6.2-sol', card: 'standard-2.00-2.50-10.00', budget: 200_000_000 });
+  setRenewal(f, { templateStart: '2032-01-01T00:00:00Z', startsAt: '2032-01-31T00:00:00Z',
+    anchorAt: '2032-01-31T00:00:00Z' });
   f.enableVoice();
   const reserve = (label, inputTokens, account = subject) => reserveConsultation(f.env, account, { label }, { inputTokens });
   const resetAt = seconds('2032-02-01T00:00:00Z');
@@ -731,6 +793,7 @@ test('simultaneous reservations honor one account cap and preserve the separate 
   const endpointStatus = await sessionStatus(f);
   assert.equal(endpointStatus.state, 'account_limit_reached');
   assert.equal(endpointStatus.accountResetAt, resetAt);
+  assert.equal(endpointStatus.sharedResetAt, undefined);
   assert.equal(endpointStatus.voiceAvailable, undefined);
   const answer = await f.ask();
   const audio = await f.voice(syntheticWav());
@@ -1029,7 +1092,10 @@ test('unknown delivery and provider balance exhaustion consume their reservation
 
 test('provider spending limits are reported separately from temporary rate limits', async t => {
   const f = fixture(t);
-  f.grant({ daily: 4 });
+  const templateStart = '2032-01-01T00:00:00Z', boundary = '2032-01-20T00:00:00Z';
+  controlClock(t, f, '2032-01-15T00:00:00Z');
+  f.grant({ start: seconds(templateStart), end: seconds(boundary), daily: 4 });
+  setRenewal(f, { templateStart, startsAt: boundary, anchorAt: boundary });
   for (const [code, state] of [
     ['organization_spend_limit_exceeded', 'limit_reached'],
     ['project_spend_limit_exceeded', 'limit_reached'],

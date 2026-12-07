@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CinnamonMascot from "../../components/CinnamonMascot.astro";
 import { pages, type PageKey } from "../../data/site";
 import { isLang, languages, localizedPath } from "../../lib/i18n";
 
@@ -18,6 +19,23 @@ if (!isLang(lang) || !pageKeys.includes(page)) {
 }
 
 const copy = pages[lang][page];
+const labels = {
+  ja: {
+    cinnamonName: "オカメインコのシナモン",
+    cinnamonIntro: "AI相談で、星の配置やレポートの読み方についての質問に答えます。",
+    relatedLinks: "関連リンク"
+  },
+  en: {
+    cinnamonName: "Cinnamon the cockatiel",
+    cinnamonIntro: "In the AI chat, Cinnamon answers questions about chart placements and how to read the reports.",
+    relatedLinks: "Related links"
+  },
+  de: {
+    cinnamonName: "Cinnamon, der Nymphensittich",
+    cinnamonIntro: "Im KI-Chat beantwortet Cinnamon Ihre Fragen zu Planetenstellungen und hilft Ihnen, die Reports zu verstehen.",
+    relatedLinks: "Weiterführende Links"
+  }
+}[lang];
 const descriptionParagraphs = copy.descriptionParagraphs ?? [copy.description];
 const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : localizedPath(lang, href));
 const robots = page === "writer" ? "noindex, noimageindex" : undefined;
@@ -43,6 +61,15 @@ const robots = page === "writer" ? "noindex, noimageindex" : undefined;
           loading="eager"
           decoding="async"
         />
+        {page === "writer" && (
+          <figcaption class="cinnamon-intro">
+            <CinnamonMascot paused />
+            <div>
+              <strong>{labels.cinnamonName}</strong>
+              <span>{labels.cinnamonIntro}</span>
+            </div>
+          </figcaption>
+        )}
       </figure>
     )}
   </section>
@@ -55,7 +82,7 @@ const robots = page === "writer" ? "noindex, noimageindex" : undefined;
       </article>
     ))}
     {copy.links && copy.links.length > 0 && (
-      <nav class="page-links" aria-label="Related links">
+      <nav class="page-links" aria-label={labels.relatedLinks}>
         {copy.links.map((link) => (
           <a class="button secondary" href={resolveLink(link.href)}>{link.label}</a>
         ))}
@@ -63,3 +90,40 @@ const robots = page === "writer" ? "noindex, noimageindex" : undefined;
     )}
   </section>
 </BaseLayout>
+
+<style>
+  .cinnamon-intro {
+    --cinnamon-width: 54px;
+    display: grid;
+    grid-template-columns: var(--cinnamon-width) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    line-break: strict;
+  }
+
+  .cinnamon-intro strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .profile-portrait:has(.cinnamon-intro) {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .profile-portrait:has(.cinnamon-intro) > img {
+      width: min(72vw, 300px);
+    }
+
+    .cinnamon-intro {
+      --cinnamon-width: 44px;
+      gap: 8px;
+    }
+  }
+</style>

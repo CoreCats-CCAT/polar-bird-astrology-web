@@ -49,7 +49,7 @@ const translations = {
       {
         id: "sign-in", title: "CorePassでの本人確認",
         paragraphs: [
-          { before: "ログイン時、サイトはCore IDを受け取り、身分証のどの項目が確認済みかをCorePassに照会します。たとえば氏名について分かるのは、確認済みかどうかだけです。", emphasis: "OpenAIに送る相談内容に、Core IDや確認結果は添えません。" },
+          { before: "ログイン時、このサイトはCorePassのアカウントを識別するID（Core ID）を受け取ります。あわせて、身分証のどの項目が確認済みかをCorePassに照会します。たとえば氏名について分かるのは、確認済みかどうかだけです。", emphasis: "OpenAIに送る相談内容に、Core IDや確認結果は添えません。" },
         ],
         detail: {
           title: "対象の身分証と確認記録",
@@ -62,9 +62,10 @@ const translations = {
       {
         id: "question", title: "シナモンに相談するとき",
         paragraphs: [
-          { emphasis: "手入力した質問は、送信するまでOpenAIに届きません。", after: "送信時には、直前のやり取り、読んでいるページと表示言語、シナモンが回答に使う占星術レポートや参考資料も送ります。" },
-          "「同じ質問でもう一度聞く」を選ぶと、元の質問と、そのときに添えたやり取りをもう一度送ります。",
-          "無料相談にはアカウントごとの月間枠があり、回答も音声の文字起こしもこの枠を使います。枠は毎月1日の午前0時（UTC）に更新されます。サイト全体の無料枠が先に足りなくなることもあります。",
+          { emphasis: "手入力した質問は、送信するまでOpenAIに届きません。", after: "送信時には、この相談での直近のやり取りも一緒に送ります。" },
+          "このサイトで読んでいる内容に沿って答えられるよう、ページや章の情報、表示言語、回答に使う鑑定レポートや参考資料もOpenAIに送ります。",
+          "「同じ質問でもう一度聞く」を選ぶと、元の質問と、そのときのやり取りや読んでいた箇所をもう一度送ります。",
+          "無料相談にはアカウントごとの月間枠があり、回答も音声の文字起こしもこの枠を使います。枠は毎月1日の午前9時（日本時間）に更新されます。",
         ],
       },
       {
@@ -100,7 +101,7 @@ const translations = {
     sections: [
       {
         id: "sign-in", title: "ID verification with CorePass",
-        paragraphs: [{ before: "When you sign in, the site receives your Core ID and asks CorePass which details on your ID it has verified. For example, the site learns only whether CorePass has verified your name. ", emphasis: "The site does not include your Core ID or verification results in requests to OpenAI." }],
+        paragraphs: [{ before: "When you sign in, the site receives your Core ID, which identifies your CorePass account. It also asks CorePass which details on your ID document it has verified. For example, the site learns only whether CorePass has verified your name. ", emphasis: "The site does not include your Core ID or verification results in requests to OpenAI." }],
         detail: {
           title: "Accepted documents and verification records",
           paragraphs: [{ before: "You can use an ID card, passport, residence permit or driver’s license. CorePass must have verified your name (in its original language or in English), your date of birth or the document number. Any one of these is enough. ", emphasis: "The site does not keep these individual verification results.", after: " CorePass’s public documentation does not say how long it keeps records of these checks." }],
@@ -110,9 +111,10 @@ const translations = {
       {
         id: "question", title: "Asking Cinnamon a question",
         paragraphs: [
-          { emphasis: "OpenAI receives your typed question only when you send it.", after: " The site also tells OpenAI which page you’re reading and in which language. It includes recent messages from your chat and the astrology reports and reference material Cinnamon uses to answer." },
-          "If you select “Ask the same question again”, the site resends your original question along with the chat messages it sent the first time.",
-          "Each account has one monthly allowance for free answers and voice transcription. It resets at 00:00 UTC on the first of each month. The site’s shared allowance can run low before you reach your own limit.",
+          { emphasis: "OpenAI receives your typed question only when you send it.", after: " The site sends recent messages from this chat along with your question." },
+          "To help Cinnamon answer in context, the site also sends OpenAI information about the page or section you’re reading, your display language, and the astrology reports and reference material used for the reply.",
+          "If you select “Ask the same question again”, the site resends your original question with the chat messages and information about what you were reading at the time.",
+          "Each account has a monthly allowance for free chat. Both answers and voice transcription count towards it. The allowance resets at 00:00 UTC on the first of each month.",
         ],
       },
       {
@@ -148,7 +150,7 @@ const translations = {
     sections: [
       {
         id: "sign-in", title: "Ausweisprüfung mit CorePass",
-        paragraphs: [{ before: "Bei der Anmeldung erhält die Website Ihre Core ID und fragt bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob CorePass ihn bestätigt hat. ", emphasis: "Bei Anfragen an OpenAI übermittelt die Website weder Ihre Core ID noch die Prüfergebnisse." }],
+        paragraphs: [{ before: "Bei der Anmeldung erhält die Website Ihre Core ID, die Kennung Ihres CorePass-Kontos. Sie fragt außerdem bei CorePass ab, welche Angaben auf Ihrem Ausweis bestätigt sind. Bei Ihrem Namen erfährt sie zum Beispiel nur, ob CorePass ihn bestätigt hat. ", emphasis: "Bei Anfragen an OpenAI übermittelt die Website weder Ihre Core ID noch die Prüfergebnisse." }],
         detail: {
           title: "Ausweisdokumente und Prüfprotokolle",
           paragraphs: [{ before: "Sie können einen Personalausweis, Reisepass, Aufenthaltstitel oder Führerschein verwenden. Für den Chat genügt es, wenn CorePass auf einem dieser Dokumente Ihren Namen (in der Originalsprache oder auf Englisch), Ihr Geburtsdatum oder die Dokumentnummer bestätigt hat. ", emphasis: "Die Website speichert die einzelnen Prüfergebnisse nicht.", after: " Die öffentlichen Unterlagen von CorePass nennen keine Speicherfrist für solche Prüfanfragen." }],
@@ -158,9 +160,10 @@ const translations = {
       {
         id: "question", title: "Eine Frage an Cinnamon stellen",
         paragraphs: [
-          { emphasis: "OpenAI erhält Ihre eingetippte Frage erst, wenn Sie sie absenden.", after: " Die Website teilt OpenAI dabei mit, welche Seite Sie in welcher Sprache lesen. Sie sendet auch die letzten Nachrichten aus dem Chat sowie die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt." },
-          "Wenn Sie „Dieselbe Frage erneut stellen“ wählen, erhält OpenAI Ihre ursprüngliche Frage und die damals mitgesendeten Nachrichten noch einmal.",
-          "Für Antworten im kostenlosen Chat und das Diktieren gilt pro Konto ein Monatskontingent. Es wird am Ersten jedes Monats um 0 Uhr UTC erneuert. Das gemeinsame Kontingent der Website kann für Ihre Anfrage zu knapp sein, auch wenn Ihr eigenes noch ausreicht.",
+          { emphasis: "OpenAI erhält Ihre eingetippte Frage erst, wenn Sie sie absenden.", after: " Zusammen mit Ihrer Frage sendet die Website auch die letzten Nachrichten aus diesem Chat." },
+          "Damit Cinnamon auf das eingehen kann, was Sie gerade lesen, übermittelt die Website auch Angaben zur Seite oder zum Abschnitt und zur eingestellten Sprache. OpenAI erhält außerdem die astrologischen Berichte und Quellen, die Cinnamon für die Antwort nutzt.",
+          "Wenn Sie „Dieselbe Frage erneut stellen“ wählen, sendet die Website Ihre ursprüngliche Frage noch einmal. Dazu gehören die damaligen Chatnachrichten und die Angabe, welche Stelle Sie zu diesem Zeitpunkt gelesen haben.",
+          "Für den kostenlosen Chat hat jedes Konto ein Monatskontingent. Sowohl Antworten als auch die Transkription von Aufnahmen zählen dazu. Das Kontingent wird am Ersten jedes Monats um 0 Uhr UTC erneuert.",
         ],
       },
       {

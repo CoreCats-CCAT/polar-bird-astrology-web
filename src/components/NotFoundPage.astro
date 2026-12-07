@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { localizedPath, type Lang } from "../lib/i18n";
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const copy = {
+  en: {
+    title: "Page not found",
+    description: "We couldn’t find the page you were looking for.",
+    nextHeading: "Where to go next",
+    nextDescription: "Browse the English sample reports or choose a different language.",
+    sampleLabel: "Browse sample reports",
+    languageLabel: "Choose a language"
+  },
+  ja: {
+    title: "ページが見つかりませんでした",
+    description: "お探しのページは見つかりませんでした。",
+    nextHeading: "次に開くページ",
+    nextDescription: "日本語のサンプル一覧を開くか、表示する言語を選び直せます。",
+    sampleLabel: "日本語のサンプル一覧へ",
+    languageLabel: "言語を選ぶ"
+  },
+  de: {
+    title: "Seite nicht gefunden",
+    description: "Wir konnten die gesuchte Seite nicht finden.",
+    nextHeading: "So geht es weiter",
+    nextDescription: "Lesen Sie die deutschsprachigen Beispielreports oder wählen Sie eine andere Sprache.",
+    sampleLabel: "Zu den Beispielreports",
+    languageLabel: "Sprache wählen"
+  }
+}[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  robots="noindex"
+  languagePaths={{ en: "/en", ja: "/ja", de: "/de" }}
+>
+  <section class="page-heading">
+    <p class="eyebrow">404</p>
+    <h1>{copy.title}</h1>
+    <p>{copy.description}</p>
+  </section>
+  <section class="article-flow">
+    <article>
+      <h2>{copy.nextHeading}</h2>
+      <p>{copy.nextDescription}</p>
+      <nav class="page-links" aria-label={copy.nextHeading}>
+        <a class="button secondary" href={localizedPath(lang, "sample-reports")}>{copy.sampleLabel}</a>
+        <a class="button secondary" href="/">{copy.languageLabel}</a>
+      </nav>
+    </article>
+  </section>
+</BaseLayout>

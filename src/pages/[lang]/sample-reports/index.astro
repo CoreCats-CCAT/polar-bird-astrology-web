@@ -15,13 +15,45 @@ if (!isLang(lang)) {
 }
 
 const ui = uiCopy[lang];
-const subjects = sampleSubjects[lang].map((subject) => ({
-  ...subject,
-  reports: subject.reports.map((report) => {
+const subjects = sampleSubjects[lang].map((subject) => {
+  const reports = subject.reports.map((report) => {
     const sample = getLatestSampleReportBySubjectAndReportType(lang, subject.key, report.key);
-    return { ...report, href: sample && localizedPath(lang, `sample-reports/${sample.slug}`), period: sample?.period };
-  })
-}));
+    const start = sample?.readingPeriod?.start.slice(0, 10) ?? sample?.periodStart;
+    const edition = report.edition && report.edition.start === start ? report.edition : undefined;
+    let title = report.title;
+    if (start && subject.key === "core" && report.key === "solar-return") {
+      const date = new Date(`${start}T00:00:00Z`);
+      if (Number.isFinite(date.getTime()) && date.toISOString().startsWith(`${start}T`)) {
+        const month = new Intl.DateTimeFormat(lang, { year: "numeric", month: "long", timeZone: "UTC" }).format(date);
+        title = {
+          ja: `${subject.label}の\n${month}からの一年`,
+          en: `${subject.label}:\nThe Year Beginning in ${month}`,
+          de: `${subject.label}:\nDas Jahr ab ${month}`
+        }[lang];
+      }
+    }
+    return {
+      ...report,
+      title,
+      summary: edition?.summary ?? report.summary,
+      focus: edition?.focus ?? report.focus,
+      matchesEdition: Boolean(edition),
+      href: sample && localizedPath(lang, `sample-reports/${sample.slug}`),
+      period: sample?.period
+    };
+  });
+  const [intro, periodIntro] = subject.descriptionParagraphs;
+  const descriptionParagraphs = [];
+  if (subject.key === "core" || reports.some((report) => report.key === "natal" && report.href)) {
+    descriptionParagraphs.push(intro);
+  }
+  const periodReports = reports.filter((report) => report.key !== "natal");
+  const showPeriodIntro = subject.key === "core"
+    ? reports.every((report) => report.href)
+    : periodReports.every((report) => report.matchesEdition);
+  if (showPeriodIntro) descriptionParagraphs.push(periodIntro);
+  return { ...subject, reports, descriptionParagraphs };
+});
 const reportTypeGuide = reportTypeGuideCopy[lang];
 const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : localizedPath(lang, href));
 ---

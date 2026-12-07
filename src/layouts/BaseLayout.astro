@@ -15,6 +15,11 @@ type Props = {
 };
 
 const { lang, title, description, robots, languagePaths } = Astro.props;
+const skipLinkLabel = {
+  en: "Skip to content",
+  ja: "本文へ移動",
+  de: "Zum Inhalt springen"
+}[lang];
 const pageTitle = title ? `${title} | Polar Bird Astrology` : "Polar Bird Astrology";
 const pageDescription =
   description ||
@@ -35,7 +40,7 @@ const pageDescription =
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{skipLinkLabel}</a>
     <div class="site-shell">
       <SiteHeader lang={lang} languagePaths={languagePaths} />
       <main id="main">

@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FeaturedReading from "../../components/FeaturedReading.astro";
-import { homeCopy, uiCopy } from "../../data/site";
+import { homeCopy, sampleSubjects, uiCopy } from "../../data/site";
 import { isLang, languages, localizedPath } from "../../lib/i18n";
-import { getLatestSampleReportBySubjectAndReportType } from "../../lib/sampleReports";
+import { getLatestSampleReportBySubjectAndReportType, getSampleReports } from "../../lib/sampleReports";
 import { getReaderPresentation } from "../../lib/reportPresentation";
 
 export function getStaticPaths() {
@@ -21,10 +21,24 @@ const descriptionParagraphs = copy.descriptionParagraphs ?? [copy.description];
 const resolveLink = (href: string) => (/^https?:\/\//.test(href) ? href : localizedPath(lang, href));
 const report = getLatestSampleReportBySubjectAndReportType(lang, "core", "new-moon");
 const reader = report && getReaderPresentation(report);
-const focus = reader?.overview.pages[0];
+const overview = reader?.overview.pages[0];
+const start = report?.readingPeriod?.start.slice(0, 10) ?? report?.periodStart;
+const focus = start === "2026-12-09" ? {
+  ja: {
+    title: "コアブロックチェーンで何ができる？",
+    intro: "「使ってみたい」「何か手伝いたい」と思った人に、コミュニティはどう応えられるでしょうか。12月の射手座の新月から、使い方を伝え、協力のきっかけをつくる人たちのやり取りを読みます。"
+  },
+  en: {
+    title: "What can you do with Core Blockchain?",
+    intro: "How can the community respond when someone says, ‘I’d like to try it’ or ‘I’d like to help’? In this reading of December’s new moon in Sagittarius, we look at how community members show newcomers how to use Core Blockchain and help them get involved."
+  },
+  de: {
+    title: "Was kann man mit Core Blockchain machen?",
+    intro: "Wie kann die Community reagieren, wenn jemand Core Blockchain ausprobieren oder selbst mithelfen möchte? Im Dezember steht der Neumond im Zeichen des Schützen. Wir schauen, wie Mitglieder der Community anderen zeigen, wie Core Blockchain funktioniert, und wie aus diesen Gesprächen eine Zusammenarbeit entstehen kann."
+  }
+}[lang] : overview;
 const reportLink = report && localizedPath(lang, `sample-reports/${report.slug}`);
 const subject = reader?.cover?.subject ?? { ja: "コアブロックチェーン", en: "Core Blockchain", de: "Core Blockchain" }[lang];
-const start = report?.periodStart;
 const date = start ? new Date(`${start}T00:00:00Z`) : undefined;
 const issueDate = date && Number.isFinite(date.getTime()) && date.toISOString().startsWith(`${start}T`)
   ? new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { month: "long", day: "numeric", timeZone: "UTC" }).format(date)
@@ -33,6 +47,16 @@ const readLabel = {
   ja: "新月レポートを読む",
   en: "Read the new moon report",
   de: "Neumondzyklus-Report lesen"
+}[lang];
+const availableSubjects = new Set(getSampleReports(lang).map((sample) => sample.subject));
+const publishedLabels = sampleSubjects[lang]
+  .filter((item) => availableSubjects.has(item.key))
+  .map((item) => lang === "ja" && item.key === "core" ? "コアブロックチェーン（Core Blockchain）" : item.label);
+const subjectList = new Intl.ListFormat(lang).format(publishedLabels);
+const sampleCardFallback = {
+  ja: subjectList ? `${publishedLabels.join("、")}の星まわりを読んだレポートを公開しています。` : "各レポートの公開状況はサンプル一覧でご確認ください。",
+  en: subjectList ? `Explore our astrology reports on ${subjectList}.` : "See which reports are available on the sample reports page.",
+  de: subjectList ? `Hier finden Sie astrologische Reports über ${subjectList}.` : "In der Übersicht sehen Sie, welche Beispielreports verfügbar sind."
 }[lang];
 ---
 
@@ -88,7 +112,9 @@ const readLabel = {
         <article>
           <h2>{block.heading}</h2>
           <div class="home-action-card-body">
-            {block.body.map((paragraph) => <p>{paragraph}</p>)}
+            {block.link?.href === "sample-reports" && availableSubjects.size < sampleSubjects[lang].length
+              ? <p>{sampleCardFallback}</p>
+              : block.body.map((paragraph) => <p>{paragraph}</p>)}
           </div>
           {block.link && <a class="button secondary" href={resolveLink(block.link.href)}>{block.link.label}</a>}
           {!focus && reportLink && block.link?.href === "sample-reports" && (

@@ -85,8 +85,8 @@ export async function prepareConsultationLoginMonth(env, subject, coreId) {
   `).bind(resetAt, accountKey, coreId);
 }
 
-function monthlyPeriod(anchorSeconds, nowSeconds) {
-  const anchor = new Date(anchorSeconds * 1000);
+function monthlyGrantPeriod(renewal, nowSeconds) {
+  const anchor = new Date(renewal.anchor_at * 1000);
   const now = new Date(nowSeconds * 1000);
   const year = now.getUTCFullYear();
   const month = now.getUTCMonth();
@@ -96,7 +96,8 @@ function monthlyPeriod(anchorSeconds, nowSeconds) {
     return Date.UTC(year, monthOfYear, day, anchor.getUTCHours(), anchor.getUTCMinutes(), anchor.getUTCSeconds()) / 1000;
   }
   const current = boundary(month);
-  return current <= nowSeconds ? [current, boundary(month + 1)] : [boundary(month - 1), current];
+  const [start, end] = current <= nowSeconds ? [current, boundary(month + 1)] : [boundary(month - 1), current];
+  return [Math.max(start, renewal.starts_at), end];
 }
 
 async function createCurrentMonthlyGrant(db) {
@@ -107,8 +108,7 @@ async function createCurrentMonthlyGrant(db) {
   `).bind().first();
   if (!renewal) return;
 
-  const [periodStart, expiresAt] = monthlyPeriod(renewal.anchor_at, renewal.observed_at);
-  const startsAt = Math.max(periodStart, renewal.starts_at);
+  const [startsAt, expiresAt] = monthlyGrantPeriod(renewal, renewal.observed_at);
   // Recheck the active rule and non-overlap in the same write that inserts the period.
   // SQLite serializes concurrent writers; only the current period is considered.
   await db.prepare(`
@@ -152,7 +152,7 @@ async function activeGrant(db) {
   return query.first();
 }
 
-async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
+async function loadFundedGrant(env, units) {
   const db = env.CONSULTATION_DB;
   if (!db || typeof env.OPENAI_API_KEY !== 'string' || !env.OPENAI_API_KEY.trim()) {
     console.warn('consultation-api', { stage: 'provider_configuration' });
@@ -163,6 +163,10 @@ async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
     console.warn('consultation-api', { stage: 'budget', reason: 'no_current_grant' });
     return { state: 'unavailable' };
   }
+  return grantFunding(grant, units);
+}
+
+function grantFunding(grant, { inputTokens = 0, audioSamples } = {}) {
   if (![grant.budget_microusd, grant.reserved_microusd].every(value =>
       Number.isSafeInteger(value) && value >= 0 && value <= cycleCeilingMicrousd)) {
     console.warn('consultation-api', { stage: 'budget', reason: 'invalid_cycle_amount' });
@@ -195,11 +199,45 @@ async function loadFundedGrant(env, { inputTokens = 0, audioSamples } = {}) {
     grant, cost, boundedInput, textMinimum, voiceAvailable, operationMinimum, sharedRemaining };
 }
 
+async function fundingDenial(db, { state, grant }, units) {
+  const denial = { state };
+  if (state !== 'limit_reached') return denial;
+
+  try {
+    // An expiry alone promises no renewal. Read the enabled rule, its template
+    // and any intervening fixed grant together, while the denied grant is active.
+    const renewal = await db.prepare(`
+      SELECT rule.starts_at, rule.anchor_at, rule.first_budget_microusd,
+        template.budget_microusd, template.organization_id, template.project_id,
+        template.model, template.rate_card, template.audio_rate_card,
+        (SELECT min(starts_at) FROM consultation_grants WHERE starts_at >= current.expires_at) AS next_grant_start
+      FROM consultation_grants AS current
+      JOIN consultation_monthly_renewal AS rule ON rule.singleton = 1 AND rule.enabled = 1
+      JOIN consultation_grants AS template ON template.starts_at = rule.template_grant_start AND template.renews_monthly = 0
+      WHERE current.starts_at = ? AND current.starts_at <= unixepoch() AND current.expires_at > unixepoch()
+    `).bind(grant.starts_at).first();
+    if (!renewal) return denial;
+    let [start, end] = monthlyGrantPeriod(renewal, Math.max(grant.expires_at, renewal.starts_at));
+    // A fixed grant can run past the start of a calculated monthly period.
+    // The grant writer skips that whole overlapping period.
+    if (start < grant.expires_at) [start, end] = monthlyGrantPeriod(renewal, end);
+    if (renewal.next_grant_start !== null && renewal.next_grant_start < end) return denial;
+    const budget = start === renewal.starts_at && renewal.first_budget_microusd !== null
+      ? Math.min(renewal.budget_microusd, renewal.first_budget_microusd) : renewal.budget_microusd;
+    const next = grantFunding({ ...renewal, budget_microusd: budget, reserved_microusd: 0 }, units);
+    if (next.state === 'ready' || (!units && next.voiceAvailable)) denial.sharedResetAt = start;
+  } catch (error) {
+    console.warn('consultation-api', { stage: 'shared_renewal_status', reason: errorCategory(error) });
+  }
+  return denial;
+}
+
 export async function getConsultationAvailability(env, subject) {
   try {
-    const { state, voiceAvailable, operationMinimum } = await loadFundedGrant(env);
+    const funding = await loadFundedGrant(env);
+    const { state, voiceAvailable, operationMinimum } = funding;
     if (!subject || (state !== 'ready' && !voiceAvailable)) {
-      return state === 'ready' && voiceAvailable ? { state, voiceAvailable } : { state };
+      return state === 'ready' && voiceAvailable ? { state, voiceAvailable } : fundingDenial(env.CONSULTATION_DB, funding);
     }
     const db = env.CONSULTATION_DB;
     const account = await accountWindow(db, env.CONSULTATION_AUTH_SECRET, subject);
@@ -221,8 +259,8 @@ export async function reserveConsultation(env, subject, payload, units) {
   if (!units || (!units.inputTokens && !units.audioSamples)) return { state: 'invalid_request' };
   const audio = units.audioSamples !== undefined;
   const funding = await loadFundedGrant(env, units);
-  if (!funding.grant || funding.sharedRemaining < funding.operationMinimum) return { state: funding.state };
   const db = env.CONSULTATION_DB;
+  if (!funding.grant || funding.sharedRemaining < funding.operationMinimum) return fundingDenial(db, funding, units);
   const secret = env.CONSULTATION_AUTH_SECRET;
   const keys = await receiptKeys(secret, subject, payload, audio);
   const attempt = async current => {
@@ -238,13 +276,13 @@ export async function reserveConsultation(env, subject, payload, units) {
       if (prior) account.previousKey = previousKey;
     }
     return await reserveFromGrant(db, current, keys, audio, account) ??
-      await reservationDenial(db, current, keys, account, audio);
+      await reservationDenial(db, current, keys, account, units);
   };
   const first = await attempt(funding);
   if (first) return first;
 
   const current = await loadFundedGrant(env, units);
-  if (!current.grant || current.sharedRemaining < current.operationMinimum) return { state: current.state };
+  if (!current.grant || current.sharedRemaining < current.operationMinimum) return fundingDenial(db, current, units);
   // Retry once when a period, price or remaining balance changed before the denial read.
   return await attempt(current) ?? { state: 'rate_limited' };
 }
@@ -294,7 +332,7 @@ async function reserveFromGrant(db, { grant, cost, boundedInput }, keys, audio, 
     renewsMonthly: grant.renews_monthly === 1 };
 }
 
-async function reservationDenial(db, { grant, cost, textMinimum }, keys, account, audio) {
+async function reservationDenial(db, { grant, cost, textMinimum }, keys, account, units) {
   const latest = await db.prepare(`
     WITH active_grant AS (
       SELECT budget_microusd - reserved_microusd AS remaining, audio_rate_card
@@ -311,7 +349,7 @@ async function reservationDenial(db, { grant, cost, textMinimum }, keys, account
       coalesce((SELECT reserved_microusd FROM consultation_account_months
                 WHERE reset_at = ? AND account_key = ?), 0) AS account_used
   `).bind(grant.starts_at, grant.model, grant.rate_card, grant.organization_id, grant.project_id,
-    Number(audio), audioRateCard, keys.actor, keys.request,
+    Number(units.audioSamples !== undefined), audioRateCard, keys.actor, keys.request,
     account.resetAt, account.accountKey).first();
   if (latest.duplicate) return { state: 'rate_limited' };
   if (latest.reset_at !== account.resetAt || latest.shared_remaining === null) return null;
@@ -321,7 +359,7 @@ async function reservationDenial(db, { grant, cost, textMinimum }, keys, account
   if (latest.shared_remaining >= minimum && remaining < minimum) {
     return { state: 'account_limit_reached', accountResetAt: account.resetAt };
   }
-  if (latest.shared_remaining < cost) return { state: 'limit_reached' };
+  if (latest.shared_remaining < cost) return fundingDenial(db, { state: 'limit_reached', grant }, units);
   if (remaining >= cost) return null;
   return { state: 'account_request_too_large', accountResetAt: account.resetAt };
 }
